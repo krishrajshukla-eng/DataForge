@@ -1,18 +1,18 @@
 # DataForge — AI-Powered Data Science, Engineering & Career Ecosystem
 
-[![Live Web Preview](https://img.shields.io/badge/Live%20App-Launch%20Web%20Preview-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ais-pre-xqvqar2kn2y2spmvyoyjif-390868220945.asia-northeast1.run.app)
+[![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Open%20DataForge-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
 
-[![Platform](https://img.shields.io/badge/Platform-Android%20(Phone%20%7C%20Tablet%20%7C%20Chromebook)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%2B%20Public%20Web%20Edition-3DDC84?logo=android&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Material 3](https://img.shields.io/badge/Design-Material%203-00B4D8)](https://m3.material.io/)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase%20Firestore%20%2B%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Support via UPI](https://img.shields.io/badge/Support-UPI%20Payments-00C853)](#support--upi-payments)
 
-> **DataForge** is a full-stack Android learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops/Chromebooks.
+> **DataForge** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
 
-### Live Web Preview
-- **Try DataForge Live**: [https://ais-pre-xqvqar2kn2y2spmvyoyjif-390868220945.asia-northeast1.run.app](https://ais-pre-xqvqar2kn2y2spmvyoyjif-390868220945.asia-northeast1.run.app)
+### Live Public Web Link (Open for Everyone)
+- **Launch DataForge Web Edition**: [https://krishrajshukla-eng.github.io/DataForge/](https://krishrajshukla-eng.github.io/DataForge/)
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 

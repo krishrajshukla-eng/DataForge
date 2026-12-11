@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataForge — Data Science, Engineering, GATE & Career Ecosystem</title>
+  <meta name="description" content="Interactive Data Science, Data Engineering, Analytics, LeetCode/HackerRank, GATE CS/DA, Career Growth, Research Frontiers, Motivation & Mind Peace web app by Krish Raj Shukla." />
+  <style>
+    :root {
+      --bg: #090e1a;
+      --surface: #11192c;
+      --surface-alt: #18233c;
+      --border: #24324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --radius: 16px;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9, #10b981);
+      display: grid; place-items: center;
+      font-weight: 900; color: #04131c; font-size: 1.05rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .brand small { color: var(--cyan); display: block; font-size: 0.74rem; font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn-primary {
+      background: var(--cyan);
+      color: #031926;
+      border-color: transparent;
+    }
+    .btn-emerald {
+      background: color-mix(in srgb, var(--emerald) 18%, var(--surface));
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    nav.tabs {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: color-mix(in srgb, var(--cyan) 18%, var(--surface));
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 14%, var(--surface)), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h2 { margin: 8px 0 6px; font-size: 1.55rem; }
+    .hero p { margin: 0 0 14px; color: var(--muted); max-width: 780px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: color-mix(in srgb, var(--cyan) 16%, transparent);
+      color: var(--cyan);
+      border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
+    }
+    .pill.emerald {
+      background: color-mix(in srgb, var(--emerald) 16%, transparent);
+      color: var(--emerald);
+      border-color: color-mix(in srgb, var(--emerald) 40%, transparent);
+    }
+    .pill.amber {
+      background: color-mix(in srgb, var(--amber) 16%, transparent);
+      color: var(--amber);
+      border-color: color-mix(in srgb, var(--amber) 40%, transparent);
+    }
+    .pill.rose {
+      background: color-mix(in srgb, var(--rose) 16%, transparent);
+      color: var(--rose);
+      border-color: color-mix(in srgb, var(--rose) 40%, transparent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h3 { margin: 2px 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .section-title { margin: 22px 0 10px; font-size: 1.2rem; }
+    .sub-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+    .hidden { display: none !important; }
+    .bot-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .bot-bar input[type="number"] {
+      width: 78px; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+    }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      cursor: pointer; font-size: 0.88rem; margin-top: 6px;
+    }
+    .quiz-opt.correct { border-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 16%, var(--surface)); }
+    .quiz-opt.wrong { border-color: var(--rose); background: color-mix(in srgb, var(--rose) 16%, var(--surface)); }
+    .breath-orb {
+      width: 112px; height: 112px; border-radius: 50%; margin: 10px auto;
+      background: radial-gradient(circle, color-mix(in srgb, var(--emerald) 65%, transparent), color-mix(in srgb, var(--cyan) 15%, transparent));
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+      transition: transform 0.9s ease-in-out;
+    }
+    .upi-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; font-size: 1rem; color: var(--cyan);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-badge">DF</div>
+        <div>
+          <h1>DataForge</h1>
+          <small id="zoom-status">Public Web Edition • 100% Zoom • Android + Web</small>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btn-zoom-out" aria-label="Zoom out">A-</button>
+        <button class="btn" id="btn-zoom-reset" aria-label="Reset zoom">100%</button>
+        <button class="btn" id="btn-zoom-in" aria-label="Zoom in">A+</button>
+        <button class="btn" id="btn-theme">Light / Dark</button>
+        <a class="btn btn-primary" href="https://github.com/krishrajshukla-eng/DataForge" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-panel="learn">Learn &amp; Quizzes</button>
+      <button class="tab" data-panel="drills">LeetCode, HR &amp; GATE</button>
+      <button class="tab" data-panel="career">Career, Jobs &amp; Legends</button>
+      <button class="tab" data-panel="research">Engineering Frontiers</button>
+      <button class="tab" data-panel="peace">Motivation &amp; Mind Peace</button>
+      <button class="tab" data-panel="support">Architecture &amp; UPI Support</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="bot-bar" id="bot-bar">
+      <span class="pill emerald" id="bot-pill">BOT PROTECTION</span>
+      <span id="bot-label">Quick Human Check ("I'm not a robot"): Solve <strong id="bot-math"></strong></span>
+      <input type="number" id="bot-answer" placeholder="Ans" aria-label="Human verification answer" />
+      <button class="btn btn-emerald" id="bot-verify-btn">Verify Human</button>
+      <span id="bot-msg" style="font-size:0.84rem;color:var(--muted);"></span>
+    </div>
+
+    <!-- LEARN PANEL -->
+    <section id="panel-learn">
+      <div class="hero">
+        <span class="pill">DATA SCIENTIST • DATA ENGINEER • DATA ANALYST</span>
+        <h2>Master Data Science &amp; Engineering — Free &amp; Open Access</h2>
+        <p>Explore structured modules, offline-ready Python &amp; SQL concepts, LeetCode/HackerRank coding drills, GATE CS &amp; DA mock questions, industrial career roadmaps, and Mind Peace tools.</p>
+        <div class="controls">
+          <a class="btn btn-primary" href="#drills-jump" onclick="switchPanel('drills');return false;">Practice LeetCode &amp; GATE</a>
+          <a class="btn" href="#support-jump" onclick="switchPanel('support');return false;">Support via UPI</a>
+        </div>
+      </div>
+      <h3 class="section-title">Core Curriculum Tracks</h3>
+      <div class="grid" id="tracks-grid"></div>
+    </section>
+
+    <!-- DRILLS & GATE PANEL -->
+    <section id="panel-drills" class="hidden">
+      <div class="hero">
+        <span class="pill amber">LEETCODE • HACKERRANK • GATE CS &amp; DA</span>
+        <h2>Problem Solving Arena + Short-Term &amp; Long-Term Growth Tips</h2>
+        <p>Track Solved / Unsolved problems in your browser, open official LeetCode &amp; HackerRank challenges, and test your GATE CS &amp; Data Science/AI fundamentals with instant grading.</p>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <h3 class="section-title" style="margin:0;">LeetCode &amp; HackerRank Problems</h3>
+        <div class="controls">
+          <button class="btn" data-filter="ALL">All</button>
+          <button class="btn" data-filter="SOLVED">Solved</button>
+          <button class="btn" data-filter="UNSOLVED">Unsolved</button>
+        </div>
+      </div>
+      <div class="grid" id="problems-grid"></div>
+
+      <h3 class="section-title">GATE CS &amp; Data Science/AI (DA) Instant Mock Quiz</h3>
+      <div class="grid" id="gate-grid"></div>
+    </section>
+
+    <!-- CAREER PANEL -->
+    <section id="panel-career" class="hidden">
+      <div class="hero">
+        <span class="pill emerald">JOBS • STARTUPS • LINKEDIN LEGENDS</span>
+        <h2>Career Growth: Job Ladder vs. Business/Startup Path</h2>
+        <p>Compare corporate engineering ladders with startup paths, browse top organizations hiring across Big Tech, AI Hardware, FinTech &amp; Aerospace, and follow trusted mentors.</p>
+      </div>
+      <h3 class="section-title">Job vs. Business Career Growth</h3>
+      <div class="grid" id="growth-grid"></div>
+      <h3 class="section-title">Target Companies &amp; Organizations</h3>
+      <div class="grid" id="companies-grid"></div>
+      <h3 class="section-title">LinkedIn, Instagram &amp; YouTube Career Legends</h3>
+      <div class="grid" id="mentors-grid"></div>
+    </section>
+
+    <!-- RESEARCH PANEL -->
+    <section id="panel-research" class="hidden">
+      <div class="hero">
+        <span class="pill rose">ALL-ENGINEERING OPEN FRONTIERS</span>
+        <h2>Real-World Unsolved Problems Across Every Engineering Field</h2>
+        <p>Explore active open research frontiers spanning Computer Science/AI, Civil, Mechanical/Robotics, Electrical/Energy, Aerospace, Biomedical, and Climate Engineering.</p>
+      </div>
+      <div class="grid" id="research-grid"></div>
+    </section>
+
+    <!-- MOTIVATION & MIND PEACE PANEL -->
+    <section id="panel-peace" class="hidden">
+      <div class="hero">
+        <span class="pill amber">HALL OF LEGENDS • MIND PEACE MODE</span>
+        <h2>Inspiration from Legendary Scientists &amp; 4-7-8 Calm Reset</h2>
+        <p>Recharge with timeless wisdom from Dr. A.P.J. Abdul Kalam, Swami Vivekananda, Aryabhata, Srinivasa Ramanujan, C.V. Raman, Einstein, Curie &amp; Tesla, or calm exam stress with guided breathing.</p>
+      </div>
+      <div class="card" style="text-align:center;margin-bottom:18px;">
+        <h3>Mind Peace Mode — 4-7-8 Guided Breathing</h3>
+        <div class="breath-orb" id="breath-orb">Calm</div>
+        <p id="breath-phase" style="font-weight:700;color:var(--emerald);">Tap Start for 4-7-8 Calm Breathing</p>
+        <div><button class="btn btn-emerald" id="btn-breath">Start Breathing</button></div>
+      </div>
+      <h3 class="section-title">Good-Vibes &amp; Focus Song Suggestions</h3>
+      <div class="grid" id="songs-grid"></div>
+      <h3 class="section-title">Legendary Scientist Quotes</h3>
+      <div class="grid" id="quotes-grid"></div>
+    </section>
+
+    <!-- ARCHITECTURE & UPI SUPPORT PANEL -->
+    <section id="panel-support" class="hidden">
+      <div class="hero">
+        <span class="pill emerald">SUPPORT OPEN-SOURCE EDUCATION • UPI PAYMENTS</span>
+        <h2>Support DataForge &amp; Explore Ecosystem Architecture</h2>
+        <p>DataForge is maintained as an open-source ecosystem by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong>. Your UPI support helps keep study content, AI tools, and engineering projects free for learners.</p>
+      </div>
+      <div class="grid" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="pill emerald">PRIMARY UPI ID</span>
+          <h3>Google Pay / PhonePe / Paytm / BHIM</h3>
+          <div class="upi-code">8178456486@upi</div>
+          <p>Tap Copy or open directly in your mobile UPI app.</p>
+          <div class="controls">
+            <button class="btn btn-primary" onclick="copyUpi('8178456486@upi', this)">Copy UPI ID</button>
+            <a class="btn" href="upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge">Pay via UPI App</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="pill">SBI UPI ID</span>
+          <h3>YONO SBI / Google Pay / PhonePe / Paytm</h3>
+          <div class="upi-code">krishrajshukla@sbi</div>
+          <p>Alternate verified SBI UPI ID for supporting open-source development.</p>
+          <div class="controls">
+            <button class="btn btn-primary" onclick="copyUpi('krishrajshukla@sbi', this)">Copy UPI ID</button>
+            <a class="btn" href="upi://pay?pa=krishrajshukla@sbi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge">Pay via UPI App</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">4-Tier Ecosystem Architecture (5,000+ Concurrent User Ready)</h3>
+      <div class="grid" id="arch-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    DataForge Open-Source Ecosystem • Maintained by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong> • MIT License • Supports Android Phones, Tablets, Laptops &amp; Web Browsers
+  </footer>
+
+  <script>
+    // --- DATA CATALOG ---
+    const TRACKS = [
+      { tag: "DATA SCIENTIST", color: "", title: "Statistics, Supervised ML & Deep Learning", desc: "Master Bayes theorem, bias-variance tradeoff, regularization, XGBoost, PyTorch, and leakage-free cross-validation.", tip: "Micro-Study: Derive Precision vs Recall on an imbalanced 1% fraud dataset in 10 minutes." },
+      { tag: "DATA ENGINEER", color: "amber", title: "SQL Internals, Spark, Kafka & Lakehouse", desc: "Design idempotent ETL pipelines, star schemas, Apache Iceberg/Delta Lake partitioning, and streaming event-time watermarks.", tip: "Micro-Study: Inspect an EXPLAIN ANALYZE plan to spot full table scans vs index seeks." },
+      { tag: "DATA ANALYST", color: "emerald", title: "Product Analytics, A/B Testing & Storytelling", desc: "Build cohort retention funnels, power calculations, CUPED variance reduction, and executive decision dashboards.", tip: "Micro-Study: Always pair a primary conversion metric with 2 guardrail metrics (latency & churn)." }
+    ];
+
+    const PROBLEMS = [
+      { id: "lc_1", code: "LC #1", plat: "LeetCode", diff: "Easy", lang: "Python", title: "Two Sum (Hash Map O(n))", url: "https://leetcode.com/problems/two-sum/", shortTip: "Short-Term (15m): Contrast O(n^2) loops vs O(n) dict lookup; unlocks 3Sum & Subarray Sum K.", longTip: "Long-Term: Hash indexing powers feature stores, Spark broadcast hash joins, and deduplication at scale." },
+      { id: "lc_53", code: "LC #53", plat: "LeetCode", diff: "Medium", lang: "Python", title: "Maximum Subarray — Kadane's Algorithm", url: "https://leetcode.com/problems/maximum-subarray/", shortTip: "Short-Term (20m): Trace Kadane on all-negative arrays; unlocks LC #152 Max Product Subarray.", longTip: "Long-Term: Online O(1)-memory DP powers streaming anomaly detection and financial drawdown monitors." },
+      { id: "lc_121", code: "LC #121", plat: "LeetCode", diff: "Easy", lang: "Python", title: "Best Time to Buy & Sell Stock", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", shortTip: "Short-Term (15m): Track running min_price in one forward pass without look-ahead.", longTip: "Long-Term: Causal single-pass state prevents target leakage in time-series forecasting pipelines." },
+      { id: "lc_185", code: "LC #185", plat: "LeetCode", diff: "Hard", lang: "SQL", title: "Department Top Three Salaries", url: "https://leetcode.com/problems/department-top-three-salaries/", shortTip: "Short-Term (25m): Distinguish ROW_NUMBER(), RANK(), and DENSE_RANK() on salary ties.", longTip: "Long-Term: Partitioned window functions run Top-K warehouse marts across BigQuery & Snowflake." },
+      { id: "lc_200", code: "LC #200", plat: "LeetCode", diff: "Medium", lang: "Python", title: "Number of Islands (DFS/BFS)", url: "https://leetcode.com/problems/number-of-islands/", shortTip: "Short-Term (30m): Mark cells visited in-place to save O(M*N) auxiliary set memory.", longTip: "Long-Term: Connected components drive satellite imagery segmentation and fraud-ring graph detection." },
+      { id: "hr_sql", code: "HR SQL", plat: "HackerRank", diff: "Medium", lang: "SQL", title: "Top Competitors Multi-Join", url: "https://www.hackerrank.com/challenges/full-score/problem", shortTip: "Short-Term (20m): Master FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> ORDER BY execution order.", longTip: "Long-Term: Normalized multi-table joins power SaaS revenue attribution and enterprise BI reporting." },
+      { id: "hr_diag", code: "HR Algo", plat: "HackerRank", diff: "Easy", lang: "Python", title: "Diagonal Difference (Matrix)", url: "https://www.hackerrank.com/challenges/diagonal-difference/problem", shortTip: "Short-Term (10m): Practice mirror indexing arr[i][n-1-i] and NumPy np.trace.", longTip: "Long-Term: Diagonal/trace operations are core to covariance matrices and confusion matrices." },
+      { id: "hr_dp", code: "HR DP", plat: "HackerRank", diff: "Medium", lang: "Python", title: "The Coin Change Problem (DP)", url: "https://www.hackerrank.com/challenges/coin-change/problem", shortTip: "Short-Term (25m): Iterate outer over coins to count combinations in O(N*M) time & O(N) space.", longTip: "Long-Term: Unbounded knapsack DP applies to cloud bin-packing and ad-budget optimization." }
+    ];
+
+    const GATE_QS = [
+      { id: "g1", subj: "Linear Algebra (GATE DA • 2 Marks)", q: "If A is a 3x3 real symmetric matrix with eigenvalues 2, 5, and -1, what are Trace(A²) and Det(A²)?", opts: ["Trace = 6, Det = -10", "Trace = 30, Det = 100", "Trace = 36, Det = 100", "Trace = 30, Det = -100"], ans: 1, exp: "Eigenvalues of A² are 4, 25, 1. Trace = 4+25+1 = 30; Det = 4*25*1 = 100." },
+      { id: "g2", subj: "Probability (GATE DA • 2 Marks)", q: "A fair die is rolled repeatedly until a 6 appears. What is the expected number of rolls?", opts: ["3", "5", "6", "12"], ans: 2, exp: "Geometric distribution with p = 1/6 gives E[X] = 1/p = 6 rolls." },
+      { id: "g3", subj: "Algorithms (GATE CS • 2 Marks)", q: "What is the tight time complexity of building a binary max-heap bottom-up from an unsorted array of n elements?", opts: ["O(n log n)", "O(n)", "O(log n)", "O(n²)"], ans: 1, exp: "Floyd's bottom-up heapify sums work over heights and converges to O(n)." },
+      { id: "g4", subj: "Machine Learning (GATE DA • 2 Marks)", q: "In PCA on centered data X, the first principal component unit vector w maximizes:", opts: ["L1 norm of projections", "Variance of projections wᵀΣw", "Number of non-zero weights", "Cross-entropy loss"], ans: 1, exp: "PCA selects the top eigenvector of covariance matrix Σ, maximizing projected variance wᵀΣw." }
+    ];
+
+    const GROWTH = [
+      { title: "Data Science & Applied AI", job: "Junior DS → Senior DS → Staff Scientist → VP of AI", biz: "Vertical AI SaaS copilots, predictive APIs, or specialized AI consulting agency." },
+      { title: "Data Engineering & Cloud", job: "Analytics Engineer → Senior DE → Staff Data Architect", biz: "Data pipeline modernization consultancy or managed ETL/FinOps micro-SaaS." },
+      { title: "Analytics & Decision Intelligence", job: "Business Analyst → Product Analytics Lead → Chief Data Officer", biz: "Fractional Head of Analytics for SaaS/D2C brands or BI automation studio." },
+      { title: "Core Engineering + AI (GATE/R&D)", job: "GATE → IIT M.Tech / ISRO / DRDO / PSU Scientist → Chief Architect", biz: "Industrial IoT predictive maintenance, drone GIS inspection, or smart microgrid analytics." }
+    ];
+
+    const COMPANIES = [
+      { name: "Google / DeepMind", sector: "Big Tech & AI", roles: "Data Scientist, ML Engineer, Analytics Engineer", url: "https://www.google.com/about/careers/applications/" },
+      { name: "NVIDIA", sector: "AI Hardware & Compute", roles: "Deep Learning DS, GPU Pipeline Engineer", url: "https://www.nvidia.com/en-us/about-nvidia/careers/" },
+      { name: "Databricks", sector: "Lakehouse & Cloud", roles: "Solutions Architect, Data Platform Engineer", url: "https://www.databricks.com/company/careers" },
+      { name: "ISRO / DRDO", sector: "Aerospace & Defense R&D", roles: "Scientist 'SC', Satellite GIS Analyst", url: "https://www.isro.gov.in/Careers.html" },
+      { name: "Stripe", sector: "FinTech & Payments", roles: "Risk/Fraud DS, Data Infra Engineer", url: "https://stripe.com/jobs" },
+      { name: "Siemens / Bosch", sector: "Industrial IoT & Digital Twins", roles: "Industrial Data Scientist, Predictive Maintenance", url: "https://jobs.siemens.com/" }
+    ];
+
+    const MENTORS = [
+      { name: "Andrew Ng", plat: "LinkedIn", topic: "Deep Learning, AI Strategy & Agentic Workflows", url: "https://www.linkedin.com/in/andrewyng/" },
+      { name: "Zach Wilson", plat: "LinkedIn", topic: "Data Engineering, Spark, Iceberg & System Design", url: "https://www.linkedin.com/in/eczachly/" },
+      { name: "Chip Huyen", plat: "LinkedIn", topic: "ML Systems Design & AI Engineering", url: "https://www.linkedin.com/in/chiphuyen/" },
+      { name: "Raj Vikramaditya (Striver)", plat: "Instagram & YouTube", topic: "A2Z DSA, LeetCode Patterns & Placement Prep", url: "https://takeuforward.org/" },
+      { name: "Krish Naik", plat: "YouTube & LinkedIn", topic: "End-to-End Data Science, MLOps & GenAI", url: "https://www.linkedin.com/in/naikkrish/" },
+      { name: "Alex Freberg", plat: "YouTube & Instagram", topic: "Data Analytics, SQL, Power BI & Portfolios", url: "https://www.youtube.com/@AlexTheAnalyst" }
+    ];
+
+    const RESEARCH = [
+      { field: "LLM & AI Safety", title: "Verifiable Mathematical Reasoning & Zero-Hallucination Retrieval", desc: "Ensuring neural models stay grounded in formal proofs and verifiable evidence under distribution shift." },
+      { field: "Civil Engineering", title: "Self-Healing Concrete Using Micro-Encapsulated Bacteria", desc: "Autonomous crack repair in bridges & tunnels to triple structural lifespan and slash cement CO₂." },
+      { field: "Mechanical & Robotics", title: "General-Purpose Dexterous Manipulation in Unstructured Homes", desc: "Combining tactile force sensing with visuomotor policies for fragile real-world object handling." },
+      { field: "Energy & Electrical", title: "Solid-State Batteries & AI-Stabilized 100% Renewable Microgrids", desc: "Preventing dendrite failure in solid electrolytes and predicting sub-second grid frequency drops." },
+      { field: "Aerospace Engineering", title: "Reusable Hypersonic Thermal Protection & Autonomous Landing", desc: "Ultra-high-temperature ceramic composites and fault-tolerant real-time guidance." },
+      { field: "Biomedical Engineering", title: "Non-Invasive Brain-Computer Interfaces & De Novo Protein Design", desc: "High-SNR neural decoding without surgery and targeted generative therapeutics." }
+    ];
+
+    const SONGS = [
+      { title: "Raag Yaman — Evening Bansuri Flute", vibe: "Indian Classical Calm", url: "https://www.youtube.com/results?search_query=raag+yaman+bansuri+flute+peaceful+study" },
+      { title: "Midnight Lo-Fi — Deep Flow Coding Beats", vibe: "Focus & Flow", url: "https://www.youtube.com/results?search_query=lofi+hip+hop+radio+beats+to+relax+study+to" },
+      { title: "Gentle Monsoon Rain & Soft Piano", vibe: "Stress Relief", url: "https://www.youtube.com/results?search_query=gentle+rain+soft+piano+study+peace" },
+      { title: "40Hz Alpha/Gamma Concentration Soundscape", vibe: "Deep Study", url: "https://www.youtube.com/results?search_query=alpha+waves+study+focus+music+ambient" }
+    ];
+
+    const QUOTES = [
+      { name: "Dr. A.P.J. Abdul Kalam", role: "Missile Man of India • Aerospace Scientist", quote: "Dream is not that which you see while sleeping; it is something that does not let you sleep." },
+      { name: "Swami Vivekananda", role: "Philosopher & Youth Visionary", quote: "Arise, awake, and stop not till the goal is reached. Take up one idea. Make that one idea your life." },
+      { name: "Srinivasa Ramanujan", role: "Mathematical Genius", quote: "An equation for me has no meaning unless it expresses a thought of God." },
+      { name: "Aryabhata", role: "Mathematician & Astronomer (476–550 CE)", quote: "Just as a person in a boat moving forward sees stationary objects moving backward, so the stars appear to move westward as Earth rotates." },
+      { name: "Sir C.V. Raman", role: "Nobel Laureate in Physics", quote: "Ask the right questions, and nature will open the doors to her secrets." },
+      { name: "Albert Einstein", role: "Theoretical Physicist", quote: "It is not that I'm so smart, it's just that I stay with problems longer." },
+      { name: "Marie Curie", role: "Two-Time Nobel Laureate", quote: "Nothing in life is to be feared, it is only to be understood." },
+      { name: "Nikola Tesla", role: "Electrical Engineer & Inventor", quote: "The present is theirs; the future, for which I really worked, is mine." }
+    ];
+
+    const ARCH = [
+      { badge: "CLIENT TIER", title: "1. Adaptive Android + Public Web Edition", desc: "Jetpack Compose (Phone/Tablet/Chromebook) + Responsive Web Edition with 80%–140% zoom and offline quizzes." },
+      { badge: "SECURITY TIER", title: "2. Bot Protection & Verified Owner Isolation", desc: "Interactive 'I'm not a robot' challenge, Firebase App Check reCAPTCHA, Google Credential Manager & verified owner-only rules." },
+      { badge: "DATA TIER", title: "3. Scalable Cloud Firestore (5,000+ Ready)", desc: "Bounded query pagination, 8s activity write throttling, offline persistence cache, and atomic batches." },
+      { badge: "AI TIER", title: "4. Resilient Firebase AI Logic", desc: "AI Sathi chat, Interview Capability Evaluator & Code Reviews with automatic fallback models and zero exposed client API keys." }
+    ];
+
+    // --- SAFE DOM HELPER ---
+    function el(tag, attrs = {}, text = "") {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") node.className = v;
+        else if (k === "onclick") node.addEventListener("click", v);
+        else node.setAttribute(k, v);
+      }
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    // --- TABS ---
+    function switchPanel(name) {
+      document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("panel-" + name).classList.remove("hidden");
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.panel === name));
+    }
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchPanel(t.dataset.panel)));
+
+    // --- ZOOM & THEME ---
+    let zoom = 100;
+    function applyZoom() {
+      document.documentElement.style.fontSize = (16 * zoom / 100) + "px";
+      document.getElementById("btn-zoom-reset").textContent = zoom + "%";
+      document.getElementById("zoom-status").textContent = "Public Web Edition • " + zoom + "% Zoom • Android + Web";
+    }
+    document.getElementById("btn-zoom-in").addEventListener("click", () => { zoom = Math.min(140, zoom + 10); applyZoom(); });
+    document.getElementById("btn-zoom-out").addEventListener("click", () => { zoom = Math.max(80, zoom - 10); applyZoom(); });
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => { zoom = 100; applyZoom(); });
+    document.getElementById("btn-theme").addEventListener("click", () => document.body.classList.toggle("light"));
+
+    // --- BOT PROTECTION ("I'm not a robot") ---
+    const bA = Math.floor(Math.random() * 7) + 2;
+    const bB = Math.floor(Math.random() * 7) + 3;
+    document.getElementById("bot-math").textContent = bA + " + " + bB + " = ?";
+    document.getElementById("bot-verify-btn").addEventListener("click", () => {
+      const val = parseInt(document.getElementById("bot-answer").value, 10);
+      const msg = document.getElementById("bot-msg");
+      if (val === bA + bB) {
+        document.getElementById("bot-pill").textContent = "HUMAN VERIFIED";
+        document.getElementById("bot-label").textContent = "I'm not a robot check passed!";
+        document.getElementById("bot-answer").classList.add("hidden");
+        document.getElementById("bot-verify-btn").classList.add("hidden");
+        msg.textContent = "Protected session active.";
+        msg.style.color = "var(--emerald)";
+      } else {
+        msg.textContent = "Incorrect sum — please try again.";
+        msg.style.color = "var(--rose)";
+      }
+    });
+
+    // --- RENDER TRACKS ---
+    const tracksGrid = document.getElementById("tracks-grid");
+    TRACKS.forEach(t => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill " + t.color }, t.tag));
+      c.appendChild(el("h3", {}, t.title));
+      c.appendChild(el("p", {}, t.desc));
+      c.appendChild(el("div", { class: "sub-box" }, t.tip));
+      tracksGrid.appendChild(c);
+    });
+
+    // --- RENDER LEETCODE/HR PROBLEMS WITH SOLVED/UNSOLVED ---
+    let solvedSet = new Set(JSON.parse(localStorage.getItem("df_solved") || "[]"));
+    let activeFilter = "ALL";
+    function renderProblems() {
+      const grid = document.getElementById("problems-grid");
+      grid.textContent = "";
+      PROBLEMS.filter(p => {
+        const isS = solvedSet.has(p.id);
+        if (activeFilter === "SOLVED") return isS;
+        if (activeFilter === "UNSOLVED") return !isS;
+        return true;
+      }).forEach(p => {
+        const isS = solvedSet.has(p.id);
+        const c = el("div", { class: "card" });
+        const top = el("div", { class: "row" });
+        top.appendChild(el("span", { class: "pill " + (p.plat === "LeetCode" ? "amber" : "emerald") }, p.plat + " • " + p.code + " • " + p.lang));
+        const toggleBtn = el("button", {
+          class: "btn " + (isS ? "btn-emerald" : ""),
+          onclick: () => {
+            if (solvedSet.has(p.id)) solvedSet.delete(p.id); else solvedSet.add(p.id);
+            localStorage.setItem("df_solved", JSON.stringify([...solvedSet]));
+            renderProblems();
+          }
+        }, isS ? "✓ SOLVED" : "○ UNSOLVED");
+        top.appendChild(toggleBtn);
+        c.appendChild(top);
+        c.appendChild(el("h3", {}, p.title + " (" + p.diff + ")"));
+        c.appendChild(el("div", { class: "sub-box" }, p.shortTip));
+        c.appendChild(el("p", {}, p.longTip));
+        c.appendChild(el("a", { class: "btn", href: p.url, target: "_blank", rel: "noopener" }, "Open on " + p.plat + " ↗"));
+        grid.appendChild(c);
+      });
+    }
+    document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { activeFilter = b.dataset.filter; renderProblems(); }));
+    renderProblems();
+
+    // --- RENDER GATE QUIZ ---
+    const gateGrid = document.getElementById("gate-grid");
+    GATE_QS.forEach(item => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill" }, item.subj));
+      c.appendChild(el("h3", {}, item.q));
+      const feedback = el("p", { style: "font-weight:600;margin-top:6px;" });
+      item.opts.forEach((opt, idx) => {
+        const btn = el("button", { class: "quiz-opt" }, String.fromCharCode(65 + idx) + ". " + opt);
+        btn.addEventListener("click", () => {
+          c.querySelectorAll(".quiz-opt").forEach((b, i) => {
+            b.classList.remove("correct", "wrong");
+            if (i === item.ans) b.classList.add("correct");
+            else if (i === idx) b.classList.add("wrong");
+          });
+          feedback.textContent = (idx === item.ans ? "Correct! " : "Explanation: ") + item.exp;
+          feedback.style.color = idx === item.ans ? "var(--emerald)" : "var(--amber)";
+        });
+        c.appendChild(btn);
+      });
+      c.appendChild(feedback);
+      gateGrid.appendChild(c);
+    });
+
+    // --- RENDER CAREER, COMPANIES, MENTORS ---
+    GROWTH.forEach(g => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("h3", {}, g.title));
+      c.appendChild(el("div", { class: "sub-box" }, "Job Path: " + g.job));
+      c.appendChild(el("div", { class: "sub-box" }, "Business / Startup Path: " + g.biz));
+      document.getElementById("growth-grid").appendChild(c);
+    });
+    COMPANIES.forEach(co => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill" }, co.sector));
+      c.appendChild(el("h3", {}, co.name));
+      c.appendChild(el("p", {}, "Roles: " + co.roles));
+      c.appendChild(el("a", { class: "btn", href: co.url, target: "_blank", rel: "noopener" }, "Explore Careers ↗"));
+      document.getElementById("companies-grid").appendChild(c);
+    });
+    MENTORS.forEach(m => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill emerald" }, m.plat));
+      c.appendChild(el("h3", {}, m.name));
+      c.appendChild(el("p", {}, m.topic));
+      c.appendChild(el("a", { class: "btn", href: m.url, target: "_blank", rel: "noopener" }, "Follow Profile ↗"));
+      document.getElementById("mentors-grid").appendChild(c);
+    });
+
+    // --- RENDER RESEARCH ---
+    RESEARCH.forEach(r => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill rose" }, r.field));
+      c.appendChild(el("h3", {}, r.title));
+      c.appendChild(el("p", {}, r.desc));
+      document.getElementById("research-grid").appendChild(c);
+    });
+
+    // --- RENDER SONGS, QUOTES & BREATHING TIMER ---
+    SONGS.forEach(s => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill emerald" }, s.vibe));
+      c.appendChild(el("h3", {}, s.title));
+      c.appendChild(el("a", { class: "btn", href: s.url, target: "_blank", rel: "noopener" }, "Listen Good-Vibes Track ↗"));
+      document.getElementById("songs-grid").appendChild(c);
+    });
+    QUOTES.forEach(q => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill amber" }, q.role));
+      c.appendChild(el("h3", {}, q.name));
+      c.appendChild(el("p", {}, "“" + q.quote + "”"));
+      document.getElementById("quotes-grid").appendChild(c);
+    });
+
+    let breathTimer = null;
+    let breathSec = 0;
+    document.getElementById("btn-breath").addEventListener("click", () => {
+      const btn = document.getElementById("btn-breath");
+      const orb = document.getElementById("breath-orb");
+      const lbl = document.getElementById("breath-phase");
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        breathSec = 0;
+        btn.textContent = "Start Breathing";
+        orb.style.transform = "scale(1)";
+        orb.textContent = "Calm";
+        lbl.textContent = "Paused — Tap Start anytime";
+        return;
+      }
+      btn.textContent = "Pause Breathing";
+      const tick = () => {
+        if (breathSec < 4) { orb.style.transform = "scale(1.22)"; orb.textContent = "Inhale"; lbl.textContent = "Inhale Gently (" + (4 - breathSec) + "s)"; }
+        else if (breathSec < 11) { orb.style.transform = "scale(1.24)"; orb.textContent = "Hold"; lbl.textContent = "Hold Calmly (" + (11 - breathSec) + "s)"; }
+        else { orb.style.transform = "scale(0.84)"; orb.textContent = "Exhale"; lbl.textContent = "Exhale Slowly (" + (19 - breathSec) + "s)"; }
+        breathSec = (breathSec + 1) % 19;
+      };
+      tick();
+      breathTimer = setInterval(tick, 1000);
+    });
+
+    // --- RENDER ARCHITECTURE & COPY UPI ---
+    ARCH.forEach(a => {
+      const c = el("div", { class: "card" });
+      c.appendChild(el("span", { class: "pill" }, a.badge));
+      c.appendChild(el("h3", {}, a.title));
+      c.appendChild(el("p", {}, a.desc));
+      document.getElementById("arch-grid").appendChild(c);
+    });
+    function copyUpi(upi, btn) {
+      navigator.clipboard?.writeText(upi).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
