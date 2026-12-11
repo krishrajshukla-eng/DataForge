@@ -28,4 +28,4 @@ Thank you for your interest in contributing to **DataForge**! Whether you are ad
 - Accessibility, tablet/Chromebook ergonomics, and unit tests
 
 ## Support the Maintainer
-If you'd like to support this open-source project financially, check the [Support & UPI Payments](README.md#-support--upi-payments) section in `README.md`.
+If you'd like to support this open-source project financially, check the [Support & UPI Payments](README.md#support--upi-payments) section in `README.md`.
