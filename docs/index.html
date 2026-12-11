@@ -443,9 +443,11 @@
         <h2>Welcome to DataForge 👋 Pick what you want to do!</h2>
         <p>Everything is organized in 4 simple buttons below — solve coding questions (LeetCode, GeeksforGeeks, HackerRank, Codeforces &amp; GATE), download our Android App, plan your career, or relax in Mind Peace mode.</p>
         <div class="controls">
-          <a class="btn btn-emerald" id="hero-apk-download" href="./downloads/DataForge-Android.apk" download="DataForge-Android.apk" onclick="showToast('Downloading DataForge-Android.apk (32 MB)...')">⬇ Download Android App (.apk)</a>
+          <a class="btn btn-emerald" id="hero-apk-download" href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">⬇ Download Android App (.apk)</a>
           <button class="btn btn-primary" onclick="switchPanel('drills')">▶ Start Coding Now</button>
+          <button class="btn" onclick="switchPanel('download')">All Download Mirrors</button>
         </div>
+        <div id="apk-live-status" style="margin-top:10px;font-size:0.82rem;color:var(--emerald);font-weight:600;">Checking direct Android APK server...</div>
       </div>
 
       <!-- 4 BIG VISUAL BEGINNER-FRIENDLY TILES -->
@@ -537,11 +539,14 @@
         <h2>Download DataForge Android App or Add to iPhone / iPad</h2>
         <p>Choose your platform below. Tap <strong>Download DataForge-Android.apk</strong> to download our signed 32 MB Android app immediately; iPhone/iPad &amp; laptop users can run the responsive Web App right here.</p>
         <div class="controls">
-          <a class="btn btn-emerald" id="dl-main-apk" href="./downloads/DataForge-Android.apk" download="DataForge-Android.apk" onclick="showToast('Downloading DataForge-Android.apk (32 MB)...')">⬇ Download DataForge-Android.apk (32 MB)</a>
-          <a class="btn btn-primary" id="dl-mirror-apk" href="https://github.com/krishrajshukla-eng/DataForge/raw/main/docs/downloads/DataForge-Android.apk" download="DataForge-Android.apk">Direct Mirror Download ↗</a>
+          <a class="btn btn-emerald" id="dl-main-apk" href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">⬇ Download DataForge-Android.apk (31 MB)</a>
+          <a class="btn btn-primary" id="dl-mirror-apk" href="https://github.com/krishrajshukla-eng/DataForge/raw/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">Mirror 2 (GitHub Raw) ↗</a>
+          <a class="btn btn-amber" id="dl-release-apk" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" target="_blank" rel="noopener">Mirror 3 (Latest Release APK) ↗</a>
+          <button class="btn" id="dl-copy-link" type="button">Copy APK Link</button>
           <a class="btn" id="dl-releases-page" href="https://github.com/krishrajshukla-eng/DataForge/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>
-          <a class="btn" id="dl-source-zip" href="https://github.com/krishrajshukla-eng/DataForge/archive/refs/heads/main.zip">Source Code (.zip)</a>
+          <a class="btn" id="dl-source-zip" href="https://github.com/krishrajshukla-eng/DataForge/archive/refs/heads/main.zip" target="_blank" rel="noopener">Source Code (.zip)</a>
         </div>
+        <div id="dl-hub-status" style="margin-top:10px;font-size:0.84rem;color:var(--emerald);font-weight:600;">Direct GitHub CDN ready — tap Download to start immediately.</div>
       </div>
 
       <div class="grid">
@@ -549,8 +554,8 @@
           <span class="pill emerald">ANDROID PHONES &amp; TABLETS</span>
           <h3>Install Native Kotlin + Compose APK</h3>
           <p>Includes 24/7 AI Sathi Chatbot, Firebase Cloud Sync, AI Code Reviews, Interactive Python Notebooks, Candidate/Recruiter Interview Lab &amp; Verified Owner Mode.</p>
-          <div class="sub-box">1. Tap <strong>Download DataForge-Android.apk</strong><br>2. Open APK from Downloads → Allow install<br>3. Complete "I'm not a robot" &amp; Sign in with Google</div>
-          <a class="btn btn-emerald" id="dl-card-apk" href="./downloads/DataForge-Android.apk" download="DataForge-Android.apk" onclick="showToast('Downloading DataForge-Android.apk (32 MB)...')">⬇ Download APK Now (32 MB)</a>
+          <div class="sub-box">1. Tap <strong>Download DataForge-Android.apk</strong><br>2. If using an in-app browser, tap <strong>Open in Chrome</strong> or <strong>Copy APK Link</strong><br>3. Open APK from Downloads → Allow install → Enjoy!</div>
+          <a class="btn btn-emerald" id="dl-card-apk" href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">⬇ Download APK Now (31 MB)</a>
         </div>
         <div class="card">
           <span class="pill sky">iPHONE &amp; iPAD (iOS / iPadOS)</span>
@@ -1154,30 +1159,118 @@
       });
     }
 
-    // --- AUTO-DETECT GITHUB REPO & WIRE DOWNLOAD BUTTONS ---
+    // --- AUTO-DETECT GITHUB REPO & SMART DIRECT APK DOWNLOAD RESOLVER ---
     (function wireRepoLinks() {
       let owner = "krishrajshukla-eng";
       let repo = "DataForge";
+      let branch = "main";
       try {
         const host = window.location.hostname || "";
         const parts = (window.location.pathname || "").split("/").filter(Boolean);
         if (host.endsWith(".github.io") && parts.length >= 1) {
           owner = host.replace(".github.io", "");
           repo = parts[0];
+        } else if (host.includes("githack.com") && parts.length >= 3) {
+          owner = parts[0];
+          repo = parts[1];
+          branch = parts[2];
         } else if (host.includes("githack.com") && parts.length >= 2) {
           owner = parts[0];
           repo = parts[1];
         }
       } catch (_) {}
+
       const repoUrl = "https://github.com/" + owner + "/" + repo;
       const releasesUrl = repoUrl + "/releases";
-      const mirrorApkUrl = repoUrl + "/raw/main/docs/downloads/DataForge-Android.apk";
-      const zipUrl = repoUrl + "/archive/refs/heads/main.zip";
+      const rawCdnApkUrl = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + branch + "/docs/downloads/DataForge-Android.apk";
+      const rawCdnAltBranch = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + (branch === "main" ? "master" : "main") + "/docs/downloads/DataForge-Android.apk";
+      const mirrorApkUrl = repoUrl + "/raw/" + branch + "/docs/downloads/DataForge-Android.apk";
+      const releaseLatestApkUrl = repoUrl + "/releases/latest/download/DataForge-Android.apk";
+      const zipUrl = repoUrl + "/archive/refs/heads/" + branch + ".zip";
+
+      let activeApkUrl = rawCdnApkUrl;
+      const primaryIds = ["hero-apk-download", "dl-main-apk", "dl-card-apk"];
       const setHref = (id, url) => { const node = document.getElementById(id); if (node) node.href = url; };
+      const applyPrimaryUrl = (url) => {
+        activeApkUrl = url;
+        primaryIds.forEach(id => setHref(id, url));
+      };
+      const setStatus = (text, color) => {
+        ["apk-live-status", "dl-hub-status"].forEach(id => {
+          const n = document.getElementById(id);
+          if (n) { n.textContent = text; n.style.color = color; }
+        });
+      };
+
+      // Wire all links immediately (never route .apk through raw.githack.com!)
+      applyPrimaryUrl(rawCdnApkUrl);
       setHref("link-github-repo", repoUrl);
       setHref("dl-mirror-apk", mirrorApkUrl);
+      setHref("dl-release-apk", releaseLatestApkUrl);
       setHref("dl-releases-page", releasesUrl);
       setHref("dl-source-zip", zipUrl);
+
+      // Click handler that guarantees direct download feedback on mobile & desktop
+      primaryIds.forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          showToast("Starting DataForge-Android.apk download...");
+        });
+      });
+
+      const copyBtn = document.getElementById("dl-copy-link");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(activeApkUrl).then(() => {
+            showToast("Copied direct APK download link! Paste in Chrome to download.");
+          }).catch(() => {
+            showToast("APK URL: " + activeApkUrl);
+          });
+        });
+      }
+
+      // Live CORS-enabled verification: verify raw CDN APK first, then alt branch, then GitHub Releases API
+      (async function verifyBestApkMirror() {
+        try {
+          const head1 = await fetch(rawCdnApkUrl, { method: "HEAD" });
+          if (head1.ok) {
+            const bytes = parseInt(head1.headers.get("content-length") || "0", 10);
+            const mb = bytes > 0 ? " (" + (bytes / 1048576).toFixed(1) + " MB)" : "";
+            applyPrimaryUrl(rawCdnApkUrl);
+            setStatus("✓ Direct APK Verified" + mb + " — 1-Tap Download Ready!", "var(--emerald)");
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const head2 = await fetch(rawCdnAltBranch, { method: "HEAD" });
+          if (head2.ok) {
+            applyPrimaryUrl(rawCdnAltBranch);
+            setStatus("✓ Direct APK Verified — 1-Tap Download Ready!", "var(--emerald)");
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const relRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest");
+          if (relRes.ok) {
+            const relData = await relRes.json();
+            const apkAsset = (relData.assets || []).find(a => (a.name || "").toLowerCase().endsWith(".apk"));
+            if (apkAsset && apkAsset.browser_download_url) {
+              applyPrimaryUrl(apkAsset.browser_download_url);
+              setHref("dl-release-apk", apkAsset.browser_download_url);
+              const mb = apkAsset.size ? " (" + (apkAsset.size / 1048576).toFixed(1) + " MB)" : "";
+              setStatus("✓ Latest Release APK Verified" + mb + " — 1-Tap Download Ready!", "var(--emerald)");
+              return;
+            }
+          }
+        } catch (_) {}
+
+        // If neither direct raw file nor release exists yet, still point to GitHub Releases fallback cleanly
+        applyPrimaryUrl(releaseLatestApkUrl);
+        setStatus("ℹ Tap Download APK — if download doesn't start, push latest files to GitHub or open Releases.", "var(--amber)");
+      })();
     })();
   </script>
 </body>
