@@ -21,15 +21,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -82,6 +87,17 @@ private enum class StatusFilter(val label: String) {
     UNSOLVED("Unsolved")
 }
 
+private fun platformAccentColor(platform: ProblemPlatform): Color = when (platform) {
+    ProblemPlatform.LEETCODE -> TrackDeAccent
+    ProblemPlatform.HACKERRANK -> TrackDaAccent
+    ProblemPlatform.GEEKSFORGEEKS -> Color(0xFF22C55E)
+    ProblemPlatform.CODEFORCES -> Color(0xFF38BDF8)
+    ProblemPlatform.CODECHEF -> Color(0xFFFB923C)
+    ProblemPlatform.INTERVIEWBIT -> Color(0xFF2DD4BF)
+    ProblemPlatform.KAGGLE -> Color(0xFFA78BFA)
+    ProblemPlatform.DATAFORGE -> TrackDsAccent
+}
+
 @Composable
 fun PracticeScreen(
     profile: UserProfile?,
@@ -102,6 +118,7 @@ fun PracticeScreen(
 
     var platformFilter by remember { mutableStateOf<ProblemPlatform?>(null) }
     var statusFilter by remember { mutableStateOf(StatusFilter.ALL) }
+    var searchQuery by remember { mutableStateOf("") }
     var selectedChallenge by remember { mutableStateOf(dailyChallenge) }
 
     val codeBuffers = remember {
@@ -122,7 +139,14 @@ fun PracticeScreen(
     }
 
     val solvedIds = profile?.solvedChallengeIds?.toSet() ?: emptySet()
-    val filteredChallenges = remember(allChallenges, platformFilter, statusFilter, solvedIds) {
+    val totalSolvedCount = remember(allChallenges, solvedIds) {
+        allChallenges.count { it.id in solvedIds }
+    }
+    val totalUnsolvedCount = allChallenges.size - totalSolvedCount
+    val masteryFraction = if (allChallenges.isEmpty()) 0f else totalSolvedCount.toFloat() / allChallenges.size.toFloat()
+
+    val filteredChallenges = remember(allChallenges, platformFilter, statusFilter, searchQuery, solvedIds) {
+        val q = searchQuery.trim().lowercase()
         allChallenges.filter { ch ->
             val platformMatch = platformFilter == null || ch.platform == platformFilter
             val chSolved = ch.id in solvedIds
@@ -131,7 +155,13 @@ fun PracticeScreen(
                 StatusFilter.SOLVED -> chSolved
                 StatusFilter.UNSOLVED -> !chSolved
             }
-            platformMatch && statusMatch
+            val queryMatch = q.isEmpty() ||
+                ch.title.lowercase().contains(q) ||
+                ch.platform.label.lowercase().contains(q) ||
+                ch.language.lowercase().contains(q) ||
+                ch.problemCode.lowercase().contains(q) ||
+                ch.difficulty.lowercase().contains(q)
+            platformMatch && statusMatch && queryMatch
         }
     }
 
@@ -146,9 +176,100 @@ fun PracticeScreen(
     ) {
         item {
             SectionHeader(
-                title = "Problem Solving & GATE Arena",
-                subtitle = "LeetCode, HackerRank, DataForge drills (Solved/Unsolved) + GATE CS & DA practice"
+                title = "All-Sources Coding & GATE Arena",
+                subtitle = "LeetCode • HackerRank • GeeksforGeeks • Codeforces • CodeChef • InterviewBit • Kaggle ML + GATE"
             )
+        }
+
+        // Gamified Mastery Progress & Daily Pick Spotlight Card
+        item {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("practice_mastery_card"),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, TrackDsAccent.copy(alpha = 0.35f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Coding Mastery • ${(masteryFraction * 100).toInt()}%",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "$totalSolvedCount Solved • $totalUnsolvedCount Unsolved across ${ProblemPlatform.entries.size} sources",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        AccentPill(
+                            text = "${profile?.xp ?: 0} XP",
+                            accentColor = TrackDaAccent
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { masteryFraction },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp),
+                        color = TrackDaAccent,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                activeSection = 0
+                                platformFilter = null
+                                statusFilter = StatusFilter.ALL
+                                searchQuery = ""
+                                selectedChallenge = dailyChallenge
+                            }
+                            .testTag("daily_spotlight_button"),
+                        shape = RoundedCornerShape(12.dp),
+                        color = TrackDeAccent.copy(alpha = 0.12f),
+                        border = BorderStroke(1.dp, TrackDeAccent.copy(alpha = 0.35f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.LocalFireDepartment,
+                                contentDescription = null,
+                                tint = TrackDeAccent,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Today's Challenge • ${dailyChallenge.platform.label}",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = TrackDeAccent
+                                )
+                                Text(
+                                    text = dailyChallenge.title,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1
+                                )
+                            }
+                            Text(
+                                text = "+${dailyChallenge.xpReward} XP",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = TrackDaAccent
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         item {
@@ -159,7 +280,7 @@ fun PracticeScreen(
                     shape = SegmentedButtonDefaults.itemShape(0, 2),
                     modifier = Modifier.testTag("practice_tab_coding")
                 ) {
-                    Text("LeetCode / HR / SQL")
+                    Text("Coding (${allChallenges.size})")
                 }
                 SegmentedButton(
                     selected = activeSection == 1,
@@ -173,35 +294,54 @@ fun PracticeScreen(
         }
 
         if (activeSection == 0) {
-            // Platform filter row
+            // Search + Multi-Platform + Solved/Unsolved Filter Block
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = { Text("Search LeetCode, GFG, Codeforces, CodeChef, SQL, DP...") },
+                        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = "Search problems") },
+                        trailingIcon = {
+                            if (searchQuery.isNotBlank()) {
+                                IconButton(onClick = { searchQuery = "" }) {
+                                    Icon(Icons.Rounded.Close, contentDescription = "Clear search")
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("practice_search_input")
+                    )
+
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         item {
                             FilterChip(
                                 selected = platformFilter == null,
                                 onClick = { platformFilter = null },
-                                label = { Text("All Platforms (${allChallenges.size})") }
+                                label = { Text("All Sources (${allChallenges.size})") }
                             )
                         }
                         items(ProblemPlatform.entries) { plat ->
+                            val count = allChallenges.count { it.platform == plat }
                             FilterChip(
                                 selected = platformFilter == plat,
                                 onClick = { platformFilter = if (platformFilter == plat) null else plat },
-                                label = { Text(plat.label) }
+                                label = { Text("${plat.label} ($count)") },
+                                modifier = Modifier.testTag("platform_filter_${plat.name.lowercase()}")
                             )
                         }
                     }
 
                     // Solved / Unsolved filter row
-                    val totalSolved = allChallenges.count { it.id in solvedIds }
-                    val totalUnsolved = allChallenges.size - totalSolved
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(StatusFilter.entries) { sf ->
                             val badge = when (sf) {
                                 StatusFilter.ALL -> "${sf.label} (${allChallenges.size})"
-                                StatusFilter.SOLVED -> "${sf.label} ($totalSolved)"
-                                StatusFilter.UNSOLVED -> "${sf.label} ($totalUnsolved)"
+                                StatusFilter.SOLVED -> "✓ ${sf.label} ($totalSolvedCount)"
+                                StatusFilter.UNSOLVED -> "○ ${sf.label} ($totalUnsolvedCount)"
                             }
                             FilterChip(
                                 selected = statusFilter == sf,
@@ -224,7 +364,7 @@ fun PracticeScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Text(
-                            text = "No problems match the selected platform & status filter.",
+                            text = "No problems match the selected source, search, or Solved/Unsolved filter.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(16.dp)
@@ -235,14 +375,10 @@ fun PracticeScreen(
                         items(filteredChallenges, key = { it.id }) { ch ->
                             val active = ch.id == selectedChallenge.id
                             val chSolved = ch.id in solvedIds
-                            val platformColor = when (ch.platform) {
-                                ProblemPlatform.LEETCODE -> TrackDeAccent
-                                ProblemPlatform.HACKERRANK -> TrackDaAccent
-                                ProblemPlatform.DATAFORGE -> TrackDsAccent
-                            }
+                            val platformColor = platformAccentColor(ch.platform)
                             Surface(
                                 modifier = Modifier
-                                    .width(226.dp)
+                                    .width(236.dp)
                                     .clickable { selectedChallenge = ch }
                                     .testTag("challenge_chip_${ch.id}"),
                                 shape = RoundedCornerShape(16.dp),
@@ -316,11 +452,7 @@ fun PracticeScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 AccentPill(
                                     text = selectedChallenge.platform.label,
-                                    accentColor = when (selectedChallenge.platform) {
-                                        ProblemPlatform.LEETCODE -> TrackDeAccent
-                                        ProblemPlatform.HACKERRANK -> TrackDaAccent
-                                        ProblemPlatform.DATAFORGE -> TrackDsAccent
-                                    }
+                                    accentColor = platformAccentColor(selectedChallenge.platform)
                                 )
                                 AccentPill(text = selectedChallenge.language, accentColor = accent)
                                 AccentPill(

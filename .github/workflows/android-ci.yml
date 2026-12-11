@@ -1,14 +1,18 @@
-name: DataForge Android CI
+name: DataForge Android CI & APK Release
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  build:
-    name: Build Debug APK
+  build-and-release:
+    name: Build & Publish DataForge Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -21,8 +25,46 @@ jobs:
           java-version: "17"
           distribution: "temurin"
 
+      - name: Ensure debug keystore exists
+        run: |
+          if [ ! -f debug.keystore ]; then
+            if [ -f debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore
+            else
+              keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Assemble Debug Build
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Assemble Debug APK
         run: ./gradlew :app:assembleDebug
+
+      - name: Prepare downloadable APK artifact
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DataForge-Android.apk
+          ls -lh DataForge-Android.apk
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DataForge-Android-APK
+          path: DataForge-Android.apk
+
+      - name: Publish Latest APK to GitHub Releases
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest DataForge-Android.apk --clobber
+          else
+            gh release create latest DataForge-Android.apk \
+              --title "DataForge Android App (Latest)" \
+              --notes "Latest auto-built DataForge Android APK. Tap DataForge-Android.apk below to download and install on Android 7.0+." \
+              --latest
+          fi

@@ -130,10 +130,10 @@ private enum class MainTab(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    LEARN("learn", "Learn", "LEARN", Icons.Filled.School, Icons.Outlined.School),
-    PRACTICE("practice", "Drills", "DRILLS", Icons.Filled.Code, Icons.Outlined.Code),
+    LEARN("learn", "Home", "LEARN", Icons.Filled.School, Icons.Outlined.School),
+    PRACTICE("practice", "Coding", "DRILLS", Icons.Filled.Code, Icons.Outlined.Code),
     CAREER("career", "Career", "CAREER", Icons.Filled.Work, Icons.Outlined.WorkOutline),
-    RESEARCH("research", "Research", "RESEARCH", Icons.Filled.Public, Icons.Outlined.Public),
+    RESEARCH("research", "Explore", "RESEARCH", Icons.Filled.Public, Icons.Outlined.Public),
     WELLNESS("wellness", "Peace", "PEACE", Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement)
 }
 
@@ -607,6 +607,13 @@ private fun DataForgeMainShell(
                                                 val nb = NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == nbId }
                                                 viewModel.logUserActivity("NOTEBOOK", "Opened Notebook: ${nb?.title ?: nbId}", useNavRail)
                                                 activeNotebookId = nbId
+                                            },
+                                            onQuickOpenCoding = { currentTab = MainTab.PRACTICE },
+                                            onQuickOpenCareer = { currentTab = MainTab.CAREER },
+                                            onQuickOpenPeace = { currentTab = MainTab.WELLNESS },
+                                            onQuickOpenAiSathi = {
+                                                viewModel.logUserActivity("AI_SATHI", "Opened AI Sathi Chat", useNavRail)
+                                                showAiSathi = true
                                             },
                                             modifier = Modifier.weight(1f)
                                         )

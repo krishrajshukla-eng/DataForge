@@ -351,6 +351,342 @@ object CareerAndWellnessCatalog {
                 ChallengeTestRule("Iterates amount starting from coin", listOf("range(coin")),
                 ChallengeTestRule("Applies DP transition dp[a] += dp[a - coin]", listOf("dp[a - coin]"))
             )
+        ),
+        CodingChallenge(
+            id = "gfg_subarray_given_sum",
+            title = "Indexes of Subarray Sum (Sliding Window)",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 95,
+            platform = ProblemPlatform.GEEKSFORGEEKS,
+            problemCode = "GFG Top-50",
+            sourceUrl = "https://www.geeksforgeeks.org/problems/subarray-with-given-sum-1587115621/1",
+            shortTermGrowthTip = "Short-Term (Today • 20m): Expand `right` to grow window sum and shrink `left` while `curr > target`; return 1-based `[left+1, right+1]`.",
+            longTermGrowthTip = "Long-Term (Career Scale): Two-pointer sliding windows power real-time Kafka rolling-window aggregations and network traffic burst detection in O(n) time.",
+            prompt = "Given a non-negative integer array `arr` and `target`, find the first contiguous subarray whose sum equals `target` and return its 1-based `[start, end]` indices (or `[-1]`).",
+            sampleInput = "arr = [1, 2, 3, 7, 5], target = 12",
+            expectedOutput = "[2, 4] (2 + 3 + 7 = 12)",
+            starterCode = """
+                def subarray_sum(arr, target):
+                    left = 0
+                    curr = 0
+                    for right, val in enumerate(arr):
+                        curr += val
+                        # Shrink window while curr > target
+                        pass
+                    return [-1]
+            """.trimIndent(),
+            hint = "While curr > target and left <= right: curr -= arr[left]; left += 1. If curr == target: return [left + 1, right + 1].",
+            referenceSolution = """
+                def subarray_sum(arr, target):
+                    left = 0
+                    curr = 0
+                    for right, val in enumerate(arr):
+                        curr += val
+                        while curr > target and left <= right:
+                            curr -= arr[left]
+                            left += 1
+                        if curr == target:
+                            return [left + 1, right + 1]
+                    return [-1]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Shrinks left pointer while curr > target", listOf("while", "curr > target", "left += 1")),
+                ChallengeTestRule("Checks curr == target", listOf("curr == target")),
+                ChallengeTestRule("Returns 1-based [left + 1, right + 1]", listOf("left + 1", "right + 1"))
+            )
+        ),
+        CodingChallenge(
+            id = "gfg_missing_in_array",
+            title = "Missing in Array (Gauss Sum / XOR)",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 65,
+            platform = ProblemPlatform.GEEKSFORGEEKS,
+            problemCode = "GFG Must-Do",
+            sourceUrl = "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/1",
+            shortTermGrowthTip = "Short-Term (Today • 10m): Use expected sum `n * (n + 1) // 2 - sum(arr)` for O(n) time and O(1) space without sorting.",
+            longTermGrowthTip = "Long-Term (Career Scale): Checksum & sequence-gap invariants detect dropped log partitions and missing transaction IDs in financial ETL pipelines.",
+            prompt = "Given an array `arr` containing `n - 1` distinct integers in the range `1..n`, return the single missing integer in O(n) time and O(1) space.",
+            sampleInput = "arr = [1, 2, 3, 5] (n = 5)",
+            expectedOutput = "4",
+            starterCode = """
+                def missing_number(arr):
+                    n = len(arr) + 1
+                    # Return expected Gauss sum minus actual sum
+                    return 0
+            """.trimIndent(),
+            hint = "expected = n * (n + 1) // 2; return expected - sum(arr).",
+            referenceSolution = """
+                def missing_number(arr):
+                    n = len(arr) + 1
+                    expected = n * (n + 1) // 2
+                    return expected - sum(arr)
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Computes n * (n + 1) // 2", listOf("n + 1", "// 2")),
+                ChallengeTestRule("Subtracts sum(arr)", listOf("sum(arr)"))
+            )
+        ),
+        CodingChallenge(
+            id = "gfg_detect_loop_ll",
+            title = "Detect Cycle in Linked List (Floyd's)",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 90,
+            platform = ProblemPlatform.GEEKSFORGEEKS,
+            problemCode = "GFG DSA",
+            sourceUrl = "https://www.geeksforgeeks.org/problems/detect-loop-in-linked-list/1",
+            shortTermGrowthTip = "Short-Term (Interview Core • 15m): Advance `slow = slow.next` and `fast = fast.next.next`; if they meet, a cycle exists in O(1) extra memory.",
+            longTermGrowthTip = "Long-Term (Career Scale): Cycle detection prevents infinite DAG loops in Airflow/dbt dependency graphs and detects circular references in graph databases.",
+            prompt = "Given the `head` of a singly linked list, return `True` if there is a loop/cycle in the list, otherwise `False`, using O(1) space.",
+            sampleInput = "1 -> 3 -> 4 -> (back to 3)",
+            expectedOutput = "True",
+            starterCode = """
+                def has_cycle(head):
+                    slow = fast = head
+                    while fast and fast.next:
+                        # Move slow by 1 and fast by 2
+                        pass
+                    return False
+            """.trimIndent(),
+            hint = "slow = slow.next; fast = fast.next.next; if slow == fast: return True.",
+            referenceSolution = """
+                def has_cycle(head):
+                    slow = fast = head
+                    while fast and fast.next:
+                        slow = slow.next
+                        fast = fast.next.next
+                        if slow == fast:
+                            return True
+                    return False
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Moves slow pointer 1 step", listOf("slow = slow.next")),
+                ChallengeTestRule("Moves fast pointer 2 steps", listOf("fast = fast.next.next")),
+                ChallengeTestRule("Returns True when slow == fast", listOf("slow == fast", "return True"))
+            )
+        ),
+        CodingChallenge(
+            id = "cf_watermelon_4a",
+            title = "Watermelon — Parity & Edge Case (CF #4A)",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 60,
+            platform = ProblemPlatform.CODEFORCES,
+            problemCode = "CF 4A • 800",
+            sourceUrl = "https://codeforces.com/problemset/problem/4/A",
+            shortTermGrowthTip = "Short-Term (Warmup • 5m): Never forget edge case `w == 2` (splits into 1+1, which are odd)! Check `w > 2 and w % 2 == 0`.",
+            longTermGrowthTip = "Long-Term (Career Scale): Boundary-condition discipline prevents subtle off-by-one and edge-case bugs in production data validation rules.",
+            prompt = "Given an integer weight `w` of a watermelon, return `'YES'` if it can be divided into two positive even-weight parts, else `'NO'`.",
+            sampleInput = "w = 8 (and edge case w = 2)",
+            expectedOutput = "'YES' for 8, 'NO' for 2",
+            starterCode = """
+                def can_split_even(w):
+                    # Return 'YES' if w can split into two positive even parts
+                    return 'NO'
+            """.trimIndent(),
+            hint = "Return 'YES' if w > 2 and w % 2 == 0 else 'NO'.",
+            referenceSolution = """
+                def can_split_even(w):
+                    return 'YES' if w > 2 and w % 2 == 0 else 'NO'
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Guards boundary w > 2", listOf("w > 2")),
+                ChallengeTestRule("Checks even parity w % 2 == 0", listOf("w % 2 == 0")),
+                ChallengeTestRule("Returns YES / NO", listOf("YES", "NO"))
+            )
+        ),
+        CodingChallenge(
+            id = "cf_boredom_455a",
+            title = "Boredom — House Robber on Values (CF #455A)",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Hard",
+            language = "Python",
+            xpReward = 130,
+            platform = ProblemPlatform.CODEFORCES,
+            problemCode = "CF 455A • 1500",
+            sourceUrl = "https://codeforces.com/problemset/problem/455/A",
+            shortTermGrowthTip = "Short-Term (CP Jump • 30m): Aggregate total points per value `pts[x] = x * freq[x]`, then run House Robber DP: `dp[i] = max(dp[i-1], dp[i-2] + pts[i])`.",
+            longTermGrowthTip = "Long-Term (Career Scale): Transforming raw event streams into value-frequency histograms before optimization solves scheduling & ad-slot conflicts cleanly.",
+            prompt = "Picking value `x` earns `x` points and deletes all `x-1` and `x+1`. Given array `nums`, return the maximum points achievable.",
+            sampleInput = "nums = [1, 2, 1, 3, 2, 2, 2, 2, 3]",
+            expectedOutput = "10 (pick all five 2s)",
+            starterCode = """
+                from collections import Counter
+                def max_boredom_points(nums):
+                    if not nums:
+                        return 0
+                    freq = Counter(nums)
+                    mx = max(nums)
+                    prev2, prev1 = 0, freq[1]
+                    for v in range(2, mx + 1):
+                        # DP transition: skip v or take v * freq[v] + prev2
+                        pass
+                    return prev1
+            """.trimIndent(),
+            hint = "curr = max(prev1, prev2 + v * freq[v]); prev2, prev1 = prev1, curr.",
+            referenceSolution = """
+                from collections import Counter
+                def max_boredom_points(nums):
+                    if not nums:
+                        return 0
+                    freq = Counter(nums)
+                    mx = max(nums)
+                    prev2, prev1 = 0, freq[1]
+                    for v in range(2, mx + 1):
+                        curr = max(prev1, prev2 + v * freq[v])
+                        prev2, prev1 = prev1, curr
+                    return prev1
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Counts value frequencies", listOf("Counter", "freq")),
+                ChallengeTestRule("Uses O(1) space DP transition", listOf("max(prev1", "v * freq[v]")),
+                ChallengeTestRule("Shifts prev2 and prev1", listOf("prev2"))
+            )
+        ),
+        CodingChallenge(
+            id = "cc_chef_subarrays",
+            title = "Chef and Subarrays — Sum Equals Product",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 85,
+            platform = ProblemPlatform.CODECHEF,
+            problemCode = "CC CHEFARRP",
+            sourceUrl = "https://www.codechef.com/problems/CHEFARRP",
+            shortTermGrowthTip = "Short-Term (Today • 15m): Maintain running `s` and `p` inside the inner loop from `i` to `n-1` so you avoid recomputing subarrays in O(n³).",
+            longTermGrowthTip = "Long-Term (Career Scale): Incremental prefix/running-state updates speed up feature generation across millions of tabular windows.",
+            prompt = "Count the number of contiguous subarrays of positive integers `arr` whose sum equals their product.",
+            sampleInput = "arr = [1, 3, 2]",
+            expectedOutput = "4 ([1], [3], [2], [1,3,2])",
+            starterCode = """
+                def count_equal_sum_product(arr):
+                    n = len(arr)
+                    count = 0
+                    for i in range(n):
+                        s, p = 0, 1
+                        for j in range(i, n):
+                            # Update s and p, increment count when equal
+                            pass
+                    return count
+            """.trimIndent(),
+            hint = "s += arr[j]; p *= arr[j]; if s == p: count += 1.",
+            referenceSolution = """
+                def count_equal_sum_product(arr):
+                    n = len(arr)
+                    count = 0
+                    for i in range(n):
+                        s, p = 0, 1
+                        for j in range(i, n):
+                            s += arr[j]
+                            p *= arr[j]
+                            if s == p:
+                                count += 1
+                    return count
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Accumulates running sum s += arr[j]", listOf("s += arr[j]")),
+                ChallengeTestRule("Accumulates running product p *= arr[j]", listOf("p *= arr[j]")),
+                ChallengeTestRule("Counts matches when s == p", listOf("s == p", "count += 1"))
+            )
+        ),
+        CodingChallenge(
+            id = "ib_merge_intervals",
+            title = "Merge Overlapping Intervals (Greedy Sort)",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 100,
+            platform = ProblemPlatform.INTERVIEWBIT,
+            problemCode = "IB Arrays",
+            sourceUrl = "https://www.interviewbit.com/problems/merge-overlapping-intervals/",
+            shortTermGrowthTip = "Short-Term (FAANG Favorite • 20m): Sort intervals by start time first; if `start <= merged[-1][1]`, extend the end with `max()`, else append.",
+            longTermGrowthTip = "Long-Term (Career Scale): Interval merging powers user sessionization, cloud billing uptime windows, and time-range partition compaction.",
+            prompt = "Given a list of `[start, end]` intervals, merge all overlapping intervals and return a sorted list of non-overlapping intervals.",
+            sampleInput = "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+            expectedOutput = "[[1,6],[8,10],[15,18]]",
+            starterCode = """
+                def merge_intervals(intervals):
+                    intervals.sort(key=lambda x: x[0])
+                    merged = []
+                    for start, end in intervals:
+                        # Merge if overlapping with merged[-1], else append
+                        pass
+                    return merged
+            """.trimIndent(),
+            hint = "If not merged or start > merged[-1][1]: merged.append([start, end]) else: merged[-1][1] = max(merged[-1][1], end).",
+            referenceSolution = """
+                def merge_intervals(intervals):
+                    intervals.sort(key=lambda x: x[0])
+                    merged = []
+                    for start, end in intervals:
+                        if not merged or start > merged[-1][1]:
+                            merged.append([start, end])
+                        else:
+                            merged[-1][1] = max(merged[-1][1], end)
+                    return merged
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Sorts intervals by start time", listOf("sort")),
+                ChallengeTestRule("Checks overlap against merged[-1][1]", listOf("merged[-1][1]")),
+                ChallengeTestRule("Extends end using max()", listOf("max("))
+            )
+        ),
+        CodingChallenge(
+            id = "kaggle_stratified_cv",
+            title = "Leakage-Free Stratified K-Fold Pipeline",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 115,
+            platform = ProblemPlatform.KAGGLE,
+            problemCode = "Kaggle ML",
+            sourceUrl = "https://www.kaggle.com/competitions/titanic",
+            shortTermGrowthTip = "Short-Term (ML Interviews • 20m): ALWAYS wrap scalers/imputers inside `sklearn.pipeline.Pipeline` BEFORE `cross_val_score` so validation folds never leak statistics.",
+            longTermGrowthTip = "Long-Term (Career Scale): Leakage-free CV pipelines separate Kaggle Grandmasters & Staff ML Engineers from models that fail in production.",
+            prompt = "Build a leak-free `Pipeline` with `StandardScaler` and `LogisticRegression` and evaluate ROC-AUC with `StratifiedKFold(n_splits=5)`.",
+            sampleInput = "X (features), y (binary survival target)",
+            expectedOutput = "Mean 5-fold Stratified ROC-AUC score",
+            starterCode = """
+                from sklearn.model_selection import StratifiedKFold, cross_val_score
+                from sklearn.pipeline import Pipeline
+                from sklearn.preprocessing import StandardScaler
+                from sklearn.linear_model import LogisticRegression
+
+                def evaluate_cv(X, y):
+                    pipe = Pipeline([
+                        # Add StandardScaler and LogisticRegression
+                    ])
+                    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+                    scores = cross_val_score(pipe, X, y, cv=cv, scoring='roc_auc')
+                    return scores.mean()
+            """.trimIndent(),
+            hint = "Pipeline([('scaler', StandardScaler()), ('clf', LogisticRegression(max_iter=1000))]).",
+            referenceSolution = """
+                from sklearn.model_selection import StratifiedKFold, cross_val_score
+                from sklearn.pipeline import Pipeline
+                from sklearn.preprocessing import StandardScaler
+                from sklearn.linear_model import LogisticRegression
+
+                def evaluate_cv(X, y):
+                    pipe = Pipeline([
+                        ('scaler', StandardScaler()),
+                        ('clf', LogisticRegression(max_iter=1000))
+                    ])
+                    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+                    scores = cross_val_score(pipe, X, y, cv=cv, scoring='roc_auc')
+                    return scores.mean()
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Includes StandardScaler inside Pipeline", listOf("StandardScaler")),
+                ChallengeTestRule("Includes LogisticRegression inside Pipeline", listOf("LogisticRegression")),
+                ChallengeTestRule("Uses StratifiedKFold with roc_auc", listOf("StratifiedKFold", "roc_auc"))
+            )
         )
     )
 

@@ -58,9 +58,14 @@ enum class ResearchStatus(val label: String) {
 }
 
 enum class ProblemPlatform(val label: String) {
-    DATAFORGE("DataForge"),
     LEETCODE("LeetCode"),
-    HACKERRANK("HackerRank")
+    HACKERRANK("HackerRank"),
+    GEEKSFORGEEKS("GeeksforGeeks"),
+    CODEFORCES("Codeforces"),
+    CODECHEF("CodeChef"),
+    INTERVIEWBIT("InterviewBit"),
+    KAGGLE("Kaggle ML"),
+    DATAFORGE("DataForge")
 }
 
 // --- FIRESTORE DATA CLASSES (1:1 parity with firestore.rules) ---

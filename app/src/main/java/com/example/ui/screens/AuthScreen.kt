@@ -205,39 +205,9 @@ fun AuthScreen(
                     color = SlateTextSecondary
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
-                AuthFeatureHighlight(
-                    icon = Icons.Rounded.School,
-                    tint = TrackDsAccent,
-                    title = "3 Full Tracks + Offline Quizzes & GATE",
-                    subtitle = "Data Scientist, Data Engineer & Data Analyst lessons with instant explanations."
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                AuthFeatureHighlight(
-                    icon = Icons.Rounded.Code,
-                    tint = TrackDeAccent,
-                    title = "LeetCode, HackerRank & Python Notebooks",
-                    subtitle = "Solved/Unsolved tracking, growth tips, and streaming AI code reviews."
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                AuthFeatureHighlight(
-                    icon = Icons.Rounded.AutoAwesome,
-                    tint = TrackDaAccent,
-                    title = "AI Sathi + Candidate & Recruiter Interviews",
-                    subtitle = "24/7 mentor chat plus capability evaluation across industrial sectors."
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                AuthFeatureHighlight(
-                    icon = Icons.Rounded.Public,
-                    tint = TrackResearchAccent,
-                    title = "All-Engineering Unsolved Frontiers",
-                    subtitle = "Upvote and discuss trending open problems across every engineering branch."
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                // BOT PROTECTION ("I'm not a robot") HUMAN VERIFICATION CARD
+                // BOT PROTECTION ("I'm not a robot") HUMAN VERIFICATION CARD — visible immediately above the fold
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -339,6 +309,7 @@ fun AuthScreen(
                                         } else if (challengeInput.trim().toIntOrNull() == expectedSum) {
                                             humanVerified = true
                                             botError = null
+                                            errorMessage = null
                                         } else {
                                             botError = "Incorrect answer. New challenge generated."
                                             regenerateChallenge()
@@ -390,7 +361,7 @@ fun AuthScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 if (errorMessage != null) {
                     Surface(
@@ -413,7 +384,8 @@ fun AuthScreen(
                 Button(
                     onClick = {
                         if (!humanVerified) {
-                            errorMessage = "Please complete the 'I'm not a robot' check above first."
+                            robotCheckboxChecked = true
+                            errorMessage = "Solve $numA + $numB above and tap Verify to unlock Google Sign-In."
                             return@Button
                         }
                         errorMessage = null
@@ -435,15 +407,15 @@ fun AuthScreen(
                             }
                         )
                     },
-                    enabled = !isLoading && !isCheckingSession && humanVerified,
+                    enabled = !isLoading && !isCheckingSession,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp)
                         .testTag("google_sign_in_button"),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = CyanPrimaryDark,
-                        contentColor = Color(0xFF03232C),
+                        containerColor = if (humanVerified) CyanPrimaryDark else Color(0xFF1E3A5F),
+                        contentColor = if (humanVerified) Color(0xFF03232C) else SlateTextPrimary,
                         disabledContainerColor = Color(0xFF1E293B),
                         disabledContentColor = Color(0xFF64748B)
                     )
@@ -451,7 +423,7 @@ fun AuthScreen(
                     if (isLoading || isCheckingSession) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(22.dp),
-                            color = Color(0xFF03232C),
+                            color = if (humanVerified) Color(0xFF03232C) else CyanPrimaryDark,
                             strokeWidth = 2.5.dp
                         )
                         Spacer(modifier = Modifier.width(12.dp))
@@ -461,17 +433,47 @@ fun AuthScreen(
                         )
                     } else {
                         Text(
-                            text = if (humanVerified) "Sign in with Google" else "Complete Bot Check to Sign In",
+                            text = if (humanVerified) "Sign in with Google" else "Verify Human & Sign in with Google",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = "Syncs your progress tracker, study schedule, bookmarks, and research discussions securely across devices.",
                     style = MaterialTheme.typography.bodySmall,
                     color = SlateTextSecondary
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.School,
+                    tint = TrackDsAccent,
+                    title = "3 Full Tracks + Offline Quizzes & GATE",
+                    subtitle = "Data Scientist, Data Engineer & Data Analyst lessons with instant explanations."
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.Code,
+                    tint = TrackDeAccent,
+                    title = "LeetCode, HackerRank & Python Notebooks",
+                    subtitle = "Solved/Unsolved tracking, growth tips, and streaming AI code reviews."
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.AutoAwesome,
+                    tint = TrackDaAccent,
+                    title = "AI Sathi + Candidate & Recruiter Interviews",
+                    subtitle = "24/7 mentor chat plus capability evaluation across industrial sectors."
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.Public,
+                    tint = TrackResearchAccent,
+                    title = "All-Engineering Unsolved Frontiers",
+                    subtitle = "Upvote and discuss trending open problems across every engineering branch."
                 )
             }
         }

@@ -2,55 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DataForge — Data Science, Engineering, GATE & Career Ecosystem</title>
-  <meta name="description" content="Interactive Data Science, Data Engineering, Analytics, LeetCode/HackerRank, GATE CS/DA, Career Growth, Research Frontiers, Motivation & Mind Peace web app by Krish Raj Shukla." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DataForge" />
+  <title>DataForge — Web &amp; Android/iOS Data Science, Coding &amp; Career Hub</title>
+  <meta name="description" content="Interactive Data Science, Engineering, LeetCode, HackerRank, GeeksforGeeks, Codeforces, CodeChef, Kaggle ML, GATE CS/DA, Career Growth, Research Frontiers & Mind Peace app by Krish Raj Shukla." />
   <style>
     :root {
-      --bg: #090e1a;
-      --surface: #11192c;
-      --surface-alt: #18233c;
-      --border: #24324d;
-      --text: #f1f5f9;
+      --bg: #080d18;
+      --bg-glow: radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.14), transparent 42%),
+                 radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.12), transparent 38%);
+      --surface: #111827;
+      --surface-alt: #182236;
+      --glass: rgba(12, 19, 34, 0.84);
+      --border: #25334d;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --cyan: #22d3ee;
       --emerald: #10b981;
+      --green: #22c55e;
       --amber: #f59e0b;
+      --orange: #fb923c;
+      --sky: #38bdf8;
+      --violet: #a78bfa;
       --rose: #fb7185;
-      --radius: 16px;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     }
     body.light {
-      --bg: #f8fafc;
+      --bg: #f4f7fb;
+      --bg-glow: radial-gradient(circle at 12% 0%, rgba(2, 132, 199, 0.10), transparent 45%),
+                 radial-gradient(circle at 88% 8%, rgba(5, 150, 105, 0.08), transparent 40%);
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
+      --glass: rgba(255, 255, 255, 0.88);
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
       --cyan: #0284c7;
       --emerald: #059669;
+      --green: #16a34a;
       --amber: #d97706;
+      --orange: #ea580c;
+      --sky: #0284c7;
+      --violet: #7c3aed;
       --rose: #e11d48;
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; }
-    html { font-size: 16px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.55;
-      transition: background 0.2s, color 0.2s;
+      transition: background-color 0.2s, color 0.2s;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--glass);
       border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
     }
     .topbar {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -59,105 +84,178 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .logo-badge {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 13px;
       background: linear-gradient(135deg, #22d3ee, #0ea5e9, #10b981);
       display: grid; place-items: center;
       font-weight: 900; color: #04131c; font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.3);
+      flex-shrink: 0;
     }
     .brand h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
     .brand small { color: var(--cyan); display: block; font-size: 0.74rem; font-weight: 600; }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: 12px;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.84rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .btn:hover { border-color: var(--cyan); }
+    .btn:active { transform: scale(0.97); }
     .btn-primary {
-      background: var(--cyan);
+      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
       color: #031926;
       border-color: transparent;
+      font-weight: 700;
     }
     .btn-emerald {
       background: color-mix(in srgb, var(--emerald) 18%, var(--surface));
       border-color: var(--emerald);
       color: var(--emerald);
+      font-weight: 700;
     }
-    nav.tabs {
-      max-width: 1120px;
+    .btn-amber {
+      background: color-mix(in srgb, var(--amber) 16%, var(--surface));
+      border-color: var(--amber);
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .xp-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: color-mix(in srgb, var(--emerald) 18%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--emerald) 45%, transparent);
+      color: var(--emerald);
+    }
+
+    /* Desktop / Tablet Top Tabs */
+    nav.tabs-desktop {
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 8px 16px 12px;
+      padding: 6px 16px 12px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    nav.tabs-desktop::-webkit-scrollbar { display: none; }
     .tab {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
     .tab.active {
       background: color-mix(in srgb, var(--cyan) 18%, var(--surface));
       border-color: var(--cyan);
       color: var(--cyan);
     }
+
+    /* Mobile Android + iOS Native-Style Bottom Tab Dock */
+    nav.bottom-dock {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      background: var(--glass);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+    }
+    .dock-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.68rem;
+      font-weight: 600;
+      min-height: 48px;
+    }
+    .dock-item .dock-ico { font-size: 1.15rem; line-height: 1; }
+    .dock-item.active {
+      color: var(--cyan);
+      background: color-mix(in srgb, var(--cyan) 14%, transparent);
+    }
+
+    @media (max-width: 767px) {
+      nav.tabs-desktop { display: none; }
+      nav.bottom-dock { display: grid; }
+      .desktop-only { display: none !important; }
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 32px; }
+    }
+
     main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 18px 16px 36px;
     }
     .hero {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 14%, var(--surface)), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 14%, var(--surface)), color-mix(in srgb, var(--emerald) 7%, var(--surface)));
+      border: 1px solid color-mix(in srgb, var(--cyan) 32%, var(--border));
+      border-radius: 22px;
       padding: 22px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
-    .hero h2 { margin: 8px 0 6px; font-size: 1.55rem; }
-    .hero p { margin: 0 0 14px; color: var(--muted); max-width: 780px; }
+    .hero h2 { margin: 8px 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .hero p { margin: 0 0 14px; color: var(--muted); max-width: 820px; font-size: 0.94rem; }
+
     .pill {
-      display: inline-block;
-      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      background: color-mix(in srgb, var(--cyan) 16%, transparent);
+      letter-spacing: 0.02em;
+      background: color-mix(in srgb, var(--cyan) 15%, transparent);
       color: var(--cyan);
-      border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
+      border: 1px solid color-mix(in srgb, var(--cyan) 38%, transparent);
     }
-    .pill.emerald {
-      background: color-mix(in srgb, var(--emerald) 16%, transparent);
-      color: var(--emerald);
-      border-color: color-mix(in srgb, var(--emerald) 40%, transparent);
-    }
-    .pill.amber {
-      background: color-mix(in srgb, var(--amber) 16%, transparent);
-      color: var(--amber);
-      border-color: color-mix(in srgb, var(--amber) 40%, transparent);
-    }
-    .pill.rose {
-      background: color-mix(in srgb, var(--rose) 16%, transparent);
-      color: var(--rose);
-      border-color: color-mix(in srgb, var(--rose) 40%, transparent);
-    }
+    .pill.emerald { background: color-mix(in srgb, var(--emerald) 16%, transparent); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 40%, transparent); }
+    .pill.green { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+    .pill.amber { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+    .pill.orange { background: color-mix(in srgb, var(--orange) 16%, transparent); color: var(--orange); border-color: color-mix(in srgb, var(--orange) 40%, transparent); }
+    .pill.sky { background: color-mix(in srgb, var(--sky) 16%, transparent); color: var(--sky); border-color: color-mix(in srgb, var(--sky) 40%, transparent); }
+    .pill.violet { background: color-mix(in srgb, var(--violet) 16%, transparent); color: var(--violet); border-color: color-mix(in srgb, var(--violet) 40%, transparent); }
+    .pill.rose { background: color-mix(in srgb, var(--rose) 16%, transparent); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 40%, transparent); }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -170,55 +268,136 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.15s ease;
     }
-    .card h3 { margin: 2px 0; font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .card:hover { border-color: color-mix(in srgb, var(--cyan) 45%, var(--border)); }
+    .card h3 { margin: 2px 0; font-size: 1.04rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.89rem; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .section-title { margin: 22px 0 10px; font-size: 1.2rem; }
+    .section-title { margin: 24px 0 10px; font-size: 1.18rem; letter-spacing: -0.01em; }
     .sub-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .hidden { display: none !important; }
+
+    /* Mastery Progress Bar & Search */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: color-mix(in srgb, var(--cyan) 18%, var(--surface));
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Bot Protection Bar */
     .bot-bar {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .bot-bar input[type="number"] {
-      width: 78px; padding: 6px 8px; border-radius: 8px;
+      width: 78px; padding: 7px 10px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-weight: 700;
     }
+
+    /* Quiz & Breathing Orb */
     .quiz-opt {
-      width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px;
+      width: 100%; text-align: left; padding: 10px 13px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
       cursor: pointer; font-size: 0.88rem; margin-top: 6px;
     }
     .quiz-opt.correct { border-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 16%, var(--surface)); }
     .quiz-opt.wrong { border-color: var(--rose); background: color-mix(in srgb, var(--rose) 16%, var(--surface)); }
     .breath-orb {
-      width: 112px; height: 112px; border-radius: 50%; margin: 10px auto;
+      width: 118px; height: 118px; border-radius: 50%; margin: 12px auto;
       background: radial-gradient(circle, color-mix(in srgb, var(--emerald) 65%, transparent), color-mix(in srgb, var(--cyan) 15%, transparent));
       display: grid; place-items: center; font-weight: 800; color: #fff;
       transition: transform 0.9s ease-in-out;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
     }
     .upi-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700; font-size: 1rem; color: var(--cyan);
     }
+
+    /* Floating Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 20px 16px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
   </style>
 </head>
@@ -229,82 +408,182 @@
         <div class="logo-badge">DF</div>
         <div>
           <h1>DataForge</h1>
-          <small id="zoom-status">Public Web Edition • 100% Zoom • Android + Web</small>
+          <small id="zoom-status">Android • iOS • Web Edition • 100% Zoom</small>
         </div>
       </div>
       <div class="controls">
+        <span class="xp-chip" id="header-xp">0 XP • 0 Solved</span>
         <button class="btn" id="btn-zoom-out" aria-label="Zoom out">A-</button>
-        <button class="btn" id="btn-zoom-reset" aria-label="Reset zoom">100%</button>
+        <button class="btn desktop-only" id="btn-zoom-reset" aria-label="Reset zoom">100%</button>
         <button class="btn" id="btn-zoom-in" aria-label="Zoom in">A+</button>
-        <button class="btn" id="btn-theme">Light / Dark</button>
-        <a class="btn btn-primary" href="https://github.com/krishrajshukla-eng/DataForge" target="_blank" rel="noopener">GitHub Repo</a>
+        <button class="btn" id="btn-theme" aria-label="Toggle Light or Dark theme">☀/🌙</button>
+        <button class="btn btn-emerald desktop-only" id="btn-top-download">⬇ Get App</button>
+        <a class="btn btn-primary desktop-only" id="link-github-repo" href="https://github.com/krishrajshukla-eng/DataForge" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-panel="learn">Learn &amp; Quizzes</button>
-      <button class="tab" data-panel="drills">LeetCode, HR &amp; GATE</button>
+    <nav class="tabs-desktop" role="tablist">
+      <button class="tab active" data-panel="learn">Home &amp; Learn</button>
+      <button class="tab" data-panel="drills">All Coding Sources &amp; GATE</button>
+      <button class="tab" data-panel="download">Download Android / iOS</button>
       <button class="tab" data-panel="career">Career, Jobs &amp; Legends</button>
       <button class="tab" data-panel="research">Engineering Frontiers</button>
-      <button class="tab" data-panel="peace">Motivation &amp; Mind Peace</button>
-      <button class="tab" data-panel="support">Architecture &amp; UPI Support</button>
+      <button class="tab" data-panel="peace">Motivation &amp; Peace</button>
+      <button class="tab" data-panel="support">Architecture &amp; UPI</button>
     </nav>
   </header>
 
   <main>
-    <div class="bot-bar" id="bot-bar">
-      <span class="pill emerald" id="bot-pill">BOT PROTECTION</span>
-      <span id="bot-label">Quick Human Check ("I'm not a robot"): Solve <strong id="bot-math"></strong></span>
-      <input type="number" id="bot-answer" placeholder="Ans" aria-label="Human verification answer" />
-      <button class="btn btn-emerald" id="bot-verify-btn">Verify Human</button>
-      <span id="bot-msg" style="font-size:0.84rem;color:var(--muted);"></span>
-    </div>
-
-    <!-- LEARN PANEL -->
+    <!-- HOME & LEARN PANEL -->
     <section id="panel-learn">
       <div class="hero">
-        <span class="pill">DATA SCIENTIST • DATA ENGINEER • DATA ANALYST</span>
-        <h2>Master Data Science &amp; Engineering — Free &amp; Open Access</h2>
-        <p>Explore structured modules, offline-ready Python &amp; SQL concepts, LeetCode/HackerRank coding drills, GATE CS &amp; DA mock questions, industrial career roadmaps, and Mind Peace tools.</p>
+        <div class="row" style="margin-bottom:4px;">
+          <span class="pill">SIMPLE • FREE • ANDROID + iOS + WEB</span>
+          <span class="pill emerald" id="device-badge">DETECTING DEVICE...</span>
+        </div>
+        <h2>Welcome to DataForge 👋 Pick what you want to do!</h2>
+        <p>Everything is organized in 4 simple buttons below — solve coding questions (LeetCode, GeeksforGeeks, HackerRank, Codeforces &amp; GATE), download our Android App, plan your career, or relax in Mind Peace mode.</p>
         <div class="controls">
-          <a class="btn btn-primary" href="#drills-jump" onclick="switchPanel('drills');return false;">Practice LeetCode &amp; GATE</a>
-          <a class="btn" href="#support-jump" onclick="switchPanel('support');return false;">Support via UPI</a>
+          <a class="btn btn-emerald" id="hero-apk-download" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android App (.apk)</a>
+          <button class="btn btn-primary" onclick="switchPanel('drills')">▶ Start Coding Now</button>
         </div>
       </div>
-      <h3 class="section-title">Core Curriculum Tracks</h3>
+
+      <!-- 4 BIG VISUAL BEGINNER-FRIENDLY TILES -->
+      <div class="grid" style="margin-bottom:18px;">
+        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--amber) 45%, var(--border));" onclick="switchPanel('drills')">
+          <span class="pill amber">1 • CODING &amp; GATE</span>
+          <h3>💻 Solve Coding Questions</h3>
+          <p>LeetCode, GeeksforGeeks, HackerRank, Codeforces, CodeChef, InterviewBit, Kaggle &amp; GATE. Tap Solved/Unsolved easily!</p>
+          <button class="btn btn-amber" type="button">Open Coding Arena →</button>
+        </div>
+        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--emerald) 45%, var(--border));" onclick="switchPanel('download')">
+          <span class="pill emerald">2 • INSTALL APP</span>
+          <h3>📱 Download Android / iOS App</h3>
+          <p>Get our Android APK in 1 tap or add DataForge to your iPhone/iPad Home Screen in 2 taps.</p>
+          <button class="btn btn-emerald" type="button">Open Download Hub →</button>
+        </div>
+        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--cyan) 45%, var(--border));" onclick="switchPanel('career')">
+          <span class="pill">3 • CAREER &amp; JOBS</span>
+          <h3>💼 Find Your Best Career</h3>
+          <p>Take the 1-click Stream Finder, see Job vs. Business paths, top companies &amp; LinkedIn mentors.</p>
+          <button class="btn btn-primary" type="button">Open Career Hub →</button>
+        </div>
+        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--violet) 45%, var(--border));" onclick="switchPanel('peace')">
+          <span class="pill violet">4 • RELAX &amp; INSPIRE</span>
+          <h3>🧘 Mind Peace &amp; Legends</h3>
+          <p>Calm exam stress with 4-7-8 breathing, good-vibes music, and quotes from Dr. Kalam, Vivekananda &amp; Ramanujan.</p>
+          <button class="btn" type="button">Open Mind Peace →</button>
+        </div>
+      </div>
+
+      <!-- LIVE MASTERY & DAILY SPOTLIGHT WIDGET -->
+      <div class="card" style="margin-bottom:18px;border-color:color-mix(in srgb, var(--emerald) 40%, var(--border));">
+        <div class="row">
+          <div>
+            <span class="pill emerald">YOUR PROGRESS</span>
+            <h3 id="home-mastery-title" style="margin-top:6px;">0 / 16 Problems Solved (0% Mastery)</h3>
+            <p id="home-mastery-sub">Tap Solved on any coding question to grow your XP bar.</p>
+          </div>
+          <button class="btn btn-amber" id="btn-home-daily">🔥 Today's Daily Question</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="home-progress-fill"></div></div>
+      </div>
+
+      <!-- BOT PROTECTION BAR (Clean & Simple) -->
+      <div class="bot-bar" id="bot-bar">
+        <span class="pill emerald" id="bot-pill">BOT PROTECTION</span>
+        <span id="bot-label">Quick Human Check ("I'm not a robot"): Solve <strong id="bot-math"></strong></span>
+        <input type="number" id="bot-answer" placeholder="Ans" aria-label="Human verification answer" />
+        <button class="btn btn-emerald" id="bot-verify-btn">Verify</button>
+        <span id="bot-msg" style="font-size:0.84rem;color:var(--muted);"></span>
+      </div>
+
+      <h3 class="section-title">3 Easy Learning Tracks</h3>
       <div class="grid" id="tracks-grid"></div>
     </section>
 
-    <!-- DRILLS & GATE PANEL -->
+    <!-- ALL CODING SOURCES & GATE PANEL -->
     <section id="panel-drills" class="hidden">
       <div class="hero">
-        <span class="pill amber">LEETCODE • HACKERRANK • GATE CS &amp; DA</span>
-        <h2>Problem Solving Arena + Short-Term &amp; Long-Term Growth Tips</h2>
-        <p>Track Solved / Unsolved problems in your browser, open official LeetCode &amp; HackerRank challenges, and test your GATE CS &amp; Data Science/AI fundamentals with instant grading.</p>
-      </div>
-      <div class="row" style="margin-bottom:12px;">
-        <h3 class="section-title" style="margin:0;">LeetCode &amp; HackerRank Problems</h3>
-        <div class="controls">
-          <button class="btn" data-filter="ALL">All</button>
-          <button class="btn" data-filter="SOLVED">Solved</button>
-          <button class="btn" data-filter="UNSOLVED">Unsolved</button>
+        <span class="pill amber">LEETCODE • HACKERRANK • GEEKSFORGEEKS • CODEFORCES • CODECHEF • INTERVIEWBIT • KAGGLE</span>
+        <h2>All-Sources Problem Solving Arena (Solved &amp; Unsolved)</h2>
+        <p>Filter by source platform, search by topic (DP, SQL, Sliding Window, Graphs, ML), toggle Solved/Unsolved to earn XP, reveal hints, and jump straight to the official problem.</p>
+        <div class="progress-track" style="margin-top:10px;"><div class="progress-fill" id="drills-progress-fill"></div></div>
+        <div class="row" style="margin-top:8px;">
+          <small id="drills-stats-text" style="color:var(--emerald);font-weight:700;"></small>
+          <small id="drills-daily-note" style="color:var(--amber);font-weight:700;"></small>
         </div>
       </div>
+
+      <input type="search" id="problem-search" class="search-input" placeholder="Search LeetCode, GeeksforGeeks, HackerRank, Codeforces, CodeChef, SQL, DP, Kaggle..." aria-label="Search coding problems" />
+
+      <div class="chip-row" id="platform-chips"></div>
+      <div class="chip-row" id="status-chips">
+        <button class="filter-chip active" data-status="ALL">All Status</button>
+        <button class="filter-chip" data-status="SOLVED">✓ Solved Only</button>
+        <button class="filter-chip" data-status="UNSOLVED">○ Unsolved Only</button>
+      </div>
+
       <div class="grid" id="problems-grid"></div>
 
-      <h3 class="section-title">GATE CS &amp; Data Science/AI (DA) Instant Mock Quiz</h3>
+      <h3 class="section-title">GATE CS &amp; Data Science / AI (DA) Instant Graded Quiz</h3>
       <div class="grid" id="gate-grid"></div>
+    </section>
+
+    <!-- DOWNLOAD ANDROID & iOS APP HUB -->
+    <section id="panel-download" class="hidden">
+      <div class="hero">
+        <span class="pill emerald">ANDROID APK • iOS SAFARI APP • DESKTOP WEB</span>
+        <h2>Download DataForge Android App or Add to iPhone / iPad</h2>
+        <p>Choose your platform below. Android users get a direct auto-built <strong>DataForge-Android.apk</strong> from GitHub Releases; iOS &amp; laptop users can run the full responsive Web App with 1 tap.</p>
+        <div class="controls">
+          <a class="btn btn-emerald" id="dl-main-apk" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download DataForge-Android.apk</a>
+          <a class="btn btn-primary" id="dl-releases-page" href="https://github.com/krishrajshukla-eng/DataForge/releases" target="_blank" rel="noopener">All GitHub Releases ↗</a>
+          <a class="btn" id="dl-source-zip" href="https://github.com/krishrajshukla-eng/DataForge/archive/refs/heads/main.zip">Source Code (.zip)</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill emerald">ANDROID PHONES &amp; TABLETS</span>
+          <h3>Install Native Kotlin + Compose APK</h3>
+          <p>Includes 24/7 AI Sathi Chatbot, Firebase Cloud Sync, AI Code Reviews, Interactive Python Notebooks, Candidate/Recruiter Interview Lab &amp; Verified Owner Mode.</p>
+          <div class="sub-box">1. Tap <strong>Download DataForge-Android.apk</strong><br>2. Open APK from Downloads → Allow install<br>3. Complete "I'm not a robot" &amp; Sign in with Google</div>
+          <a class="btn btn-emerald" id="dl-card-apk" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Latest APK</a>
+        </div>
+        <div class="card">
+          <span class="pill sky">iPHONE &amp; iPAD (iOS / iPadOS)</span>
+          <h3>Add DataForge to iOS Home Screen</h3>
+          <p>Native iOS frosted bottom tab bar, safe-area support, dark/light themes, and offline Solved/Unsolved progress saved directly in Safari.</p>
+          <div class="sub-box">1. Open this link in <strong>Safari</strong><br>2. Tap the <strong>Share (↑)</strong> icon at the bottom<br>3. Tap <strong>Add to Home Screen</strong> → Enjoy like an iOS App!</div>
+          <button class="btn btn-primary" onclick="switchPanel('drills')">Start Using on iOS Now</button>
+        </div>
+        <div class="card">
+          <span class="pill violet">WINDOWS • MAC • LINUX • CHROMEBOOK</span>
+          <h3>Desktop Full-Screen Learning Studio</h3>
+          <p>Use A- / A+ zoom controls (80%–140%), open LeetCode/GFG/Codeforces side-by-side, and bookmark for instant daily GATE &amp; coding practice.</p>
+          <div class="sub-box">Press <strong>Ctrl + D</strong> (or <strong>Cmd + D</strong> on Mac) to bookmark DataForge permanently.</div>
+        </div>
+      </div>
     </section>
 
     <!-- CAREER PANEL -->
     <section id="panel-career" class="hidden">
       <div class="hero">
-        <span class="pill emerald">JOBS • STARTUPS • LINKEDIN LEGENDS</span>
-        <h2>Career Growth: Job Ladder vs. Business/Startup Path</h2>
-        <p>Compare corporate engineering ladders with startup paths, browse top organizations hiring across Big Tech, AI Hardware, FinTech &amp; Aerospace, and follow trusted mentors.</p>
+        <span class="pill emerald">CAREER FINDER • JOBS VS BUSINESS • LINKEDIN LEGENDS</span>
+        <h2>Find Your Ideal Stream, Target Companies &amp; Mentors</h2>
+        <p>Tap what excites you most below to get an instant personalized career recommendation, or explore Corporate Job vs. Business/Startup paths and top hiring hubs.</p>
+        <div class="chip-row" style="margin-top:10px;" id="career-quiz-row">
+          <button class="btn" data-stream="ds">Math, AI &amp; Predictive Models</button>
+          <button class="btn" data-stream="de">Pipelines, SQL &amp; Cloud Scale</button>
+          <button class="btn" data-stream="da">Dashboards, Business &amp; Strategy</button>
+          <button class="btn" data-stream="core">GATE, ISRO/DRDO &amp; Core R&amp;D</button>
+        </div>
+        <div class="sub-box hidden" id="career-quiz-result" style="margin-top:10px;border-color:var(--emerald);"></div>
       </div>
-      <h3 class="section-title">Job vs. Business Career Growth</h3>
+      <h3 class="section-title">Job Ladder vs. Business / Startup Growth</h3>
       <div class="grid" id="growth-grid"></div>
-      <h3 class="section-title">Target Companies &amp; Organizations</h3>
+      <h3 class="section-title">Target Companies &amp; Industrial Organizations</h3>
       <div class="grid" id="companies-grid"></div>
       <h3 class="section-title">LinkedIn, Instagram &amp; YouTube Career Legends</h3>
       <div class="grid" id="mentors-grid"></div>
@@ -313,7 +592,7 @@
     <!-- RESEARCH PANEL -->
     <section id="panel-research" class="hidden">
       <div class="hero">
-        <span class="pill rose">ALL-ENGINEERING OPEN FRONTIERS</span>
+        <span class="pill rose">ALL-ENGINEERING UNSOLVED FRONTIERS</span>
         <h2>Real-World Unsolved Problems Across Every Engineering Field</h2>
         <p>Explore active open research frontiers spanning Computer Science/AI, Civil, Mechanical/Robotics, Electrical/Energy, Aerospace, Biomedical, and Climate Engineering.</p>
       </div>
@@ -323,14 +602,14 @@
     <!-- MOTIVATION & MIND PEACE PANEL -->
     <section id="panel-peace" class="hidden">
       <div class="hero">
-        <span class="pill amber">HALL OF LEGENDS • MIND PEACE MODE</span>
-        <h2>Inspiration from Legendary Scientists &amp; 4-7-8 Calm Reset</h2>
-        <p>Recharge with timeless wisdom from Dr. A.P.J. Abdul Kalam, Swami Vivekananda, Aryabhata, Srinivasa Ramanujan, C.V. Raman, Einstein, Curie &amp; Tesla, or calm exam stress with guided breathing.</p>
+        <span class="pill amber">HALL OF LEGENDS • 4-7-8 MIND PEACE MODE</span>
+        <h2>Wisdom from Great Scientists &amp; Stress-Free Focus Reset</h2>
+        <p>Recharge with timeless inspiration from Dr. A.P.J. Abdul Kalam, Swami Vivekananda, Aryabhata, Srinivasa Ramanujan, Sir C.V. Raman, Einstein, Curie &amp; Tesla, or calm exam pressure with guided 4-7-8 breathing.</p>
       </div>
       <div class="card" style="text-align:center;margin-bottom:18px;">
         <h3>Mind Peace Mode — 4-7-8 Guided Breathing</h3>
         <div class="breath-orb" id="breath-orb">Calm</div>
-        <p id="breath-phase" style="font-weight:700;color:var(--emerald);">Tap Start for 4-7-8 Calm Breathing</p>
+        <p id="breath-phase" style="font-weight:700;color:var(--emerald);">Tap Start for 4-7-8 Calm Reset</p>
         <div><button class="btn btn-emerald" id="btn-breath">Start Breathing</button></div>
       </div>
       <h3 class="section-title">Good-Vibes &amp; Focus Song Suggestions</h3>
@@ -343,15 +622,15 @@
     <section id="panel-support" class="hidden">
       <div class="hero">
         <span class="pill emerald">SUPPORT OPEN-SOURCE EDUCATION • UPI PAYMENTS</span>
-        <h2>Support DataForge &amp; Explore Ecosystem Architecture</h2>
-        <p>DataForge is maintained as an open-source ecosystem by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong>. Your UPI support helps keep study content, AI tools, and engineering projects free for learners.</p>
+        <h2>Support DataForge &amp; 4-Tier Ecosystem Architecture</h2>
+        <p>Maintained open-source by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong>. Your UPI support keeps coding arenas, GATE practice, and AI tools free for every learner.</p>
       </div>
       <div class="grid" style="margin-bottom:20px;">
         <div class="card">
           <span class="pill emerald">PRIMARY UPI ID</span>
           <h3>Google Pay / PhonePe / Paytm / BHIM</h3>
           <div class="upi-code">8178456486@upi</div>
-          <p>Tap Copy or open directly in your mobile UPI app.</p>
+          <p>Tap Copy or launch directly in your UPI app.</p>
           <div class="controls">
             <button class="btn btn-primary" onclick="copyUpi('8178456486@upi', this)">Copy UPI ID</button>
             <a class="btn" href="upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge">Pay via UPI App</a>
@@ -368,14 +647,25 @@
           </div>
         </div>
       </div>
-
       <h3 class="section-title">4-Tier Ecosystem Architecture (5,000+ Concurrent User Ready)</h3>
       <div class="grid" id="arch-grid"></div>
     </section>
   </main>
 
+  <!-- MOBILE ANDROID & iOS BOTTOM TAB DOCK -->
+  <nav class="bottom-dock" aria-label="Mobile Navigation">
+    <button class="dock-item active" data-panel="learn"><span class="dock-ico">🏠</span><span>Home</span></button>
+    <button class="dock-item" data-panel="drills"><span class="dock-ico">💻</span><span>Code</span></button>
+    <button class="dock-item" data-panel="download"><span class="dock-ico">⬇</span><span>App</span></button>
+    <button class="dock-item" data-panel="career"><span class="dock-ico">💼</span><span>Career</span></button>
+    <button class="dock-item" data-panel="peace"><span class="dock-ico">🧘</span><span>Peace</span></button>
+    <button class="dock-item" data-panel="support"><span class="dock-ico">⚡</span><span>UPI</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <footer>
-    DataForge Open-Source Ecosystem • Maintained by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong> • MIT License • Supports Android Phones, Tablets, Laptops &amp; Web Browsers
+    DataForge Open-Source Ecosystem • Maintained by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong> • MIT License • Android, iOS &amp; Web Ready
   </footer>
 
   <script>
@@ -386,15 +676,40 @@
       { tag: "DATA ANALYST", color: "emerald", title: "Product Analytics, A/B Testing & Storytelling", desc: "Build cohort retention funnels, power calculations, CUPED variance reduction, and executive decision dashboards.", tip: "Micro-Study: Always pair a primary conversion metric with 2 guardrail metrics (latency & churn)." }
     ];
 
+    const PLATFORM_COLORS = {
+      "LeetCode": "amber",
+      "HackerRank": "emerald",
+      "GeeksforGeeks": "green",
+      "Codeforces": "sky",
+      "CodeChef": "orange",
+      "InterviewBit": "",
+      "Kaggle ML": "violet"
+    };
+
     const PROBLEMS = [
-      { id: "lc_1", code: "LC #1", plat: "LeetCode", diff: "Easy", lang: "Python", title: "Two Sum (Hash Map O(n))", url: "https://leetcode.com/problems/two-sum/", shortTip: "Short-Term (15m): Contrast O(n^2) loops vs O(n) dict lookup; unlocks 3Sum & Subarray Sum K.", longTip: "Long-Term: Hash indexing powers feature stores, Spark broadcast hash joins, and deduplication at scale." },
-      { id: "lc_53", code: "LC #53", plat: "LeetCode", diff: "Medium", lang: "Python", title: "Maximum Subarray — Kadane's Algorithm", url: "https://leetcode.com/problems/maximum-subarray/", shortTip: "Short-Term (20m): Trace Kadane on all-negative arrays; unlocks LC #152 Max Product Subarray.", longTip: "Long-Term: Online O(1)-memory DP powers streaming anomaly detection and financial drawdown monitors." },
-      { id: "lc_121", code: "LC #121", plat: "LeetCode", diff: "Easy", lang: "Python", title: "Best Time to Buy & Sell Stock", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", shortTip: "Short-Term (15m): Track running min_price in one forward pass without look-ahead.", longTip: "Long-Term: Causal single-pass state prevents target leakage in time-series forecasting pipelines." },
-      { id: "lc_185", code: "LC #185", plat: "LeetCode", diff: "Hard", lang: "SQL", title: "Department Top Three Salaries", url: "https://leetcode.com/problems/department-top-three-salaries/", shortTip: "Short-Term (25m): Distinguish ROW_NUMBER(), RANK(), and DENSE_RANK() on salary ties.", longTip: "Long-Term: Partitioned window functions run Top-K warehouse marts across BigQuery & Snowflake." },
-      { id: "lc_200", code: "LC #200", plat: "LeetCode", diff: "Medium", lang: "Python", title: "Number of Islands (DFS/BFS)", url: "https://leetcode.com/problems/number-of-islands/", shortTip: "Short-Term (30m): Mark cells visited in-place to save O(M*N) auxiliary set memory.", longTip: "Long-Term: Connected components drive satellite imagery segmentation and fraud-ring graph detection." },
-      { id: "hr_sql", code: "HR SQL", plat: "HackerRank", diff: "Medium", lang: "SQL", title: "Top Competitors Multi-Join", url: "https://www.hackerrank.com/challenges/full-score/problem", shortTip: "Short-Term (20m): Master FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> ORDER BY execution order.", longTip: "Long-Term: Normalized multi-table joins power SaaS revenue attribution and enterprise BI reporting." },
-      { id: "hr_diag", code: "HR Algo", plat: "HackerRank", diff: "Easy", lang: "Python", title: "Diagonal Difference (Matrix)", url: "https://www.hackerrank.com/challenges/diagonal-difference/problem", shortTip: "Short-Term (10m): Practice mirror indexing arr[i][n-1-i] and NumPy np.trace.", longTip: "Long-Term: Diagonal/trace operations are core to covariance matrices and confusion matrices." },
-      { id: "hr_dp", code: "HR DP", plat: "HackerRank", diff: "Medium", lang: "Python", title: "The Coin Change Problem (DP)", url: "https://www.hackerrank.com/challenges/coin-change/problem", shortTip: "Short-Term (25m): Iterate outer over coins to count combinations in O(N*M) time & O(N) space.", longTip: "Long-Term: Unbounded knapsack DP applies to cloud bin-packing and ad-budget optimization." }
+      // LeetCode
+      { id: "lc_1", code: "LC #1", plat: "LeetCode", diff: "Easy", lang: "Python", xp: 70, title: "Two Sum (Hash Map O(n))", url: "https://leetcode.com/problems/two-sum/", hint: "Store seen[num] = index. For each num, check if (target - num) is already in seen.", shortTip: "Short-Term (15m): Contrast O(n^2) loops vs O(n) dict lookup; unlocks 3Sum & Subarray Sum K.", longTip: "Long-Term: Hash indexing powers feature stores, Spark broadcast hash joins, and deduplication at scale." },
+      { id: "lc_53", code: "LC #53", plat: "LeetCode", diff: "Medium", lang: "Python", xp: 95, title: "Maximum Subarray — Kadane's Algorithm", url: "https://leetcode.com/problems/maximum-subarray/", hint: "curr = max(x, curr + x); best = max(best, curr).", shortTip: "Short-Term (20m): Trace Kadane on all-negative arrays; unlocks LC #152 Max Product Subarray.", longTip: "Long-Term: Online O(1)-memory DP powers streaming anomaly detection and financial drawdown monitors." },
+      { id: "lc_121", code: "LC #121", plat: "LeetCode", diff: "Easy", lang: "Python", xp: 75, title: "Best Time to Buy & Sell Stock", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", hint: "Track running min_price and update best = max(best, price - min_price) in one pass.", shortTip: "Short-Term (15m): Track running min_price in one forward pass without look-ahead.", longTip: "Long-Term: Causal single-pass state prevents target leakage in time-series forecasting pipelines." },
+      { id: "lc_185", code: "LC #185", plat: "LeetCode", diff: "Hard", lang: "SQL", xp: 120, title: "Department Top Three Salaries", url: "https://leetcode.com/problems/department-top-three-salaries/", hint: "Use DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC) <= 3.", shortTip: "Short-Term (25m): Distinguish ROW_NUMBER(), RANK(), and DENSE_RANK() on salary ties.", longTip: "Long-Term: Partitioned window functions run Top-K warehouse marts across BigQuery & Snowflake." },
+      { id: "lc_200", code: "LC #200", plat: "LeetCode", diff: "Medium", lang: "Python", xp: 110, title: "Number of Islands (DFS/BFS)", url: "https://leetcode.com/problems/number-of-islands/", hint: "When grid[r][c] == '1', increment islands and flood-fill 4 neighbors to '0'.", shortTip: "Short-Term (30m): Mark cells visited in-place to save O(M*N) auxiliary set memory.", longTip: "Long-Term: Connected components drive satellite imagery segmentation and fraud-ring graph detection." },
+      // HackerRank
+      { id: "hr_sql", code: "HR SQL", plat: "HackerRank", diff: "Medium", lang: "SQL", xp: 90, title: "Top Competitors Multi-Join", url: "https://www.hackerrank.com/challenges/full-score/problem", hint: "Join Submissions, Challenges, Difficulty, Hackers where s.score = d.score; GROUP BY + HAVING COUNT(DISTINCT challenge_id) > 1.", shortTip: "Short-Term (20m): Master FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> ORDER BY execution order.", longTip: "Long-Term: Normalized multi-table joins power SaaS revenue attribution and enterprise BI reporting." },
+      { id: "hr_diag", code: "HR Algo", plat: "HackerRank", diff: "Easy", lang: "Python", xp: 65, title: "Diagonal Difference (Matrix)", url: "https://www.hackerrank.com/challenges/diagonal-difference/problem", hint: "Sum arr[i][i] and arr[i][n-1-i] for i in range(n), then return abs(diff).", shortTip: "Short-Term (10m): Practice mirror indexing arr[i][n-1-i] and NumPy np.trace.", longTip: "Long-Term: Diagonal/trace operations are core to covariance matrices and confusion matrices." },
+      { id: "hr_dp", code: "HR DP", plat: "HackerRank", diff: "Medium", lang: "Python", xp: 115, title: "The Coin Change Problem (DP)", url: "https://www.hackerrank.com/challenges/coin-change/problem", hint: "Outer loop over coins, inner loop a from coin..amount: dp[a] += dp[a - coin].", shortTip: "Short-Term (25m): Iterate outer over coins to count combinations in O(N*M) time & O(N) space.", longTip: "Long-Term: Unbounded knapsack DP applies to cloud bin-packing and ad-budget optimization." },
+      // GeeksforGeeks
+      { id: "gfg_subarray", code: "GFG Top-50", plat: "GeeksforGeeks", diff: "Medium", lang: "Python", xp: 95, title: "Indexes of Subarray Sum (Sliding Window)", url: "https://www.geeksforgeeks.org/problems/subarray-with-given-sum-1587115621/1", hint: "Expand right pointer; while curr > target shrink left pointer; check curr == target for 1-based [left+1, right+1].", shortTip: "Short-Term (20m): Two-pointer sliding window solves non-negative subarray sums in O(n) time & O(1) space.", longTip: "Long-Term: Sliding windows power Kafka streaming metrics and real-time burst anomaly detection." },
+      { id: "gfg_missing", code: "GFG Must-Do", plat: "GeeksforGeeks", diff: "Easy", lang: "Python", xp: 65, title: "Missing in Array (Gauss Sum / XOR)", url: "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/1", hint: "Expected sum n*(n+1)//2 minus sum(arr) finds the missing number in O(n) time and O(1) space.", shortTip: "Short-Term (10m): Avoid O(n log n) sorting; know both Gauss Sum and XOR bit-cancellation tricks.", longTip: "Long-Term: Sequence-gap invariants catch missing log partitions and dropped payment transactions." },
+      { id: "gfg_cycle", code: "GFG DSA", plat: "GeeksforGeeks", diff: "Medium", lang: "Python", xp: 90, title: "Detect Loop in Linked List (Floyd's)", url: "https://www.geeksforgeeks.org/problems/detect-loop-in-linked-list/1", hint: "Move slow = slow.next and fast = fast.next.next; if slow == fast, a cycle exists.", shortTip: "Short-Term (15m): Floyd's Tortoise & Hare detects cycles in O(1) memory without hash sets.", longTip: "Long-Term: Cycle detection prevents infinite DAG loops in Airflow/dbt pipelines and graph DBs." },
+      // Codeforces
+      { id: "cf_4a", code: "CF 4A • 800", plat: "Codeforces", diff: "Easy", lang: "Python", xp: 60, title: "Watermelon — Parity & Edge Cases", url: "https://codeforces.com/problemset/problem/4/A", hint: "Check w > 2 and w % 2 == 0 (don't miss w == 2 -> 1+1!).", shortTip: "Short-Term (5m): Always test smallest boundary cases (w=2) before submitting competitive code.", longTip: "Long-Term: Boundary discipline prevents off-by-one bugs in production data validation rules." },
+      { id: "cf_455a", code: "CF 455A • 1500", plat: "Codeforces", diff: "Hard", lang: "Python", xp: 130, title: "Boredom — Value-Frequency DP", url: "https://codeforces.com/problemset/problem/455/A", hint: "Count frequencies with Counter, then run House Robber DP: curr = max(prev1, prev2 + v * freq[v]).", shortTip: "Short-Term (30m): Reduce value conflicts into a frequency array and solve with O(1)-space House Robber DP.", longTip: "Long-Term: Value-frequency aggregation simplifies ad-slot conflict scheduling & optimization." },
+      // CodeChef
+      { id: "cc_subarr", code: "CC CHEFARRP", plat: "CodeChef", diff: "Medium", lang: "Python", xp: 85, title: "Chef and Subarrays — Sum Equals Product", url: "https://www.codechef.com/problems/CHEFARRP", hint: "Maintain running s += arr[j] and p *= arr[j] in the inner loop; count whenever s == p.", shortTip: "Short-Term (15m): Running inner accumulation upgrades naive O(n^3) subarray scanning to O(n^2).", longTip: "Long-Term: Incremental state updates accelerate feature generation over tabular windows." },
+      // InterviewBit
+      { id: "ib_intervals", code: "IB Arrays", plat: "InterviewBit", diff: "Medium", lang: "Python", xp: 100, title: "Merge Overlapping Intervals", url: "https://www.interviewbit.com/problems/merge-overlapping-intervals/", hint: "Sort by start; if start <= merged[-1][1], set merged[-1][1] = max(merged[-1][1], end).", shortTip: "Short-Term (20m): Sort intervals by start time first — unlocks Meeting Rooms & Insert Interval.", longTip: "Long-Term: Interval merging drives user sessionization, cloud billing windows, and partition compaction." },
+      // Kaggle ML
+      { id: "kaggle_cv", code: "Kaggle ML", plat: "Kaggle ML", diff: "Medium", lang: "Python", xp: 115, title: "Leakage-Free Stratified K-Fold Pipeline", url: "https://www.kaggle.com/competitions/titanic", hint: "Wrap StandardScaler() + LogisticRegression() inside sklearn.pipeline.Pipeline before StratifiedKFold CV.", shortTip: "Short-Term (20m): Never fit scalers on full X before cross-validation; always isolate transforms inside Pipeline.", longTip: "Long-Term: Zero-leakage CV separates production-grade ML engineers from overfitted notebooks." }
     ];
 
     const GATE_QS = [
@@ -403,6 +718,13 @@
       { id: "g3", subj: "Algorithms (GATE CS • 2 Marks)", q: "What is the tight time complexity of building a binary max-heap bottom-up from an unsorted array of n elements?", opts: ["O(n log n)", "O(n)", "O(log n)", "O(n²)"], ans: 1, exp: "Floyd's bottom-up heapify sums work over heights and converges to O(n)." },
       { id: "g4", subj: "Machine Learning (GATE DA • 2 Marks)", q: "In PCA on centered data X, the first principal component unit vector w maximizes:", opts: ["L1 norm of projections", "Variance of projections wᵀΣw", "Number of non-zero weights", "Cross-entropy loss"], ans: 1, exp: "PCA selects the top eigenvector of covariance matrix Σ, maximizing projected variance wᵀΣw." }
     ];
+
+    const STREAM_RECO = {
+      ds: "Recommended Track: Data Scientist & Applied AI — Start with Kaggle Stratified CV + LeetCode Kadane/DP + GATE DA Probability. Career Path: Junior DS → Staff ML Scientist or Vertical AI SaaS founder.",
+      de: "Recommended Track: Data Engineer & Cloud Architect — Start with LeetCode #185 SQL + HackerRank Joins + GeeksforGeeks Sliding Window + InterviewBit Intervals. Career Path: Analytics Engineer → Staff Data Architect or ETL FinOps consultancy.",
+      da: "Recommended Track: Data Analyst & Decision Intelligence — Start with SQL Top Competitors + Stock Profit Greedy + Cohort A/B Testing. Career Path: Product Analyst → Chief Data Officer or BI automation studio.",
+      core: "Recommended Track: GATE + Core Engineering R&D — Focus on GATE CS/DA Quiz + Codeforces/GFG fundamentals + ISRO/DRDO/Siemens Digital Twins. Career Path: IIT M.Tech / PSU Scientist or Industrial IoT startup."
+    };
 
     const GROWTH = [
       { title: "Data Science & Applied AI", job: "Junior DS → Senior DS → Staff Scientist → VP of AI", biz: "Vertical AI SaaS copilots, predictive APIs, or specialized AI consulting agency." },
@@ -424,7 +746,7 @@
       { name: "Andrew Ng", plat: "LinkedIn", topic: "Deep Learning, AI Strategy & Agentic Workflows", url: "https://www.linkedin.com/in/andrewyng/" },
       { name: "Zach Wilson", plat: "LinkedIn", topic: "Data Engineering, Spark, Iceberg & System Design", url: "https://www.linkedin.com/in/eczachly/" },
       { name: "Chip Huyen", plat: "LinkedIn", topic: "ML Systems Design & AI Engineering", url: "https://www.linkedin.com/in/chiphuyen/" },
-      { name: "Raj Vikramaditya (Striver)", plat: "Instagram & YouTube", topic: "A2Z DSA, LeetCode Patterns & Placement Prep", url: "https://takeuforward.org/" },
+      { name: "Raj Vikramaditya (Striver)", plat: "Instagram & YouTube", topic: "A2Z DSA, LeetCode/GFG Patterns & Placement Prep", url: "https://takeuforward.org/" },
       { name: "Krish Naik", plat: "YouTube & LinkedIn", topic: "End-to-End Data Science, MLOps & GenAI", url: "https://www.linkedin.com/in/naikkrish/" },
       { name: "Alex Freberg", plat: "YouTube & Instagram", topic: "Data Analytics, SQL, Power BI & Portfolios", url: "https://www.youtube.com/@AlexTheAnalyst" }
     ];
@@ -457,13 +779,13 @@
     ];
 
     const ARCH = [
-      { badge: "CLIENT TIER", title: "1. Adaptive Android + Public Web Edition", desc: "Jetpack Compose (Phone/Tablet/Chromebook) + Responsive Web Edition with 80%–140% zoom and offline quizzes." },
+      { badge: "CLIENT TIER", title: "1. Adaptive Android, iOS & Desktop UI", desc: "Native Kotlin Jetpack Compose APK + iOS/Android Glassmorphic Web App with 80%–140% zoom and offline practice." },
       { badge: "SECURITY TIER", title: "2. Bot Protection & Verified Owner Isolation", desc: "Interactive 'I'm not a robot' challenge, Firebase App Check reCAPTCHA, Google Credential Manager & verified owner-only rules." },
       { badge: "DATA TIER", title: "3. Scalable Cloud Firestore (5,000+ Ready)", desc: "Bounded query pagination, 8s activity write throttling, offline persistence cache, and atomic batches." },
       { badge: "AI TIER", title: "4. Resilient Firebase AI Logic", desc: "AI Sathi chat, Interview Capability Evaluator & Code Reviews with automatic fallback models and zero exposed client API keys." }
     ];
 
-    // --- SAFE DOM HELPER ---
+    // --- SAFE DOM & TOAST HELPERS ---
     function el(tag, attrs = {}, text = "") {
       const node = document.createElement(tag);
       for (const [k, v] of Object.entries(attrs)) {
@@ -475,25 +797,59 @@
       return node;
     }
 
-    // --- TABS ---
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // --- DEVICE DETECTION (ANDROID / iOS / DESKTOP) ---
+    (function detectPlatform() {
+      const ua = navigator.userAgent || "";
+      const badge = document.getElementById("device-badge");
+      if (/Android/i.test(ua)) {
+        badge.textContent = "ANDROID READY • APK + WEB";
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        badge.textContent = "iOS READY • ADD TO HOME SCREEN";
+      } else {
+        badge.textContent = "DESKTOP STUDIO • ANDROID + iOS + WEB";
+      }
+    })();
+
+    // --- NAVIGATION (DESKTOP TABS + MOBILE BOTTOM DOCK SYNC) ---
     function switchPanel(name) {
       document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
-      document.getElementById("panel-" + name).classList.remove("hidden");
-      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.panel === name));
+      const target = document.getElementById("panel-" + name);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".tab, .dock-item").forEach(t => {
+        t.classList.toggle("active", t.dataset.panel === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchPanel(t.dataset.panel)));
+    document.querySelectorAll(".tab, .dock-item").forEach(t => {
+      t.addEventListener("click", () => switchPanel(t.dataset.panel));
+    });
+    document.getElementById("btn-top-download").addEventListener("click", () => switchPanel("download"));
 
     // --- ZOOM & THEME ---
     let zoom = 100;
     function applyZoom() {
       document.documentElement.style.fontSize = (16 * zoom / 100) + "px";
-      document.getElementById("btn-zoom-reset").textContent = zoom + "%";
-      document.getElementById("zoom-status").textContent = "Public Web Edition • " + zoom + "% Zoom • Android + Web";
+      const resetBtn = document.getElementById("btn-zoom-reset");
+      if (resetBtn) resetBtn.textContent = zoom + "%";
+      document.getElementById("zoom-status").textContent = "Android • iOS • Web Edition • " + zoom + "% Zoom";
     }
     document.getElementById("btn-zoom-in").addEventListener("click", () => { zoom = Math.min(140, zoom + 10); applyZoom(); });
     document.getElementById("btn-zoom-out").addEventListener("click", () => { zoom = Math.max(80, zoom - 10); applyZoom(); });
-    document.getElementById("btn-zoom-reset").addEventListener("click", () => { zoom = 100; applyZoom(); });
-    document.getElementById("btn-theme").addEventListener("click", () => document.body.classList.toggle("light"));
+    const resetZoomBtn = document.getElementById("btn-zoom-reset");
+    if (resetZoomBtn) resetZoomBtn.addEventListener("click", () => { zoom = 100; applyZoom(); });
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      showToast(document.body.classList.contains("light") ? "Light Mode Enabled" : "Dark Mode Enabled");
+    });
 
     // --- BOT PROTECTION ("I'm not a robot") ---
     const bA = Math.floor(Math.random() * 7) + 2;
@@ -509,6 +865,7 @@
         document.getElementById("bot-verify-btn").classList.add("hidden");
         msg.textContent = "Protected session active.";
         msg.style.color = "var(--emerald)";
+        showToast("Human verification passed!");
       } else {
         msg.textContent = "Incorrect sum — please try again.";
         msg.style.color = "var(--rose)";
@@ -526,40 +883,147 @@
       tracksGrid.appendChild(c);
     });
 
-    // --- RENDER LEETCODE/HR PROBLEMS WITH SOLVED/UNSOLVED ---
-    let solvedSet = new Set(JSON.parse(localStorage.getItem("df_solved") || "[]"));
-    let activeFilter = "ALL";
+    // --- MULTI-PLATFORM SOLVED / UNSOLVED ARENA ---
+    function loadSolved() {
+      try { return JSON.parse(localStorage.getItem("df_solved") || "[]"); } catch (_) { return []; }
+    }
+    function saveSolved(arr) {
+      try { localStorage.setItem("df_solved", JSON.stringify(arr)); } catch (_) {}
+    }
+    let solvedSet = new Set(loadSolved());
+    let activePlatform = "ALL";
+    let activeStatus = "ALL";
+    let searchTerm = "";
+
+    const dayIndex = Math.floor(Date.now() / 86400000) % PROBLEMS.length;
+    const dailyProblem = PROBLEMS[dayIndex];
+
+    document.getElementById("btn-home-daily").addEventListener("click", () => {
+      activePlatform = "ALL";
+      activeStatus = "ALL";
+      searchTerm = dailyProblem.title;
+      document.getElementById("problem-search").value = dailyProblem.title;
+      renderPlatformChips();
+      renderProblems();
+      switchPanel("drills");
+      showToast("Today's Pick: " + dailyProblem.plat + " — " + dailyProblem.title);
+    });
+
+    function updateProgressWidgets() {
+      const solvedCount = PROBLEMS.filter(p => solvedSet.has(p.id)).length;
+      const total = PROBLEMS.length;
+      const unsolvedCount = total - solvedCount;
+      const pct = Math.round((solvedCount * 100) / total);
+      const totalXp = PROBLEMS.filter(p => solvedSet.has(p.id)).reduce((acc, p) => acc + p.xp, 0);
+
+      document.getElementById("header-xp").textContent = totalXp + " XP • " + solvedCount + "/" + total;
+      document.getElementById("home-mastery-title").textContent = solvedCount + " / " + total + " Problems Solved (" + pct + "% Mastery)";
+      document.getElementById("home-mastery-sub").textContent = unsolvedCount + " Unsolved remaining • " + totalXp + " XP earned across 7 platforms";
+      document.getElementById("home-progress-fill").style.width = pct + "%";
+      document.getElementById("drills-progress-fill").style.width = pct + "%";
+      document.getElementById("drills-stats-text").textContent = "✓ " + solvedCount + " Solved  •  ○ " + unsolvedCount + " Unsolved  •  " + totalXp + " XP";
+      document.getElementById("drills-daily-note").textContent = "🔥 Daily Pick: " + dailyProblem.plat + " (" + dailyProblem.code + ")";
+    }
+
+    const platformList = ["ALL", ...Object.keys(PLATFORM_COLORS)];
+    function renderPlatformChips() {
+      const holder = document.getElementById("platform-chips");
+      holder.textContent = "";
+      platformList.forEach(plat => {
+        const count = plat === "ALL" ? PROBLEMS.length : PROBLEMS.filter(p => p.plat === plat).length;
+        const btn = el("button", {
+          class: "filter-chip" + (activePlatform === plat ? " active" : ""),
+          onclick: () => {
+            activePlatform = plat;
+            renderPlatformChips();
+            renderProblems();
+          }
+        }, (plat === "ALL" ? "All Sources" : plat) + " (" + count + ")");
+        holder.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll("#status-chips .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeStatus = btn.dataset.status;
+        document.querySelectorAll("#status-chips .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+        renderProblems();
+      });
+    });
+
+    document.getElementById("problem-search").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProblems();
+    });
+
     function renderProblems() {
+      updateProgressWidgets();
       const grid = document.getElementById("problems-grid");
       grid.textContent = "";
-      PROBLEMS.filter(p => {
+      const list = PROBLEMS.filter(p => {
         const isS = solvedSet.has(p.id);
-        if (activeFilter === "SOLVED") return isS;
-        if (activeFilter === "UNSOLVED") return !isS;
+        if (activePlatform !== "ALL" && p.plat !== activePlatform) return false;
+        if (activeStatus === "SOLVED" && !isS) return false;
+        if (activeStatus === "UNSOLVED" && isS) return false;
+        if (searchTerm) {
+          const hay = (p.title + " " + p.plat + " " + p.code + " " + p.lang + " " + p.diff + " " + p.shortTip).toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
         return true;
-      }).forEach(p => {
+      });
+
+      if (list.length === 0) {
+        const empty = el("div", { class: "card" });
+        empty.appendChild(el("h3", {}, "No matching problems found"));
+        empty.appendChild(el("p", {}, "Try switching platform filter, status filter, or clearing your search box."));
+        grid.appendChild(empty);
+        return;
+      }
+
+      list.forEach(p => {
         const isS = solvedSet.has(p.id);
         const c = el("div", { class: "card" });
         const top = el("div", { class: "row" });
-        top.appendChild(el("span", { class: "pill " + (p.plat === "LeetCode" ? "amber" : "emerald") }, p.plat + " • " + p.code + " • " + p.lang));
+        const colorCls = PLATFORM_COLORS[p.plat] || "";
+        top.appendChild(el("span", { class: "pill " + colorCls }, p.plat + " • " + p.code + " • " + p.lang));
+
         const toggleBtn = el("button", {
           class: "btn " + (isS ? "btn-emerald" : ""),
           onclick: () => {
-            if (solvedSet.has(p.id)) solvedSet.delete(p.id); else solvedSet.add(p.id);
-            localStorage.setItem("df_solved", JSON.stringify([...solvedSet]));
+            if (solvedSet.has(p.id)) {
+              solvedSet.delete(p.id);
+              showToast("Marked Unsolved: " + p.code);
+            } else {
+              solvedSet.add(p.id);
+              showToast("Solved " + p.code + "! +" + p.xp + " XP");
+            }
+            saveSolved([...solvedSet]);
             renderProblems();
           }
         }, isS ? "✓ SOLVED" : "○ UNSOLVED");
         top.appendChild(toggleBtn);
         c.appendChild(top);
-        c.appendChild(el("h3", {}, p.title + " (" + p.diff + ")"));
+
+        c.appendChild(el("h3", {}, p.title + " (" + p.diff + " • +" + p.xp + " XP)"));
         c.appendChild(el("div", { class: "sub-box" }, p.shortTip));
         c.appendChild(el("p", {}, p.longTip));
-        c.appendChild(el("a", { class: "btn", href: p.url, target: "_blank", rel: "noopener" }, "Open on " + p.plat + " ↗"));
+
+        const hintBox = el("div", { class: "sub-box hidden", style: "border-color:var(--amber);" }, "Pattern Hint: " + p.hint);
+        const actions = el("div", { class: "controls" });
+        actions.appendChild(el("a", { class: "btn btn-primary", href: p.url, target: "_blank", rel: "noopener" }, "Solve on " + p.plat + " ↗"));
+        actions.appendChild(el("button", {
+          class: "btn",
+          onclick: (e) => {
+            hintBox.classList.toggle("hidden");
+            e.currentTarget.textContent = hintBox.classList.contains("hidden") ? "Show Hint" : "Hide Hint";
+          }
+        }, "Show Hint"));
+        c.appendChild(actions);
+        c.appendChild(hintBox);
         grid.appendChild(c);
       });
     }
-    document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { activeFilter = b.dataset.filter; renderProblems(); }));
+    renderPlatformChips();
     renderProblems();
 
     // --- RENDER GATE QUIZ ---
@@ -584,6 +1048,15 @@
       });
       c.appendChild(feedback);
       gateGrid.appendChild(c);
+    });
+
+    // --- INTERACTIVE CAREER STREAM FINDER ---
+    document.querySelectorAll("#career-quiz-row button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const out = document.getElementById("career-quiz-result");
+        out.textContent = STREAM_RECO[btn.dataset.stream] || "";
+        out.classList.remove("hidden");
+      });
     });
 
     // --- RENDER CAREER, COMPANIES, MENTORS ---
@@ -675,9 +1148,38 @@
       navigator.clipboard?.writeText(upi).then(() => {
         const old = btn.textContent;
         btn.textContent = "Copied!";
+        showToast("Copied UPI ID: " + upi);
         setTimeout(() => { btn.textContent = old; }, 1600);
       });
     }
+
+    // --- AUTO-DETECT GITHUB REPO & WIRE DOWNLOAD BUTTONS ---
+    (function wireRepoLinks() {
+      let owner = "krishrajshukla-eng";
+      let repo = "DataForge";
+      try {
+        const host = window.location.hostname || "";
+        const parts = (window.location.pathname || "").split("/").filter(Boolean);
+        if (host.endsWith(".github.io") && parts.length >= 1) {
+          owner = host.replace(".github.io", "");
+          repo = parts[0];
+        } else if (host.includes("githack.com") && parts.length >= 2) {
+          owner = parts[0];
+          repo = parts[1];
+        }
+      } catch (_) {}
+      const repoUrl = "https://github.com/" + owner + "/" + repo;
+      const releasesUrl = repoUrl + "/releases";
+      const latestApkUrl = repoUrl + "/releases/latest/download/DataForge-Android.apk";
+      const zipUrl = repoUrl + "/archive/refs/heads/main.zip";
+      const setHref = (id, url) => { const node = document.getElementById(id); if (node) node.href = url; };
+      setHref("link-github-repo", repoUrl);
+      setHref("hero-apk-download", latestApkUrl);
+      setHref("dl-main-apk", latestApkUrl);
+      setHref("dl-card-apk", latestApkUrl);
+      setHref("dl-releases-page", releasesUrl);
+      setHref("dl-source-zip", zipUrl);
+    })();
   </script>
 </body>
 </html>

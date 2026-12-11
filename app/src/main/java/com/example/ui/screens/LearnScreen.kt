@@ -22,14 +22,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.OfflinePin
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -37,6 +41,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,6 +78,10 @@ fun LearnScreen(
     profile: UserProfile?,
     onOpenTopic: (String) -> Unit,
     onOpenNotebook: (String) -> Unit,
+    onQuickOpenCoding: () -> Unit = {},
+    onQuickOpenCareer: () -> Unit = {},
+    onQuickOpenPeace: () -> Unit = {},
+    onQuickOpenAiSathi: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var selectedTrack by remember { mutableStateOf<LearningTrack?>(null) }
@@ -122,11 +131,67 @@ fun LearnScreen(
                 )
                 MetricBadgeTile(
                     value = "${profile?.solvedChallengeIds?.size ?: 0}",
-                    label = "Drills",
+                    label = "Solved",
                     icon = Icons.Rounded.CheckCircle,
                     tint = TrackDaAccent,
                     modifier = Modifier.weight(1f)
                 )
+            }
+        }
+
+        // Ultra-Simple 2x2 Quick Start Menu (Easy for everyone)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionHeader(
+                    title = "What would you like to do?",
+                    subtitle = "Tap any card below to get started in 1 click"
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    QuickActionTile(
+                        title = "Solve Coding",
+                        subtitle = "LeetCode, GFG, HR & GATE",
+                        icon = Icons.Rounded.Code,
+                        accent = TrackDeAccent,
+                        onClick = onQuickOpenCoding,
+                        testTag = "quick_tile_coding",
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickActionTile(
+                        title = "Jobs & Career",
+                        subtitle = "Interviews & companies",
+                        icon = Icons.Rounded.Work,
+                        accent = TrackDsAccent,
+                        onClick = onQuickOpenCareer,
+                        testTag = "quick_tile_career",
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    QuickActionTile(
+                        title = "Mind Peace",
+                        subtitle = "Breathing, songs & quotes",
+                        icon = Icons.Rounded.SelfImprovement,
+                        accent = TrackDaAccent,
+                        onClick = onQuickOpenPeace,
+                        testTag = "quick_tile_peace",
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickActionTile(
+                        title = "Ask AI Sathi",
+                        subtitle = "Instant study & code help",
+                        icon = Icons.Rounded.AutoAwesome,
+                        accent = Color(0xFFA78BFA),
+                        onClick = onQuickOpenAiSathi,
+                        testTag = "quick_tile_ai_sathi",
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
 
@@ -192,6 +257,60 @@ fun LearnScreen(
                 topic = topic,
                 isCompleted = topic.id in completedIds,
                 onClick = { onOpenTopic(topic.id) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickActionTile(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    accent: Color,
+    onClick: () -> Unit,
+    testTag: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .testTag(testTag),
+        shape = RoundedCornerShape(18.dp),
+        color = accent.copy(alpha = 0.12f),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(accent.copy(alpha = 0.22f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = accent,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

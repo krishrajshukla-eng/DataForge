@@ -1,8 +1,9 @@
 # DataForge — AI-Powered Data Science, Engineering & Career Ecosystem
 
-[![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Open%20DataForge-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
+[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://raw.githack.com/krishrajshukla-eng/DataForge/main/docs/index.html)
+[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-DataForge.apk-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)
 
-[![Platform](https://img.shields.io/badge/Platform-Android%20%2B%20Public%20Web%20Edition-3DDC84?logo=android&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Material 3](https://img.shields.io/badge/Design-Material%203-00B4D8)](https://m3.material.io/)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase%20Firestore%20%2B%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
@@ -11,8 +12,16 @@
 
 > **DataForge** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
 
-### Live Public Web Link (Open for Everyone)
-- **Launch DataForge Web Edition**: [https://krishrajshukla-eng.github.io/DataForge/](https://krishrajshukla-eng.github.io/DataForge/)
+## Open Web App & Download Android APK
+
+Anyone, anywhere, anytime can open **DataForge** directly in a browser or download the native Android APK:
+
+| Access Option | Direct Link | Works On |
+| :--- | :--- | :--- |
+| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DataForge Web & Download Hub](https://raw.githack.com/krishrajshukla-eng/DataForge/main/docs/index.html)** | Android, iPhone, Windows, Mac, Linux |
+| **Download Android App (.apk)** *(Auto-built latest APK)* | **[Download DataForge-Android.apk](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
+| **GitHub Pages Live Mirror** | **[https://krishrajshukla-eng.github.io/DataForge/](https://krishrajshukla-eng.github.io/DataForge/)** | All Browsers |
+| **All APK Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DataForge/releases)** | Android APK Archive |
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
@@ -20,7 +29,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 
 ## Table of Contents
 
-- [Live Web Preview](#live-web-preview)
+- [Open Web App & Download Android APK](#open-web-app--download-android-apk)
 - [Core Features](#core-features)
 - [Ecosystem Architecture](#ecosystem-architecture)
 - [Tech Stack](#tech-stack)
@@ -39,11 +48,12 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **Interactive Python Notebooks**: Edit and execute notebook cells locally with an on-demand streaming AI Notebook Mentor.
 - **Personalized AI Study Roadmap & Progress Tracker**: Generates time-blocked weekly schedules tailored to your skill level and daily available minutes, synced to Cloud Firestore.
 
-### 2. Problem Solving & GATE CS/DA Arena
-- **LeetCode, HackerRank & DataForge Drills**: Includes Python & SQL problems (Two Sum, Kadane's Maximum Subarray, Best Time to Buy & Sell Stock, Department Top 3 Salaries, Number of Islands, Top Competitors SQL, Diagonal Difference, Coin Change DP, and more).
-- **Solved / Unsolved Tracking**: Mark problems Solved or Unsolved, filter by platform or status, open original links, and get instant offline test checks + streaming AI code reviews.
-- **Short-Term & Long-Term Growth Tips**: Every problem includes actionable 15–30 minute interview takeaways plus long-term systems engineering context.
+### 2. All-Sources Problem Solving & GATE CS/DA Arena
+- **8 Major Question Sources**: Curated Python, SQL, DSA & ML problems from **LeetCode, HackerRank, GeeksforGeeks (GFG), Codeforces, CodeChef, InterviewBit, Kaggle ML, and DataForge**.
+- **Solved / Unsolved Mastery Tracker**: Live progress bar, XP counter, daily spotlight challenge, instant search, platform filters, pattern hints, direct official links, offline test checks, and streaming AI code reviews.
+- **Short-Term & Long-Term Growth Tips**: Every problem includes actionable 10–30 minute interview takeaways plus long-term systems engineering context.
 - **GATE CS & Data Science/AI (DA)**: Offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, and Machine Learning with detailed solutions.
+- **Android + iOS Adaptive UI**: Native Material 3 Jetpack Compose APK for Android phones/tablets plus an iOS-friendly frosted bottom-tab Web Edition (works via Safari *Add to Home Screen* on iPhone/iPad and desktop browsers).
 
 ### 3. AI Sathi Companion
 - 24/7 multi-turn streaming **AI Sathi** chatbot accessible via a floating action button from any screen for DSA doubts, GATE derivations, career guidance, and daily motivation.
