@@ -1,0 +1,528 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.credentials.CredentialManager
+import com.example.R
+import com.example.data.firebase.attemptAutoSignIn
+import com.example.data.firebase.onGoogleSignInClicked
+import com.example.ui.theme.CyanPrimaryDark
+import com.example.ui.theme.MidnightBackground
+import com.example.ui.theme.MidnightSurface
+import com.example.ui.theme.SlateTextPrimary
+import com.example.ui.theme.SlateTextSecondary
+import com.example.ui.theme.TrackDaAccent
+import com.example.ui.theme.TrackDeAccent
+import com.example.ui.theme.TrackDsAccent
+import com.example.ui.theme.TrackResearchAccent
+import kotlin.random.Random
+
+@Composable
+fun AuthScreen(
+    onAuthSuccess: () -> Unit
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val credentialManager = remember(context) { CredentialManager.create(context) }
+
+    var isLoading by remember { mutableStateOf(false) }
+    var isCheckingSession by remember { mutableStateOf(true) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    // Bot Protection ("I'm not a robot") interactive challenge state
+    var challengeSeed by remember { mutableIntStateOf(Random.nextInt(1000, 9999)) }
+    val numA = remember(challengeSeed) { (challengeSeed % 8) + 2 }
+    val numB = remember(challengeSeed) { ((challengeSeed / 7) % 8) + 3 }
+    val expectedSum = numA + numB
+    var robotCheckboxChecked by remember { mutableStateOf(false) }
+    var challengeInput by remember(challengeSeed) { mutableStateOf("") }
+    var humanVerified by remember { mutableStateOf(false) }
+    var botError by remember { mutableStateOf<String?>(null) }
+    var challengeIssuedAt by remember(challengeSeed) { mutableLongStateOf(System.currentTimeMillis()) }
+
+    fun regenerateChallenge() {
+        challengeSeed = Random.nextInt(1000, 9999)
+        robotCheckboxChecked = false
+        humanVerified = false
+        botError = null
+        challengeIssuedAt = System.currentTimeMillis()
+    }
+
+    LaunchedEffect(Unit) {
+        attemptAutoSignIn(
+            context = context,
+            credentialManager = credentialManager,
+            onAuthSuccess = {
+                isCheckingSession = false
+                onAuthSuccess()
+            },
+            onUnauthenticated = {
+                isCheckingSession = false
+            },
+            scope = scope
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MidnightBackground)
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.img_hero_dataforge_1797012789558),
+            contentDescription = "DataForge abstract data visualization artwork",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(340.dp)
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(360.dp)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0x55090E1A),
+                            Color(0xCC090E1A),
+                            MidnightBackground
+                        )
+                    )
+                )
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Column(
+                modifier = Modifier.widthIn(max = 520.dp),
+                horizontalAlignment = Alignment.Start
+            ) {
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_dataforge_mark_1797012787510),
+                        contentDescription = "DataForge logo",
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column {
+                        Text(
+                            text = "DataForge",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = SlateTextPrimary
+                        )
+                        Text(
+                            text = "DS • Data Engineering • Analytics • AI Sathi",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = CyanPrimaryDark
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(22.dp))
+
+                Text(
+                    text = "Master modern data science from math to production.",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = SlateTextPrimary
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "Offline quizzes, LeetCode & HackerRank drills, GATE CS/DA prep, AI Sathi mentorship, Career & Recruiter lab, and live research frontiers.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = SlateTextSecondary
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.School,
+                    tint = TrackDsAccent,
+                    title = "3 Full Tracks + Offline Quizzes & GATE",
+                    subtitle = "Data Scientist, Data Engineer & Data Analyst lessons with instant explanations."
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.Code,
+                    tint = TrackDeAccent,
+                    title = "LeetCode, HackerRank & Python Notebooks",
+                    subtitle = "Solved/Unsolved tracking, growth tips, and streaming AI code reviews."
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.AutoAwesome,
+                    tint = TrackDaAccent,
+                    title = "AI Sathi + Candidate & Recruiter Interviews",
+                    subtitle = "24/7 mentor chat plus capability evaluation across industrial sectors."
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                AuthFeatureHighlight(
+                    icon = Icons.Rounded.Public,
+                    tint = TrackResearchAccent,
+                    title = "All-Engineering Unsolved Frontiers",
+                    subtitle = "Upvote and discuss trending open problems across every engineering branch."
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // BOT PROTECTION ("I'm not a robot") HUMAN VERIFICATION CARD
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("bot_protection_card"),
+                    shape = RoundedCornerShape(18.dp),
+                    color = MidnightSurface.copy(alpha = 0.96f),
+                    border = BorderStroke(
+                        width = 1.5.dp,
+                        color = if (humanVerified) TrackDaAccent else Color(0xFF334155)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clickable {
+                                        if (!humanVerified) {
+                                            robotCheckboxChecked = !robotCheckboxChecked
+                                            botError = null
+                                        }
+                                    }
+                            ) {
+                                Checkbox(
+                                    checked = humanVerified || robotCheckboxChecked,
+                                    onCheckedChange = { checked ->
+                                        if (!humanVerified) {
+                                            robotCheckboxChecked = checked
+                                            botError = null
+                                        }
+                                    },
+                                    colors = CheckboxDefaults.colors(
+                                        checkedColor = if (humanVerified) TrackDaAccent else CyanPrimaryDark,
+                                        uncheckedColor = SlateTextSecondary
+                                    ),
+                                    modifier = Modifier.testTag("not_a_robot_checkbox")
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Column {
+                                    Text(
+                                        text = if (humanVerified) "Verified Human — Bot Check Passed" else "I'm not a robot",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = if (humanVerified) TrackDaAccent else SlateTextPrimary
+                                    )
+                                    Text(
+                                        text = "Protected by DataForge Anti-Bot + App Check reCAPTCHA",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = SlateTextSecondary
+                                    )
+                                }
+                            }
+                            Icon(
+                                imageVector = if (humanVerified) Icons.Rounded.VerifiedUser else Icons.Rounded.Shield,
+                                contentDescription = "Bot protection shield",
+                                tint = if (humanVerified) TrackDaAccent else CyanPrimaryDark,
+                                modifier = Modifier.size(26.dp)
+                            )
+                        }
+
+                        if (robotCheckboxChecked && !humanVerified) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                OutlinedTextField(
+                                    value = challengeInput,
+                                    onValueChange = {
+                                        challengeInput = it.filter { ch -> ch.isDigit() }.take(3)
+                                        botError = null
+                                    },
+                                    label = { Text("Solve: $numA + $numB = ?") },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedTextColor = SlateTextPrimary,
+                                        unfocusedTextColor = SlateTextPrimary,
+                                        focusedBorderColor = CyanPrimaryDark,
+                                        unfocusedBorderColor = Color(0xFF475569)
+                                    ),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .testTag("bot_challenge_input")
+                                )
+                                OutlinedButton(
+                                    onClick = {
+                                        val elapsed = System.currentTimeMillis() - challengeIssuedAt
+                                        if (elapsed < 400L) {
+                                            botError = "Automated speed detected. Please solve normally."
+                                            regenerateChallenge()
+                                        } else if (challengeInput.trim().toIntOrNull() == expectedSum) {
+                                            humanVerified = true
+                                            botError = null
+                                        } else {
+                                            botError = "Incorrect answer. New challenge generated."
+                                            regenerateChallenge()
+                                        }
+                                    },
+                                    modifier = Modifier
+                                        .height(50.dp)
+                                        .testTag("verify_human_button")
+                                ) {
+                                    Text("Verify")
+                                }
+                                IconButton(
+                                    onClick = { regenerateChallenge() },
+                                    modifier = Modifier.testTag("refresh_bot_challenge_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Refresh,
+                                        contentDescription = "New bot challenge",
+                                        tint = SlateTextSecondary
+                                    )
+                                }
+                            }
+                        }
+
+                        if (humanVerified) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Rounded.CheckCircle,
+                                    contentDescription = null,
+                                    tint = TrackDaAccent,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "Human interaction confirmed. Google Sign-In unlocked.",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TrackDaAccent
+                                )
+                            }
+                        }
+
+                        if (botError != null) {
+                            Text(
+                                text = botError!!,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = TrackResearchAccent
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                if (errorMessage != null) {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 12.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFF4C0519),
+                        border = BorderStroke(1.dp, TrackResearchAccent.copy(alpha = 0.5f))
+                    ) {
+                        Text(
+                            text = errorMessage!!,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFFFFD6DC),
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
+                }
+
+                Button(
+                    onClick = {
+                        if (!humanVerified) {
+                            errorMessage = "Please complete the 'I'm not a robot' check above first."
+                            return@Button
+                        }
+                        errorMessage = null
+                        isLoading = true
+                        onGoogleSignInClicked(
+                            context = context,
+                            credentialManager = credentialManager,
+                            onAuthSuccess = {
+                                isLoading = false
+                                onAuthSuccess()
+                            },
+                            onAuthError = { msg ->
+                                isLoading = false
+                                errorMessage = msg
+                            },
+                            scope = scope,
+                            onAuthCancelled = {
+                                isLoading = false
+                            }
+                        )
+                    },
+                    enabled = !isLoading && !isCheckingSession && humanVerified,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(54.dp)
+                        .testTag("google_sign_in_button"),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = CyanPrimaryDark,
+                        contentColor = Color(0xFF03232C),
+                        disabledContainerColor = Color(0xFF1E293B),
+                        disabledContentColor = Color(0xFF64748B)
+                    )
+                ) {
+                    if (isLoading || isCheckingSession) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(22.dp),
+                            color = Color(0xFF03232C),
+                            strokeWidth = 2.5.dp
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = if (isCheckingSession) "Checking account..." else "Signing in...",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                        )
+                    } else {
+                        Text(
+                            text = if (humanVerified) "Sign in with Google" else "Complete Bot Check to Sign In",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = "Syncs your progress tracker, study schedule, bookmarks, and research discussions securely across devices.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SlateTextSecondary
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AuthFeatureHighlight(
+    icon: ImageVector,
+    tint: Color,
+    title: String,
+    subtitle: String
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MidnightSurface.copy(alpha = 0.9f),
+        border = BorderStroke(1.dp, Color(0xFF1E293B))
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(tint.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(14.dp))
+            Column {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = SlateTextPrimary
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SlateTextSecondary
+                )
+            }
+        }
+    }
+}

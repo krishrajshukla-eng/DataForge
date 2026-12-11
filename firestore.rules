@@ -1,0 +1,442 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Verified Owner/Admin check (strictly enforces email_verified == true to prevent spoofing)
+    function isOwnerAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'krishrajshukla@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isStringList(val, maxLen) {
+      return val is list && val.size() <= maxLen && (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidTrack(t) {
+      return t in ['DATA_SCIENTIST', 'DATA_ENGINEER', 'DATA_ANALYST', 'FULL_STACK_DATA'];
+    }
+
+    function isValidRoadmapTrack(t) {
+      return t in ['DATA_SCIENTIST', 'DATA_ENGINEER', 'DATA_ANALYST', 'GENERAL'];
+    }
+
+    function isValidQuizTrack(t) {
+      return t in ['DATA_SCIENTIST', 'DATA_ENGINEER', 'DATA_ANALYST'];
+    }
+
+    function isValidSkillLevel(s) {
+      return s in ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'];
+    }
+
+    function isValidResearchDomain(d) {
+      return d in [
+        'UNSOLVED_ML', 'CAUSAL_AI', 'DATA_SYSTEMS', 'CLIMATE_HEALTH',
+        'LLM_REASONING', 'EVALUATION', 'CIVIL_MECHANICAL', 'ENERGY_AEROSPACE', 'BIOMEDICAL'
+      ];
+    }
+
+    function isValidResearchStatus(s) {
+      return s in ['OPEN_PROBLEM', 'ACTIVE_RESEARCH', 'TECH_BREAKTHROUGH'];
+    }
+
+    // --- VALIDATION BLUEPRINTS ---
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidTrack(data.track) &&
+             isValidSkillLevel(data.skillLevel) &&
+             data.dailyMinutes is int && data.dailyMinutes >= 10 && data.dailyMinutes <= 360 &&
+             data.xp is int && data.xp >= 0 && data.xp <= 10000000 &&
+             data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000 &&
+             isStringList(data.completedTopicIds, 100) &&
+             isStringList(data.solvedChallengeIds, 200) &&
+             isStringList(data.bookmarkedResourceIds, 100) &&
+             isStringList(data.upvotedPostIds, 200) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRoadmapItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.description is string && data.description.size() <= 500 &&
+             isValidRoadmapTrack(data.track) &&
+             data.weekNumber is int && data.weekNumber >= 1 && data.weekNumber <= 52 &&
+             data.daySlot is string && data.daySlot.size() >= 1 && data.daySlot.size() <= 40 &&
+             data.estimatedMinutes is int && data.estimatedMinutes >= 5 && data.estimatedMinutes <= 240 &&
+             data.shortCoverageTip is string && data.shortCoverageTip.size() <= 300 &&
+             data.completed is bool &&
+             data.source in ['AI_PLAN', 'CUSTOM'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidQuizAttempt(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.quizId is string && data.quizId.size() >= 1 && data.quizId.size() <= 80 &&
+             data.topicTitle is string && data.topicTitle.size() >= 1 && data.topicTitle.size() <= 120 &&
+             isValidQuizTrack(data.track) &&
+             data.score is int && data.score >= 0 && data.score <= 100 &&
+             data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 50 &&
+             data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 50 &&
+             data.correctCount <= data.totalQuestions &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidInterviewReport(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.mode in ['CANDIDATE', 'RECRUITER'] &&
+             data.candidateName is string && data.candidateName.size() >= 1 && data.candidateName.size() <= 80 &&
+             data.sector is string && data.sector.size() >= 1 && data.sector.size() <= 60 &&
+             data.roleTitle is string && data.roleTitle.size() >= 1 && data.roleTitle.size() <= 100 &&
+             data.overallScore is int && data.overallScore >= 0 && data.overallScore <= 100 &&
+             data.verdict in ['CAPABLE', 'DEVELOPING', 'NEEDS_PRACTICE'] &&
+             data.summary is string && data.summary.size() >= 5 && data.summary.size() <= 1200 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidAppVisit(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidTrack(data.track) &&
+             data.deviceType in ['ANDROID_PHONE', 'TABLET_LAPTOP'] &&
+             data.visitedAt is timestamp && data.visitedAt <= request.time;
+    }
+
+    function isValidUserActivity(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.section in ['LEARN', 'DRILLS', 'CAREER', 'RESEARCH', 'PEACE', 'AI_SATHI', 'TOPIC', 'NOTEBOOK', 'INTERVIEW', 'ROADMAP'] &&
+             data.actionDetail is string && data.actionDetail.size() >= 1 && data.actionDetail.size() <= 180 &&
+             data.deviceType in ['ANDROID_PHONE', 'TABLET_LAPTOP'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidSystemScaleConfig(data) {
+      return data.maxConcurrentUsersTarget is int && data.maxConcurrentUsersTarget >= 1000 && data.maxConcurrentUsersTarget <= 100000 &&
+             data.autoRefreshMinutes is int && data.autoRefreshMinutes >= 1 && data.autoRefreshMinutes <= 60 &&
+             data.queryPageSize is int && data.queryPageSize >= 20 && data.queryPageSize <= 500 &&
+             data.botProtectionEnabled is bool &&
+             data.offlineCacheEnabled is bool &&
+             data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidResearchPost(data) {
+      return data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+             data.visibility == 'public' &&
+             data.title is string && data.title.size() >= 5 && data.title.size() <= 160 &&
+             data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1500 &&
+             isValidResearchDomain(data.domain) &&
+             isValidResearchStatus(data.status) &&
+             (!('paperUrl' in data) || (data.paperUrl is string && data.paperUrl.size() <= 300)) &&
+             (!('lastCommentId' in data) || isValidId(data.lastCommentId)) &&
+             data.upvoteCount is int && data.upvoteCount >= 0 && data.upvoteCount <= 1000000 &&
+             data.commentCount is int && data.commentCount >= 0 && data.commentCount <= 1000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidResearchUpvote(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.postId is string && isValidId(data.postId) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidResearchComment(data) {
+      return data.postId is string && isValidId(data.postId) &&
+             data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+             data.visibility == 'public' &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 1000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // --- OWNER ANALYTICS: APP VISITOR TRACKING ---
+    match /app_visits/{visitId} {
+      allow get: if isSignedIn() && isValidId(visitId) && (existing().userId == request.auth.uid || isOwnerAdmin());
+      allow list: if isOwnerAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(visitId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'track', 'deviceType', 'visitedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'track', 'deviceType', 'visitedAt']) &&
+                       isValidAppVisit(incoming());
+
+      allow update, delete: if false;
+    }
+
+    // --- OWNER ANALYTICS: USER ACTIVITY TREE ---
+    match /user_activities/{activityId} {
+      allow get: if isSignedIn() && isValidId(activityId) && (existing().userId == request.auth.uid || isOwnerAdmin());
+      allow list: if isOwnerAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(activityId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'section', 'actionDetail', 'deviceType', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'section', 'actionDetail', 'deviceType', 'createdAt']) &&
+                       isValidUserActivity(incoming());
+
+      allow update, delete: if false;
+    }
+
+    // --- OWNER ECOSYSTEM SCALE & HEALTH CONFIG ---
+    match /system_config/{configId} {
+      allow get: if isSignedIn() && isValidId(configId);
+      allow list: if isOwnerAdmin();
+
+      allow create, update: if isOwnerAdmin() &&
+                               isValidId(configId) &&
+                               incoming().updatedBy == request.auth.uid &&
+                               incoming().keys().hasAll([
+                                 'maxConcurrentUsersTarget', 'autoRefreshMinutes', 'queryPageSize',
+                                 'botProtectionEnabled', 'offlineCacheEnabled', 'updatedBy', 'updatedAt'
+                               ]) &&
+                               incoming().keys().hasOnly([
+                                 'maxConcurrentUsersTarget', 'autoRefreshMinutes', 'queryPageSize',
+                                 'botProtectionEnabled', 'offlineCacheEnabled', 'updatedBy', 'updatedAt'
+                               ]) &&
+                               isValidSystemScaleConfig(incoming());
+
+      allow delete: if false;
+    }
+
+    // --- USER PROFILE & PRIVATE SUBCOLLECTIONS ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'track', 'skillLevel', 'dailyMinutes',
+                         'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
+                         'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'track', 'skillLevel', 'dailyMinutes',
+                         'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
+                         'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'track', 'skillLevel', 'dailyMinutes',
+                         'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
+                         'bookmarkedResourceIds', 'upvotedPostIds', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /roadmap_items/{itemId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(itemId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'description', 'track', 'weekNumber',
+                           'daySlot', 'estimatedMinutes', 'shortCoverageTip',
+                           'completed', 'source', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'description', 'track', 'weekNumber',
+                           'daySlot', 'estimatedMinutes', 'shortCoverageTip',
+                           'completed', 'source', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidRoadmapItem(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(itemId) &&
+                         isValidRoadmapItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'description', 'track', 'weekNumber',
+                           'daySlot', 'estimatedMinutes', 'shortCoverageTip',
+                           'completed', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(itemId);
+      }
+
+      match /quiz_attempts/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(attemptId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(attemptId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'quizId', 'topicTitle', 'track',
+                           'score', 'correctCount', 'totalQuestions', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'quizId', 'topicTitle', 'track',
+                           'score', 'correctCount', 'totalQuestions', 'createdAt'
+                         ]) &&
+                         isValidQuizAttempt(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(attemptId);
+      }
+
+      match /interview_reports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(reportId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(reportId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'mode', 'candidateName', 'sector', 'roleTitle',
+                           'overallScore', 'verdict', 'summary', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'mode', 'candidateName', 'sector', 'roleTitle',
+                           'overallScore', 'verdict', 'summary', 'createdAt'
+                         ]) &&
+                         isValidInterviewReport(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(reportId);
+      }
+    }
+
+    // --- COMMUNITY RESEARCH & OPEN PROBLEMS FEED ---
+    match /research_posts/{postId} {
+      allow get: if isSignedIn() && isValidId(postId) && existing().visibility == 'public';
+      allow list: if isSignedIn() && resource.data.visibility == 'public';
+
+      allow create: if isSignedIn() &&
+                       isValidId(postId) &&
+                       incoming().authorId == request.auth.uid &&
+                       incoming().upvoteCount == 0 &&
+                       incoming().commentCount == 0 &&
+                       incoming().keys().hasAll([
+                         'authorId', 'authorName', 'visibility', 'title', 'summary',
+                         'domain', 'status', 'upvoteCount', 'commentCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'authorId', 'authorName', 'visibility', 'title', 'summary',
+                         'domain', 'status', 'paperUrl', 'upvoteCount', 'commentCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidResearchPost(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(postId) &&
+                       isValidResearchPost(incoming()) &&
+                       incoming().authorId == existing().authorId &&
+                       incoming().authorName == existing().authorName &&
+                       incoming().visibility == existing().visibility &&
+                       incoming().createdAt == existing().createdAt && (
+                         (
+                           (existing().authorId == request.auth.uid || isOwnerAdmin()) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title', 'summary', 'domain', 'status', 'paperUrl', 'updatedAt'
+                           ])
+                         ) ||
+                         (
+                           !exists(/databases/$(database)/documents/research_posts/$(postId)/upvotes/$(request.auth.uid)) &&
+                           existsAfter(/databases/$(database)/documents/research_posts/$(postId)/upvotes/$(request.auth.uid)) &&
+                           incoming().upvoteCount == existing().upvoteCount + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['upvoteCount', 'updatedAt'])
+                         ) ||
+                         (
+                           exists(/databases/$(database)/documents/research_posts/$(postId)/upvotes/$(request.auth.uid)) &&
+                           !existsAfter(/databases/$(database)/documents/research_posts/$(postId)/upvotes/$(request.auth.uid)) &&
+                           incoming().upvoteCount == existing().upvoteCount - 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['upvoteCount', 'updatedAt'])
+                         ) ||
+                         (
+                           'lastCommentId' in incoming() &&
+                           isValidId(incoming().lastCommentId) &&
+                           !exists(/databases/$(database)/documents/research_posts/$(postId)/comments/$(incoming().lastCommentId)) &&
+                           existsAfter(/databases/$(database)/documents/research_posts/$(postId)/comments/$(incoming().lastCommentId)) &&
+                           incoming().commentCount == existing().commentCount + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['commentCount', 'lastCommentId', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(postId) && (existing().authorId == request.auth.uid || isOwnerAdmin());
+
+      match /upvotes/{voterId} {
+        allow get: if isOwner(voterId) && isValidId(postId) && isValidId(voterId);
+        allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+        allow create: if isOwner(voterId) &&
+                         isValidId(postId) &&
+                         isValidId(voterId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().postId == postId &&
+                         incoming().keys().hasAll(['userId', 'postId', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'postId', 'createdAt']) &&
+                         isValidResearchUpvote(incoming()) &&
+                         exists(/databases/$(database)/documents/research_posts/$(postId));
+
+        allow update: if false;
+        allow delete: if isOwner(voterId) && isValidId(postId) && isValidId(voterId);
+      }
+
+      match /comments/{commentId} {
+        allow get: if isSignedIn() && isValidId(postId) && isValidId(commentId) && existing().visibility == 'public';
+        allow list: if isSignedIn() && resource.data.visibility == 'public';
+
+        allow create: if isSignedIn() &&
+                         isValidId(postId) &&
+                         isValidId(commentId) &&
+                         incoming().authorId == request.auth.uid &&
+                         incoming().postId == postId &&
+                         incoming().keys().hasAll(['postId', 'authorId', 'authorName', 'visibility', 'body', 'createdAt']) &&
+                         incoming().keys().hasOnly(['postId', 'authorId', 'authorName', 'visibility', 'body', 'createdAt']) &&
+                         isValidResearchComment(incoming()) &&
+                         exists(/databases/$(database)/documents/research_posts/$(postId));
+
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(postId) && isValidId(commentId) && (existing().authorId == request.auth.uid || isOwnerAdmin());
+      }
+    }
+  }
+}

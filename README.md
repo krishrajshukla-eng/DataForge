@@ -1,11 +1,170 @@
-<div align="center">
+# DataForge — AI-Powered Data Science, Engineering & Career Ecosystem
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+[![Platform](https://img.shields.io/badge/Platform-Android%20(Phone%20%7C%20Tablet%20%7C%20Chromebook)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Material 3](https://img.shields.io/badge/Design-Material%203-00B4D8)](https://m3.material.io/)
+[![Firebase](https://img.shields.io/badge/Backend-Firebase%20Firestore%20%2B%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Support via UPI](https://img.shields.io/badge/Support-UPI%20Payments-00C853)](#-support--upi-payments)
 
-  <h1>Built with AI Studio</h2>
+> **DataForge** is a full-stack Android learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops/Chromebooks.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## Table of Contents
+
+- [Core Features](#-core-features)
+- [Ecosystem Architecture](#-ecosystem-architecture)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Running Security Rules Tests](#-running-security-rules-tests)
+- [Support & UPI Payments](#-support--upi-payments)
+- [Contributing & Security](#-contributing--security)
+- [License](#-license)
+
+---
+
+## Core Features
+
+### 1. Multi-Track Curriculum, Offline Quizzes & Interactive Python Notebooks
+- **3 Core Tracks**: Data Scientist, Data Engineer, and Data Analyst modules with concise lessons, formulas, micro-study tips, and offline-ready quizzes with instant explanations.
+- **Interactive Python Notebooks**: Edit and execute notebook cells locally with an on-demand streaming AI Notebook Mentor.
+- **Personalized AI Study Roadmap & Progress Tracker**: Generates time-blocked weekly schedules tailored to your skill level and daily available minutes, synced to Cloud Firestore.
+
+### 2. Problem Solving & GATE CS/DA Arena
+- **LeetCode, HackerRank & DataForge Drills**: Includes Python & SQL problems (Two Sum, Kadane's Maximum Subarray, Best Time to Buy & Sell Stock, Department Top 3 Salaries, Number of Islands, Top Competitors SQL, Diagonal Difference, Coin Change DP, and more).
+- **Solved / Unsolved Tracking**: Mark problems Solved or Unsolved, filter by platform or status, open original links, and get instant offline test checks + streaming AI code reviews.
+- **Short-Term & Long-Term Growth Tips**: Every problem includes actionable 15–30 minute interview takeaways plus long-term systems engineering context.
+- **GATE CS & Data Science/AI (DA)**: Offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, and Machine Learning with detailed solutions.
+
+### 3. AI Sathi Companion
+- 24/7 multi-turn streaming **AI Sathi** chatbot accessible via a floating action button from any screen for DSA doubts, GATE derivations, career guidance, and daily motivation.
+
+### 4. Career Hub, Dual Interview Lab & Social Legends
+- **Candidate & Recruiter AI Interview Evaluator**: Practice industrial sector interviews or conduct candidate evaluations as a recruiter—AI scores Technical, Problem Solving, and Communication skills and saves a `CAPABLE` / `DEVELOPING` / `NEEDS_PRACTICE` scorecard.
+- **Jobs & Companies Directory**: Curated hiring hubs across Big Tech, AI Hardware, Lakehouse, FinTech, Aerospace (ISRO/DRDO), and Industrial AI.
+- **Skills Matrix & Job vs. Business Growth**: Side-by-side comparison of corporate career ladders vs. startup/business paths.
+- **LinkedIn Legends & Social Mentors**: Curated LinkedIn, Instagram, and YouTube educators plus Real-World Project Portfolios, GitHub Repositories, and Book recommendations.
+
+### 5. All-Engineering Unsolved Research Frontier
+- Community feed featuring trending unsolved real-world problems across **CS/AI, Civil, Mechanical/Robotics, Electrical/Energy, Aerospace, Biomedical, Climate, and Data Systems** with atomic upvoting and peer discussions.
+
+### 6. Legendary Motivation & Mind Peace Mode
+- **Hall of Scientific Legends**: Curated wisdom from Dr. A.P.J. Abdul Kalam, Swami Vivekananda, Aryabhata, Srinivasa Ramanujan, Sir C.V. Raman, Albert Einstein, Marie Curie, and Nikola Tesla.
+- **Mind Peace Mode**: Interactive animated **4-7-8 Breathing Timer**, soothing focus/good-vibes song suggestions (Raag Yaman flute, Lo-Fi beats, Rain & Piano, Alpha waves), and calm study affirmations.
+
+### 7. Bot Protection, Adaptive Zoom & Verified Owner Console
+- **"I'm not a robot" Bot Protection**: Interactive human verification challenge + timing guard before Google Sign-In, backed by **Firebase App Check (reCAPTCHA)**.
+- **Responsive + Zoom Controls**: Adaptive `NavigationBar` (phones) / `NavigationRail` (tablets & Chromebooks) with **80%–140% UI Zoom In/Out**.
+- **Verified Owner Mode**: Visible exclusively to the verified owner account, featuring a **User Activity Tree**, **Live Health Monitor** with a **5-minute auto-refresh countdown**, complete **Architecture Map**, and **5,000+ Concurrent User Scaling Settings**.
+
+---
+
+## Ecosystem Architecture
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 1. CLIENT TIER (Jetpack Compose + Material 3)                           │
+│    • Adaptive Phone / Tablet / Laptop Layout + 80%–140% Density Zoom    │
+│    • Bundled Offline Quizzes, GATE Drills, LeetCode/HR & Notebooks      │
+├─────────────────────────────────────────────────────────────────────────┤
+│ 2. SECURITY & BOT PROTECTION TIER                                       │
+│    • Interactive "I'm not a robot" Challenge + Interaction Timing Guard │
+│    • Firebase App Check (reCAPTCHA) + Google Credential Manager Auth    │
+│    • Zero-Trust Firestore Security Rules + Verified Owner Isolation     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ 3. CLOUD DATA & SCALABLE SYNC TIER (Cloud Firestore)                    │
+│    • Bounded Queries (limit(pageSize)) + Offline Persistence Cache      │
+│    • Deduplicated User Activity Tree Telemetry (8s Write Throttle)      │
+│    • Atomic Batches for Upvotes, Comments, Quizzes & Roadmap Plans      │
+├─────────────────────────────────────────────────────────────────────────┤
+│ 4. AI COMPUTE TIER (Firebase AI Logic — Zero Client API Keys)           │
+│    • Primary Model + Automatic Fallback Model with Timeout Guards       │
+│    • Streaming AI Sathi Chat, Code Review, Notebook Mentor & Interviews │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Language & UI** | Kotlin, Jetpack Compose, Material Design 3 |
+| **Architecture** | MVVM, StateFlow, Coroutines, Repository Pattern |
+| **Authentication** | Firebase Auth + Jetpack Credential Manager (Google Sign-In) |
+| **Cloud Database** | Cloud Firestore with Zero-Trust Security Rules |
+| **AI Engine** | Firebase AI Logic (`Firebase.ai`) + Structured JSON Schemas |
+| **App Security** | Interactive Anti-Bot Gate + Firebase App Check (reCAPTCHA) |
+| **Testing** | Firebase Rules Unit Testing (`firestore.test.js`) & JUnit |
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Android Studio (Ladybug or newer) with JDK 11+
+- Android SDK 36 (minimum SDK 24)
+- A Firebase project with **Google Sign-In**, **Cloud Firestore**, **Firebase AI Logic**, and **App Check** enabled
+
+### Clone & Build
+
+```bash
+git clone https://github.com/krishrajshukla-eng/DataForge.git
+cd DataForge
+./gradlew :app:assembleDebug
+```
+
+### Firebase Configuration
+1. Place your Firebase Android config file at `app/google-services.json`.
+2. Ensure `app/src/main/res/values/firebase_applet_config.xml` contains your `firestore_database_id` and `default_web_client_id`.
+3. Deploy the included zero-trust security rules:
+   ```bash
+   firebase deploy --only firestore:rules
+   ```
+
+---
+
+## Running Security Rules Tests
+
+Verify all zero-trust access boundaries (unauthenticated denial, owner-only visitor/activity tree isolation, email spoofing defense, and atomic upvote/comment rules) against the local Firestore emulator:
+
+```bash
+firebase emulators:exec --only firestore "node --test firestore.test.js"
+```
+
+---
+
+## Support & UPI Payments
+
+If **DataForge** helped you prepare for Data Science, GATE, LeetCode/HackerRank, or technical interviews, you can support ongoing development, cloud hosting, and free educational content via **UPI**:
+
+| Payment Method | UPI ID | Supported Apps |
+| :--- | :--- | :--- |
+| **Primary UPI** | `8178456486@upi` | Google Pay, PhonePe, Paytm, BHIM, Amazon Pay |
+| **SBI UPI** | `krishrajshukla@sbi` | Google Pay, PhonePe, Paytm, BHIM, YONO SBI |
+
+### Quick Pay Links (Mobile UPI Apps)
+- **Pay via Primary UPI (`8178456486@upi`)**: `upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge%20Open%20Source`
+- **Pay via SBI UPI (`krishrajshukla@sbi`)**: `upi://pay?pa=krishrajshukla@sbi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge%20Open%20Source`
+
+> Copy either UPI ID above into **Google Pay, PhonePe, Paytm, or BHIM** to contribute any amount. Every contribution directly supports open-source education and research tools. Thank you!
+
+---
+
+## Contributing & Security
+
+- Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
+- All participants are expected to follow our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- To report a security issue, please review [SECURITY.md](SECURITY.md).
+- See [CHANGELOG.md](CHANGELOG.md) for full release history.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2026 **Krish Raj Shukla** ([@krishrajshukla-eng](https://github.com/krishrajshukla-eng))

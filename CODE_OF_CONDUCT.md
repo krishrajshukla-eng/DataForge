@@ -1,0 +1,22 @@
+# Contributor Covenant Code of Conduct
+
+## Our Pledge
+
+We as members, contributors, and leaders pledge to make participation in the **DataForge** community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
+
+## Our Standards
+
+Examples of behavior that contributes to a positive environment:
+- Demonstrating empathy and kindness toward other learners and engineers
+- Being respectful of differing viewpoints, backgrounds, and experience levels
+- Giving and gracefully accepting constructive feedback in code reviews and research discussions
+- Focusing on what is best for the overall learning community
+
+Examples of unacceptable behavior:
+- Trolling, insulting or derogatory comments, and personal or political attacks
+- Public or private harassment or publishing private information without explicit permission
+- Spamming promotional links or automated bot submissions
+
+## Enforcement
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer at **krishrajshukla@gmail.com**. All complaints will be reviewed and investigated promptly and fairly.

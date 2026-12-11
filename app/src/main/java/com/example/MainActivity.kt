@@ -1,0 +1,784 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.Work
+import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.SelfImprovement
+import androidx.compose.material.icons.outlined.WorkOutline
+import androidx.compose.material.icons.outlined.ZoomIn
+import androidx.compose.material.icons.outlined.ZoomOut
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.credentials.CredentialManager
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.ai.DataForgeAiService
+import com.example.data.catalog.CareerAndWellnessCatalog
+import com.example.data.catalog.CurriculumCatalog
+import com.example.data.catalog.NotebookAndChallengeCatalog
+import com.example.data.firebase.DataForgeRepository
+import com.example.data.firebase.configureAppCheck
+import com.example.data.firebase.signOutUser
+import com.example.data.model.UiState
+import com.example.ui.screens.AiSathiScreen
+import com.example.ui.screens.AuthScreen
+import com.example.ui.screens.CareerHubScreen
+import com.example.ui.screens.LearnScreen
+import com.example.ui.screens.LibraryScreen
+import com.example.ui.screens.NotebookScreen
+import com.example.ui.screens.OwnerDashboardScreen
+import com.example.ui.screens.PracticeScreen
+import com.example.ui.screens.ResearchFeedScreen
+import com.example.ui.screens.RoadmapScreen
+import com.example.ui.screens.TopicDetailScreen
+import com.example.ui.screens.WellnessMotivationScreen
+import com.example.ui.theme.DataForgeTheme
+import com.example.ui.theme.TrackDeAccent
+import com.example.viewmodel.DataForgeViewModel
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlin.math.roundToInt
+
+private const val OWNER_EMAIL = "krishrajshukla@gmail.com"
+private const val MIN_ZOOM = 0.8f
+private const val MAX_ZOOM = 1.4f
+
+private enum class MainTab(
+    val route: String,
+    val label: String,
+    val activitySection: String,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector
+) {
+    LEARN("learn", "Learn", "LEARN", Icons.Filled.School, Icons.Outlined.School),
+    PRACTICE("practice", "Drills", "DRILLS", Icons.Filled.Code, Icons.Outlined.Code),
+    CAREER("career", "Career", "CAREER", Icons.Filled.Work, Icons.Outlined.WorkOutline),
+    RESEARCH("research", "Research", "RESEARCH", Icons.Filled.Public, Icons.Outlined.Public),
+    WELLNESS("wellness", "Peace", "PEACE", Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement)
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // STEP 1: Configure Firebase App Check with launch intent before any UI or ViewModel creation
+        configureAppCheck(this, intent)
+
+        enableEdgeToEdge()
+
+        setContent {
+            var isDarkTheme by rememberSaveable { mutableStateOf(true) }
+            var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
+
+            val baseDensity = LocalDensity.current
+            val scaledDensity = remember(baseDensity, zoomScale) {
+                Density(
+                    density = baseDensity.density * zoomScale,
+                    fontScale = baseDensity.fontScale * zoomScale
+                )
+            }
+
+            CompositionLocalProvider(LocalDensity provides scaledDensity) {
+                DataForgeTheme(darkTheme = isDarkTheme) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        AppNavigation(
+                            isDarkTheme = isDarkTheme,
+                            zoomScale = zoomScale,
+                            onZoomIn = { zoomScale = (zoomScale + 0.1f).coerceAtMost(MAX_ZOOM) },
+                            onZoomOut = { zoomScale = (zoomScale - 0.1f).coerceAtLeast(MIN_ZOOM) },
+                            onResetZoom = { zoomScale = 1.0f },
+                            onToggleTheme = { isDarkTheme = !isDarkTheme }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppNavigation(
+    isDarkTheme: Boolean,
+    zoomScale: Float,
+    onZoomIn: () -> Unit,
+    onZoomOut: () -> Unit,
+    onResetZoom: () -> Unit,
+    onToggleTheme: () -> Unit
+) {
+    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+
+    DisposableEffect(Unit) {
+        val listener = FirebaseAuth.AuthStateListener { auth ->
+            currentUser = auth.currentUser
+        }
+        Firebase.auth.addAuthStateListener(listener)
+        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+    }
+
+    val user = currentUser
+    if (user == null) {
+        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+    } else {
+        val uid = user.uid
+        val userEmail = user.email.orEmpty()
+        // STRICT OWNER GATE: User/Owner mode switcher ONLY exists for verified krishrajshukla@gmail.com
+        val isOwnerAccount = userEmail.equals(OWNER_EMAIL, ignoreCase = true) && user.isEmailVerified
+        key(uid) {
+            DataForgeMainShell(
+                currentUserId = uid,
+                userEmail = userEmail,
+                userDisplayName = user.displayName ?: "Data Explorer",
+                isOwnerAccount = isOwnerAccount,
+                isDarkTheme = isDarkTheme,
+                zoomScale = zoomScale,
+                onZoomIn = onZoomIn,
+                onZoomOut = onZoomOut,
+                onResetZoom = onResetZoom,
+                onToggleTheme = onToggleTheme
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DataForgeMainShell(
+    currentUserId: String,
+    userEmail: String,
+    userDisplayName: String,
+    isOwnerAccount: Boolean,
+    isDarkTheme: Boolean,
+    zoomScale: Float,
+    onZoomIn: () -> Unit,
+    onZoomOut: () -> Unit,
+    onResetZoom: () -> Unit,
+    onToggleTheme: () -> Unit
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val credentialManager = remember(context) { CredentialManager.create(context) }
+
+    val viewModel: DataForgeViewModel = viewModel(
+        key = currentUserId,
+        factory = viewModelFactory {
+            initializer {
+                val app = checkNotNull(this[APPLICATION_KEY]) {
+                    "APPLICATION_KEY missing from CreationExtras"
+                }
+                val databaseId = app.getString(R.string.firestore_database_id)
+                val db = FirebaseFirestore.getInstance(databaseId)
+                DataForgeViewModel(
+                    repository = DataForgeRepository(db),
+                    aiService = DataForgeAiService(),
+                    currentUserId = currentUserId,
+                    isOwnerAccount = isOwnerAccount
+                )
+            }
+        }
+    )
+
+    val profileState by viewModel.userProfileState.collectAsStateWithLifecycle()
+    val roadmapState by viewModel.roadmapState.collectAsStateWithLifecycle()
+    val quizAttemptsState by viewModel.quizAttemptsState.collectAsStateWithLifecycle()
+    val researchPostsState by viewModel.researchPostsState.collectAsStateWithLifecycle()
+    val interviewReportsState by viewModel.interviewReportsState.collectAsStateWithLifecycle()
+    val ownerVisitsState by viewModel.ownerVisitsState.collectAsStateWithLifecycle()
+    val ownerActivitiesState by viewModel.ownerActivitiesState.collectAsStateWithLifecycle()
+    val scaleConfig by viewModel.scaleConfigState.collectAsStateWithLifecycle()
+    val healthReport by viewModel.healthReport.collectAsStateWithLifecycle()
+    val secondsUntilNextRefresh by viewModel.secondsUntilNextRefresh.collectAsStateWithLifecycle()
+    val codeReviewState by viewModel.codeReviewState.collectAsStateWithLifecycle()
+    val notebookMentorState by viewModel.notebookMentorState.collectAsStateWithLifecycle()
+    val roadmapGenState by viewModel.roadmapGenState.collectAsStateWithLifecycle()
+    val interviewEvalState by viewModel.interviewEvalState.collectAsStateWithLifecycle()
+    val sathiMessages by viewModel.sathiMessages.collectAsStateWithLifecycle()
+    val sathiStreamingText by viewModel.sathiStreamingText.collectAsStateWithLifecycle()
+    val sathiLoading by viewModel.sathiLoading.collectAsStateWithLifecycle()
+    val sathiError by viewModel.sathiError.collectAsStateWithLifecycle()
+    val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(snackbarMessage) {
+        if (!snackbarMessage.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(snackbarMessage!!)
+            viewModel.clearSnackbar()
+        }
+    }
+
+    var isOwnerMode by rememberSaveable { mutableStateOf(false) }
+    // Ensure non-owner accounts can never enter Owner Mode even across state restoration
+    val effectiveOwnerMode = isOwnerAccount && isOwnerMode
+
+    var currentTab by rememberSaveable { mutableStateOf(MainTab.LEARN) }
+    var learnSubTab by rememberSaveable { mutableIntStateOf(0) }
+    var activeTopicId by rememberSaveable { mutableStateOf<String?>(null) }
+    var activeNotebookId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
+    var showAiSathi by rememberSaveable { mutableStateOf(false) }
+    var showProfileDialog by remember { mutableStateOf(false) }
+    var isWideScreenDevice by remember { mutableStateOf(false) }
+
+    val profile = (profileState as? UiState.Success)?.data
+    val zoomPercent = (zoomScale * 100f).roundToInt()
+
+    // Full-screen sub-routes with BackHandler
+    val activeTopic = activeTopicId?.let { CurriculumCatalog.findTopic(it) }
+    val activeNotebook = activeNotebookId?.let { id ->
+        NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == id }
+    }
+
+    if (showAiSathi) {
+        BackHandler { showAiSathi = false }
+        AiSathiScreen(
+            messages = sathiMessages,
+            streamingText = sathiStreamingText,
+            isLoading = sathiLoading,
+            errorMessage = sathiError,
+            onSendMessage = { msg ->
+                viewModel.logUserActivity("AI_SATHI", "Asked AI Sathi: ${msg.take(60)}", isWideScreenDevice)
+                viewModel.sendSathiMessage(msg)
+            },
+            onClearChat = { viewModel.clearSathiChat() },
+            onBack = { showAiSathi = false }
+        )
+        return
+    }
+
+    if (activeTopic != null) {
+        BackHandler { activeTopicId = null }
+        TopicDetailScreen(
+            topic = activeTopic,
+            isCompleted = profile?.completedTopicIds?.contains(activeTopic.id) == true,
+            onBack = { activeTopicId = null },
+            onMarkCompleted = {
+                viewModel.logUserActivity("TOPIC", "Completed topic: ${activeTopic.title}", isWideScreenDevice)
+                viewModel.completeTopic(activeTopic.id)
+            },
+            onQuizSubmitted = { quizId, title, track, correct, total ->
+                viewModel.logUserActivity("TOPIC", "Scored $correct/$total on $title quiz", isWideScreenDevice)
+                viewModel.saveQuizAttempt(quizId, title, track, correct, total)
+            }
+        )
+        return
+    }
+
+    if (activeNotebook != null) {
+        BackHandler { activeNotebookId = null }
+        NotebookScreen(
+            notebook = activeNotebook,
+            mentorState = notebookMentorState,
+            onAskMentor = { cellTitle, cellCode, output ->
+                viewModel.logUserActivity("NOTEBOOK", "Asked AI Mentor on ${activeNotebook.title}: $cellTitle", isWideScreenDevice)
+                viewModel.requestNotebookMentor(activeNotebook.title, cellTitle, cellCode, output)
+            },
+            onResetMentor = { viewModel.resetNotebookMentor() },
+            onBack = { activeNotebookId = null }
+        )
+        return
+    }
+
+    if (showPortfoliosLibrary) {
+        BackHandler { showPortfoliosLibrary = false }
+        Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
+            topBar = {
+                TopAppBar(
+                    navigationIcon = {
+                        IconButton(
+                            onClick = { showPortfoliosLibrary = false },
+                            modifier = Modifier.testTag("library_back_button")
+                        ) {
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                        }
+                    },
+                    title = { Text("Portfolios, GitHub & Books") }
+                )
+            }
+        ) { inner ->
+            LibraryScreen(
+                profile = profile,
+                onToggleBookmark = { id, bookmarked -> viewModel.toggleBookmark(id, bookmarked) },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(inner)
+            )
+        }
+        return
+    }
+
+    if (effectiveOwnerMode) {
+        BackHandler { isOwnerMode = false }
+    }
+
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val useNavRail = maxWidth >= 680.dp
+        isWideScreenDevice = useNavRail
+
+        LaunchedEffect(currentUserId) {
+            viewModel.logSessionVisit(isWideScreen = useNavRail)
+        }
+
+        LaunchedEffect(currentTab, effectiveOwnerMode) {
+            if (!effectiveOwnerMode) {
+                viewModel.logUserActivity(
+                    section = currentTab.activitySection,
+                    actionDetail = "Navigated to ${currentTab.label} Studio",
+                    isWideScreen = useNavRail
+                )
+            }
+        }
+
+        Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Column {
+                            Text(
+                                text = "DataForge",
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                            Text(
+                                text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
+                                else "${currentTab.label} Studio • $zoomPercent%",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (effectiveOwnerMode) TrackDeAccent else MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = onZoomOut,
+                            enabled = zoomScale > MIN_ZOOM + 0.01f,
+                            modifier = Modifier.testTag("zoom_out_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ZoomOut,
+                                contentDescription = "Zoom out"
+                            )
+                        }
+                        IconButton(
+                            onClick = onZoomIn,
+                            enabled = zoomScale < MAX_ZOOM - 0.01f,
+                            modifier = Modifier.testTag("zoom_in_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ZoomIn,
+                                contentDescription = "Zoom in"
+                            )
+                        }
+                        // STRICT OWNER VISIBILITY: Only rendered when signed in as verified krishrajshukla@gmail.com
+                        if (isOwnerAccount) {
+                            IconButton(
+                                onClick = { isOwnerMode = !isOwnerMode },
+                                modifier = Modifier.testTag("owner_mode_toggle_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.AdminPanelSettings,
+                                    contentDescription = if (effectiveOwnerMode) "Switch to User Mode" else "Switch to Owner Mode",
+                                    tint = if (effectiveOwnerMode) TrackDeAccent else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                        IconButton(
+                            onClick = { showProfileDialog = true },
+                            modifier = Modifier.testTag("profile_menu_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Person,
+                                contentDescription = "Account, theme and zoom settings"
+                            )
+                        }
+                    }
+                )
+            },
+            floatingActionButton = {
+                if (!effectiveOwnerMode) {
+                    ExtendedFloatingActionButton(
+                        onClick = {
+                            viewModel.logUserActivity("AI_SATHI", "Opened AI Sathi Chat", useNavRail)
+                            showAiSathi = true
+                        },
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Rounded.AutoAwesome,
+                                contentDescription = null
+                            )
+                        },
+                        text = { Text("AI Sathi") },
+                        modifier = Modifier.testTag("open_ai_sathi_fab")
+                    )
+                }
+            },
+            bottomBar = {
+                if (!useNavRail && !effectiveOwnerMode) {
+                    NavigationBar(windowInsets = WindowInsets.navigationBars) {
+                        MainTab.entries.forEach { tab ->
+                            val selected = currentTab == tab
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { currentTab = tab },
+                                icon = {
+                                    Icon(
+                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                        contentDescription = tab.label
+                                    )
+                                },
+                                label = { Text(tab.label) },
+                                modifier = Modifier.testTag("nav_tab_${tab.route}")
+                            )
+                        }
+                    }
+                }
+            }
+        ) { innerPadding ->
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                if (useNavRail && !effectiveOwnerMode) {
+                    NavigationRail {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        MainTab.entries.forEach { tab ->
+                            val selected = currentTab == tab
+                            NavigationRailItem(
+                                selected = selected,
+                                onClick = { currentTab = tab },
+                                icon = {
+                                    Icon(
+                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                        contentDescription = tab.label
+                                    )
+                                },
+                                label = { Text(tab.label) },
+                                modifier = Modifier.testTag("rail_tab_${tab.route}")
+                            )
+                        }
+                    }
+                }
+
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.TopCenter
+                ) {
+                    val contentModifier = Modifier
+                        .fillMaxSize()
+                        .widthIn(max = 920.dp)
+
+                    if (effectiveOwnerMode) {
+                        OwnerDashboardScreen(
+                            userEmail = userEmail,
+                            visitsState = ownerVisitsState,
+                            activitiesState = ownerActivitiesState,
+                            researchPostsState = researchPostsState,
+                            scaleConfig = scaleConfig,
+                            healthReport = healthReport,
+                            secondsUntilNextRefresh = secondsUntilNextRefresh,
+                            onRefreshHealthNow = { viewModel.refreshHealthProbe() },
+                            onSaveScaleConfig = { users, mins, pageSz, botOn, cacheOn ->
+                                viewModel.saveScaleConfig(users, mins, pageSz, botOn, cacheOn)
+                            },
+                            onSwitchToUserMode = { isOwnerMode = false },
+                            modifier = contentModifier
+                        )
+                    } else {
+                        when (currentTab) {
+                            MainTab.LEARN -> {
+                                Column(modifier = contentModifier) {
+                                    SingleChoiceSegmentedButtonRow(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                                    ) {
+                                        SegmentedButton(
+                                            selected = learnSubTab == 0,
+                                            onClick = { learnSubTab = 0 },
+                                            shape = SegmentedButtonDefaults.itemShape(0, 2),
+                                            modifier = Modifier.testTag("learn_subtab_curriculum")
+                                        ) {
+                                            Text("Curriculum & Notebooks")
+                                        }
+                                        SegmentedButton(
+                                            selected = learnSubTab == 1,
+                                            onClick = {
+                                                learnSubTab = 1
+                                                viewModel.logUserActivity("ROADMAP", "Opened Study Roadmap & Tracker", useNavRail)
+                                            },
+                                            shape = SegmentedButtonDefaults.itemShape(1, 2),
+                                            modifier = Modifier.testTag("learn_subtab_roadmap")
+                                        ) {
+                                            Text("Roadmap & Tracker")
+                                        }
+                                    }
+                                    if (learnSubTab == 0) {
+                                        LearnScreen(
+                                            profile = profile,
+                                            onOpenTopic = { topicId ->
+                                                val t = CurriculumCatalog.findTopic(topicId)
+                                                viewModel.logUserActivity("TOPIC", "Opened Topic: ${t?.title ?: topicId}", useNavRail)
+                                                activeTopicId = topicId
+                                            },
+                                            onOpenNotebook = { nbId ->
+                                                val nb = NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == nbId }
+                                                viewModel.logUserActivity("NOTEBOOK", "Opened Notebook: ${nb?.title ?: nbId}", useNavRail)
+                                                activeNotebookId = nbId
+                                            },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    } else {
+                                        RoadmapScreen(
+                                            profile = profile,
+                                            roadmapState = roadmapState,
+                                            quizAttemptsState = quizAttemptsState,
+                                            roadmapGenState = roadmapGenState,
+                                            onGenerateAiPlan = { track, level, mins, goal ->
+                                                viewModel.logUserActivity("ROADMAP", "Generated AI Plan (${track.label}, ${mins}m/day)", useNavRail)
+                                                viewModel.generateAndSaveAiRoadmap(track, level, mins, goal)
+                                            },
+                                            onAddCustomItem = { title, desc, track, wk, slot, mins, tip ->
+                                                viewModel.addCustomRoadmapItem(title, desc, track, wk, slot, mins, tip)
+                                            },
+                                            onToggleCompleted = { id, done -> viewModel.toggleRoadmapCompleted(id, done) },
+                                            onDeleteItem = { id -> viewModel.deleteRoadmapItem(id) },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                            }
+                            MainTab.PRACTICE -> PracticeScreen(
+                                profile = profile,
+                                codeReviewState = codeReviewState,
+                                onChallengeSolved = { id, xp ->
+                                    viewModel.logUserActivity("DRILLS", "Solved problem: $id", useNavRail)
+                                    viewModel.markChallengeSolved(id, xp)
+                                },
+                                onToggleChallengeSolved = { id, solved, xp ->
+                                    viewModel.logUserActivity(
+                                        "DRILLS",
+                                        if (solved) "Marked Unsolved: $id" else "Marked Solved: $id",
+                                        useNavRail
+                                    )
+                                    viewModel.toggleChallengeSolved(id, solved, xp)
+                                },
+                                onRequestAiReview = { title, prompt, lang, code ->
+                                    viewModel.logUserActivity("DRILLS", "Requested AI review on $title", useNavRail)
+                                    viewModel.requestAiCodeReview(title, prompt, lang, code)
+                                },
+                                onResetAiReview = { viewModel.resetCodeReview() },
+                                modifier = contentModifier
+                            )
+                            MainTab.CAREER -> CareerHubScreen(
+                                interviewEvalState = interviewEvalState,
+                                interviewReportsState = interviewReportsState,
+                                onEvaluateInterview = { mode, name, sector, role, q, ans ->
+                                    viewModel.logUserActivity("INTERVIEW", "$mode Interview Eval ($sector • $role)", useNavRail)
+                                    viewModel.evaluateAndSaveInterview(mode, name, sector, role, q, ans)
+                                },
+                                onResetInterviewEval = { viewModel.resetInterviewEval() },
+                                onOpenPortfoliosHub = {
+                                    viewModel.logUserActivity("CAREER", "Opened Portfolios, GitHub & Books Library", useNavRail)
+                                    showPortfoliosLibrary = true
+                                },
+                                modifier = contentModifier
+                            )
+                            MainTab.RESEARCH -> ResearchFeedScreen(
+                                profile = profile,
+                                postsState = researchPostsState,
+                                observeComments = { postId -> viewModel.observeCommentsForPost(postId) },
+                                onCreatePost = { title, summary, domain, status, url ->
+                                    viewModel.logUserActivity("RESEARCH", "Published Research: ${title.take(60)}", useNavRail)
+                                    viewModel.createResearchPost(title, summary, domain, status, url)
+                                },
+                                onToggleUpvote = { postId, upvoted ->
+                                    viewModel.toggleResearchUpvote(postId, upvoted)
+                                },
+                                onPostComment = { postId, body, onSuccess ->
+                                    viewModel.logUserActivity("RESEARCH", "Commented on Research Thread $postId", useNavRail)
+                                    viewModel.postComment(postId, body, onSuccess)
+                                },
+                                modifier = contentModifier
+                            )
+                            MainTab.WELLNESS -> WellnessMotivationScreen(
+                                modifier = contentModifier
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showProfileDialog) {
+        val totalProblems = NotebookAndChallengeCatalog.challenges.size +
+            CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size
+        AlertDialog(
+            onDismissRequest = { showProfileDialog = false },
+            title = { Text("Account & Display") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = profile?.displayName ?: userDisplayName,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    if (userEmail.isNotBlank()) {
+                        Text(
+                            text = userEmail,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        text = "XP: ${profile?.xp ?: 0} • Streak: ${profile?.streakDays ?: 1} day(s)",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onToggleTheme,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = if (isDarkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(if (isDarkTheme) "Light" else "Dark")
+                        }
+                        OutlinedButton(
+                            onClick = onResetZoom,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Zoom $zoomPercent%")
+                        }
+                    }
+                    // STRICT OWNER VISIBILITY: Only shown when signed in with verified krishrajshukla@gmail.com
+                    if (isOwnerAccount) {
+                        OutlinedButton(
+                            onClick = {
+                                isOwnerMode = !isOwnerMode
+                                showProfileDialog = false
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(if (effectiveOwnerMode) "Switch to User Mode" else "Open Owner Mode")
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showProfileDialog = false
+                        signOutUser(credentialManager = credentialManager, scope = scope)
+                    },
+                    modifier = Modifier.testTag("sign_out_button")
+                ) {
+                    Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Sign Out")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showProfileDialog = false }) {
+                    Text("Close")
+                }
+            }
+        )
+    }
+}

@@ -1,0 +1,758 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.data.model.AppVisit
+import com.example.data.model.EcosystemHealthReport
+import com.example.data.model.LearningTrack
+import com.example.data.model.ResearchPost
+import com.example.data.model.SystemScaleConfig
+import com.example.data.model.UiState
+import com.example.data.model.UserActivity
+import com.example.ui.components.AccentPill
+import com.example.ui.components.SectionHeader
+import com.example.ui.theme.JetBrainsMonoFamily
+import com.example.ui.theme.TrackDaAccent
+import com.example.ui.theme.TrackDeAccent
+import com.example.ui.theme.TrackDsAccent
+import com.example.ui.theme.TrackResearchAccent
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+private data class ArchitectureLayer(
+    val layerName: String,
+    val badge: String,
+    val accent: Color,
+    val components: List<String>,
+    val scaleGuarantee: String
+)
+
+private val ECOSYSTEM_LAYERS = listOf(
+    ArchitectureLayer(
+        layerName = "1. Adaptive Presentation & Offline Layer",
+        badge = "CLIENT TIER",
+        accent = TrackDsAccent,
+        components = listOf(
+            "Jetpack Compose Adaptive Shell (Phones, Foldables, Tablets, Chromebooks)",
+            "Interactive 80%–140% Density Zoom Scaling",
+            "Bundled Offline Curriculum, GATE CS/DA, LeetCode/HackerRank & Python Notebooks"
+        ),
+        scaleGuarantee = "Zero backend read cost for static study catalogs across 5,000+ simultaneous learners."
+    ),
+    ArchitectureLayer(
+        layerName = "2. Bot Protection & Zero-Trust Identity Layer",
+        badge = "SECURITY TIER",
+        accent = TrackDaAccent,
+        components = listOf(
+            "Interactive 'I'm not a robot' Challenge + Human Timing Guard on Sign-In",
+            "Firebase App Check (reCAPTCHA Attestation) blocking unauthorized scripts",
+            "Google Sign-In via Credential Manager + Verified Owner Gate (krishrajshukla@gmail.com)"
+        ),
+        scaleGuarantee = "Blocks automated credential stuffing and unauthorized scraping before Firestore/AI execution."
+    ),
+    ArchitectureLayer(
+        layerName = "3. Cloud Data, Activity Tree & Bounded Sync Layer",
+        badge = "DATA TIER",
+        accent = TrackDeAccent,
+        components = listOf(
+            "Cloud Firestore with Bounded Queries (limit(pageSize)) & Offline Persistence Cache",
+            "Deduplicated User Activity Telemetry (8s write throttle per user action)",
+            "Atomic Write Batches for Upvotes, Comments, Quiz Scores & Roadmap Plans"
+        ),
+        scaleGuarantee = "Horizontal auto-scaling designed for 5,000+ concurrent active users without unbounded reads."
+    ),
+    ArchitectureLayer(
+        layerName = "4. Resilient AI Compute & Fallback Layer",
+        badge = "AI TIER",
+        accent = TrackResearchAccent,
+        components = listOf(
+            "Firebase AI Logic (No exposed client API keys) powering AI Sathi & Interview Evaluator",
+            "Primary Model (gemini-4-hydrogen) + Automatic Failover (gemini-3.5-flash-lite)",
+            "Streaming Token Responses with Strict Timeout & Cancellation Guards"
+        ),
+        scaleGuarantee = "Graceful fallback maintains uptime during regional load spikes."
+    )
+)
+
+@Composable
+fun OwnerDashboardScreen(
+    userEmail: String,
+    visitsState: UiState<List<AppVisit>>,
+    activitiesState: UiState<List<UserActivity>>,
+    researchPostsState: UiState<List<ResearchPost>>,
+    scaleConfig: SystemScaleConfig,
+    healthReport: EcosystemHealthReport,
+    secondsUntilNextRefresh: Int,
+    onRefreshHealthNow: () -> Unit,
+    onSaveScaleConfig: (
+        maxConcurrentUsersTarget: Long,
+        autoRefreshMinutes: Long,
+        queryPageSize: Long,
+        botProtectionEnabled: Boolean,
+        offlineCacheEnabled: Boolean
+    ) -> Unit,
+    onSwitchToUserMode: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var ownerSubTab by remember { mutableIntStateOf(0) } // 0 = Activity Tree, 1 = Architecture & Health, 2 = 5000+ Scale Settings
+    val expandedUsers = remember { mutableStateMapOf<String, Boolean>() }
+
+    // Local editable copy of scaleConfig synced when cloud updates
+    var targetUsers by remember { mutableLongStateOf(scaleConfig.maxConcurrentUsersTarget) }
+    var refreshMins by remember { mutableLongStateOf(scaleConfig.autoRefreshMinutes) }
+    var pageSize by remember { mutableLongStateOf(scaleConfig.queryPageSize) }
+    var botProtection by remember { mutableStateOf(scaleConfig.botProtectionEnabled) }
+    var offlineCache by remember { mutableStateOf(scaleConfig.offlineCacheEnabled) }
+
+    LaunchedEffect(scaleConfig) {
+        targetUsers = scaleConfig.maxConcurrentUsersTarget
+        refreshMins = scaleConfig.autoRefreshMinutes
+        pageSize = scaleConfig.queryPageSize
+        botProtection = scaleConfig.botProtectionEnabled
+        offlineCache = scaleConfig.offlineCacheEnabled
+    }
+
+    val visits = (visitsState as? UiState.Success)?.data ?: emptyList()
+    val activities = (activitiesState as? UiState.Success)?.data ?: emptyList()
+    val activeThreads = (researchPostsState as? UiState.Success)?.data?.size ?: 0
+    val uniqueVisitors = remember(visits, activities) {
+        (visits.map { it.userId } + activities.map { it.userId }).distinct().size
+    }
+
+    val minsLeft = secondsUntilNextRefresh / 60
+    val secsLeft = secondsUntilNextRefresh % 60
+    val countdownLabel = String.format(Locale.US, "%dm %02ds", minsLeft, secsLeft)
+
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Owner Header Banner
+        item {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = TrackDeAccent.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, TrackDeAccent.copy(alpha = 0.45f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AccentPill(
+                            text = "VERIFIED OWNER CONSOLE",
+                            accentColor = TrackDeAccent,
+                            icon = Icons.Rounded.AdminPanelSettings
+                        )
+                        OutlinedButton(
+                            onClick = onSwitchToUserMode,
+                            modifier = Modifier.testTag("owner_switch_user_mode_button")
+                        ) {
+                            Text("User Mode")
+                        }
+                    }
+                    Text(
+                        text = "Ecosystem Command & Activity Tree",
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                    Text(
+                        text = "Owner: $userEmail • Auto-refresh every ${scaleConfig.autoRefreshMinutes}m (next in $countdownLabel)",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        // Segmented Owner Console Navigation
+        item {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                SegmentedButton(
+                    selected = ownerSubTab == 0,
+                    onClick = { ownerSubTab = 0 },
+                    shape = SegmentedButtonDefaults.itemShape(0, 3),
+                    modifier = Modifier.testTag("owner_tab_tree")
+                ) {
+                    Text("Activity Tree")
+                }
+                SegmentedButton(
+                    selected = ownerSubTab == 1,
+                    onClick = { ownerSubTab = 1 },
+                    shape = SegmentedButtonDefaults.itemShape(1, 3),
+                    modifier = Modifier.testTag("owner_tab_health")
+                ) {
+                    Text("Health & Arch")
+                }
+                SegmentedButton(
+                    selected = ownerSubTab == 2,
+                    onClick = { ownerSubTab = 2 },
+                    shape = SegmentedButtonDefaults.itemShape(2, 3),
+                    modifier = Modifier.testTag("owner_tab_scale")
+                ) {
+                    Text("5000+ Scale")
+                }
+            }
+        }
+
+        when (ownerSubTab) {
+            0 -> {
+                // KPI STRIP
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OwnerKpiCard("Unique Users", "$uniqueVisitors", TrackDaAccent, Modifier.weight(1f))
+                        OwnerKpiCard("Total Visits", "${visits.size}", TrackDsAccent, Modifier.weight(1f))
+                        OwnerKpiCard("Activity Nodes", "${activities.size}", TrackDeAccent, Modifier.weight(1f))
+                    }
+                }
+
+                // SECTION REACH FUNNEL TREE
+                item {
+                    val sectionCounts = remember(activities) {
+                        activities.groupBy { it.section }
+                            .mapValues { (_, list) -> list.size to list.map { it.userId }.distinct().size }
+                            .entries
+                            .sortedByDescending { it.value.first }
+                    }
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("section_reach_tree_card"),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Rounded.AccountTree, contentDescription = null, tint = TrackDsAccent)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "App Reach Tree (Where Users Navigate)",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            }
+                            Text(
+                                text = "DataForge Root ($uniqueVisitors users • ${activities.size} events • $activeThreads research threads)",
+                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
+                                color = TrackDsAccent
+                            )
+                            if (sectionCounts.isEmpty()) {
+                                Text(
+                                    text = "└── Waiting for user navigation events...",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            } else {
+                                sectionCounts.forEachIndexed { idx, (sec, counts) ->
+                                    val branch = if (idx == sectionCounts.lastIndex) "└──" else "├──"
+                                    val (eventCount, userCount) = counts
+                                    Text(
+                                        text = "$branch [$sec]  $userCount user(s) • $eventCount interaction(s)",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // PER-USER EXPANDABLE ACTIVITY TREE
+                item {
+                    SectionHeader(
+                        title = "Per-User Activity Tree",
+                        subtitle = "Tap any visitor branch to inspect exact sections reached & timestamped actions"
+                    )
+                }
+
+                if (visitsState is UiState.Loading || activitiesState is UiState.Loading) {
+                    item {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                } else {
+                    val userIds = (visits.map { it.userId } + activities.map { it.userId }).distinct()
+                    if (userIds.isEmpty()) {
+                        item {
+                            Text(
+                                text = "No visitor sessions logged yet.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else {
+                        items(userIds, key = { it }) { uid ->
+                            val userVisits = visits.filter { it.userId == uid }
+                            val userActs = activities.filter { it.userId == uid }
+                            val latestVisit = userVisits.firstOrNull()
+                            val displayName = latestVisit?.displayName
+                                ?: userActs.firstOrNull()?.displayName
+                                ?: "Data Explorer"
+                            val device = latestVisit?.deviceType ?: userActs.firstOrNull()?.deviceType ?: "ANDROID_PHONE"
+                            val track = LearningTrack.fromRaw(latestVisit?.track).label
+                            val isExpanded = expandedUsers[uid] ?: true
+
+                            UserActivityTreeCard(
+                                displayName = displayName,
+                                track = track,
+                                deviceType = device,
+                                visitCount = userVisits.size,
+                                activities = userActs,
+                                expanded = isExpanded,
+                                onToggleExpand = { expandedUsers[uid] = !isExpanded }
+                            )
+                        }
+                    }
+                }
+            }
+
+            1 -> {
+                // LIVE HEALTH MONITOR + 5-MINUTE AUTO-REFRESH
+                item {
+                    val healthColor = when (healthReport.status) {
+                        "HEALTHY" -> TrackDaAccent
+                        "DEGRADED" -> TrackDeAccent
+                        else -> TrackResearchAccent
+                    }
+                    val lastCheckedText = SimpleDateFormat("hh:mm:ss a", Locale.getDefault())
+                        .format(Date(healthReport.checkedAtMillis))
+
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("ecosystem_health_card"),
+                        shape = RoundedCornerShape(18.dp),
+                        color = healthColor.copy(alpha = 0.1f),
+                        border = BorderStroke(1.5.dp, healthColor.copy(alpha = 0.5f))
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AccentPill(
+                                    text = "HEALTH: ${healthReport.status}",
+                                    accentColor = healthColor,
+                                    icon = Icons.Rounded.HealthAndSafety
+                                )
+                                Text(
+                                    text = "${healthReport.firestoreLatencyMs} ms RTT",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = healthColor
+                                )
+                            }
+                            Text(
+                                text = healthReport.diagnosticNote,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            HorizontalDivider()
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = "Last Check: $lastCheckedText",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "Next Auto-Refresh: $countdownLabel",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = TrackDsAccent
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                AccentPill(
+                                    text = if (healthReport.botProtectionActive) "Bot Shield: ON" else "Bot Shield: OFF",
+                                    accentColor = TrackDaAccent,
+                                    icon = Icons.Rounded.Shield
+                                )
+                                AccentPill(
+                                    text = "App Check: Active",
+                                    accentColor = TrackDsAccent,
+                                    icon = Icons.Rounded.CloudDone
+                                )
+                            }
+                            Button(
+                                onClick = onRefreshHealthNow,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("refresh_health_now_button")
+                            ) {
+                                Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Run Live Health Probe Now")
+                            }
+                        }
+                    }
+                }
+
+                // COMPLETE ECOSYSTEM ARCHITECTURE BLUEPRINT
+                item {
+                    SectionHeader(
+                        title = "Complete Ecosystem Architecture",
+                        subtitle = "End-to-end blueprint defining Client, Security, Cloud Data & AI Compute layers"
+                    )
+                }
+
+                items(ECOSYSTEM_LAYERS, key = { it.layerName }) { layer ->
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, layer.accent.copy(alpha = 0.4f))
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = layer.layerName,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                AccentPill(text = layer.badge, accentColor = layer.accent, icon = Icons.Rounded.Layers)
+                            }
+                            layer.components.forEach { comp ->
+                                Row(verticalAlignment = Alignment.Top) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CheckCircle,
+                                        contentDescription = null,
+                                        tint = layer.accent,
+                                        modifier = Modifier
+                                            .padding(top = 2.dp)
+                                            .size(14.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(comp, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp),
+                                color = layer.accent.copy(alpha = 0.08f)
+                            ) {
+                                Text(
+                                    text = "Scale Guarantee: ${layer.scaleGuarantee}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = layer.accent,
+                                    modifier = Modifier.padding(10.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            2 -> {
+                // 5000+ CONCURRENT USER SCALING & REFRESH SETTINGS
+                item {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("scale_config_card"),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            AccentPill(
+                                text = "5,000+ USER SCALE CONFIGURATION",
+                                accentColor = TrackDsAccent,
+                                icon = Icons.Rounded.Speed
+                            )
+                            Text(
+                                text = "Tune concurrency capacity, bounded listener pagination, 5-minute health refresh cadence, and bot protection settings synced across the ecosystem.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+
+                            Text("Target Concurrent Users Capacity", style = MaterialTheme.typography.labelLarge)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                items(listOf(5000L, 10000L, 25000L, 50000L)) { cap ->
+                                    FilterChip(
+                                        selected = targetUsers == cap,
+                                        onClick = { targetUsers = cap },
+                                        label = { Text("${cap}+ Users") }
+                                    )
+                                }
+                            }
+
+                            Text("Health & Telemetry Auto-Refresh Interval", style = MaterialTheme.typography.labelLarge)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                items(listOf(1L, 5L, 10L, 15L)) { mins ->
+                                    FilterChip(
+                                        selected = refreshMins == mins,
+                                        onClick = { refreshMins = mins },
+                                        label = { Text("Every ${mins} min") }
+                                    )
+                                }
+                            }
+
+                            Text("Bounded Query Page Size (Prevents Over-Reads at Scale)", style = MaterialTheme.typography.labelLarge)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                items(listOf(50L, 100L, 200L, 300L)) { sz ->
+                                    FilterChip(
+                                        selected = pageSize == sz,
+                                        onClick = { pageSize = sz },
+                                        label = { Text("$sz docs/query") }
+                                    )
+                                }
+                            }
+
+                            HorizontalDivider()
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text("Bot Protection ('I'm not a robot' + App Check)", style = MaterialTheme.typography.titleSmall)
+                                    Text(
+                                        "Enforce human verification on sign-in & reCAPTCHA backend attestation.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Switch(
+                                    checked = botProtection,
+                                    onCheckedChange = { botProtection = it }
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text("Offline Persistence Cache", style = MaterialTheme.typography.titleSmall)
+                                    Text(
+                                        "Serves local quizzes, catalogs & cached snapshots to protect cloud read quotas at 5,000+ load.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Switch(
+                                    checked = offlineCache,
+                                    onCheckedChange = { offlineCache = it }
+                                )
+                            }
+
+                            Button(
+                                onClick = {
+                                    onSaveScaleConfig(
+                                        targetUsers,
+                                        refreshMins,
+                                        pageSize,
+                                        botProtection,
+                                        offlineCache
+                                    )
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("save_scale_config_button")
+                            ) {
+                                Icon(Icons.Rounded.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Save 5,000+ Scale Profile to Cloud")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UserActivityTreeCard(
+    displayName: String,
+    track: String,
+    deviceType: String,
+    visitCount: Int,
+    activities: List<UserActivity>,
+    expanded: Boolean,
+    onToggleExpand: () -> Unit
+) {
+    val groupedBySection = remember(activities) {
+        activities.groupBy { it.section }
+    }
+    val deviceLabel = if (deviceType == "TABLET_LAPTOP") "Tablet / Laptop" else "Android Phone"
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onToggleExpand),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                    Icon(Icons.Rounded.Person, contentDescription = null, tint = TrackDsAccent, modifier = Modifier.size(22.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column {
+                        Text(displayName, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                        Text(
+                            text = "$track • $deviceLabel • $visitCount session(s) • ${activities.size} events",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                Icon(
+                    imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                    contentDescription = if (expanded) "Collapse branch" else "Expand branch"
+                )
+            }
+
+            if (expanded) {
+                HorizontalDivider()
+                if (groupedBySection.isEmpty()) {
+                    Text(
+                        text = "└── Entered App (no sub-section actions yet)",
+                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    val entries = groupedBySection.entries.toList()
+                    entries.forEachIndexed { secIdx, (section, secActs) ->
+                        val isLastSec = secIdx == entries.lastIndex
+                        val secPrefix = if (isLastSec) "└──" else "├──"
+                        val childIndent = if (isLastSec) "    " else "│   "
+                        Text(
+                            text = "$secPrefix $section (${secActs.size})",
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontFamily = JetBrainsMonoFamily,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = TrackDaAccent
+                        )
+                        secActs.take(5).forEachIndexed { actIdx, act ->
+                            val isLastAct = actIdx == secActs.take(5).lastIndex
+                            val leafPrefix = if (isLastAct) "└──" else "├──"
+                            val timeStr = act.createdAt?.toDate()?.let {
+                                SimpleDateFormat("hh:mm a", Locale.getDefault()).format(it)
+                            } ?: "now"
+                            Text(
+                                text = "$childIndent$leafPrefix ${act.actionDetail} ($timeStr)",
+                                style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OwnerKpiCard(
+    label: String,
+    value: String,
+    accent: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f))
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = accent
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}

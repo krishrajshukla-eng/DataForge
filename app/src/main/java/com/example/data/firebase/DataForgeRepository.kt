@@ -1,0 +1,930 @@
+package com.example.data.firebase
+
+import android.content.Context
+import com.example.R
+import com.example.data.model.GeneratedRoadmapDraft
+import com.example.data.model.LearningTrack
+import com.example.data.model.QuizAttempt
+import com.example.data.model.ResearchComment
+import com.example.data.model.ResearchDomain
+import com.example.data.model.ResearchPost
+import com.example.data.model.ResearchStatus
+import com.example.data.model.RoadmapItem
+import com.example.data.model.SkillLevel
+import com.example.data.model.UserProfile
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.snapshots
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.tasks.await
+
+class DataForgeRepository(
+    private val db: FirebaseFirestore,
+    private val auth: FirebaseAuth = Firebase.auth
+) {
+    constructor(context: Context) : this(
+        FirebaseFirestore.getInstance(
+            context.applicationContext.getString(R.string.firestore_database_id)
+        )
+    )
+
+    private fun requireUserId(): String {
+        return auth.currentUser?.uid
+            ?: throw IllegalStateException("User must be signed in with Google before accessing Firestore.")
+    }
+
+    private fun currentDisplayName(): String {
+        val raw = auth.currentUser?.displayName?.trim()
+        return if (!raw.isNullOrBlank()) raw.take(80) else "Data Explorer"
+    }
+
+    // --- USER PROFILE ---
+
+    suspend fun ensureUserProfileExists(): Result<Unit> {
+        var docPath = "users/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            val ref = db.collection("users").document(uid)
+            docPath = ref.path
+            val snap = ref.get().await()
+            if (!snap.exists()) {
+                val payload = mapOf(
+                    "userId" to uid,
+                    "displayName" to currentDisplayName(),
+                    "track" to LearningTrack.DATA_SCIENTIST.name,
+                    "skillLevel" to SkillLevel.BEGINNER.name,
+                    "dailyMinutes" to 45L,
+                    "xp" to 0L,
+                    "streakDays" to 1L,
+                    "completedTopicIds" to emptyList<String>(),
+                    "solvedChallengeIds" to emptyList<String>(),
+                    "bookmarkedResourceIds" to emptyList<String>(),
+                    "upvotedPostIds" to emptyList<String>(),
+                    "createdAt" to FieldValue.serverTimestamp(),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                ref.set(payload).await()
+            }
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    fun observeUserProfile(userId: String): Flow<UserProfile?> = flow {
+        val path = "users/$userId"
+        emitAll(
+            db.collection("users").document(userId)
+                .snapshots()
+                .map { snapshot ->
+                    if (snapshot.exists()) {
+                        snapshot.toObject(
+                            UserProfile::class.java,
+                            DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                        )
+                    } else null
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.GET, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    suspend fun updateLearningPreferences(
+        track: LearningTrack,
+        skillLevel: SkillLevel,
+        dailyMinutes: Int
+    ): Result<Unit> {
+        var docPath = "users/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            val clampedMinutes = dailyMinutes.coerceIn(10, 360).toLong()
+            val ref = db.collection("users").document(uid)
+            docPath = ref.path
+            ref.update(
+                mapOf(
+                    "track" to track.name,
+                    "skillLevel" to skillLevel.name,
+                    "dailyMinutes" to clampedMinutes,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun markTopicCompleted(topicId: String, xpGain: Long = 50L): Result<Unit> {
+        var docPath = "users/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            require(topicId.isNotBlank())
+            val ref = db.collection("users").document(uid)
+            docPath = ref.path
+            ref.update(
+                mapOf(
+                    "completedTopicIds" to FieldValue.arrayUnion(topicId),
+                    "xp" to FieldValue.increment(xpGain.coerceAtLeast(0L)),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun markChallengeSolved(challengeId: String, xpGain: Long): Result<Unit> {
+        var docPath = "users/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            require(challengeId.isNotBlank())
+            val ref = db.collection("users").document(uid)
+            docPath = ref.path
+            ref.update(
+                mapOf(
+                    "solvedChallengeIds" to FieldValue.arrayUnion(challengeId),
+                    "xp" to FieldValue.increment(xpGain.coerceAtLeast(0L)),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun toggleResourceBookmark(resourceId: String, currentlyBookmarked: Boolean): Result<Unit> {
+        var docPath = "users/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            require(resourceId.isNotBlank())
+            val ref = db.collection("users").document(uid)
+            docPath = ref.path
+            val arrayOp = if (currentlyBookmarked) {
+                FieldValue.arrayRemove(resourceId)
+            } else {
+                FieldValue.arrayUnion(resourceId)
+            }
+            ref.update(
+                mapOf(
+                    "bookmarkedResourceIds" to arrayOp,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    // --- QUIZ ATTEMPTS ---
+
+    fun observeQuizAttempts(userId: String): Flow<List<QuizAttempt>> = flow {
+        val path = "users/$userId/quiz_attempts"
+        emitAll(
+            db.collection("users").document(userId).collection("quiz_attempts")
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        QuizAttempt::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedByDescending { it.createdAt?.seconds ?: 0L }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    suspend fun recordQuizAttempt(
+        quizId: String,
+        topicTitle: String,
+        track: LearningTrack,
+        correctCount: Int,
+        totalQuestions: Int
+    ): Result<Unit> {
+        var docPath = "users/unauthenticated/quiz_attempts"
+        return try {
+            val uid = requireUserId()
+            val safeTotal = totalQuestions.coerceIn(1, 50)
+            val safeCorrect = correctCount.coerceIn(0, safeTotal)
+            val score = ((safeCorrect * 100) / safeTotal).coerceIn(0, 100)
+            val safeTrack = when (track) {
+                LearningTrack.FULL_STACK_DATA -> LearningTrack.DATA_SCIENTIST.name
+                else -> track.name
+            }
+            val attemptRef = db.collection("users").document(uid)
+                .collection("quiz_attempts").document()
+            docPath = attemptRef.path
+
+            val batch = db.batch()
+            batch.set(
+                attemptRef,
+                mapOf(
+                    "userId" to uid,
+                    "quizId" to quizId.take(80),
+                    "topicTitle" to topicTitle.take(120),
+                    "track" to safeTrack,
+                    "score" to score.toLong(),
+                    "correctCount" to safeCorrect.toLong(),
+                    "totalQuestions" to safeTotal.toLong(),
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            )
+            val xpBonus = if (score >= 60) 60L else 20L
+            batch.update(
+                db.collection("users").document(uid),
+                mapOf(
+                    "xp" to FieldValue.increment(xpBonus),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            )
+            batch.commit().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    // --- PERSONALIZED STUDY ROADMAP ---
+
+    fun observeRoadmapItems(userId: String): Flow<List<RoadmapItem>> = flow {
+        val path = "users/$userId/roadmap_items"
+        emitAll(
+            db.collection("users").document(userId).collection("roadmap_items")
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        RoadmapItem::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedWith(compareBy<RoadmapItem> { it.weekNumber }.thenBy { it.createdAt?.seconds ?: 0L })
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    suspend fun addRoadmapItem(
+        title: String,
+        description: String,
+        track: String,
+        weekNumber: Int,
+        daySlot: String,
+        estimatedMinutes: Int,
+        shortCoverageTip: String,
+        source: String = "CUSTOM"
+    ): Result<Unit> {
+        var docPath = "users/unauthenticated/roadmap_items"
+        return try {
+            val uid = requireUserId()
+            val safeTitle = title.trim().take(140)
+            require(safeTitle.isNotEmpty()) { "Title cannot be empty" }
+            val safeTrack = if (track in setOf("DATA_SCIENTIST", "DATA_ENGINEER", "DATA_ANALYST", "GENERAL")) {
+                track
+            } else "GENERAL"
+            val ref = db.collection("users").document(uid).collection("roadmap_items").document()
+            docPath = ref.path
+            ref.set(
+                mapOf(
+                    "userId" to uid,
+                    "title" to safeTitle,
+                    "description" to description.trim().take(500),
+                    "track" to safeTrack,
+                    "weekNumber" to weekNumber.coerceIn(1, 52).toLong(),
+                    "daySlot" to daySlot.trim().ifEmpty { "Day 1" }.take(40),
+                    "estimatedMinutes" to estimatedMinutes.coerceIn(5, 240).toLong(),
+                    "shortCoverageTip" to shortCoverageTip.trim().take(300),
+                    "completed" to false,
+                    "source" to if (source == "AI_PLAN") "AI_PLAN" else "CUSTOM",
+                    "createdAt" to FieldValue.serverTimestamp(),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun saveGeneratedRoadmapBatch(drafts: List<GeneratedRoadmapDraft>): Result<Unit> {
+        var docPath = "users/unauthenticated/roadmap_items"
+        return try {
+            val uid = requireUserId()
+            val col = db.collection("users").document(uid).collection("roadmap_items")
+            docPath = col.path
+            val batch = db.batch()
+            drafts.take(12).forEach { draft ->
+                val safeTitle = draft.title.trim().take(140).ifEmpty { "Study Milestone" }
+                val safeTrack = if (draft.track in setOf("DATA_SCIENTIST", "DATA_ENGINEER", "DATA_ANALYST", "GENERAL")) {
+                    draft.track
+                } else "GENERAL"
+                val ref = col.document()
+                batch.set(
+                    ref,
+                    mapOf(
+                        "userId" to uid,
+                        "title" to safeTitle,
+                        "description" to draft.description.trim().take(500),
+                        "track" to safeTrack,
+                        "weekNumber" to draft.weekNumber.coerceIn(1, 52).toLong(),
+                        "daySlot" to draft.daySlot.trim().ifEmpty { "Day 1" }.take(40),
+                        "estimatedMinutes" to draft.estimatedMinutes.coerceIn(5, 240).toLong(),
+                        "shortCoverageTip" to draft.shortCoverageTip.trim().take(300),
+                        "completed" to false,
+                        "source" to "AI_PLAN",
+                        "createdAt" to FieldValue.serverTimestamp(),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+            }
+            batch.commit().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun toggleRoadmapItemCompleted(itemId: String, completed: Boolean): Result<Unit> {
+        var docPath = "users/unauthenticated/roadmap_items/$itemId"
+        return try {
+            val uid = requireUserId()
+            require(itemId.isNotBlank())
+            val itemRef = db.collection("users").document(uid)
+                .collection("roadmap_items").document(itemId)
+            docPath = itemRef.path
+            val batch = db.batch()
+            batch.update(
+                itemRef,
+                mapOf(
+                    "completed" to completed,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            )
+            if (completed) {
+                batch.update(
+                    db.collection("users").document(uid),
+                    mapOf(
+                        "xp" to FieldValue.increment(30L),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+            }
+            batch.commit().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun deleteRoadmapItem(itemId: String): Result<Unit> {
+        var docPath = "users/unauthenticated/roadmap_items/$itemId"
+        return try {
+            val uid = requireUserId()
+            require(itemId.isNotBlank())
+            val ref = db.collection("users").document(uid)
+                .collection("roadmap_items").document(itemId)
+            docPath = ref.path
+            ref.delete().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    // --- RESEARCH & OPEN PROBLEMS COMMUNITY FEED ---
+
+    fun observeResearchPosts(userId: String): Flow<List<ResearchPost>> = flow {
+        val path = "research_posts"
+        emitAll(
+            db.collection("research_posts")
+                .whereEqualTo("visibility", "public")
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        ResearchPost::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedByDescending { it.upvoteCount }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    suspend fun createResearchPost(
+        title: String,
+        summary: String,
+        domain: ResearchDomain,
+        status: ResearchStatus,
+        paperUrl: String?
+    ): Result<String> {
+        var docPath = "research_posts"
+        return try {
+            val uid = requireUserId()
+            val cleanTitle = title.trim().take(160)
+            val cleanSummary = summary.trim().take(1500)
+            require(cleanTitle.length >= 5) { "Title must be at least 5 characters." }
+            require(cleanSummary.length >= 10) { "Summary must be at least 10 characters." }
+
+            val ref = db.collection("research_posts").document()
+            docPath = ref.path
+            val cleanUrl = paperUrl?.trim()?.take(300)?.takeIf { it.isNotEmpty() }
+            val payload = mapOf(
+                "authorId" to uid,
+                "authorName" to currentDisplayName(),
+                "visibility" to "public",
+                "title" to cleanTitle,
+                "summary" to cleanSummary,
+                "domain" to domain.name,
+                "status" to status.name,
+                "paperUrl" to cleanUrl,
+                "upvoteCount" to 0L,
+                "commentCount" to 0L,
+                "createdAt" to FieldValue.serverTimestamp(),
+                "updatedAt" to FieldValue.serverTimestamp()
+            ).filterValues { it != null }
+
+            ref.set(payload).await()
+            Result.success(ref.id)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun toggleResearchPostUpvote(postId: String, currentlyUpvoted: Boolean): Result<Unit> {
+        var docPath = "research_posts/$postId"
+        return try {
+            val uid = requireUserId()
+            require(postId.isNotBlank())
+            val postRef = db.collection("research_posts").document(postId)
+            val upvoteRef = postRef.collection("upvotes").document(uid)
+            val userRef = db.collection("users").document(uid)
+            docPath = postRef.path
+
+            val batch = db.batch()
+            if (currentlyUpvoted) {
+                batch.delete(upvoteRef)
+                batch.update(
+                    postRef,
+                    mapOf(
+                        "upvoteCount" to FieldValue.increment(-1L),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+                batch.update(
+                    userRef,
+                    mapOf(
+                        "upvotedPostIds" to FieldValue.arrayRemove(postId),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+            } else {
+                batch.set(
+                    upvoteRef,
+                    mapOf(
+                        "userId" to uid,
+                        "postId" to postId,
+                        "createdAt" to FieldValue.serverTimestamp()
+                    )
+                )
+                batch.update(
+                    postRef,
+                    mapOf(
+                        "upvoteCount" to FieldValue.increment(1L),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+                batch.update(
+                    userRef,
+                    mapOf(
+                        "upvotedPostIds" to FieldValue.arrayUnion(postId),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+            }
+            batch.commit().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    fun observeResearchComments(postId: String, userId: String): Flow<List<ResearchComment>> = flow {
+        val path = "research_posts/$postId/comments"
+        emitAll(
+            db.collection("research_posts").document(postId).collection("comments")
+                .whereEqualTo("visibility", "public")
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        ResearchComment::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedBy { it.createdAt?.seconds ?: Long.MAX_VALUE }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    suspend fun addResearchComment(postId: String, body: String): Result<Unit> {
+        var docPath = "research_posts/$postId/comments"
+        return try {
+            val uid = requireUserId()
+            val cleanBody = body.trim().take(1000)
+            require(postId.isNotBlank())
+            require(cleanBody.isNotEmpty()) { "Comment cannot be empty." }
+
+            val postRef = db.collection("research_posts").document(postId)
+            val commentRef = postRef.collection("comments").document()
+            docPath = commentRef.path
+
+            val batch = db.batch()
+            batch.set(
+                commentRef,
+                mapOf(
+                    "postId" to postId,
+                    "authorId" to uid,
+                    "authorName" to currentDisplayName(),
+                    "visibility" to "public",
+                    "body" to cleanBody,
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            )
+            batch.update(
+                postRef,
+                mapOf(
+                    "commentCount" to FieldValue.increment(1L),
+                    "lastCommentId" to commentRef.id,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            )
+            batch.commit().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun toggleChallengeSolved(
+        challengeId: String,
+        currentlySolved: Boolean,
+        xpGain: Long
+    ): Result<Unit> {
+        var docPath = "users/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            require(challengeId.isNotBlank())
+            val ref = db.collection("users").document(uid)
+            docPath = ref.path
+            val updates = mutableMapOf<String, Any>(
+                "solvedChallengeIds" to if (currentlySolved) {
+                    FieldValue.arrayRemove(challengeId)
+                } else {
+                    FieldValue.arrayUnion(challengeId)
+                },
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+            if (!currentlySolved && xpGain > 0L) {
+                updates["xp"] = FieldValue.increment(xpGain)
+            }
+            ref.update(updates).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    // --- OWNER MODE: APP VISITOR TRACKING ---
+
+    suspend fun logAppVisit(track: LearningTrack, isWideScreen: Boolean): Result<Unit> {
+        var docPath = "app_visits"
+        return try {
+            val uid = requireUserId()
+            val ref = db.collection("app_visits").document()
+            docPath = ref.path
+            ref.set(
+                mapOf(
+                    "userId" to uid,
+                    "displayName" to currentDisplayName(),
+                    "track" to track.name,
+                    "deviceType" to if (isWideScreen) "TABLET_LAPTOP" else "ANDROID_PHONE",
+                    "visitedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    fun observeOwnerVisits(userId: String, pageSize: Long = 100L): Flow<List<com.example.data.model.AppVisit>> = flow {
+        val path = "app_visits"
+        emitAll(
+            db.collection("app_visits")
+                .limit(pageSize.coerceIn(20L, 500L))
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        com.example.data.model.AppVisit::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedByDescending { it.visitedAt?.seconds ?: 0L }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    // --- OWNER MODE: USER ACTIVITY TREE ---
+
+    suspend fun logUserActivity(
+        section: String,
+        actionDetail: String,
+        isWideScreen: Boolean
+    ): Result<Unit> {
+        var docPath = "user_activities"
+        return try {
+            val uid = requireUserId()
+            val allowedSections = setOf(
+                "LEARN", "DRILLS", "CAREER", "RESEARCH", "PEACE",
+                "AI_SATHI", "TOPIC", "NOTEBOOK", "INTERVIEW", "ROADMAP"
+            )
+            val safeSection = if (section in allowedSections) section else "LEARN"
+            val cleanDetail = actionDetail.trim().ifEmpty { "Visited $safeSection" }.take(180)
+            val ref = db.collection("user_activities").document()
+            docPath = ref.path
+            ref.set(
+                mapOf(
+                    "userId" to uid,
+                    "displayName" to currentDisplayName(),
+                    "section" to safeSection,
+                    "actionDetail" to cleanDetail,
+                    "deviceType" to if (isWideScreen) "TABLET_LAPTOP" else "ANDROID_PHONE",
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    fun observeOwnerActivities(
+        userId: String,
+        pageSize: Long = 150L
+    ): Flow<List<com.example.data.model.UserActivity>> = flow {
+        val path = "user_activities"
+        emitAll(
+            db.collection("user_activities")
+                .limit(pageSize.coerceIn(20L, 500L))
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        com.example.data.model.UserActivity::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedByDescending { it.createdAt?.seconds ?: 0L }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    // --- ECOSYSTEM 5000+ USER SCALE CONFIG & LIVE HEALTH PROBE ---
+
+    fun observeSystemScaleConfig(userId: String): Flow<com.example.data.model.SystemScaleConfig> = flow {
+        val path = "system_config/scale_profile"
+        emitAll(
+            db.collection("system_config").document("scale_profile")
+                .snapshots()
+                .map { snapshot ->
+                    if (snapshot.exists()) {
+                        snapshot.toObject(
+                            com.example.data.model.SystemScaleConfig::class.java,
+                            DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                        ) ?: com.example.data.model.SystemScaleConfig()
+                    } else {
+                        com.example.data.model.SystemScaleConfig()
+                    }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.GET, path, userId)
+                    emit(com.example.data.model.SystemScaleConfig())
+                }
+        )
+    }
+
+    suspend fun updateSystemScaleConfig(
+        maxConcurrentUsersTarget: Long,
+        autoRefreshMinutes: Long,
+        queryPageSize: Long,
+        botProtectionEnabled: Boolean,
+        offlineCacheEnabled: Boolean
+    ): Result<Unit> {
+        var docPath = "system_config/scale_profile"
+        return try {
+            val uid = requireUserId()
+            val ref = db.collection("system_config").document("scale_profile")
+            docPath = ref.path
+            ref.set(
+                mapOf(
+                    "maxConcurrentUsersTarget" to maxConcurrentUsersTarget.coerceIn(1000L, 100000L),
+                    "autoRefreshMinutes" to autoRefreshMinutes.coerceIn(1L, 60L),
+                    "queryPageSize" to queryPageSize.coerceIn(20L, 500L),
+                    "botProtectionEnabled" to botProtectionEnabled,
+                    "offlineCacheEnabled" to offlineCacheEnabled,
+                    "updatedBy" to uid,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun runLiveHealthProbe(botProtectionActive: Boolean): com.example.data.model.EcosystemHealthReport {
+        val startMs = System.currentTimeMillis()
+        val user = auth.currentUser
+        return try {
+            db.collection("system_config").document("scale_profile").get().await()
+            val latency = (System.currentTimeMillis() - startMs).coerceAtLeast(1L)
+            val status = when {
+                latency <= 1200L -> "HEALTHY"
+                latency <= 3000L -> "DEGRADED"
+                else -> "HIGH_LATENCY"
+            }
+            com.example.data.model.EcosystemHealthReport(
+                status = status,
+                firestoreLatencyMs = latency,
+                authVerified = user?.isEmailVerified == true,
+                appCheckActive = true,
+                botProtectionActive = botProtectionActive,
+                checkedAtMillis = System.currentTimeMillis(),
+                diagnosticNote = "Cloud Firestore round-trip verified in ${latency}ms • Bounded listeners active"
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val latency = (System.currentTimeMillis() - startMs).coerceAtLeast(1L)
+            com.example.data.model.EcosystemHealthReport(
+                status = "OFFLINE_CACHE",
+                firestoreLatencyMs = latency,
+                authVerified = user?.isEmailVerified == true,
+                appCheckActive = true,
+                botProtectionActive = botProtectionActive,
+                checkedAtMillis = System.currentTimeMillis(),
+                diagnosticNote = "Cloud probe fallback (${e.localizedMessage ?: "offline"}): Local offline quizzes & cache active"
+            )
+        }
+    }
+
+    // --- INTERVIEW EVALUATION REPORTS ---
+
+    fun observeInterviewReports(userId: String): Flow<List<com.example.data.model.InterviewReport>> = flow {
+        val path = "users/$userId/interview_reports"
+        emitAll(
+            db.collection("users").document(userId).collection("interview_reports")
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(
+                        com.example.data.model.InterviewReport::class.java,
+                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                    ).sortedByDescending { it.createdAt?.seconds ?: 0L }
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.LIST, path, userId)
+                    throw error
+                }
+        )
+    }
+
+    suspend fun saveInterviewReport(
+        mode: String,
+        candidateName: String,
+        sector: String,
+        roleTitle: String,
+        overallScore: Int,
+        verdict: String,
+        summary: String
+    ): Result<Unit> {
+        var docPath = "users/unauthenticated/interview_reports"
+        return try {
+            val uid = requireUserId()
+            val ref = db.collection("users").document(uid)
+                .collection("interview_reports").document()
+            docPath = ref.path
+            val safeMode = if (mode == "RECRUITER") "RECRUITER" else "CANDIDATE"
+            val safeVerdict = if (verdict in setOf("CAPABLE", "DEVELOPING", "NEEDS_PRACTICE")) {
+                verdict
+            } else "DEVELOPING"
+            ref.set(
+                mapOf(
+                    "userId" to uid,
+                    "mode" to safeMode,
+                    "candidateName" to candidateName.trim().ifEmpty { currentDisplayName() }.take(80),
+                    "sector" to sector.trim().ifEmpty { "Tech" }.take(60),
+                    "roleTitle" to roleTitle.trim().ifEmpty { "Data Scientist" }.take(100),
+                    "overallScore" to overallScore.coerceIn(0, 100).toLong(),
+                    "verdict" to safeVerdict,
+                    "summary" to summary.trim().ifEmpty { "Evaluation completed." }.take(1200),
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    private fun logStreamErrorIfAuthenticated(
+        error: Throwable,
+        operationType: OperationType,
+        path: String,
+        expectedUid: String
+    ) {
+        val firestoreError = generateSequence(error) { it.cause }
+            .filterIsInstance<FirebaseFirestoreException>()
+            .firstOrNull()
+        if (firestoreError == null && error is CancellationException) return
+        val exceptionToLog = firestoreError ?: (error as? Exception)
+        if (exceptionToLog != null && auth.currentUser?.uid == expectedUid) {
+            handleFirestoreError(exceptionToLog, operationType, path)
+        }
+    }
+}

@@ -1,0 +1,709 @@
+package com.example.ui.screens
+
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Business
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.RocketLaunch
+import androidx.compose.material.icons.rounded.WorkOutline
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.data.catalog.CareerAndWellnessCatalog
+import com.example.data.model.CareerGrowthComparison
+import com.example.data.model.CompanyOpportunity
+import com.example.data.model.InterviewEvaluationResult
+import com.example.data.model.InterviewReport
+import com.example.data.model.SkillDescriptor
+import com.example.data.model.SocialMentor
+import com.example.data.model.UiState
+import com.example.ui.components.AccentPill
+import com.example.ui.components.SectionHeader
+import com.example.ui.theme.TrackDaAccent
+import com.example.ui.theme.TrackDeAccent
+import com.example.ui.theme.TrackDsAccent
+import com.example.ui.theme.TrackResearchAccent
+import com.example.viewmodel.InterviewEvalUiState
+
+private val CAREER_TABS = listOf(
+    "Interview & Recruiter",
+    "Jobs & Companies",
+    "Skills & Job/Biz",
+    "Social Legends"
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun CareerHubScreen(
+    interviewEvalState: InterviewEvalUiState,
+    interviewReportsState: UiState<List<InterviewReport>>,
+    onEvaluateInterview: (
+        mode: String,
+        candidateName: String,
+        sector: String,
+        roleTitle: String,
+        questionAsked: String,
+        candidateAnswer: String
+    ) -> Unit,
+    onResetInterviewEval: () -> Unit,
+    onOpenPortfoliosHub: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    var selectedTab by remember { mutableIntStateOf(0) }
+
+    // Interview / Recruiter Lab State
+    var isRecruiterMode by remember { mutableStateOf(false) }
+    var selectedSector by remember { mutableStateOf(CareerAndWellnessCatalog.interviewSectors.first()) }
+    var candidateName by remember { mutableStateOf("") }
+    var roleTitle by remember { mutableStateOf("Data Scientist") }
+    var questionText by remember {
+        mutableStateOf(
+            CareerAndWellnessCatalog.sampleInterviewQuestions[CareerAndWellnessCatalog.interviewSectors.first()]
+                ?.first().orEmpty()
+        )
+    }
+    var answerText by remember { mutableStateOf("") }
+
+    val openUrl: (String) -> Unit = { url ->
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    }
+
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    SectionHeader(
+                        title = "Career, Jobs & Interview Lab",
+                        subtitle = "Candidate & Recruiter AI capability rating, companies, skills, job vs business & social mentors"
+                    )
+                }
+            }
+        }
+
+        // Quick link to Projects, GitHub Repos & Books Library
+        item {
+            OutlinedButton(
+                onClick = onOpenPortfoliosHub,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("open_portfolios_library_button")
+            ) {
+                Icon(Icons.Rounded.RocketLaunch, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Open Real-World Portfolios, GitHub Repos & Books")
+            }
+        }
+
+        // 4-section selector chips
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                CAREER_TABS.forEachIndexed { idx, label ->
+                    item(key = label) {
+                        FilterChip(
+                            selected = selectedTab == idx,
+                            onClick = { selectedTab = idx },
+                            label = { Text(label) },
+                            modifier = Modifier.testTag("career_subtab_$idx")
+                        )
+                    }
+                }
+            }
+        }
+
+        when (selectedTab) {
+            0 -> {
+                // INTERVIEW & RECRUITER CAPABILITY LAB
+                item {
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        SegmentedButton(
+                            selected = !isRecruiterMode,
+                            onClick = { isRecruiterMode = false },
+                            shape = SegmentedButtonDefaults.itemShape(0, 2),
+                            modifier = Modifier.testTag("interview_mode_candidate")
+                        ) {
+                            Text("Candidate Training")
+                        }
+                        SegmentedButton(
+                            selected = isRecruiterMode,
+                            onClick = { isRecruiterMode = true },
+                            shape = SegmentedButtonDefaults.itemShape(1, 2),
+                            modifier = Modifier.testTag("interview_mode_recruiter")
+                        ) {
+                            Text("Recruiter / Employer")
+                        }
+                    }
+                }
+
+                item {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            AccentPill(
+                                text = if (isRecruiterMode) "RECRUITER CAPABILITY INTERVIEW" else "INDUSTRIAL & COMPANY MOCK INTERVIEW",
+                                accentColor = if (isRecruiterMode) TrackDeAccent else TrackDsAccent,
+                                icon = if (isRecruiterMode) Icons.Rounded.Groups else Icons.Rounded.Psychology
+                            )
+                            Text(
+                                text = if (isRecruiterMode)
+                                    "Evaluate any job applicant's technical answer. AI scores capability across Technical, Problem Solving & Communication and issues a CAPABLE / DEVELOPING / NEEDS_PRACTICE hiring verdict."
+                                else
+                                    "Practice real industrial & company interviews across sectors and get an impartial capability rating.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+
+                            Text("Select Industry Sector", style = MaterialTheme.typography.labelLarge)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                items(CareerAndWellnessCatalog.interviewSectors) { sec ->
+                                    FilterChip(
+                                        selected = selectedSector == sec,
+                                        onClick = {
+                                            selectedSector = sec
+                                            val firstQ = CareerAndWellnessCatalog.sampleInterviewQuestions[sec]?.firstOrNull()
+                                            if (firstQ != null) questionText = firstQ
+                                            onResetInterviewEval()
+                                        },
+                                        label = { Text(sec) }
+                                    )
+                                }
+                            }
+
+                            val presetQs = CareerAndWellnessCatalog.sampleInterviewQuestions[selectedSector].orEmpty()
+                            if (presetQs.isNotEmpty()) {
+                                Text("Tap a Preset Question or Edit Below:", style = MaterialTheme.typography.labelSmall)
+                                presetQs.forEachIndexed { i, q ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clickable { questionText = q },
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = if (questionText == q) TrackDsAccent.copy(alpha = 0.14f)
+                                        else MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (questionText == q) TrackDsAccent else MaterialTheme.colorScheme.outlineVariant
+                                        )
+                                    ) {
+                                        Text(
+                                            text = "Q${i + 1}: $q",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            modifier = Modifier.padding(10.dp)
+                                        )
+                                    }
+                                }
+                            }
+
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedTextField(
+                                    value = candidateName,
+                                    onValueChange = { candidateName = it },
+                                    label = { Text(if (isRecruiterMode) "Candidate Name" else "Your Name") },
+                                    singleLine = true,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                OutlinedTextField(
+                                    value = roleTitle,
+                                    onValueChange = { roleTitle = it },
+                                    label = { Text("Target Role") },
+                                    singleLine = true,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+
+                            OutlinedTextField(
+                                value = questionText,
+                                onValueChange = { questionText = it },
+                                label = { Text("Interview Question") },
+                                minLines = 2,
+                                maxLines = 3,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+
+                            OutlinedTextField(
+                                value = answerText,
+                                onValueChange = { answerText = it },
+                                label = { Text(if (isRecruiterMode) "Candidate's Response" else "Your Answer") },
+                                placeholder = { Text("Explain methodology, metrics, trade-offs, and architecture...") },
+                                minLines = 4,
+                                maxLines = 7,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("interview_answer_input")
+                            )
+
+                            Button(
+                                onClick = {
+                                    onEvaluateInterview(
+                                        if (isRecruiterMode) "RECRUITER" else "CANDIDATE",
+                                        candidateName,
+                                        selectedSector,
+                                        roleTitle,
+                                        questionText,
+                                        answerText
+                                    )
+                                },
+                                enabled = interviewEvalState !is InterviewEvalUiState.Evaluating,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("evaluate_interview_button")
+                            ) {
+                                Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    if (isRecruiterMode) "Rate Candidate Capability (AI)"
+                                    else "Evaluate My Interview Answer (AI)"
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Live Evaluation Result
+                when (interviewEvalState) {
+                    InterviewEvalUiState.Evaluating -> {
+                        item {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                color = TrackDsAccent.copy(alpha = 0.1f)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Text("Scoring technical depth, problem solving & capability verdict...")
+                                }
+                            }
+                        }
+                    }
+                    is InterviewEvalUiState.Error -> {
+                        item {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp),
+                                color = TrackResearchAccent.copy(alpha = 0.12f),
+                                border = BorderStroke(1.dp, TrackResearchAccent.copy(alpha = 0.4f))
+                            ) {
+                                Text(
+                                    text = interviewEvalState.message,
+                                    color = TrackResearchAccent,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.padding(14.dp)
+                                )
+                            }
+                        }
+                    }
+                    is InterviewEvalUiState.Success -> {
+                        item {
+                            EvaluationResultCard(result = interviewEvalState.result)
+                        }
+                    }
+                    InterviewEvalUiState.Idle -> Unit
+                }
+
+                // Saved Cloud Interview Reports History
+                item {
+                    SectionHeader(
+                        title = "Saved Capability Scorecards",
+                        subtitle = "Your past Candidate & Recruiter evaluations synced to cloud"
+                    )
+                }
+
+                when (interviewReportsState) {
+                    UiState.Loading -> {
+                        item { CircularProgressIndicator(modifier = Modifier.padding(12.dp)) }
+                    }
+                    is UiState.Error -> {
+                        item {
+                            Text(
+                                text = interviewReportsState.message,
+                                color = TrackResearchAccent,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                    is UiState.Success -> {
+                        if (interviewReportsState.data.isEmpty()) {
+                            item {
+                                Text(
+                                    text = "No saved interviews yet. Complete an evaluation above to store your first capability scorecard.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        } else {
+                            items(interviewReportsState.data, key = { it.id }) { report ->
+                                SavedReportCard(report = report)
+                            }
+                        }
+                    }
+                }
+            }
+
+            1 -> {
+                // JOBS & COMPANIES DIRECTORY
+                item {
+                    SectionHeader(
+                        title = "Target Companies & Organizations",
+                        subtitle = "Where to apply across Big Tech, AI Hardware, Lakehouse, FinTech, Aerospace & Industrial AI"
+                    )
+                }
+                items(CareerAndWellnessCatalog.companiesDirectory, key = { it.id }) { company ->
+                    CompanyCard(company = company, onOpenCareers = { openUrl(company.careersUrl) })
+                }
+            }
+
+            2 -> {
+                // STREAM SUGGESTIONS, JOB VS BUSINESS GROWTH & SKILLS MATRIX
+                item {
+                    SectionHeader(
+                        title = "Stream Selection: Job vs Business Growth",
+                        subtitle = "Compare corporate career ladders with startup & independent business paths"
+                    )
+                }
+                items(CareerAndWellnessCatalog.careerGrowthPaths, key = { it.streamTitle }) { growth ->
+                    CareerGrowthCard(growth = growth)
+                }
+
+                item {
+                    SectionHeader(
+                        title = "Core Skills Matrix & Mastery Checklist",
+                        subtitle = "Exact competencies hiring managers & clients verify"
+                    )
+                }
+                items(CareerAndWellnessCatalog.skillDescriptors, key = { it.id }) { skill ->
+                    SkillDescriptorCard(skill = skill)
+                }
+            }
+
+            3 -> {
+                // LINKEDIN LEGENDS, INSTAGRAM & YOUTUBE MENTORS
+                item {
+                    SectionHeader(
+                        title = "LinkedIn Legends & Social Mentors",
+                        subtitle = "Top voices on LinkedIn, Instagram & YouTube for daily career growth & DSA/AI prep"
+                    )
+                }
+                items(CareerAndWellnessCatalog.socialMentors, key = { it.id }) { mentor ->
+                    SocialMentorCard(mentor = mentor, onOpenProfile = { openUrl(mentor.profileUrl) })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EvaluationResultCard(result: InterviewEvaluationResult) {
+    val verdictColor = when (result.verdict) {
+        "CAPABLE" -> TrackDaAccent
+        "DEVELOPING" -> TrackDeAccent
+        else -> TrackResearchAccent
+    }
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("interview_eval_result_card"),
+        shape = RoundedCornerShape(18.dp),
+        color = verdictColor.copy(alpha = 0.1f),
+        border = BorderStroke(1.5.dp, verdictColor.copy(alpha = 0.55f))
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AccentPill(text = "VERDICT: ${result.verdict}", accentColor = verdictColor)
+                Text(
+                    text = "${result.overallScore} / 100",
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = verdictColor
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text("Technical: ${result.technicalScore}%", style = MaterialTheme.typography.labelMedium)
+                Text("Problem Solving: ${result.problemSolvingScore}%", style = MaterialTheme.typography.labelMedium)
+                Text("Clarity: ${result.communicationScore}%", style = MaterialTheme.typography.labelMedium)
+            }
+            Text(text = result.summary, style = MaterialTheme.typography.bodySmall)
+            if (result.strengths.isNotEmpty()) {
+                Text("Strengths:", style = MaterialTheme.typography.labelLarge, color = TrackDaAccent)
+                result.strengths.forEach { s ->
+                    Text("• $s", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            if (result.improvements.isNotEmpty()) {
+                Text("Areas to Improve:", style = MaterialTheme.typography.labelLarge, color = TrackDeAccent)
+                result.improvements.forEach { imp ->
+                    Text("• $imp", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavedReportCard(report: InterviewReport) {
+    val verdictColor = when (report.verdict) {
+        "CAPABLE" -> TrackDaAccent
+        "DEVELOPING" -> TrackDeAccent
+        else -> TrackResearchAccent
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    AccentPill(text = report.mode, accentColor = TrackDsAccent)
+                    AccentPill(text = report.verdict, accentColor = verdictColor)
+                }
+                Text(
+                    text = "${report.overallScore}/100",
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = verdictColor
+                )
+            }
+            Text(
+                text = "${report.candidateName} • ${report.roleTitle} (${report.sector})",
+                style = MaterialTheme.typography.titleSmall
+            )
+            Text(
+                text = report.summary,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CompanyCard(company: CompanyOpportunity, onOpenCareers: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(company.companyName, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        company.industry,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TrackDsAccent
+                    )
+                }
+                Icon(Icons.Rounded.Business, contentDescription = null, tint = TrackDsAccent)
+            }
+            Text(
+                text = "Hiring Roles: ${company.roles.joinToString(" • ")}",
+                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
+            )
+            Text(
+                text = company.growthOutlook,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                company.requiredSkills.forEach { sk ->
+                    AccentPill(text = sk, accentColor = TrackDaAccent)
+                }
+            }
+            OutlinedButton(
+                onClick = onOpenCareers,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Explore Careers & Apply")
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CareerGrowthCard(growth: CareerGrowthComparison) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(growth.streamTitle, style = MaterialTheme.typography.titleMedium, color = TrackDsAccent)
+            Text(growth.bestFor, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider()
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(Icons.Rounded.WorkOutline, contentDescription = null, tint = TrackDaAccent, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Column {
+                    Text("Job Career Ladder", style = MaterialTheme.typography.labelLarge, color = TrackDaAccent)
+                    Text(growth.jobLadderPath, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(Icons.Rounded.RocketLaunch, contentDescription = null, tint = TrackDeAccent, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Column {
+                    Text("Business & Startup Path", style = MaterialTheme.typography.labelLarge, color = TrackDeAccent)
+                    Text(growth.businessStartupPath, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                growth.coreSkills.forEach { sk ->
+                    AccentPill(text = sk, accentColor = TrackDsAccent)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SkillDescriptorCard(skill: SkillDescriptor) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            AccentPill(text = skill.stream, accentColor = TrackDeAccent)
+            Text(skill.skillName, style = MaterialTheme.typography.titleSmall)
+            Text(
+                skill.description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            skill.masteryChecklist.forEach { item ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = TrackDaAccent, modifier = Modifier.size(14.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(item, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SocialMentorCard(mentor: SocialMentor, onOpenProfile: () -> Unit) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpenProfile),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(mentor.name, style = MaterialTheme.typography.titleSmall)
+                AccentPill(text = mentor.platform, accentColor = TrackDsAccent)
+            }
+            Text(mentor.specialty, style = MaterialTheme.typography.labelMedium, color = TrackDaAccent)
+            Text(
+                mentor.whyFollow,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, tint = TrackDsAccent, modifier = Modifier.size(15.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Follow Profile", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+            }
+        }
+    }
+}

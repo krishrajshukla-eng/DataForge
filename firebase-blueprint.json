@@ -1,0 +1,314 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner progress profile, track preference, daily study budget, and completion state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "track": {
+          "type": "string",
+          "enum": ["DATA_SCIENTIST", "DATA_ENGINEER", "DATA_ANALYST", "FULL_STACK_DATA"]
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"]
+        },
+        "dailyMinutes": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "completedTopicIds": { "type": "array" },
+        "solvedChallengeIds": { "type": "array" },
+        "bookmarkedResourceIds": { "type": "array" },
+        "upvotedPostIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "track",
+        "skillLevel",
+        "dailyMinutes",
+        "xp",
+        "streakDays",
+        "completedTopicIds",
+        "solvedChallengeIds",
+        "bookmarkedResourceIds",
+        "upvotedPostIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoadmapItem": {
+      "title": "RoadmapItem",
+      "description": "Personalized study plan milestone or scheduled roadmap block.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "track": {
+          "type": "string",
+          "enum": ["DATA_SCIENTIST", "DATA_ENGINEER", "DATA_ANALYST", "GENERAL"]
+        },
+        "weekNumber": { "type": "integer" },
+        "daySlot": { "type": "string" },
+        "estimatedMinutes": { "type": "integer" },
+        "shortCoverageTip": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["AI_PLAN", "CUSTOM"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "description",
+        "track",
+        "weekNumber",
+        "daySlot",
+        "estimatedMinutes",
+        "shortCoverageTip",
+        "completed",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed offline or online quiz score record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quizId": { "type": "string" },
+        "topicTitle": { "type": "string" },
+        "track": {
+          "type": "string",
+          "enum": ["DATA_SCIENTIST", "DATA_ENGINEER", "DATA_ANALYST"]
+        },
+        "score": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "quizId",
+        "topicTitle",
+        "track",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "createdAt"
+      ]
+    },
+    "InterviewReport": {
+      "title": "InterviewReport",
+      "description": "Candidate or Recruiter AI interview capability evaluation record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CANDIDATE", "RECRUITER"] },
+        "candidateName": { "type": "string" },
+        "sector": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "overallScore": { "type": "integer" },
+        "verdict": {
+          "type": "string",
+          "enum": ["CAPABLE", "DEVELOPING", "NEEDS_PRACTICE"]
+        },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "candidateName",
+        "sector",
+        "roleTitle",
+        "overallScore",
+        "verdict",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "AppVisit": {
+      "title": "AppVisit",
+      "description": "App visit analytics event visible to the verified Owner in Owner Mode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "track": {
+          "type": "string",
+          "enum": ["DATA_SCIENTIST", "DATA_ENGINEER", "DATA_ANALYST", "FULL_STACK_DATA"]
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["ANDROID_PHONE", "TABLET_LAPTOP"]
+        },
+        "visitedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "track", "deviceType", "visitedAt"]
+    },
+    "ResearchPost": {
+      "title": "ResearchPost",
+      "description": "Community research problem, unsolved engineering challenge, or ongoing tech development.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "UNSOLVED_ML",
+            "CAUSAL_AI",
+            "DATA_SYSTEMS",
+            "CLIMATE_HEALTH",
+            "LLM_REASONING",
+            "EVALUATION",
+            "CIVIL_MECHANICAL",
+            "ENERGY_AEROSPACE",
+            "BIOMEDICAL"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN_PROBLEM", "ACTIVE_RESEARCH", "TECH_BREAKTHROUGH"]
+        },
+        "paperUrl": { "type": "string" },
+        "upvoteCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "lastCommentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "visibility",
+        "title",
+        "summary",
+        "domain",
+        "status",
+        "upvoteCount",
+        "commentCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ResearchUpvote": {
+      "title": "ResearchUpvote",
+      "description": "Per-user upvote marker ensuring single upvote per user per research post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "ResearchComment": {
+      "title": "ResearchComment",
+      "description": "Discussion comment on a community research post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "visibility", "body", "createdAt"]
+    },
+    "UserActivity": {
+      "title": "UserActivity",
+      "description": "Fine-grained learner navigation and action trace rendered as a tree in Owner Mode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "section": {
+          "type": "string",
+          "enum": ["LEARN", "DRILLS", "CAREER", "RESEARCH", "PEACE", "AI_SATHI", "TOPIC", "NOTEBOOK", "INTERVIEW", "ROADMAP"]
+        },
+        "actionDetail": { "type": "string" },
+        "deviceType": { "type": "string", "enum": ["ANDROID_PHONE", "TABLET_LAPTOP"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "section", "actionDetail", "deviceType", "createdAt"]
+    },
+    "SystemScaleConfig": {
+      "title": "SystemScaleConfig",
+      "description": "Owner-managed ecosystem scaling, 5000+ concurrency capacity, refresh interval, and bot protection settings.",
+      "type": "object",
+      "properties": {
+        "maxConcurrentUsersTarget": { "type": "integer" },
+        "autoRefreshMinutes": { "type": "integer" },
+        "queryPageSize": { "type": "integer" },
+        "botProtectionEnabled": { "type": "boolean" },
+        "offlineCacheEnabled": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "maxConcurrentUsersTarget",
+        "autoRefreshMinutes",
+        "queryPageSize",
+        "botProtectionEnabled",
+        "offlineCacheEnabled",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile and synced progress tracker."
+    },
+    "/users/{userId}/roadmap_items/{itemId}": {
+      "schema": { "$ref": "#/entities/RoadmapItem" },
+      "description": "Personalized study plan and scheduled roadmap milestones owned by the learner."
+    },
+    "/users/{userId}/quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Synced offline quiz attempt history owned by the learner."
+    },
+    "/users/{userId}/interview_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/InterviewReport" },
+      "description": "Candidate & Recruiter AI interview capability evaluation reports owned by the user."
+    },
+    "/app_visits/{visitId}": {
+      "schema": { "$ref": "#/entities/AppVisit" },
+      "description": "App visitor analytics events readable in aggregate by the verified Owner."
+    },
+    "/user_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/UserActivity" },
+      "description": "Per-user navigation and activity breadcrumbs displayed as a tree for the verified Owner."
+    },
+    "/system_config/{configId}": {
+      "schema": { "$ref": "#/entities/SystemScaleConfig" },
+      "description": "Owner-configured 5000+ user concurrency, 5-minute refresh, and bot protection settings."
+    },
+    "/research_posts/{postId}": {
+      "schema": { "$ref": "#/entities/ResearchPost" },
+      "description": "Public community feed of unsolved engineering & research problems."
+    },
+    "/research_posts/{postId}/upvotes/{voterId}": {
+      "schema": { "$ref": "#/entities/ResearchUpvote" },
+      "description": "Atomic per-user upvote marker for each research post."
+    },
+    "/research_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ResearchComment" },
+      "description": "Public discussion thread for a research post."
+    }
+  }
+}

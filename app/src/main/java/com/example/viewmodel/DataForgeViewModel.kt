@@ -1,0 +1,695 @@
+package com.example.viewmodel
+
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.data.ai.DataForgeAiService
+import com.example.data.firebase.DataForgeRepository
+import com.example.data.model.AiChatMessage
+import com.example.data.model.AppVisit
+import com.example.data.model.EcosystemHealthReport
+import com.example.data.model.InterviewEvaluationResult
+import com.example.data.model.InterviewReport
+import com.example.data.model.LearningTrack
+import com.example.data.model.QuizAttempt
+import com.example.data.model.ResearchComment
+import com.example.data.model.ResearchDomain
+import com.example.data.model.ResearchPost
+import com.example.data.model.ResearchStatus
+import com.example.data.model.RoadmapItem
+import com.example.data.model.SkillLevel
+import com.example.data.model.SystemScaleConfig
+import com.example.data.model.UiState
+import com.example.data.model.UserActivity
+import com.example.data.model.UserProfile
+import com.google.firebase.firestore.FirebaseFirestoreException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import java.util.UUID
+
+private const val TAG = "DataForgeVM"
+private const val STOP_TIMEOUT_MS = 5000L
+
+sealed interface AiTextState {
+    data object Idle : AiTextState
+    data object Loading : AiTextState
+    data class Streaming(val text: String) : AiTextState
+    data class Success(val text: String) : AiTextState
+    data class Error(val message: String) : AiTextState
+}
+
+sealed interface RoadmapGenState {
+    data object Idle : RoadmapGenState
+    data object Generating : RoadmapGenState
+    data class Success(val count: Int) : RoadmapGenState
+    data class Error(val message: String) : RoadmapGenState
+}
+
+sealed interface InterviewEvalUiState {
+    data object Idle : InterviewEvalUiState
+    data object Evaluating : InterviewEvalUiState
+    data class Success(val result: InterviewEvaluationResult) : InterviewEvalUiState
+    data class Error(val message: String) : InterviewEvalUiState
+}
+
+class DataForgeViewModel(
+    private val repository: DataForgeRepository,
+    private val aiService: DataForgeAiService,
+    val currentUserId: String,
+    val isOwnerAccount: Boolean = false
+) : ViewModel() {
+
+    private var hasLoggedSessionVisit = false
+    private var lastActivityKey = ""
+    private var lastActivityTimestampMs = 0L
+
+    private val _snackbarMessage = MutableStateFlow<String?>(null)
+    val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
+
+    val userProfileState: StateFlow<UiState<UserProfile?>> =
+        repository.observeUserProfile(currentUserId)
+            .toUiStateFlow("Failed to load profile")
+
+    val roadmapState: StateFlow<UiState<List<RoadmapItem>>> =
+        repository.observeRoadmapItems(currentUserId)
+            .toUiStateFlow("Failed to load study roadmap")
+
+    val quizAttemptsState: StateFlow<UiState<List<QuizAttempt>>> =
+        repository.observeQuizAttempts(currentUserId)
+            .toUiStateFlow("Failed to load quiz history")
+
+    val researchPostsState: StateFlow<UiState<List<ResearchPost>>> =
+        repository.observeResearchPosts(currentUserId)
+            .toUiStateFlow("Failed to load research feed")
+
+    val interviewReportsState: StateFlow<UiState<List<InterviewReport>>> =
+        repository.observeInterviewReports(currentUserId)
+            .toUiStateFlow("Failed to load interview reports")
+
+    val scaleConfigState: StateFlow<SystemScaleConfig> =
+        repository.observeSystemScaleConfig(currentUserId)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = SystemScaleConfig()
+            )
+
+    val ownerVisitsState: StateFlow<UiState<List<AppVisit>>> =
+        if (isOwnerAccount) {
+            repository.observeOwnerVisits(currentUserId)
+                .toUiStateFlow("Failed to load visitor analytics")
+        } else {
+            MutableStateFlow<UiState<List<AppVisit>>>(UiState.Success(emptyList())).asStateFlow()
+        }
+
+    val ownerActivitiesState: StateFlow<UiState<List<UserActivity>>> =
+        if (isOwnerAccount) {
+            repository.observeOwnerActivities(currentUserId)
+                .toUiStateFlow("Failed to load user activity tree")
+        } else {
+            MutableStateFlow<UiState<List<UserActivity>>>(UiState.Success(emptyList())).asStateFlow()
+        }
+
+    private val _healthReport = MutableStateFlow(EcosystemHealthReport())
+    val healthReport: StateFlow<EcosystemHealthReport> = _healthReport.asStateFlow()
+
+    private val _secondsUntilNextRefresh = MutableStateFlow(300)
+    val secondsUntilNextRefresh: StateFlow<Int> = _secondsUntilNextRefresh.asStateFlow()
+
+    private val _codeReviewState = MutableStateFlow<AiTextState>(AiTextState.Idle)
+    val codeReviewState: StateFlow<AiTextState> = _codeReviewState.asStateFlow()
+
+    private val _notebookMentorState = MutableStateFlow<AiTextState>(AiTextState.Idle)
+    val notebookMentorState: StateFlow<AiTextState> = _notebookMentorState.asStateFlow()
+
+    private val _roadmapGenState = MutableStateFlow<RoadmapGenState>(RoadmapGenState.Idle)
+    val roadmapGenState: StateFlow<RoadmapGenState> = _roadmapGenState.asStateFlow()
+
+    private val _sathiMessages = MutableStateFlow(
+        listOf(
+            AiChatMessage(
+                id = "welcome_sathi",
+                isUser = false,
+                text = "Namaste! I am AI Sathi, your DataForge learning & career companion. Ask me about Data Science, Data Engineering, LeetCode/HackerRank DSA, GATE CS/DA, interview prep, job vs startup career paths, or motivation!"
+            )
+        )
+    )
+    val sathiMessages: StateFlow<List<AiChatMessage>> = _sathiMessages.asStateFlow()
+
+    private val _sathiStreamingText = MutableStateFlow<String?>(null)
+    val sathiStreamingText: StateFlow<String?> = _sathiStreamingText.asStateFlow()
+
+    private val _sathiLoading = MutableStateFlow(false)
+    val sathiLoading: StateFlow<Boolean> = _sathiLoading.asStateFlow()
+
+    private val _sathiError = MutableStateFlow<String?>(null)
+    val sathiError: StateFlow<String?> = _sathiError.asStateFlow()
+
+    private val _interviewEvalState = MutableStateFlow<InterviewEvalUiState>(InterviewEvalUiState.Idle)
+    val interviewEvalState: StateFlow<InterviewEvalUiState> = _interviewEvalState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            repository.ensureUserProfileExists().onFailure { err ->
+                Log.w(TAG, "Profile bootstrap failed: ${err.message}")
+            }
+        }
+        if (isOwnerAccount) {
+            startFiveMinuteHealthMonitor()
+        }
+    }
+
+    private fun startFiveMinuteHealthMonitor() {
+        viewModelScope.launch {
+            refreshHealthProbe()
+            while (isActive) {
+                val intervalSec = (scaleConfigState.value.autoRefreshMinutes.coerceIn(1L, 60L) * 60L).toInt()
+                var remaining = intervalSec
+                while (remaining > 0 && isActive) {
+                    _secondsUntilNextRefresh.value = remaining
+                    delay(1000L)
+                    remaining--
+                }
+                if (isActive) {
+                    refreshHealthProbe()
+                }
+            }
+        }
+    }
+
+    fun refreshHealthProbe() {
+        viewModelScope.launch {
+            val botOn = scaleConfigState.value.botProtectionEnabled
+            _healthReport.value = repository.runLiveHealthProbe(botProtectionActive = botOn)
+            val intervalSec = (scaleConfigState.value.autoRefreshMinutes.coerceIn(1L, 60L) * 60L).toInt()
+            _secondsUntilNextRefresh.value = intervalSec
+        }
+    }
+
+    fun saveScaleConfig(
+        maxConcurrentUsersTarget: Long,
+        autoRefreshMinutes: Long,
+        queryPageSize: Long,
+        botProtectionEnabled: Boolean,
+        offlineCacheEnabled: Boolean
+    ) {
+        if (!isOwnerAccount) return
+        viewModelScope.launch {
+            repository.updateSystemScaleConfig(
+                maxConcurrentUsersTarget = maxConcurrentUsersTarget,
+                autoRefreshMinutes = autoRefreshMinutes,
+                queryPageSize = queryPageSize,
+                botProtectionEnabled = botProtectionEnabled,
+                offlineCacheEnabled = offlineCacheEnabled
+            ).onSuccess {
+                _snackbarMessage.value = "Ecosystem scale config saved (${maxConcurrentUsersTarget}+ users, ${autoRefreshMinutes}m refresh)"
+                refreshHealthProbe()
+            }.onFailure { err ->
+                _snackbarMessage.value = err.localizedMessage ?: "Failed to update scale config."
+            }
+        }
+    }
+
+    fun logSessionVisit(isWideScreen: Boolean) {
+        if (hasLoggedSessionVisit) return
+        hasLoggedSessionVisit = true
+        viewModelScope.launch {
+            val rawTrack = (userProfileState.value as? UiState.Success)?.data?.track
+            val track = LearningTrack.fromRaw(rawTrack)
+            repository.logAppVisit(track = track, isWideScreen = isWideScreen).onFailure { err ->
+                Log.w(TAG, "Visit log skipped: ${err.message}")
+            }
+        }
+    }
+
+    fun logUserActivity(section: String, actionDetail: String, isWideScreen: Boolean) {
+        val now = System.currentTimeMillis()
+        val key = "$section::$actionDetail"
+        // Deduplicate identical consecutive actions within 8 seconds to conserve write quota at 5000+ user scale
+        if (key == lastActivityKey && now - lastActivityTimestampMs < 8_000L) return
+        lastActivityKey = key
+        lastActivityTimestampMs = now
+        viewModelScope.launch {
+            repository.logUserActivity(
+                section = section,
+                actionDetail = actionDetail,
+                isWideScreen = isWideScreen
+            ).onFailure { err ->
+                Log.w(TAG, "Activity trace skipped: ${err.message}")
+            }
+        }
+    }
+
+    fun clearSnackbar() {
+        _snackbarMessage.value = null
+    }
+
+    fun showMessage(message: String) {
+        _snackbarMessage.value = message
+    }
+
+    fun resetCodeReview() {
+        _codeReviewState.value = AiTextState.Idle
+    }
+
+    fun resetNotebookMentor() {
+        _notebookMentorState.value = AiTextState.Idle
+    }
+
+    fun resetRoadmapGenState() {
+        _roadmapGenState.value = RoadmapGenState.Idle
+    }
+
+    fun resetInterviewEval() {
+        _interviewEvalState.value = InterviewEvalUiState.Idle
+    }
+
+    // --- AI SATHI CHATBOT ---
+
+    fun sendSathiMessage(rawText: String) {
+        val trimmed = rawText.trim()
+        if (trimmed.isEmpty() || _sathiLoading.value) return
+        val historySnapshot = _sathiMessages.value.map { it.isUser to it.text }
+        val userMsg = AiChatMessage(id = UUID.randomUUID().toString(), isUser = true, text = trimmed)
+        _sathiMessages.value = _sathiMessages.value + userMsg
+        _sathiError.value = null
+        _sathiStreamingText.value = null
+        _sathiLoading.value = true
+
+        viewModelScope.launch {
+            try {
+                val reply = aiService.streamSathiReply(
+                    historyPairs = historySnapshot,
+                    userMessage = trimmed,
+                    onChunk = { partial -> _sathiStreamingText.value = partial }
+                )
+                val finalReply = reply.trim()
+                if (finalReply.isNotEmpty()) {
+                    _sathiMessages.value = _sathiMessages.value + AiChatMessage(
+                        id = UUID.randomUUID().toString(),
+                        isUser = false,
+                        text = finalReply
+                    )
+                } else {
+                    _sathiError.value = "AI Sathi returned an empty reply. Please try again."
+                }
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "AI Sathi timed out", e)
+                _sathiError.value = "AI Sathi timed out. Please try again."
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "AI Sathi error", e)
+                _sathiError.value = e.localizedMessage ?: "AI Sathi could not respond right now."
+            } finally {
+                _sathiStreamingText.value = null
+                _sathiLoading.value = false
+            }
+        }
+    }
+
+    fun clearSathiChat() {
+        if (_sathiLoading.value) return
+        _sathiError.value = null
+        _sathiStreamingText.value = null
+        _sathiMessages.value = listOf(
+            AiChatMessage(
+                id = "welcome_sathi_reset",
+                isUser = false,
+                text = "Fresh session started! What topic, coding problem, GATE concept, or career decision can AI Sathi help you with?"
+            )
+        )
+    }
+
+    // --- INTERVIEW TRAINING & RECRUITER CAPABILITY EVALUATOR ---
+
+    fun evaluateAndSaveInterview(
+        mode: String,
+        candidateName: String,
+        sector: String,
+        roleTitle: String,
+        questionAsked: String,
+        candidateAnswer: String
+    ) {
+        if (candidateAnswer.trim().length < 12) {
+            _interviewEvalState.value = InterviewEvalUiState.Error(
+                "Please enter a more detailed answer (at least 12 characters) for fair evaluation."
+            )
+            return
+        }
+        viewModelScope.launch {
+            _interviewEvalState.value = InterviewEvalUiState.Evaluating
+            try {
+                val evalResult = aiService.evaluateInterview(
+                    mode = mode,
+                    candidateName = candidateName.ifBlank { "Candidate" },
+                    sector = sector,
+                    roleTitle = roleTitle.ifBlank { "Data Scientist" },
+                    questionAsked = questionAsked,
+                    candidateAnswer = candidateAnswer.trim()
+                )
+                _interviewEvalState.value = InterviewEvalUiState.Success(evalResult)
+                repository.saveInterviewReport(
+                    mode = mode,
+                    candidateName = candidateName.ifBlank { "Candidate" },
+                    sector = sector,
+                    roleTitle = roleTitle.ifBlank { "Data Scientist" },
+                    overallScore = evalResult.overallScore,
+                    verdict = evalResult.verdict,
+                    summary = evalResult.summary
+                ).onSuccess {
+                    _snackbarMessage.value = "Interview verdict (${evalResult.verdict}) saved!"
+                }.onFailure { err ->
+                    Log.w(TAG, "Could not save interview report: ${err.message}")
+                }
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Interview evaluation timed out", e)
+                _interviewEvalState.value = InterviewEvalUiState.Error("Evaluation timed out. Please retry.")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Interview evaluation failed", e)
+                _interviewEvalState.value = InterviewEvalUiState.Error(
+                    e.localizedMessage ?: "Interview evaluation failed."
+                )
+            }
+        }
+    }
+
+    // --- CURRICULUM & QUIZZES ---
+
+    fun completeTopic(topicId: String) {
+        viewModelScope.launch {
+            repository.markTopicCompleted(topicId)
+                .onSuccess { _snackbarMessage.value = "Topic completed! +50 XP synced" }
+                .onFailure { _snackbarMessage.value = it.localizedMessage ?: "Saved locally; sync pending." }
+        }
+    }
+
+    fun saveQuizAttempt(
+        quizId: String,
+        topicTitle: String,
+        track: LearningTrack,
+        correctCount: Int,
+        totalQuestions: Int
+    ) {
+        viewModelScope.launch {
+            repository.recordQuizAttempt(quizId, topicTitle, track, correctCount, totalQuestions)
+                .onSuccess {
+                    val pct = (correctCount * 100) / totalQuestions.coerceAtLeast(1)
+                    _snackbarMessage.value = "Quiz recorded: $pct% ($correctCount/$totalQuestions)"
+                }
+                .onFailure {
+                    _snackbarMessage.value = it.localizedMessage ?: "Quiz scored offline; sync pending."
+                }
+        }
+    }
+
+    // --- CHALLENGES & AI CODE REVIEW ---
+
+    fun markChallengeSolved(challengeId: String, xpReward: Int) {
+        viewModelScope.launch {
+            repository.markChallengeSolved(challengeId, xpReward.toLong())
+                .onSuccess { _snackbarMessage.value = "Challenge solved! +$xpReward XP" }
+                .onFailure { _snackbarMessage.value = it.localizedMessage ?: "Could not save challenge progress." }
+        }
+    }
+
+    fun toggleChallengeSolved(challengeId: String, currentlySolved: Boolean, xpReward: Int) {
+        viewModelScope.launch {
+            repository.toggleChallengeSolved(
+                challengeId = challengeId,
+                currentlySolved = currentlySolved,
+                xpGain = if (currentlySolved) 0L else xpReward.toLong()
+            ).onSuccess {
+                _snackbarMessage.value = if (currentlySolved) {
+                    "Marked problem as Unsolved"
+                } else {
+                    "Marked problem as Solved! +$xpReward XP"
+                }
+            }.onFailure { err ->
+                _snackbarMessage.value = err.localizedMessage ?: "Could not update problem status."
+            }
+        }
+    }
+
+    fun requestAiCodeReview(
+        challengeTitle: String,
+        challengePrompt: String,
+        language: String,
+        userCode: String
+    ) {
+        viewModelScope.launch {
+            _codeReviewState.value = AiTextState.Loading
+            try {
+                val result = aiService.streamCodeReview(
+                    challengeTitle = challengeTitle,
+                    challengePrompt = challengePrompt,
+                    language = language,
+                    userCode = userCode,
+                    onChunk = { partial -> _codeReviewState.value = AiTextState.Streaming(partial) }
+                )
+                if (result.isNotBlank()) {
+                    _codeReviewState.value = AiTextState.Success(result)
+                } else {
+                    _codeReviewState.value = AiTextState.Error("AI returned an empty review.")
+                }
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Code review timed out", e)
+                _codeReviewState.value = AiTextState.Error("AI review timed out. Please try again.")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Code review failed", e)
+                _codeReviewState.value = AiTextState.Error(
+                    e.localizedMessage ?: "AI code review failed."
+                )
+            }
+        }
+    }
+
+    // --- INTERACTIVE NOTEBOOK AI MENTOR ---
+
+    fun requestNotebookMentor(
+        notebookTitle: String,
+        cellTitle: String,
+        cellCode: String,
+        consoleOutput: String
+    ) {
+        viewModelScope.launch {
+            _notebookMentorState.value = AiTextState.Loading
+            try {
+                val result = aiService.streamNotebookMentor(
+                    notebookTitle = notebookTitle,
+                    cellTitle = cellTitle,
+                    cellCode = cellCode,
+                    consoleOutput = consoleOutput,
+                    onChunk = { partial -> _notebookMentorState.value = AiTextState.Streaming(partial) }
+                )
+                if (result.isNotBlank()) {
+                    _notebookMentorState.value = AiTextState.Success(result)
+                } else {
+                    _notebookMentorState.value = AiTextState.Error("Mentor returned an empty explanation.")
+                }
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Notebook mentor timed out", e)
+                _notebookMentorState.value = AiTextState.Error("Mentor request timed out. Please try again.")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Notebook mentor failed", e)
+                _notebookMentorState.value = AiTextState.Error(
+                    e.localizedMessage ?: "Failed to fetch notebook insight."
+                )
+            }
+        }
+    }
+
+    // --- PERSONALIZED AI STUDY ROADMAP ---
+
+    fun generateAndSaveAiRoadmap(
+        track: LearningTrack,
+        skillLevel: SkillLevel,
+        dailyMinutes: Int,
+        customGoal: String
+    ) {
+        viewModelScope.launch {
+            _roadmapGenState.value = RoadmapGenState.Generating
+            try {
+                repository.updateLearningPreferences(track, skillLevel, dailyMinutes)
+                val completedCount = (userProfileState.value as? UiState.Success)?.data?.completedTopicIds?.size ?: 0
+                val drafts = aiService.generatePersonalizedRoadmap(
+                    track = track,
+                    skillLevel = skillLevel,
+                    dailyMinutes = dailyMinutes,
+                    customGoal = customGoal,
+                    completedCount = completedCount
+                )
+                repository.saveGeneratedRoadmapBatch(drafts)
+                    .onSuccess {
+                        _roadmapGenState.value = RoadmapGenState.Success(drafts.size)
+                        _snackbarMessage.value = "Generated ${drafts.size} personalized roadmap blocks!"
+                    }
+                    .onFailure { err ->
+                        _roadmapGenState.value = RoadmapGenState.Error(
+                            err.localizedMessage ?: "Failed to save roadmap to cloud."
+                        )
+                    }
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Roadmap generation timed out", e)
+                _roadmapGenState.value = RoadmapGenState.Error("Study plan generation timed out. Please retry.")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Roadmap generation failed", e)
+                _roadmapGenState.value = RoadmapGenState.Error(
+                    e.localizedMessage ?: "Failed to generate personalized study plan."
+                )
+            }
+        }
+    }
+
+    fun addCustomRoadmapItem(
+        title: String,
+        description: String,
+        track: String,
+        weekNumber: Int,
+        daySlot: String,
+        estimatedMinutes: Int,
+        shortCoverageTip: String
+    ) {
+        viewModelScope.launch {
+            repository.addRoadmapItem(
+                title = title,
+                description = description,
+                track = track,
+                weekNumber = weekNumber,
+                daySlot = daySlot,
+                estimatedMinutes = estimatedMinutes,
+                shortCoverageTip = shortCoverageTip,
+                source = "CUSTOM"
+            ).onSuccess {
+                _snackbarMessage.value = "Added study block to roadmap"
+            }.onFailure { err ->
+                _snackbarMessage.value = err.localizedMessage ?: "Could not add roadmap item."
+            }
+        }
+    }
+
+    fun toggleRoadmapCompleted(itemId: String, completed: Boolean) {
+        viewModelScope.launch {
+            repository.toggleRoadmapItemCompleted(itemId, completed)
+                .onSuccess {
+                    if (completed) _snackbarMessage.value = "Milestone checked off! +30 XP"
+                }
+                .onFailure { err ->
+                    _snackbarMessage.value = err.localizedMessage ?: "Could not update milestone."
+                }
+        }
+    }
+
+    fun deleteRoadmapItem(itemId: String) {
+        viewModelScope.launch {
+            repository.deleteRoadmapItem(itemId)
+                .onFailure { err ->
+                    _snackbarMessage.value = err.localizedMessage ?: "Could not remove milestone."
+                }
+        }
+    }
+
+    // --- RESOURCES BOOKMARKING ---
+
+    fun toggleBookmark(resourceId: String, currentlyBookmarked: Boolean) {
+        viewModelScope.launch {
+            repository.toggleResourceBookmark(resourceId, currentlyBookmarked)
+                .onSuccess {
+                    _snackbarMessage.value = if (currentlyBookmarked) "Removed bookmark" else "Saved to your study bookmarks"
+                }
+                .onFailure { err ->
+                    _snackbarMessage.value = err.localizedMessage ?: "Bookmark sync failed."
+                }
+        }
+    }
+
+    // --- RESEARCH & OPEN PROBLEMS FEED ---
+
+    fun createResearchPost(
+        title: String,
+        summary: String,
+        domain: ResearchDomain,
+        status: ResearchStatus,
+        paperUrl: String?,
+        onCreated: () -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            repository.createResearchPost(title, summary, domain, status, paperUrl)
+                .onSuccess {
+                    _snackbarMessage.value = "Published to Research Frontier Feed"
+                    onCreated()
+                }
+                .onFailure { err ->
+                    _snackbarMessage.value = err.localizedMessage ?: "Could not publish research topic."
+                }
+        }
+    }
+
+    fun toggleResearchUpvote(postId: String, currentlyUpvoted: Boolean) {
+        viewModelScope.launch {
+            repository.toggleResearchPostUpvote(postId, currentlyUpvoted)
+                .onFailure { err ->
+                    _snackbarMessage.value = err.localizedMessage ?: "Could not update upvote."
+                }
+        }
+    }
+
+    fun observeCommentsForPost(postId: String): Flow<UiState<List<ResearchComment>>> =
+        repository.observeResearchComments(postId, currentUserId)
+            .map<List<ResearchComment>, UiState<List<ResearchComment>>> { UiState.Success(it) }
+            .catch { error ->
+                val firestoreError = generateSequence(error) { it.cause }
+                    .filterIsInstance<FirebaseFirestoreException>()
+                    .firstOrNull()
+                if (firestoreError == null && error is CancellationException) throw error
+                val root = firestoreError ?: error
+                Log.w(TAG, "Error observing comments for $postId", root)
+                emit(UiState.Error(root.message ?: "Failed to load discussion comments"))
+            }
+
+    fun postComment(postId: String, body: String, onSuccess: () -> Unit = {}) {
+        viewModelScope.launch {
+            repository.addResearchComment(postId, body)
+                .onSuccess { onSuccess() }
+                .onFailure { err ->
+                    _snackbarMessage.value = err.localizedMessage ?: "Could not post comment."
+                }
+        }
+    }
+
+    private fun <T> Flow<T>.toUiStateFlow(fallbackError: String): StateFlow<UiState<T>> =
+        this.map<T, UiState<T>> { UiState.Success(it) }
+            .catch { error ->
+                val firestoreError = generateSequence(error) { it.cause }
+                    .filterIsInstance<FirebaseFirestoreException>()
+                    .firstOrNull()
+                if (firestoreError == null && error is CancellationException) throw error
+                val rootError = firestoreError ?: error
+                Log.w(TAG, fallbackError, rootError)
+                emit(UiState.Error(rootError.message ?: fallbackError))
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = UiState.Loading
+            )
+}
