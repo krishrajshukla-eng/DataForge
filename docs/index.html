@@ -443,7 +443,7 @@
         <h2>Welcome to DataForge 👋 Pick what you want to do!</h2>
         <p>Everything is organized in 4 simple buttons below — solve coding questions (LeetCode, GeeksforGeeks, HackerRank, Codeforces &amp; GATE), download our Android App, plan your career, or relax in Mind Peace mode.</p>
         <div class="controls">
-          <a class="btn btn-emerald" id="hero-apk-download" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android App (.apk)</a>
+          <a class="btn btn-emerald" id="hero-apk-download" href="./downloads/DataForge-Android.apk" download="DataForge-Android.apk" onclick="showToast('Downloading DataForge-Android.apk (32 MB)...')">⬇ Download Android App (.apk)</a>
           <button class="btn btn-primary" onclick="switchPanel('drills')">▶ Start Coding Now</button>
         </div>
       </div>
@@ -535,10 +535,11 @@
       <div class="hero">
         <span class="pill emerald">ANDROID APK • iOS SAFARI APP • DESKTOP WEB</span>
         <h2>Download DataForge Android App or Add to iPhone / iPad</h2>
-        <p>Choose your platform below. Android users get a direct auto-built <strong>DataForge-Android.apk</strong> from GitHub Releases; iOS &amp; laptop users can run the full responsive Web App with 1 tap.</p>
+        <p>Choose your platform below. Tap <strong>Download DataForge-Android.apk</strong> to download our signed 32 MB Android app immediately; iPhone/iPad &amp; laptop users can run the responsive Web App right here.</p>
         <div class="controls">
-          <a class="btn btn-emerald" id="dl-main-apk" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download DataForge-Android.apk</a>
-          <a class="btn btn-primary" id="dl-releases-page" href="https://github.com/krishrajshukla-eng/DataForge/releases" target="_blank" rel="noopener">All GitHub Releases ↗</a>
+          <a class="btn btn-emerald" id="dl-main-apk" href="./downloads/DataForge-Android.apk" download="DataForge-Android.apk" onclick="showToast('Downloading DataForge-Android.apk (32 MB)...')">⬇ Download DataForge-Android.apk (32 MB)</a>
+          <a class="btn btn-primary" id="dl-mirror-apk" href="https://github.com/krishrajshukla-eng/DataForge/raw/main/docs/downloads/DataForge-Android.apk" download="DataForge-Android.apk">Direct Mirror Download ↗</a>
+          <a class="btn" id="dl-releases-page" href="https://github.com/krishrajshukla-eng/DataForge/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>
           <a class="btn" id="dl-source-zip" href="https://github.com/krishrajshukla-eng/DataForge/archive/refs/heads/main.zip">Source Code (.zip)</a>
         </div>
       </div>
@@ -549,7 +550,7 @@
           <h3>Install Native Kotlin + Compose APK</h3>
           <p>Includes 24/7 AI Sathi Chatbot, Firebase Cloud Sync, AI Code Reviews, Interactive Python Notebooks, Candidate/Recruiter Interview Lab &amp; Verified Owner Mode.</p>
           <div class="sub-box">1. Tap <strong>Download DataForge-Android.apk</strong><br>2. Open APK from Downloads → Allow install<br>3. Complete "I'm not a robot" &amp; Sign in with Google</div>
-          <a class="btn btn-emerald" id="dl-card-apk" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Latest APK</a>
+          <a class="btn btn-emerald" id="dl-card-apk" href="./downloads/DataForge-Android.apk" download="DataForge-Android.apk" onclick="showToast('Downloading DataForge-Android.apk (32 MB)...')">⬇ Download APK Now (32 MB)</a>
         </div>
         <div class="card">
           <span class="pill sky">iPHONE &amp; iPAD (iOS / iPadOS)</span>
@@ -1170,13 +1171,11 @@
       } catch (_) {}
       const repoUrl = "https://github.com/" + owner + "/" + repo;
       const releasesUrl = repoUrl + "/releases";
-      const latestApkUrl = repoUrl + "/releases/latest/download/DataForge-Android.apk";
+      const mirrorApkUrl = repoUrl + "/raw/main/docs/downloads/DataForge-Android.apk";
       const zipUrl = repoUrl + "/archive/refs/heads/main.zip";
       const setHref = (id, url) => { const node = document.getElementById(id); if (node) node.href = url; };
       setHref("link-github-repo", repoUrl);
-      setHref("hero-apk-download", latestApkUrl);
-      setHref("dl-main-apk", latestApkUrl);
-      setHref("dl-card-apk", latestApkUrl);
+      setHref("dl-mirror-apk", mirrorApkUrl);
       setHref("dl-releases-page", releasesUrl);
       setHref("dl-source-zip", zipUrl);
     })();
