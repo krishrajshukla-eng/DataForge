@@ -86,6 +86,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -117,8 +118,8 @@ import com.example.ui.screens.AiSathiScreen
 import com.example.ui.screens.AuthScreen
 import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.StreakFlame
-import com.example.ui.components.breathingPulse
-import com.example.ui.components.pressScale
+import com.example.ui.components.rememberBreathingScale
+import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
@@ -556,6 +557,8 @@ private fun DataForgeMainShell(
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
                     val wandaInteraction = remember { MutableInteractionSource() }
+                    val wandaPulse = rememberBreathingScale(enabled = !showWanda)
+                    val wandaPress = rememberPressScale(wandaInteraction)
                     ExtendedFloatingActionButton(
                         onClick = { showWanda = true },
                         interactionSource = wandaInteraction,
@@ -563,7 +566,13 @@ private fun DataForgeMainShell(
                         contentColor = androidx.compose.ui.graphics.Color.White,
                         icon = { WandaMark(modifier = Modifier.size(26.dp)) },
                         text = { Text("Wanda") },
-                        modifier = Modifier.breathingPulse(enabled = !showWanda).pressScale(wandaInteraction).testTag("open_wanda_fab")
+                        modifier = Modifier
+                            .graphicsLayer {
+                                val combined = wandaPulse * wandaPress
+                                scaleX = combined
+                                scaleY = combined
+                            }
+                            .testTag("open_wanda_fab")
                     )
                 }
             },
