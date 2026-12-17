@@ -4,6 +4,14 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **Wanda AI helper (web workspace, `docs/index.html`)**: floating "Ask Wanda" chat widget with a **Competitors** tab.
+  - **On-device knowledge engine**: answers DataForge questions instantly and offline — fields, engineering problem briefs, coding resources, DSA topics and links, pathway estimates, plan previews, startup validation tips and reflections.
+  - **Best-effort online AI for general questions**: keyless cascade tries Pollinations (with retry) and then the open-source AI Horde volunteer network, with automatic fallback to the on-device knowledge search and a typing hint if free workers are slow.
+  - **Optional own AI key**: AI settings let you paste a free Google Gemini, Groq or OpenRouter API key; it is stored only in the browser's `localStorage` and sent directly to that provider. A heads-up note appears if a saved key fails and the free cascade answers instead.
+  - **Competitors tab**: compares Wanda with ChatGPT, Google Gemini, Claude, Perplexity, Khanmigo and GitHub Copilot, and shows how DataForge relates to freeCodeCamp, LeetCode, HackerRank, Kaggle, OSSU, Coursera/NPTEL and GATE Overflow.
+  - **Online AI toggle**: can be switched off so Wanda stays fully offline; on-device answers still work when the network or free endpoints are unavailable.
+
 ### Changed
 - **Release pipeline**: CI is being changed to run unit tests, lint, and a debug build as an artifact only; debug APKs are no longer published to GitHub Releases (each CI run previously generated a fresh debug keystore, so published APK signatures could rotate between releases). Signed releases will be published manually via the workflow, using release signing secrets (workflow file change pending GitHub App workflows permission; see PR #1).
 - **Version sync**: app version is now 1.2.0 (versionCode 3), matching this changelog.

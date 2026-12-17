@@ -25,6 +25,8 @@ Anyone, anywhere, anytime can open **DataForge** directly in a browser or downlo
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
+> **Self-contained open-source web workspace (`docs/index.html`)**: a single MIT-licensed file with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, plan previews, and **Wanda** — an AI helper with on-device DataForge knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
+
 ---
 
 ## Table of Contents

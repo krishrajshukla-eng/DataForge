@@ -1177,6 +1177,261 @@
 
     .plans-cta { margin-top: 22px; }
 
+    /* ---------- Wanda AI helper ---------- */
+    .wanda-launcher {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 18px 9px 9px;
+      box-shadow: 0 14px 34px rgba(155, 78, 47, 0.35);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .wanda-launcher:hover { background: var(--brand-dark); transform: translateY(-1px); }
+
+    .wanda-avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #f3d08a);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .wanda-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 88px;
+      z-index: 71;
+      width: 404px;
+      max-width: calc(100vw - 28px);
+      height: 640px;
+      max-height: calc(100vh - 112px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 30px 80px rgba(41, 37, 31, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .wanda-panel[hidden] { display: none; }
+
+    .wanda-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--line);
+      background: var(--warm);
+    }
+    .wanda-head-text { flex: 1; min-width: 0; }
+    .wanda-head-text strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.2; }
+    .wanda-head-text span { display: block; font-size: 0.72rem; color: var(--muted); }
+
+    .wanda-icon-btn {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .wanda-icon-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+
+    .wanda-tabs { display: flex; gap: 6px; padding: 10px 14px 0; }
+    .wanda-tab {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .wanda-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .wanda-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .wanda-view[hidden] { display: none; }
+
+    .wanda-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .wanda-msg {
+      max-width: 90%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .wanda-msg.bot {
+      align-self: flex-start;
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.13);
+      border-bottom-left-radius: 6px;
+      color: rgba(41, 37, 31, 0.9);
+    }
+    .wanda-msg.user {
+      align-self: flex-end;
+      background: var(--brand);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+    .wanda-msg a { color: var(--brand); font-weight: 600; }
+    .wanda-msg.user a { color: #fff; }
+    .wanda-msg p { margin: 0 0 6px; }
+    .wanda-msg p:last-child { margin-bottom: 0; }
+    .wanda-msg ul, .wanda-msg ol { margin: 6px 0 0; padding-left: 18px; }
+    .wanda-msg li { margin: 3px 0; }
+    .wanda-msg code { background: rgba(41, 37, 31, 0.07); border-radius: 5px; padding: 1px 4px; font-size: 0.8em; }
+    .wanda-msg .wanda-small { display: block; margin-top: 6px; font-size: 0.72rem; color: var(--faint); }
+
+    .wanda-typing { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; }
+    .wanda-typing-hint { margin-left: 6px; font-size: 0.72rem; color: var(--muted); }
+    .wanda-typing-hint[hidden] { display: none; }
+    .wanda-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); opacity: 0.35; animation: wanda-blink 1.1s infinite; }
+    .wanda-typing i:nth-child(2) { animation-delay: 0.15s; }
+    .wanda-typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes wanda-blink {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    .wanda-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+    .wanda-chip {
+      background: #fff;
+      border: 1px solid rgba(155, 78, 47, 0.26);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .wanda-chip:hover { background: rgba(213, 168, 76, 0.2); }
+
+    .wanda-form { display: flex; gap: 8px; align-items: center; padding: 10px 14px 8px; border-top: 1px solid var(--line); }
+    .wanda-form .field-input { border-radius: 999px; padding: 10px 14px; font-size: 0.84rem; }
+    .wanda-send {
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .wanda-send:hover:not(:disabled) { background: var(--brand-dark); }
+    .wanda-send:disabled { opacity: 0.55; cursor: wait; }
+
+    .wanda-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      flex-wrap: wrap;
+      padding: 0 14px 10px;
+      font-size: 0.68rem;
+      color: var(--faint);
+    }
+    .wanda-foot label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .wanda-foot input { accent-color: var(--brand); }
+    .wanda-foot button { background: none; border: 0; padding: 0; color: var(--brand); font-size: 0.68rem; font-weight: 600; }
+    .wanda-foot button:hover { text-decoration: underline; }
+    .wanda-foot-actions { display: inline-flex; align-items: center; gap: 10px; }
+    .wanda-foot-actions button[aria-expanded="true"] { text-decoration: underline; }
+
+    .wanda-settings {
+      display: grid;
+      gap: 5px;
+      margin: 0 14px 10px;
+      padding: 11px 12px;
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.16);
+      border-radius: 16px;
+    }
+    .wanda-settings[hidden] { display: none; }
+    .wanda-settings label { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+    .wanda-settings .field-input { padding: 7px 10px; border-radius: 10px; font-size: 0.76rem; }
+    .wanda-settings-actions { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+    .wanda-save-btn {
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .wanda-save-btn:hover { background: var(--brand-dark); }
+    .wanda-settings .text-btn { font-size: 0.72rem; }
+    .wanda-settings-note { margin: 2px 0 0; font-size: 0.66rem; line-height: 1.5; color: var(--muted); }
+
+    .wanda-compete {
+      padding: 10px 14px 16px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      display: block;
+    }
+    .wanda-compete h3 { margin: 12px 0 4px; font-family: var(--font-display); font-size: 0.98rem; }
+    .wanda-compete h3 + p { margin: 0 0 8px; color: var(--muted); font-size: 0.76rem; }
+    .wanda-peer-list { display: grid; gap: 8px; margin-bottom: 4px; }
+    .wanda-peer {
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.13);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .wanda-peer.wanda-self { background: rgba(155, 78, 47, 0.09); border-color: rgba(155, 78, 47, 0.32); }
+    .wanda-peer-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .wanda-peer-top strong { font-size: 0.82rem; }
+    .wanda-peer-cost { font-size: 0.66rem; font-weight: 700; color: var(--brand); white-space: nowrap; }
+    .wanda-peer p { margin: 3px 0 0; font-size: 0.76rem; line-height: 1.5; color: rgba(41, 37, 31, 0.82); }
+    .wanda-peer .wanda-peer-note { color: var(--muted); }
+    .wanda-compete .fine { margin: 10px 0 0; font-size: 0.68rem; line-height: 1.5; color: var(--faint); }
+
+    @media (max-width: 560px) {
+      .wanda-panel { right: 8px; left: 8px; bottom: 74px; width: auto; height: calc(100vh - 96px); max-height: none; border-radius: 22px; }
+      .wanda-launcher { right: 12px; bottom: 12px; padding: 8px 14px 8px 8px; font-size: 0.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wanda-typing i { animation: none; }
+    }
+
     /* ---------- Footer ---------- */
     .site-footer {
       border-top: 1px solid var(--line);
@@ -1518,6 +1773,64 @@
       </div>
     </section>
   </main>
+
+  <!-- ================= WANDA AI HELPER ================= -->
+  <button type="button" class="wanda-launcher" id="wanda-launcher" aria-controls="wanda-panel" aria-expanded="false">
+    <span class="wanda-avatar" aria-hidden="true">W</span>
+    <span>Ask Wanda</span>
+  </button>
+
+  <section class="wanda-panel" id="wanda-panel" role="dialog" aria-label="Wanda, DataForge AI helper" hidden>
+    <div class="wanda-head">
+      <span class="wanda-avatar" aria-hidden="true">W</span>
+      <div class="wanda-head-text">
+        <strong id="wanda-title">Wanda</strong>
+        <span id="wanda-sub">DataForge AI helper · on-device knowledge + free online AI</span>
+      </div>
+      <button type="button" class="wanda-icon-btn" id="wanda-close" aria-label="Close Wanda">✕</button>
+    </div>
+    <div class="wanda-tabs" role="tablist" aria-label="Wanda views">
+      <button type="button" class="wanda-tab" role="tab" id="wanda-tab-chat" aria-selected="true" aria-controls="wanda-chat-view">Chat</button>
+      <button type="button" class="wanda-tab" role="tab" id="wanda-tab-compete" aria-selected="false" aria-controls="wanda-compete-view">Competitors</button>
+    </div>
+
+    <div class="wanda-view" id="wanda-chat-view" role="tabpanel" aria-labelledby="wanda-tab-chat">
+      <div class="wanda-messages" id="wanda-messages" role="log" aria-live="polite"></div>
+      <div class="wanda-suggestions" id="wanda-suggestions" aria-label="Suggested questions"></div>
+      <form class="wanda-form" id="wanda-form">
+        <label for="wanda-input" style="position:absolute;left:-9999px;">Ask Wanda a question</label>
+        <input class="field-input" id="wanda-input" type="text" placeholder="Ask Wanda about fields, DSA, paths…" autocomplete="off" maxlength="500" />
+        <button type="submit" class="wanda-send" id="wanda-send">Send</button>
+      </form>
+      <div class="wanda-settings" id="wanda-settings" hidden>
+        <label for="wanda-provider">Online AI provider</label>
+        <select class="field-input" id="wanda-provider">
+          <option value="free">Free keyless (best effort)</option>
+          <option value="gemini">Google Gemini — your free API key</option>
+          <option value="groq">Groq — your free API key</option>
+          <option value="openrouter">OpenRouter — your free API key</option>
+        </select>
+        <div id="wanda-key-row">
+          <label for="wanda-key">API key</label>
+          <input class="field-input" id="wanda-key" type="password" placeholder="Paste your key (stored only in this browser)" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="wanda-settings-actions">
+          <button type="button" class="wanda-save-btn" id="wanda-save-settings">Save key</button>
+          <button type="button" class="text-btn" id="wanda-clear-key">Remove key</button>
+        </div>
+        <p class="wanda-settings-note" id="wanda-settings-note" role="status">Free keyless mode tries open community AI endpoints (Pollinations, then the AI Horde volunteer network) and can be busy or slow. For instant, reliable answers, paste a free key from Google AI Studio, Groq or OpenRouter — it stays in this browser and is sent only to that provider. Wanda always answers DataForge questions from her built-in knowledge, even offline.</p>
+      </div>
+      <div class="wanda-foot">
+        <label for="wanda-online"><input type="checkbox" id="wanda-online" checked /> Use online AI for general questions</label>
+        <span class="wanda-foot-actions">
+          <button type="button" id="wanda-settings-toggle" aria-expanded="false" aria-controls="wanda-settings">AI settings</button>
+          <button type="button" id="wanda-clear">Clear chat</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="wanda-view wanda-compete" id="wanda-compete-view" role="tabpanel" aria-labelledby="wanda-tab-compete" hidden></div>
+  </section>
 
   <footer class="site-footer">
     <div class="wrap footer-in">
@@ -2999,6 +3312,906 @@
         renderPlans();
       });
 
+      /* ================= Wanda AI helper ================= */
+      var WANDA_ONLINE_KEY = "dataforge.wanda.online";
+      var wandaBusy = false;
+      var wandaHistory = [];
+      var wandaCompeteRendered = false;
+
+      var WANDA_AI_PEERS = [
+        { name: "Wanda (this site)", self: true, best: "DataForge guide: fields, problems, DSA, pathways and plans", price: "Free", note: "Yes — built-in knowledge works offline; online questions use free community AI endpoints or your own key. Knows DataForge's 5 fields, 15 coding resources, 100 DSA problems and 5 pathway maps." },
+        { name: "ChatGPT (OpenAI)", best: "General chat, coding help, writing and brainstorming", price: "Free tier + paid plans", note: "Online only; broad general assistant, not connected to DataForge progress." },
+        { name: "Google Gemini", best: "Google ecosystem, multimodal questions and research", price: "Free tier + paid plans", note: "Online only; integrates with Google apps, not DataForge content." },
+        { name: "Claude (Anthropic)", best: "Long-form reasoning, coding and careful writing", price: "Free tier + paid plans", note: "Online only; strong analysis and writing, not tied to DataForge." },
+        { name: "Perplexity", best: "Web research with cited sources", price: "Free tier + paid Pro", note: "Online only; good for current facts and cited links." },
+        { name: "Khanmigo (Khan Academy)", best: "Guided tutoring for school and college subjects", price: "Paid (Khan Academy)", note: "Online only; tutor-style hints, not an engineering career explorer." },
+        { name: "GitHub Copilot", best: "Code completion and chat inside your editor", price: "Free tier + paid plans", note: "Works in IDEs; best for writing code, not exploring fields or study maps." }
+      ];
+
+      var WANDA_PLATFORMS = [
+        { name: "freeCodeCamp", focus: "Free coding curriculum, projects and certifications", relation: "Complementary — Coding Library links to freeCodeCamp videos." },
+        { name: "LeetCode", focus: "DSA interview practice", relation: "Embedded — every DSA Practice problem links to LeetCode." },
+        { name: "HackerRank", focus: "Coding practice and skill assessments", relation: "Linked from Coding Library and Field Explorer resources." },
+        { name: "Kaggle", focus: "Datasets, notebooks and ML competitions", relation: "Complementary for AI/ML portfolio projects." },
+        { name: "OSSU", focus: "Open-source computer science curriculum", relation: "Linked from Field Explorer as a self-study trail." },
+        { name: "Coursera / NPTEL", focus: "Structured university-level courses", relation: "Complementary for deeper theory and credentials." },
+        { name: "GATE Overflow", focus: "GATE exam questions and discussions", relation: "Useful for GATE CS/DA prep; the DataForge Android app adds GATE drills." }
+      ];
+
+      var WANDA_PROBLEM_KEYS = {
+        "fair-queue": /(traffic|booking|queue|rate limit|retry|latency|overload|spike)/,
+        "motor-health": /(motor|factory|predictive maintenance|machine fault|maintenance|vibration and temperature)/,
+        "battery-drift": /(battery|thermal warning|voltage|safe range)/,
+        "fan-vibration": /(fan|bearing|ventilation)/,
+        "street-flooding": /(flood|repav|street|drain|runoff|water pooling)/
+      };
+
+      var WANDA_PROBLEM_SHORT = {
+        "fair-queue": "traffic spike",
+        "motor-health": "motor fault",
+        "battery-drift": "battery pack",
+        "fan-vibration": "fan vibration",
+        "street-flooding": "street flooding"
+      };
+
+      var WANDA_DSA_KEYS = [
+        ["Arrays & hashing", /(array|hash|anagram|duplicate|two sum|subarray|prefix sum)/],
+        ["Two pointers", /(two pointer|two-pointer|palindrome|3sum|container|trapping rain|remove duplicates from sorted)/],
+        ["Sliding window", /(sliding window|longest substring|window)/],
+        ["Stack", /(stack|parenthes|valid parentheses|car fleet|histogram)/],
+        ["Binary search", /(binary search|rotated sorted|search in rotated|koko|median of two)/],
+        ["Linked lists", /(linked list|linkedlist|merge two sorted|reverse list|reorder)/],
+        ["Trees", /(tree|bst|inorder|binary tree|level order|ancestor)/],
+        ["Heaps", /(heap|priority queue|kth largest|kth smallest|top k|median.*(stream|data))|top k/],
+        ["Backtracking & tries", /(backtrack|trie|permutation|combination|subset|word search|n-queens|n queens)/],
+        ["Graphs", /(graph|bfs|dfs|island|course schedule|clone|alien dictionary|network)/],
+        ["Dynamic programming", /(dynamic programming|\bdp\b|knapsack|coin change|edit distance|climbing stairs|house robber|longest increasing)/],
+        ["Greedy & intervals", /(greedy|interval|meeting|jump game|gas station|partition labels)/],
+        ["Bit & math", /(bit|xor|prime|number of 1 bits|power of|happy number|roman)/]
+      ];
+
+      function wandaLink(url, label) {
+        return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>';
+      }
+
+      function wandaDefaultSuggestions() {
+        return [
+          "Which field should I start with?",
+          "Explain the traffic spike problem",
+          "Build a 6-hour AI/ML study plan",
+          "Show DSA problems on trees",
+          "Who are your competitors?"
+        ];
+      }
+
+      function wandaFieldMention(t) {
+        var rules = [
+          ["computer", /\b(computer science|software engineering|software|coding|programming|\bcs\b|developer)\b/],
+          ["aiml", /\b(ai\/ml|aiml|ai|ml|machine learning|artificial intelligence|data science|deep learning|data scientist|pytorch|tensorflow)\b/],
+          ["electrical", /\b(electrical|embedded|electronics?|circuit|battery|arduino|microcontroller)\b/],
+          ["mechanical", /\b(mechanical|cad|thermodynamics?|fan|bearing|manufacturing|robotics?|machines?)\b/],
+          ["civil", /\b(civil|infrastructure|flood|drainage|construction|structural|environmental engineering)\b/]
+        ];
+        for (var i = 0; i < rules.length; i++) if (rules[i][1].test(t)) return rules[i][0];
+        return null;
+      }
+
+      function wandaLanguageFrom(t) {
+        var rules = [
+          ["Python", /python/],
+          ["JavaScript", /\b(javascript|js|node\.?js|react)\b/],
+          ["Java", /\bjava\b/],
+          ["C++", /(c\+\+|cpp)/],
+          ["HTML & CSS", /\b(html|css|web page|frontend)\b/]
+        ];
+        for (var i = 0; i < rules.length; i++) if (rules[i][1].test(t)) return rules[i][0];
+        return null;
+      }
+
+      function wandaHoursFrom(t, fallback) {
+        var m = t.match(/(\d+)[\s-]*(?:hours?|hrs?)\b/);
+        if (!m) return fallback;
+        var h = Number(m[1]);
+        return Math.max(2, Math.min(12, h));
+      }
+
+      function wandaExpFrom(t) {
+        if (/(already working|working professional|working full.?time|professional experience)/.test(t)) return "working";
+        if (/(some experience|intermediate|a bit of experience)/.test(t)) return "some";
+        return "starting";
+      }
+
+      function wandaFindProblem(t) {
+        for (var i = 0; i < DATA.fieldProblems.length; i++) {
+          var p = DATA.fieldProblems[i];
+          if (WANDA_PROBLEM_KEYS[p.id] && WANDA_PROBLEM_KEYS[p.id].test(t)) return p;
+        }
+        return null;
+      }
+
+      function wandaFindDsaTopics(t) {
+        var hits = [];
+        DATA.dsaTopics.forEach(function (g) {
+          for (var i = 0; i < WANDA_DSA_KEYS.length; i++) {
+            if (WANDA_DSA_KEYS[i][0] === g.topic && WANDA_DSA_KEYS[i][1].test(t)) { hits.push(g); break; }
+          }
+        });
+        return hits;
+      }
+
+      function wandaPathwayAnswer(fieldId, hours, exp) {
+        var path = DATA.pathways[fieldId];
+        var mult = exp === "working" ? 0.78 : exp === "some" ? 0.9 : 1;
+        var weeks = Math.ceil((path.totalHours * mult) / hours);
+        var label = fieldMap[fieldId] ? fieldMap[fieldId].label : path.headline;
+        var expLabel = exp === "working" ? "already working" : exp === "some" ? "some experience" : "starting fresh";
+        var html = "<p><strong>" + esc(path.headline) + "</strong> — " + esc(path.summary) + "</p><p>At <strong>" + hours + " hrs/week</strong> (" + esc(expLabel) + "), a flexible estimate is about <strong>" + weeks + " weeks</strong>.</p><ol>";
+        path.stages.forEach(function (s) {
+          html += "<li><strong>" + esc(s.title) + "</strong> — " + esc(s.focus) + "<span class='wanda-small'>Show your progress: " + esc(s.proof) + "</span></li>";
+        });
+        html += "</ol>";
+        var problem = DATA.fieldProblems.find(function (p) { return p.field === fieldId; });
+        if (problem) html += "<p><strong>Try a related problem:</strong> “" + esc(problem.title) + "” in the Field Explorer.</p>";
+        html += "<p>Adjust field, experience or hours in the <a href='#pathfinder'>Pathway Builder</a>.</p>";
+        return {
+          html: html,
+          suggestions: [
+            "Plan for " + label + " at 8 hours",
+            "Explain the " + (problem ? WANDA_PROBLEM_SHORT[problem.id] : "field") + " problem",
+            "Show DSA problems on trees"
+          ]
+        };
+      }
+
+      function wandaLocalAnswer(raw) {
+        var q = raw.trim();
+        var t = q.toLowerCase().replace(/\s+/g, " ");
+
+        if (/(competitor|comparison).{0,24}(table|tab)|show.{0,24}(competitor|comparison)s?|open.{0,24}(competitor|comparison)/.test(t) && !/^(who|what|list)/.test(t)) {
+          wandaShowTab("compete");
+          return { html: "<p>I opened the <strong>Competitors</strong> tab for you. It compares Wanda with ChatGPT, Google Gemini, Claude, Perplexity, Khanmigo and GitHub Copilot — and shows where DataForge sits among learning platforms like freeCodeCamp, LeetCode and Kaggle.</p>", suggestions: ["Who are your competitors?", "What can you do?", "Build a 6-hour AI/ML study plan"] };
+        }
+        if (/^(hi|hello|hey|namaste|hola|yo|good (morning|afternoon|evening))\b/.test(t)) {
+          return { html: "<p>Hi! I'm <strong>Wanda</strong>, your DataForge helper. I can explain engineering problems, recommend coding resources, find DSA practice, build a study pathway, explain plans, or compare me with other AI assistants. What would you like to explore?</p>", suggestions: wandaDefaultSuggestions() };
+        }
+        if (/^(thanks|thank you|thx|great|awesome|cool|ok|okay)\b/.test(t)) {
+          return { html: "<p>You're welcome! Want to try a practice problem or shape a learning path next?</p>", suggestions: wandaDefaultSuggestions() };
+        }
+        if (/^(bye|goodbye|see you|exit)\b/.test(t)) {
+          return { html: "<p>See you soon — keep building and showing your work. You can reopen me anytime with <strong>Ask Wanda</strong>.</p>", suggestions: [] };
+        }
+        if (/^(who|what) are (you|u)\b|your name|about wanda|what is wanda|introduce yourself|are you (a )?(bot|robot|ai|human)\b/.test(t)) {
+          return { html: "<p>I'm <strong>Wanda</strong>, the AI helper built into the DataForge web workspace. I answer from DataForge's own content first (fields, problems, coding resources, DSA practice, pathways, plans), and for general questions I can use online AI when you keep the toggle on. I'm free and I don't need an account.</p>", suggestions: ["What can you do?", "Which field should I start with?", "Who are your competitors?"] };
+        }
+        if (/(what can you do|how (can|do) you help|^help\b|what is dataforge|about (this|the) (site|app|website|platform)|features of)/.test(t)) {
+          return { html: "<p><strong>DataForge</strong> is a free, open-source workspace for engineering students and early-career builders. Here is how I can help:</p><ul><li><strong>Field Explorer</strong> — walk through 5 real engineering problems across computer science, AI/ML, electrical, mechanical and civil.</li><li><strong>Coding Library</strong> — find curated Python, JavaScript, Java, C++ and HTML/CSS resources.</li><li><strong>DSA Practice</strong> — search 100 LeetCode-linked problems and track progress in your browser.</li><li><strong>Pathway Builder</strong> — estimate weeks and milestones from your field, experience and weekly hours.</li><li><strong>Plans, startup research and reflections</strong> — plus a competitor comparison tab.</li></ul><p>Ask me things like “Explain the traffic spike problem” or “Give me a 6-hour AI/ML plan”.</p>", suggestions: wandaDefaultSuggestions() };
+        }
+        if (/(sign in|signin|log in|login|account|register|password)/.test(t)) {
+          return { html: "<p>You don't need an account on this open-source web edition. All free tools work without signing in, and your DSA progress is saved locally in this browser. Sign-in and account sync belong to the Android app's Firebase setup.</p>", suggestions: ["How is my DSA progress saved?", "What's in the free plan?", "Build a 6-hour AI/ML study plan"] };
+        }
+        if (/(progress|saved|stored|reset|localstorage|marks)/.test(t)) {
+          return { html: "<p>On the DSA Practice list, tap <strong>Solved</strong> or <strong>Not solved</strong> on any problem and it is saved in this browser's local storage — no account needed. The <strong>Reset progress</strong> link appears when you have at least one solved problem.</p>", suggestions: ["Show DSA problems on trees", "How many DSA problems are there?", "What's in the free plan?"] };
+        }
+        if (/(try the free|free tools|use the free)/.test(t)) {
+          return { html: "<p>Everything core is free right now:</p><ul><li><a href='#field-lab'>Field Explorer</a> — 5 engineering problems</li><li><a href='#coding-lab'>Coding Library</a> — 15 curated resources</li><li><a href='#dsa-practice'>DSA Practice</a> — 100 problems with saved progress</li><li><a href='#pathfinder'>Pathway Builder</a> — milestones and weeks estimate</li><li><a href='#startup-opportunities'>Startup Research</a> — offline starter brief</li></ul>", suggestions: ["Which field should I start with?", "Build a 6-hour AI/ML study plan", "Who are your competitors?"] };
+        }
+        if (/(price|pricing|cost|paid|premium|\bpro\b|subscription|checkout|payment|₹|rupees?|how much|upgrade)/.test(t) || (/\bfree\b/.test(t) && /(plan|tier)/.test(t))) {
+          var plansHtml = "<p>Here are the DataForge plan previews:</p><ul>";
+          DATA.plans.forEach(function (p) {
+            plansHtml += "<li><strong>" + esc(p.name) + "</strong> — " + esc(p.price) + esc(p.cadence) + ": " + esc(p.intro) + " <em>(" + p.features.map(esc).join(", ") + ")</em></li>";
+          });
+          plansHtml += "</ul><p><strong>Important:</strong> paid tiers are only a preview — checkout is not connected and no payment is taken. The free tools (all field explorers, pathway builder and the 100-problem DSA starter set) work right now.</p>";
+          return { html: plansHtml, suggestions: ["Try the free tools", "Build a 6-hour AI/ML study plan", "What can you do?"] };
+        }
+
+        var hoursWanted = wandaHoursFrom(t, 6);
+        var fieldWanted = wandaFieldMention(t);
+        if (/(study plan|roadmap|pathway|schedule|timetable|how long|how many weeks|weeks|learning path|career path|plan for|plan to learn|prepare for)/.test(t) || (fieldWanted && /(learn|study|start|path|plan|roadmap)/.test(t))) {
+          if (fieldWanted) return wandaPathwayAnswer(fieldWanted, hoursWanted, wandaExpFrom(t));
+          return {
+            html: "<p>I can shape a pathway once I know your field. The <strong>Pathway Builder</strong> gives a flexible estimate — for example, <strong>AI &amp; machine learning</strong> at <strong>6 hrs/week</strong> takes about <strong>32 weeks</strong>. Tell me a field (computer science, AI/ML, electrical, mechanical, civil) and how many hours you have each week, e.g. “plan for electrical at 8 hours”.</p>",
+            suggestions: ["Plan for AI/ML at 6 hours", "Plan for computer science at 8 hours", "Plan for mechanical at 4 hours"]
+          };
+        }
+
+        var problem = wandaFindProblem(t);
+        if (problem) {
+          var pf = fieldMap[problem.field] || { label: problem.field };
+          var ph = "<p><strong>" + esc(problem.title) + "</strong><span class='wanda-small'>" + esc(pf.label) + " · " + esc(problem.difficulty) + " · " + esc(problem.impact) + "</span></p><p>" + esc(problem.situation) + "</p><p><strong>A useful first pass:</strong></p><ol>";
+          problem.approach.forEach(function (s) { ph += "<li>" + esc(s) + "</li>"; });
+          ph += "</ol><p><strong>Go deeper:</strong> " + problem.resources.map(function (r) { return wandaLink(r.url, r.name); }).join(" · ") + "</p>";
+          return {
+            html: ph,
+            suggestions: ["Show all field problems", "Find DSA problems on " + (problem.field === "aiml" ? "trees" : "arrays"), "Plan for " + pf.label + " at 6 hours"]
+          };
+        }
+        if (/(engineering problem|field lab|field explorer|field problems|real.world problem|first project|project idea)/.test(t)) {
+          var lh = "<p>The <strong>Field Explorer</strong> has " + DATA.fieldProblems.length + " hands-on engineering problems. Pick one to unpack the approach:</p><ul>";
+          DATA.fieldProblems.forEach(function (p) {
+            var f = fieldMap[p.field] || { label: p.field };
+            lh += "<li><strong>" + esc(p.title) + "</strong> — " + esc(f.label) + ", " + esc(p.difficulty) + "</li>";
+          });
+          lh += "</ul><p>Try asking “explain the battery pack problem” for the full first-pass approach.</p>";
+          return { html: lh, suggestions: ["Explain the traffic spike problem", "Explain the motor fault problem", "Explain the street flooding problem"] };
+        }
+        if (/(which|what) (field|branch|stream|domain|path|career)|where (should|do) i (start|begin)|start (with|from)|confused|choose a field|beginner/.test(t)) {
+          if (fieldWanted) return wandaPathwayAnswer(fieldWanted, hoursWanted, wandaExpFrom(t));
+          var sh = "<p>A simple way to choose: start with the problem that sounds most interesting, not the “best” field. DataForge's 5 fields:</p><ul>";
+          DATA.fields.forEach(function (f) {
+            var fp = DATA.fieldProblems.find(function (x) { return x.field === f.id; });
+            sh += "<li><strong>" + esc(f.label) + "</strong> — example problem: " + esc(fp ? fp.title : "") + "</li>";
+          });
+          sh += "</ul><p>Tell me your interest and available hours, e.g. “plan for AI/ML at 6 hours”, and I'll map the milestones and estimate weeks.</p>";
+          return { html: sh, suggestions: ["Plan for AI/ML at 6 hours", "Plan for computer science at 8 hours", "Plan for civil at 4 hours"] };
+        }
+
+        var dsaTopicHits = wandaFindDsaTopics(t);
+        if (/(\bdsa\b|leetcode|practice problem|problems? (on|about|for)|algorithm|data structure|how many (dsa )?problems)/.test(t) || dsaTopicHits.length) {
+          if (dsaTopicHits.length) {
+            var dh = "<p>Found practice problems for <strong>" + dsaTopicHits.map(function (g) { return esc(g.topic); }).join(", ") + "</strong>:</p><ul>";
+            dsaTopicHits.slice(0, 3).forEach(function (g) {
+              g.items.slice(0, 8).forEach(function (it) { dh += "<li>" + wandaLink("https://leetcode.com/problems/" + it[1] + "/", it[0]) + "</li>"; });
+              if (g.items.length > 8) dh += "<li><em>…and " + (g.items.length - 8) + " more in " + esc(g.topic) + ".</em></li>";
+            });
+            dh += "</ul><p>Mark problems solved in the <a href='#dsa-practice'>DSA Practice</a> section — progress is saved in this browser.</p>";
+            return { html: dh, suggestions: ["Show DSA problems on graphs", "Show DSA problems on dynamic programming", "How many DSA problems are there?"] };
+          }
+          var dsaTopicsList = "<p>There are <strong>" + dsaProblems.length + " curated starter problems</strong> across " + DATA.dsaTopics.length + " topics, each linking to LeetCode. Topics:</p><ul>";
+          DATA.dsaTopics.forEach(function (g) { dsaTopicsList += "<li><strong>" + esc(g.topic) + "</strong> — " + g.items.length + " problems</li>"; });
+          dsaTopicsList += "</ul><p>Ask me for a topic, like “DSA problems on trees” or “show dynamic programming problems”.</p>";
+          return { html: dsaTopicsList, suggestions: ["Show DSA problems on trees", "Show DSA problems on arrays", "Show DSA problems on dynamic programming"] };
+        }
+
+        var langMatch = wandaLanguageFrom(t);
+        if (langMatch || /(learn (a )?(programming )?language|learn to code|learn coding|coding resource|tutorial|documentation|course|youtube channel|freecodecamp)/.test(t)) {
+          var res = langMatch ? DATA.codingResources.filter(function (r) { return r.topic === langMatch; }) : DATA.codingResources;
+          var ch = "<p>" + (langMatch ? "Curated <strong>" + esc(langMatch) + "</strong> starting points" : "The Coding Learning Library has " + DATA.codingResources.length + " curated starting points") + " in DataForge:</p><ul>";
+          res.forEach(function (r) {
+            ch += "<li><strong>" + esc(r.title) + "</strong> (" + esc(r.kind) + ") — " + esc(r.detail) + " " + wandaLink(r.url, "Open") + "</li>";
+          });
+          ch += "</ul>";
+          if (!langMatch) ch += "<p>Available topics: Python, JavaScript, Java, C++ and HTML &amp; CSS.</p>";
+          ch += "<p>Optional creator channels: " + DATA.creators.map(function (c) { return wandaLink(c.url, c.name); }).join(" · ") + ". No feeds or notifications are connected.</p>";
+          return { html: ch, suggestions: ["Best Python resources", "Best JavaScript resources", "Best HTML and CSS resources"] };
+        }
+
+        if (/(startup|business|company|entrepreneur|market|customer|validate|opportunit|side project)/.test(t)) {
+          return { html: "<p>The <strong>Startup Opportunity Research</strong> section helps you explore a problem before building a company. Type a market or customer focus (2–80 characters) and it builds a starter brief with customer questions, low-cost validation tests and links to check current evidence (web, news, research papers, trends).</p><p><strong>Remember:</strong> a search snapshot is not a feasibility study — validate demand, pricing, competition and legal duties with real customers.</p>", suggestions: ["Open the startup research section", "What can you do?", "Plan for AI/ML at 6 hours"] };
+        }
+
+        if (/(inspir|motivat|quote|reflect|stress|calm|peace|confidence|discourag|anxious|anxiety|overwhelm|tired|burnout|give up)/.test(t)) {
+          var allPeople = [];
+          DATA.people.forEach(function (g) { g.people.forEach(function (p) { allPeople.push(p); }); });
+          var picked = allPeople[Math.floor(Math.random() * allPeople.length)];
+          return { html: "<p><strong>" + esc(picked.name) + "</strong> — " + esc(picked.label) + "</p><p>“Reflection: " + esc(picked.thought) + "”</p><p>Take one small step today: pick one problem in the Field Explorer and write down one question and one experiment. Visit <a href='#people-perspective'>People &amp; Perspective</a> for more calm encouragement.</p>", suggestions: ["Show me another reflection", "Which field should I start with?", "Show all field problems"] };
+        }
+
+        if (/(career|job|jobs|interview|resume|cv|salary|internship|gate|exam|hiring|recruiter|portfolio)/.test(t)) {
+          return { html: "<p>For career direction, the <strong>Pathway Builder</strong> turns a field, your experience level and weekly hours into milestone skills with proof-of-work projects. Pair it with DSA practice and 1–2 polished field projects you can show.</p><p>The open-source web edition focuses on field exploration, coding resources, DSA and pathways. The DataForge Android app adds GATE CS/DA drills, interview practice and career directories.</p>", suggestions: ["Plan for AI/ML at 6 hours", "Show DSA problems on arrays", "What's in the free plan?"] };
+        }
+
+        if (/(competitor|compete|alternative|versus|\bvs\b|chatgpt|openai|gemini|claude|perplexity|khanmigo|copilot|other (ai|chatbots?|assistants?))/.test(t)) {
+          return { html: "<p>My main peers are <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, <strong>Claude</strong>, <strong>Perplexity</strong>, <strong>Khanmigo</strong> (Khan Academy) and <strong>GitHub Copilot</strong>. They are broader general-purpose assistants, while I live inside DataForge and know its fields, problems, DSA list, pathways and plans — and I work offline for DataForge questions. Open the <strong>Competitors</strong> tab for the side-by-side comparison, including where DataForge sits alongside freeCodeCamp, LeetCode, HackerRank, Kaggle and more.</p>", suggestions: ["Show competitor comparison", "What can you do?", "Which field should I start with?"] };
+        }
+
+        return null;
+      }
+
+      function wandaFmt(text) {
+        var safe = esc(text);
+        safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, label, url) {
+          return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+        });
+        safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+        var lines = safe.split(/\n/);
+        var out = "";
+        var inList = false;
+        lines.forEach(function (line) {
+          var trimmed = line.trim();
+          var m = trimmed.match(/^[-*]\s+(.*)$/);
+          if (m) {
+            if (!inList) { out += "<ul>"; inList = true; }
+            out += "<li>" + m[1] + "</li>";
+          } else {
+            if (inList) { out += "</ul>"; inList = false; }
+            if (trimmed) out += "<p>" + trimmed.replace(/^#{1,4}\s*/, "") + "</p>";
+          }
+        });
+        if (inList) out += "</ul>";
+        return out || "<p></p>";
+      }
+
+      var WANDA_AI_KEY = "dataforge.wanda.ai.v1";
+      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Python, JavaScript, Java, C++, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 140 words, warm and practical. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section.";
+
+      function wandaLoadAiConfig() {
+        try {
+          var raw = window.localStorage.getItem(WANDA_AI_KEY);
+          if (raw) {
+            var cfg = JSON.parse(raw);
+            if (cfg && typeof cfg.provider === "string" && typeof cfg.key === "string") {
+              return { provider: cfg.provider, key: cfg.key, model: cfg.model || "" };
+            }
+          }
+        } catch (err) { /* storage unavailable */ }
+        return { provider: "free", key: "", model: "" };
+      }
+
+      function wandaSaveAiConfig(cfg) {
+        try {
+          if (!cfg || cfg.provider === "free" || !cfg.key) window.localStorage.removeItem(WANDA_AI_KEY);
+          else window.localStorage.setItem(WANDA_AI_KEY, JSON.stringify({ provider: cfg.provider, key: cfg.key, model: cfg.model || "" }));
+        } catch (err) { /* ignore */ }
+      }
+
+      function wandaFetchJSON(url, options, timeoutMs) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 16000);
+        var opts = {};
+        Object.keys(options || {}).forEach(function (k) { opts[k] = options[k]; });
+        opts.signal = ctrl.signal;
+        return fetch(url, opts).then(function (res) {
+          return res.text().then(function (body) {
+            var data = null;
+            try { data = body ? JSON.parse(body) : null; } catch (err) { /* not json */ }
+            if (!res.ok) {
+              var msg = "";
+              if (data && data.error) {
+                msg = typeof data.error === "string" ? data.error : (data.error.message || "");
+              } else if (data && data.message) {
+                msg = data.message;
+              }
+              var e = new Error(msg || ("HTTP " + res.status));
+              e.status = res.status;
+              throw e;
+            }
+            if (!data) throw new Error("Empty response");
+            return data;
+          });
+        }).then(function (data) {
+          clearTimeout(timer);
+          return data;
+        }, function (err) {
+          clearTimeout(timer);
+          throw err;
+        });
+      }
+
+      function wandaChatMessages(text) {
+        var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT }];
+        wandaHistory.slice(-6).forEach(function (m) { messages.push({ role: m.role, content: m.content }); });
+        messages.push({ role: "user", content: text });
+        return messages;
+      }
+
+      function wandaAskHorde(text) {
+        /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
+        var hordeSystem = "You are Wanda, a warm, concise helper inside DataForge, a free open-source learning site for engineering students and early-career builders. Answer in at most 90 words, friendly and practical. Use plain text and avoid hashtags.";
+        var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
+        return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": "0000000000", "Client-Agent": "DataForge:1.2:github" },
+          body: JSON.stringify({
+            prompt: prompt,
+            params: { max_length: 170, max_context_length: 2048, temperature: 0.7, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
+            models: ["koboldcpp/Qwen2.5-1.5B-Instruct"]
+          })
+        }, 15000).then(function (data) {
+          if (!data || !data.id) throw new Error("Free AI worker did not accept the request");
+          var id = data.id;
+          var started = Date.now();
+          var poll = function () {
+            if (Date.now() - started > 55000) throw new Error("Free AI workers are busy right now");
+            return wandaDelay(2200).then(function () {
+              return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/status/" + encodeURIComponent(id), {}, 12000);
+            }).then(function (st) {
+              if (st && st.finished) {
+                var g = st.generations && st.generations[0];
+                var out = g && g.text ? String(g.text).replace(/<\|[^|]+\|>/g, "").trim() : "";
+                if (!out) throw new Error("Empty AI reply");
+                return out.slice(0, 1200);
+              }
+              return poll();
+            });
+          };
+          return poll();
+        });
+      }
+
+      function wandaAskFree(text) {
+        /* Keyless open-source cascade: Pollinations (retry once when busy), then AI Horde community workers. */
+        var messages = wandaChatMessages(text);
+        var attempt = function (n) {
+          return wandaFetchJSON("https://text.pollinations.ai/openai?referrer=dataforge", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: "openai-fast", messages: messages })
+          }, 15000).then(function (data) {
+            var c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            if (!c) throw new Error("Empty AI reply");
+            return String(c).trim();
+          }).catch(function (err) {
+            if (n < 1) return wandaDelay(1500).then(function () { return attempt(n + 1); });
+            throw err;
+          });
+        };
+        return attempt(0).catch(function () {
+          return wandaAskHorde(text);
+        });
+      }
+
+      function wandaAskGemini(cfg, text) {
+        var key = encodeURIComponent(cfg.key);
+        var pickModel = function () {
+          if (cfg.model) return Promise.resolve(cfg.model);
+          return wandaFetchJSON("https://generativelanguage.googleapis.com/v1beta/models?key=" + key, {}, 12000).then(function (data) {
+            var names = (data.models || []).filter(function (m) {
+              return m && /generateContent/i.test((m.supportedGenerationMethods || []).join(",")) &&
+                /flash/i.test(m.name || "") && !/image|tts|audio|embedding|live|thinking/i.test(m.name || "");
+            }).map(function (m) { return String(m.name).replace(/^models\//, ""); });
+            var score = function (n) {
+              var s = 0;
+              var v = n.match(/gemini-(\d+(?:\.\d+)?)/);
+              if (v) s += parseFloat(v[1]) * 10;
+              if (/preview|exp|experimental/i.test(n)) s -= 30;
+              if (/lite/i.test(n)) s -= 2;
+              if (/latest/i.test(n)) s += 5;
+              return s;
+            };
+            names.sort(function (a, b) { return score(b) - score(a); });
+            return names[0] || "gemini-2.5-flash";
+          }).catch(function () { return "gemini-2.5-flash"; });
+        };
+        return pickModel().then(function (model) {
+          var contents = [];
+          wandaHistory.slice(-6).forEach(function (m) {
+            contents.push({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] });
+          });
+          contents.push({ role: "user", parts: [{ text: text }] });
+          return wandaFetchJSON("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + key, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: WANDA_SYSTEM_PROMPT }] },
+              contents: contents,
+              generationConfig: { temperature: 0.7, maxOutputTokens: 520 }
+            })
+          }, 24000);
+        }).then(function (data) {
+          var cand = data && data.candidates && data.candidates[0];
+          var parts = (cand && cand.content && cand.content.parts) || [];
+          var out = parts.map(function (p) { return (p && p.text) || ""; }).join("").trim();
+          if (!out) throw new Error("Empty AI reply");
+          return out;
+        });
+      }
+
+      function wandaAskOpenAICompatible(cfg, text, endpoint, defaultModels) {
+        var models = (cfg.model ? [cfg.model] : []).concat(defaultModels);
+        var messages = wandaChatMessages(text);
+        var tryModel = function (i) {
+          return wandaFetchJSON(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.key },
+            body: JSON.stringify({ model: models[i], messages: messages, temperature: 0.6 })
+          }, 24000).then(function (data) {
+            var c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            if (!c) throw new Error("Empty AI reply");
+            return String(c).trim();
+          }).catch(function (err) {
+            var msg = String((err && err.message) || "");
+            var modelIssue = err && (err.status === 404 || err.status === 400 || err.status === 422) && /model|decommission|not found|does not exist|unsupported|no endpoints/i.test(msg);
+            if (modelIssue && i + 1 < models.length) return tryModel(i + 1);
+            throw err;
+          });
+        };
+        return tryModel(0);
+      }
+
+      function wandaAskProvider(cfg, text) {
+        if (cfg.provider === "gemini") return wandaAskGemini(cfg, text);
+        if (cfg.provider === "groq") return wandaAskOpenAICompatible(cfg, text, "https://api.groq.com/openai/v1/chat/completions", ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"]);
+        if (cfg.provider === "openrouter") return wandaAskOpenAICompatible(cfg, text, "https://openrouter.ai/api/v1/chat/completions", ["openrouter/free", "meta-llama/llama-3.3-70b-instruct:free", "qwen/qwen3-235b-a22b:free"]);
+        return wandaAskFree(text);
+      }
+
+      function wandaAskAI(text) {
+        var cfg = wandaLoadAiConfig();
+        if (cfg.provider !== "free" && cfg.key) {
+          return wandaAskProvider(cfg, text).then(function (reply) {
+            return { reply: reply, note: "" };
+          }, function (keyErr) {
+            /* Own-key call failed (bad key, quota, network): still try the free cascade, keeping the key error for the note. */
+            return wandaAskFree(text).then(function (reply) {
+              var msg = String((keyErr && keyErr.message) || "").trim();
+              return {
+                reply: reply,
+                note: "Heads-up: your saved " + wandaProviderLabel(cfg.provider) + " key didn't answer" +
+                  (msg ? " (" + msg.slice(0, 100) + ")" : "") +
+                  ", so this answer came from the free community AI. Check the key in AI settings."
+              };
+            }, function () { throw keyErr; });
+          });
+        }
+        return wandaAskFree(text).then(function (reply) { return { reply: reply, note: "" }; });
+      }
+
+      function wandaSiteSearchAnswer(text) {
+        var t = text.toLowerCase();
+        var stop = ["the", "what", "how", "can", "you", "tell", "about", "please", "show", "find", "dataforge", "wanda", "with", "for", "and", "are", "does", "give", "this", "that", "from", "have", "want", "need"];
+        var terms = t.replace(/[^a-z0-9+#\s]/g, " ").split(/\s+/).filter(function (w) { return w.length > 2 && stop.indexOf(w) === -1; });
+        var items = [];
+        DATA.fieldProblems.forEach(function (p) { items.push({ label: p.title, url: "#field-lab", hay: (p.title + " " + p.situation + " " + p.impact + " " + p.difficulty).toLowerCase() }); });
+        DATA.codingResources.forEach(function (r) { items.push({ label: r.title, url: r.url, hay: (r.title + " " + r.detail + " " + r.topic + " " + r.kind).toLowerCase() }); });
+        DATA.dsaTopics.forEach(function (g) {
+          g.items.forEach(function (it) { items.push({ label: it[0], url: "https://leetcode.com/problems/" + it[1] + "/", hay: (it[0] + " " + g.topic).toLowerCase() }); });
+        });
+        DATA.fields.forEach(function (f) { items.push({ label: f.label, url: "#field-lab", hay: (f.label + " field").toLowerCase() }); });
+        Object.keys(DATA.pathways).forEach(function (id) {
+          var p = DATA.pathways[id];
+          items.push({ label: "Pathway: " + p.headline, url: "#pathfinder", hay: (p.headline + " " + p.summary + " " + p.stages.map(function (s) { return s.title + " " + s.focus; }).join(" ")).toLowerCase() });
+        });
+        DATA.people.forEach(function (g) {
+          g.people.forEach(function (p) { items.push({ label: p.name, url: "#people-perspective", hay: (p.name + " " + p.label + " " + p.thought).toLowerCase() }); });
+        });
+        DATA.plans.forEach(function (p) { items.push({ label: "Plan: " + p.name, url: "#plans", hay: (p.name + " " + p.intro + " " + p.features.join(" ")).toLowerCase() }); });
+
+        var hits = [];
+        items.forEach(function (item) {
+          var score = 0;
+          terms.forEach(function (term) {
+            if (item.hay.indexOf(term) !== -1) score += 1;
+            if (item.label.toLowerCase().indexOf(term) !== -1) score += 2;
+          });
+          if (score > 0) hits.push({ item: item, score: score });
+        });
+        hits.sort(function (a, b) { return b.score - a.score; });
+        var seen = {};
+        var top = [];
+        hits.forEach(function (h) {
+          if (top.length >= 5 || seen[h.item.label + h.item.url]) return;
+          seen[h.item.label + h.item.url] = true;
+          top.push(h.item);
+        });
+
+        if (top.length) {
+          var html = "<p>Here's what I found on DataForge for “<strong>" + esc(text.slice(0, 80)) + "</strong>”:</p><ul>";
+          top.forEach(function (it) {
+            if (it.url.charAt(0) === "#") html += "<li><a href='" + esc(it.url) + "'>" + esc(it.label) + "</a></li>";
+            else html += "<li>" + wandaLink(it.url, it.label) + "</li>";
+          });
+          html += "</ul><p class='wanda-small'>If this isn't what you meant, try rephrasing or ask me about fields, DSA, coding resources, pathways, plans or startup validation.</p>";
+          return { html: html, suggestions: wandaDefaultSuggestions() };
+        }
+        return {
+          html: "<p>I'm not sure I caught a DataForge topic in that question. I'm best at fields, engineering problems, coding resources, DSA practice, study pathways, plans and startup validation tips. For general questions, keep <strong>Use online AI</strong> switched on — if the network is unavailable I'll answer from on-device knowledge.</p>",
+          suggestions: wandaDefaultSuggestions()
+        };
+      }
+
+      function wandaDelay(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      function wandaScroll() {
+        var box = $("#wanda-messages");
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+
+      function wandaAddMessage(role, html) {
+        var box = $("#wanda-messages");
+        var div = document.createElement("div");
+        div.className = "wanda-msg " + role;
+        div.innerHTML = html;
+        box.appendChild(div);
+        wandaScroll();
+        return div;
+      }
+
+      function wandaSetSuggestions(list) {
+        var wrap = $("#wanda-suggestions");
+        wrap.innerHTML = (list || []).map(function (s) {
+          return '<button type="button" class="wanda-chip" data-wanda-suggest="' + esc(s) + '">' + esc(s) + '</button>';
+        }).join("");
+      }
+
+      var wandaTypingTimer = null;
+
+      function wandaTypingOn() {
+        wandaTypingOff();
+        var div = document.createElement("div");
+        div.className = "wanda-msg bot";
+        div.id = "wanda-typing-msg";
+        div.innerHTML = '<span class="wanda-typing" role="status" aria-label="Wanda is typing"><i></i><i></i><i></i></span><span class="wanda-typing-hint" hidden>Still trying free AI — this can take a little while…</span>';
+        $("#wanda-messages").appendChild(div);
+        wandaScroll();
+        wandaTypingTimer = setTimeout(function () {
+          var hint = div.querySelector(".wanda-typing-hint");
+          if (hint) { hint.hidden = false; wandaScroll(); }
+        }, 6000);
+      }
+
+      function wandaTypingOff() {
+        if (wandaTypingTimer) { clearTimeout(wandaTypingTimer); wandaTypingTimer = null; }
+        var el = $("#wanda-typing-msg");
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      }
+
+      function wandaOnlineEnabled() {
+        var cb = $("#wanda-online");
+        return !!(cb && cb.checked);
+      }
+
+      function wandaSetBusy(busy) {
+        wandaBusy = busy;
+        var send = $("#wanda-send");
+        var input = $("#wanda-input");
+        if (send) send.disabled = busy;
+        if (input) input.disabled = busy;
+      }
+
+      function wandaShowTab(name) {
+        var chatTab = $("#wanda-tab-chat");
+        var competeTab = $("#wanda-tab-compete");
+        var chatView = $("#wanda-chat-view");
+        var competeView = $("#wanda-compete-view");
+        var isCompete = name === "compete";
+        if (competeTab) competeTab.setAttribute("aria-selected", String(isCompete));
+        if (chatTab) chatTab.setAttribute("aria-selected", String(!isCompete));
+        if (chatView) chatView.hidden = isCompete;
+        if (competeView) competeView.hidden = !isCompete;
+        if (isCompete) wandaRenderCompetitors();
+      }
+
+      function wandaRenderCompetitors() {
+        var el = $("#wanda-compete-view");
+        if (!el || wandaCompeteRendered) return;
+        wandaCompeteRendered = true;
+        var h = "<h3>Wanda vs. other AI assistants</h3><p>Wanda's edge is DataForge context and offline answers; the others are broader general-purpose tools.</p><div class=\"wanda-peer-list\">";
+        WANDA_AI_PEERS.forEach(function (c) {
+          h += '<div class="wanda-peer' + (c.self ? ' wanda-self' : '') + '">' +
+            '<div class="wanda-peer-top"><strong>' + esc(c.name) + '</strong><span class="wanda-peer-cost">' + esc(c.price) + '</span></div>' +
+            '<p><strong>Best for:</strong> ' + esc(c.best) + '</p>' +
+            '<p class="wanda-peer-note">' + esc(c.note) + '</p>' +
+          '</div>';
+        });
+        h += "</div>";
+        h += "<h3>Where DataForge sits among learning platforms</h3><p>DataForge complements these tools — it links out to several of them rather than replacing them.</p><div class=\"wanda-peer-list\">";
+        WANDA_PLATFORMS.forEach(function (c) {
+          h += '<div class="wanda-peer">' +
+            '<div class="wanda-peer-top"><strong>' + esc(c.name) + '</strong></div>' +
+            '<p><strong>Focus:</strong> ' + esc(c.focus) + '</p>' +
+            '<p class="wanda-peer-note">' + esc(c.relation) + '</p>' +
+          '</div>';
+        });
+        h += "</div>";
+        h += '<p class="fine">Third-party products, features and prices change; names are trademarks of their owners. This comparison is informational, not an endorsement (prepared December 2026).</p>';
+        el.innerHTML = h;
+      }
+
+      function wandaOpen() {
+        var panel = $("#wanda-panel");
+        var launcher = $("#wanda-launcher");
+        if (!panel) return;
+        panel.hidden = false;
+        if (launcher) launcher.setAttribute("aria-expanded", "true");
+        wandaScroll();
+        var input = $("#wanda-input");
+        if (input) setTimeout(function () { input.focus(); }, 40);
+      }
+
+      function wandaClose() {
+        var panel = $("#wanda-panel");
+        var launcher = $("#wanda-launcher");
+        if (!panel) return;
+        panel.hidden = true;
+        if (launcher) {
+          launcher.setAttribute("aria-expanded", "false");
+          launcher.focus();
+        }
+      }
+
+      function wandaWelcome() {
+        wandaAddMessage("bot", "<p>Hi, I'm <strong>Wanda</strong> — your DataForge AI helper. Ask me about engineering fields, real-world problems, coding resources, DSA practice, study pathways, plans or startup validation. I answer from DataForge's own content first and can use online AI for general questions.</p>");
+        wandaSetSuggestions(wandaDefaultSuggestions());
+      }
+
+      function wandaReset() {
+        if (wandaBusy) return;
+        $("#wanda-messages").innerHTML = "";
+        wandaHistory = [];
+        wandaWelcome();
+      }
+
+      function wandaSend(text) {
+        text = String(text || "").trim();
+        if (!text || wandaBusy) return;
+        var input = $("#wanda-input");
+        input.value = "";
+        wandaAddMessage("user", esc(text));
+        wandaSetSuggestions([]);
+        wandaSetBusy(true);
+        wandaTypingOn();
+
+        var local = wandaLocalAnswer(text);
+        if (local) {
+          wandaDelay(260).then(function () {
+            wandaTypingOff();
+            wandaAddMessage("bot", local.html);
+            wandaSetSuggestions(local.suggestions && local.suggestions.length ? local.suggestions : wandaDefaultSuggestions());
+            wandaHistory.push({ role: "user", content: text });
+            wandaHistory.push({ role: "assistant", content: local.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 600) });
+            wandaSetBusy(false);
+          });
+          return;
+        }
+
+        if (wandaOnlineEnabled()) {
+          wandaAskAI(text).then(function (res) {
+            wandaTypingOff();
+            var reply = (res && res.reply) || "";
+            var note = res && res.note ? '<span class="wanda-small">' + esc(res.note) + '</span>' : "";
+            wandaAddMessage("bot", wandaFmt(reply) + note);
+            wandaSetSuggestions(wandaDefaultSuggestions());
+            wandaHistory.push({ role: "user", content: text });
+            wandaHistory.push({ role: "assistant", content: reply.slice(0, 800) });
+            wandaSetBusy(false);
+          }).catch(function (err) {
+            wandaTypingOff();
+            var fb = wandaSiteSearchAnswer(text);
+            wandaAddMessage("bot", fb.html + '<span class="wanda-small">' + wandaAiFallbackNotice(err) + '</span>');
+            wandaSetSuggestions(fb.suggestions);
+            wandaHistory.push({ role: "user", content: text });
+            wandaSetBusy(false);
+          });
+          return;
+        }
+
+        wandaDelay(220).then(function () {
+          wandaTypingOff();
+          var fb = wandaSiteSearchAnswer(text);
+          wandaAddMessage("bot", fb.html);
+          wandaSetSuggestions(fb.suggestions);
+          wandaHistory.push({ role: "user", content: text });
+          wandaSetBusy(false);
+        });
+      }
+
+      function wandaProviderLabel(id) {
+        if (id === "gemini") return "Gemini";
+        if (id === "groq") return "Groq";
+        if (id === "openrouter") return "OpenRouter";
+        return "free keyless";
+      }
+
+      function wandaAiFallbackNotice(err) {
+        var cfg = wandaLoadAiConfig();
+        var msg = String((err && err.message) || "").trim();
+        if (cfg.provider !== "free" && cfg.key) {
+          return "Your saved " + esc(wandaProviderLabel(cfg.provider)) + " key didn't answer" +
+            (msg ? " (" + esc(msg.slice(0, 120)) + ")" : "") +
+            ", and the free keyless endpoint is busy — so this answer came from Wanda's on-device DataForge knowledge. Check the key in AI settings.";
+        }
+        return "Online AI is busy right now, so this answer came from Wanda's on-device DataForge knowledge. Try again in a moment, or add your own free AI key in AI settings.";
+      }
+
+      function wandaUpdateStatus() {
+        var cfg = wandaLoadAiConfig();
+        var sub = $("#wanda-sub");
+        if (sub) {
+          sub.textContent = (cfg.provider !== "free" && cfg.key)
+            ? "DataForge AI helper · online via " + wandaProviderLabel(cfg.provider) + " (your key)"
+            : "DataForge AI helper · on-device knowledge + free online AI";
+        }
+        var provider = $("#wanda-provider");
+        var key = $("#wanda-key");
+        var row = $("#wanda-key-row");
+        if (provider) provider.value = cfg.provider || "free";
+        if (key) key.value = cfg.key || "";
+        if (row) row.hidden = (provider ? provider.value : "free") === "free";
+      }
+
+      function wandaSetSettingsNote(text) {
+        var note = $("#wanda-settings-note");
+        if (note) note.textContent = text;
+      }
+
+      function initWanda() {
+        var panel = $("#wanda-panel");
+        var launcher = $("#wanda-launcher");
+        var input = $("#wanda-input");
+        if (!panel || !launcher || !input) return;
+
+        wandaWelcome();
+
+        try {
+          var savedPref = window.localStorage.getItem(WANDA_ONLINE_KEY);
+          if (savedPref === "0") $("#wanda-online").checked = false;
+          if (savedPref === "1") $("#wanda-online").checked = true;
+        } catch (err) { /* ignore */ }
+
+        wandaUpdateStatus();
+
+        launcher.addEventListener("click", function () {
+          if (panel.hidden) wandaOpen(); else wandaClose();
+        });
+        $("#wanda-close").addEventListener("click", wandaClose);
+        $("#wanda-tab-chat").addEventListener("click", function () { wandaShowTab("chat"); });
+        $("#wanda-tab-compete").addEventListener("click", function () { wandaShowTab("compete"); });
+        $("#wanda-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          wandaSend(input.value);
+        });
+        $("#wanda-suggestions").addEventListener("click", function (e) {
+          var chip = e.target.closest("button[data-wanda-suggest]");
+          if (!chip) return;
+          wandaSend(chip.getAttribute("data-wanda-suggest"));
+        });
+        $("#wanda-clear").addEventListener("click", wandaReset);
+        $("#wanda-online").addEventListener("change", function (e) {
+          try { window.localStorage.setItem(WANDA_ONLINE_KEY, e.target.checked ? "1" : "0"); } catch (err) { /* ignore */ }
+        });
+
+        var settings = $("#wanda-settings");
+        var settingsToggle = $("#wanda-settings-toggle");
+        if (settingsToggle && settings) {
+          settingsToggle.addEventListener("click", function () {
+            settings.hidden = !settings.hidden;
+            settingsToggle.setAttribute("aria-expanded", String(!settings.hidden));
+            if (!settings.hidden) wandaUpdateStatus();
+          });
+        }
+        var provider = $("#wanda-provider");
+        if (provider) {
+          provider.addEventListener("change", function () {
+            var row = $("#wanda-key-row");
+            if (row) row.hidden = provider.value === "free";
+            wandaSetSettingsNote(provider.value === "free"
+              ? "Free keyless mode uses a public AI endpoint and can be busy. Paste a free key from Google AI Studio, Groq or OpenRouter for reliable online answers."
+              : "Paste your " + wandaProviderLabel(provider.value) + " API key and press Save. It stays in this browser and is sent only to " + wandaProviderLabel(provider.value) + ".");
+          });
+        }
+        var saveBtn = $("#wanda-save-settings");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function () {
+            var prov = provider ? provider.value : "free";
+            var keyInput = $("#wanda-key");
+            var keyVal = keyInput ? keyInput.value.trim() : "";
+            if (prov === "free") {
+              wandaSaveAiConfig({ provider: "free", key: "" });
+              wandaUpdateStatus();
+              wandaSetSettingsNote("Using free keyless mode (best effort). Online answers may fall back to DataForge's on-device knowledge when the public endpoint is busy.");
+              return;
+            }
+            if (keyVal.length < 8) {
+              wandaSetSettingsNote("Paste a valid " + wandaProviderLabel(prov) + " API key first (it looks longer than that).");
+              if (keyInput) keyInput.focus();
+              return;
+            }
+            wandaSaveAiConfig({ provider: prov, key: keyVal });
+            wandaUpdateStatus();
+            wandaSetSettingsNote("Saved. Online questions will use " + wandaProviderLabel(prov) + " with your key, stored only in this browser.");
+          });
+        }
+        var clearKey = $("#wanda-clear-key");
+        if (clearKey) {
+          clearKey.addEventListener("click", function () {
+            wandaSaveAiConfig({ provider: "free", key: "" });
+            wandaUpdateStatus();
+            wandaSetSettingsNote("Key removed. Wanda now uses free keyless mode plus on-device DataForge knowledge.");
+          });
+        }
+
+        $("#wanda-messages").addEventListener("click", function (e) {
+          var a = e.target.closest("a");
+          if (a && a.getAttribute("href") && a.getAttribute("href").charAt(0) === "#") wandaClose();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !panel.hidden) wandaClose();
+        });
+      }
+
       /* ---------------- Boot ---------------- */
       renderFieldFilters();
       renderFieldGrid();
@@ -3013,6 +4226,7 @@
       renderPeopleTabs();
       renderPeople();
       renderPlans();
+      initWanda();
     })();
   </script>
 </body>
