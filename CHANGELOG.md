@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Interactive animations + hackathon demo
+- **Live movement (Android)**: Wanda button gently breathes (stops when her chat is open or system animations are off), main sections slide/fade between tabs, XP progress bar animates on change with a flickering streak flame in the profile, and GATE quiz answers give instant feedback — correct option grows with a green tick, wrong pick shakes once. All animation uses built-in Jetpack Compose, no new dependencies or assets, so APK size impact is negligible.
+- **Hackathon demo mode**: profile menu opens a 2-minute offline guided demo (5 steps, next/back, progress bar and dots, judge lines in simple Hindi/English) ending with a direct jump to Wanda. No network, no tracking.
+- **Web portal**: sections reveal gently on scroll (IntersectionObserver), hero counters animate (100 DSA problems, 5 fields, 15 coding resources), and cards lift on hover. `prefers-reduced-motion` disables all of it; sign-in/download prominence and section scroll-snap unchanged.
+
 ### Quiz + Interview Progress Report
 - **Progress Report screen** (profile se khulta hai): quiz accuracy, attempts, best quiz, interview average aur topic-wise report card, sab user ke asli attempts se — koi nakli data nahi, data na ho to imaandar empty state with "Pehla quiz do" button.
 - **Star rating (1-5)** saaf formula se: performance = quiz accuracy ka 70% + interview average ka 30%; 85%+ = 5 star (kam se kam 5 attempts ke saath), 70%+ = 4, 55%+ = 3, 40%+ = 2. Star ek-ek karke chamakte hue aate hain aur formula Hindi me samjhaya gaya hai.
