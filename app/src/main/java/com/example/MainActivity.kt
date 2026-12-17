@@ -12,6 +12,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +31,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -61,9 +64,6 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -85,7 +85,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -648,30 +656,31 @@ private fun DataForgeMainShell(
                         when (animatedTab) {
                             MainTab.LEARN -> {
                                 Column(modifier = contentModifier) {
-                                    SingleChoiceSegmentedButtonRow(
+                                    // Equal tabs: dono hamesha barabar width/height, text overlap nahi.
+                                    Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                            .padding(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        SegmentedButton(
+                                        EqualLearnTab(
+                                            label = "Curriculum & Notebooks",
                                             selected = learnSubTab == 0,
                                             onClick = { learnSubTab = 0 },
-                                            shape = SegmentedButtonDefaults.itemShape(0, 2),
-                                            modifier = Modifier.testTag("learn_subtab_curriculum")
-                                        ) {
-                                            Text("Curriculum & Notebooks")
-                                        }
-                                        SegmentedButton(
+                                            modifier = Modifier.weight(1f).testTag("learn_subtab_curriculum")
+                                        )
+                                        EqualLearnTab(
+                                            label = "Roadmap & Tracker",
                                             selected = learnSubTab == 1,
                                             onClick = {
                                                 learnSubTab = 1
                                                 viewModel.logUserActivity("ROADMAP")
                                             },
-                                            shape = SegmentedButtonDefaults.itemShape(1, 2),
-                                            modifier = Modifier.testTag("learn_subtab_roadmap")
-                                        ) {
-                                            Text("Roadmap & Tracker")
-                                        }
+                                            modifier = Modifier.weight(1f).testTag("learn_subtab_roadmap")
+                                        )
                                     }
                                     if (learnSubTab == 0) {
                                         LearnScreen(
@@ -921,6 +930,43 @@ private fun DataForgeMainShell(
             dismissButton = {
                 TextButton(onClick = { showDeleteDataDialog = false }) { Text("Cancel") }
             }
+        )
+    }
+}
+
+@Composable
+private fun EqualLearnTab(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(11.dp))
+            .background(
+                if (selected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.surfaceContainerLow
+            )
+            .semantics {
+                role = Role.Tab
+                this.selected = selected
+            }
+            .clickable { onClick() }
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            ),
+            color = if (selected) MaterialTheme.colorScheme.onPrimary
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
