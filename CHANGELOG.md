@@ -2,6 +2,13 @@
 
 All notable changes to **DataForge** are documented in this file.
 
+## [Unreleased]
+
+### Changed
+- **Release pipeline**: CI now runs unit tests, lint, and a debug build as an artifact only; debug APKs are no longer published to GitHub Releases (each CI run previously generated a fresh debug keystore, so published APK signatures could rotate between releases). Signed releases are published manually via the workflow, using release signing secrets.
+- **Version sync**: app version is now 1.2.0 (versionCode 3), matching this changelog.
+- **Fresh-clone build**: the app compiles without `app/google-services.json`; the Google Sign-In web client ID comes from the `DEFAULT_WEB_CLIENT_ID` environment variable / Gradle property instead of a generated string resource, and sign-in stays disabled when it is not set.
+
 ## [1.2.0] - 2026-12-17
 
 ### Changed

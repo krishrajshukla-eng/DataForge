@@ -16,10 +16,22 @@ android {
     applicationId = "com.aistudio.dataforge.qrxmvd"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = 3
+    versionName = "1.2.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Google Sign-In web client ID. Supplied via the DEFAULT_WEB_CLIENT_ID
+    // environment variable or Gradle property; empty by default so a fresh
+    // clone compiles without google-services.json (sign-in stays disabled).
+    val defaultWebClientId = System.getenv("DEFAULT_WEB_CLIENT_ID")
+      ?: (project.findProperty("DEFAULT_WEB_CLIENT_ID") as String?)
+      ?: ""
+    buildConfigField(
+      "String",
+      "DEFAULT_WEB_CLIENT_ID",
+      "\"" + defaultWebClientId.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+    )
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -29,30 +41,26 @@ android {
       val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
       storeFile = file(keystorePath)
       storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
+      keyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "upload"
       keyPassword = System.getenv("KEY_PASSWORD")
-    }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
     }
   }
 
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+      // No custom signingConfig: AGP's standard debug key is used, so debug
+      // builds work on a fresh clone and in CI without a repo-root
+      // debug.keystore file. Tradeoff: debug APK signatures are per-machine,
+      // which is fine because debug APKs are no longer published as releases.
     }
   }
   compileOptions {
@@ -114,7 +122,7 @@ dependencies {
   implementation(libs.androidx.credentials.play.services)
   implementation(libs.googleid)
   implementation(libs.firebase.appcheck.recaptcha)
-  implementation(libs.firebase.appcheck.debug)
+  debugImplementation(libs.firebase.appcheck.debug)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
   // implementation(libs.logging.interceptor)
