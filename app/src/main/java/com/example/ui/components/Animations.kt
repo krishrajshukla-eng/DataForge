@@ -59,25 +59,24 @@ fun rememberReducedMotion(): Boolean {
  * fully off when [enabled] is false or the user prefers reduced motion.
  */
 @Composable
-fun Modifier.breathingPulse(enabled: Boolean = true): Modifier {
+fun rememberBreathingScale(enabled: Boolean = true): Float {
     val reducedMotion = rememberReducedMotion()
-    if (!enabled || reducedMotion) return this
     val transition = rememberInfiniteTransition(label = "wandaPulse")
     val scale by transition.animateFloat(
         initialValue = 1f,
-        targetValue = 1.045f,
+        targetValue = if (enabled && !reducedMotion) 1.045f else 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "wandaPulseScale"
     )
-    return this.graphicsLayer { scaleX = scale; scaleY = scale }
+    return scale
 }
 
 /** Small press feedback for central buttons: scale to 97% while pressed. */
 @Composable
-fun Modifier.pressScale(interactionSource: InteractionSource): Modifier {
+fun rememberPressScale(interactionSource: InteractionSource): Float {
     val pressed by interactionSource.collectIsPressedAsState()
     val reducedMotion = rememberReducedMotion()
     val scale by animateFloatAsState(
@@ -85,7 +84,7 @@ fun Modifier.pressScale(interactionSource: InteractionSource): Modifier {
         animationSpec = tween(durationMillis = 120),
         label = "pressScale"
     )
-    return this.graphicsLayer { scaleX = scale; scaleY = scale }
+    return scale
 }
 
 /** XP / level progress bar that smoothly animates whenever [progress] changes. */
@@ -131,21 +130,16 @@ fun StreakFlame(
     modifier: Modifier = Modifier
 ) {
     val reduced = rememberReducedMotion()
-    val scale = if (reduced || days <= 0) {
-        1f
-    } else {
-        val transition = rememberInfiniteTransition(label = "streakFlame")
-        val animated by transition.animateFloat(
-            initialValue = 1f,
-            targetValue = 1.12f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 700, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "streakFlameScale"
-        )
-        animated
-    }
+    val transition = rememberInfiniteTransition(label = "streakFlame")
+    val scale by transition.animateFloat(
+        initialValue = 1f,
+        targetValue = if (reduced || days <= 0) 1f else 1.12f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 700, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "streakFlameScale"
+    )
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Icon(
             imageVector = Icons.Rounded.LocalFireDepartment,
