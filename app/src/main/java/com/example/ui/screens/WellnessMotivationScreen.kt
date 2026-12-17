@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -35,6 +37,7 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -82,6 +85,7 @@ fun WellnessMotivationScreen(
 ) {
     val context = LocalContext.current
     var activeTab by remember { mutableIntStateOf(0) } // 0 Legends, 1 Mind Chill, 2 Playlist
+    var selectedCategory by remember { mutableStateOf("Sab") }
 
     val openUrl: (String) -> Unit = { url ->
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -149,7 +153,27 @@ fun WellnessMotivationScreen(
                         subtitle = "Har card me ek seekh aur aaj ka ek chhota action"
                     )
                 }
-                items(RefreshmentCatalog.legends, key = { it.id }) { legend ->
+                item {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        RefreshmentCatalog.categories.forEach { category ->
+                            FilterChip(
+                                selected = selectedCategory == category,
+                                onClick = { selectedCategory = category },
+                                label = { Text(category) },
+                                modifier = Modifier.testTag("legend_category_$category")
+                            )
+                        }
+                    }
+                }
+                items(
+                    RefreshmentCatalog.legendsInCategory(selectedCategory),
+                    key = { it.id }
+                ) { legend ->
                     LegendFlipCard(legend = legend, isToday = legend.id == todayLegend.id)
                 }
             }
@@ -252,6 +276,11 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                             )
                         }
                         Text(legend.name, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            legend.category,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = TrackDaAccent
+                        )
                         Text(
                             legend.field,
                             style = MaterialTheme.typography.labelSmall,

@@ -49,6 +49,21 @@ class RefreshmentCatalogTest {
     }
 
     @Test
+    fun categories_filterLegends() {
+        assertEquals(
+            RefreshmentCatalog.legends.size,
+            RefreshmentCatalog.legendsInCategory("Sab").size
+        )
+        RefreshmentCatalog.categories.drop(1).forEach { category ->
+            val filtered = RefreshmentCatalog.legendsInCategory(category)
+            assertTrue(filtered.isNotEmpty())
+            assertTrue(filtered.all { it.category == category })
+        }
+        val ids = RefreshmentCatalog.legends.map { it.id }.toSet()
+        assertTrue(ids.containsAll(setOf("bill_gates", "jeff_bezos", "elon_musk", "sundar_pichai", "soichiro_honda", "osho", "socrates", "aristotle")))
+    }
+
+    @Test
     fun playlist_linksAreExternalYoutubeSearchOnly() {
         assertTrue(RefreshmentCatalog.playlist.isNotEmpty())
         RefreshmentCatalog.playlist.forEach { category ->

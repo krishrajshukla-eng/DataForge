@@ -6,7 +6,7 @@ All notable changes to **DataForge** are documented in this file.
 
 ### Refreshment section (Legend cards + Mind Chill + Playlist)
 - **Refreshment** purane Peace tab ki jagah: teen hisse — Legends, Mind Chill, Playlist. Koi nayi tracking nahi.
-- **Legend cards**: Aryabhata, Kalam, Einstein, Ramanujan, Ada Lovelace, Turing, C.V. Raman aur Marie Curie. Card tap karne par flip hokar seekh aur "aaj ka action" khulta hai. Koi nakli quote nahi — seekh hamare apne shabdon me hai, aur photo ki jagah original monogram gradient ring ke saath hai taaki copyright ka koi issue na ho.
+- **Legend cards**: Aryabhata, Kalam, Einstein, Ramanujan, Ada Lovelace, Turing, C.V. Raman, Marie Curie, Bill Gates, Jeff Bezos, Elon Musk, Sundar Pichai, Soichiro Honda (Japan), Osho, Socrates aur Aristotle — chaar categories me: Bharat ke Legend, Science Legend, Tech Legend, Sochne Wale, filter chips ke saath. Jeete-ji legends ki bhi koi photo nahi, koi endorsement ka daava nahi. Card tap karne par flip hokar seekh aur "aaj ka action" khulta hai. Koi nakli quote nahi — seekh hamare apne shabdon me hai, aur photo ki jagah original monogram gradient ring ke saath hai taaki copyright ka koi issue na ho.
 - **Aaj ke Legend**: roz saal ke din ke hisaab se apne aap badalta hai, sab users ko ek hi din ek hi legend dikhta hai.
 - **Mind Chill**: 4-4-4 breathing animated gole aur round ginti ke saath, 20-20-20 aankhon ka niyam, gardan-kandha stretch steps.
 - **Legend Playlist**: Focus, Motivation aur Calm categories; gaane YouTube par official channels se khulte hain, app me koi audio download ya rehost nahi hota.
