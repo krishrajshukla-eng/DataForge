@@ -82,7 +82,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **Mind Peace Mode**: Interactive animated **4-7-8 Breathing Timer**, soothing focus/good-vibes song suggestions (Raag Yaman flute, Lo-Fi beats, Rain & Piano, Alpha waves), and calm study affirmations.
 
 ### 7. Bot Protection, Adaptive Zoom & Verified Owner Console
-- **"I'm not a robot" Bot Protection**: Interactive human verification challenge + timing guard before Google Sign-In, backed by **Firebase App Check (reCAPTCHA)**.
+- **Bot protection**: a quick on-device math check before Google Sign-In (a speed bump against casual automation, not server-verified security), plus **Firebase App Check (reCAPTCHA)** on release builds. App Check only blocks unauthorized clients after enforcement is enabled in the Firebase console — see [PRIVACY.md](PRIVACY.md).
 - **Responsive + Zoom Controls**: Adaptive `NavigationBar` (phones) / `NavigationRail` (tablets & Chromebooks) with **80%–140% UI Zoom In/Out**.
 - **Verified Owner Mode**: Visible exclusively to the verified owner account, featuring a **User Activity Tree**, **Live Health Monitor** with a **5-minute auto-refresh countdown**, complete **Architecture Map**, and **5,000+ Concurrent User Scaling Settings**.
 
@@ -123,7 +123,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 | **Authentication** | Firebase Auth + Jetpack Credential Manager (Google Sign-In) |
 | **Cloud Database** | Cloud Firestore with Zero-Trust Security Rules |
 | **AI Engine** | Firebase AI Logic (`Firebase.ai`) + Structured JSON Schemas |
-| **App Security** | Interactive Anti-Bot Gate + Firebase App Check (reCAPTCHA) |
+| **App Security** | Math-check speed bump + Firebase App Check (reCAPTCHA), Firestore rules with server timestamps and field whitelists |
 | **Testing** | Firebase Rules Unit Testing (`firestore.test.js`) & JUnit |
 
 ---
@@ -216,11 +216,31 @@ If **DataForge** helped you prepare for Data Science, GATE, LeetCode/HackerRank,
 
 ---
 
+## Owner setup: enable App Check enforcement
+
+App Check code is in the app (reCAPTCHA provider on release builds), but it
+only *blocks* unauthorized clients after the project owner enforces it:
+
+1. Open the [Firebase console](https://console.firebase.google.com/) and
+   select the DataForge project.
+2. Go to **Build → App Check**, register the Android app with the
+   **reCAPTCHA** provider if it is not registered yet.
+3. Open the **APIs** tab, select **Cloud Firestore**, and click
+   **Enforce**. Do the same for any other Firebase API the app uses.
+4. Wait a few minutes, then confirm the released app still loads data and
+   that requests without a valid App Check token are rejected.
+
+Until enforcement is on, treat App Check as monitoring only. The in-app math
+check is a UX speed bump, not a security boundary.
+
+---
+
 ## Contributing & Security
 
 - Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
 - All participants are expected to follow our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - To report a security issue, please review [SECURITY.md](SECURITY.md).
+- What data the app stores, and how to delete it: [PRIVACY.md](PRIVACY.md).
 - See [CHANGELOG.md](CHANGELOG.md) for full release history.
 
 ---

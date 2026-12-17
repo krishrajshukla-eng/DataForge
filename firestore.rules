@@ -123,21 +123,19 @@ service cloud.firestore {
              data.createdAt is timestamp && data.createdAt <= request.time;
     }
 
+    // Privacy-minimal analytics: no display name, no device type, no free text.
+    // visitedAt must be the server timestamp (== request.time), which stops
+    // clients backdating or future-dating analytics events.
     function isValidAppVisit(data) {
       return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
-             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
              isValidTrack(data.track) &&
-             data.deviceType in ['ANDROID_PHONE', 'TABLET_LAPTOP'] &&
-             data.visitedAt is timestamp && data.visitedAt <= request.time;
+             data.visitedAt is timestamp && data.visitedAt == request.time;
     }
 
     function isValidUserActivity(data) {
       return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
-             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
              data.section in ['LEARN', 'DRILLS', 'CAREER', 'RESEARCH', 'PEACE', 'AI_SATHI', 'TOPIC', 'NOTEBOOK', 'INTERVIEW', 'ROADMAP'] &&
-             data.actionDetail is string && data.actionDetail.size() >= 1 && data.actionDetail.size() <= 180 &&
-             data.deviceType in ['ANDROID_PHONE', 'TABLET_LAPTOP'] &&
-             data.createdAt is timestamp && data.createdAt <= request.time;
+             data.createdAt is timestamp && data.createdAt == request.time;
     }
 
     function isValidSystemScaleConfig(data) {
@@ -158,7 +156,7 @@ service cloud.firestore {
              data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1500 &&
              isValidResearchDomain(data.domain) &&
              isValidResearchStatus(data.status) &&
-             (!('paperUrl' in data) || (data.paperUrl is string && data.paperUrl.size() <= 300)) &&
+             (!('paperUrl' in data) || (data.paperUrl is string && data.paperUrl.size() <= 300 && data.paperUrl.matches('^https://.*'))) &&
              (!('lastCommentId' in data) || isValidId(data.lastCommentId)) &&
              data.upvoteCount is int && data.upvoteCount >= 0 && data.upvoteCount <= 1000000 &&
              data.commentCount is int && data.commentCount >= 0 && data.commentCount <= 1000000 &&
@@ -189,11 +187,12 @@ service cloud.firestore {
       allow create: if isSignedIn() &&
                        isValidId(visitId) &&
                        incoming().userId == request.auth.uid &&
-                       incoming().keys().hasAll(['userId', 'displayName', 'track', 'deviceType', 'visitedAt']) &&
-                       incoming().keys().hasOnly(['userId', 'displayName', 'track', 'deviceType', 'visitedAt']) &&
+                       incoming().keys().hasAll(['userId', 'track', 'visitedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'track', 'visitedAt']) &&
                        isValidAppVisit(incoming());
 
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
     }
 
     // --- OWNER ANALYTICS: USER ACTIVITY TREE ---
@@ -204,11 +203,12 @@ service cloud.firestore {
       allow create: if isSignedIn() &&
                        isValidId(activityId) &&
                        incoming().userId == request.auth.uid &&
-                       incoming().keys().hasAll(['userId', 'displayName', 'section', 'actionDetail', 'deviceType', 'createdAt']) &&
-                       incoming().keys().hasOnly(['userId', 'displayName', 'section', 'actionDetail', 'deviceType', 'createdAt']) &&
+                       incoming().keys().hasAll(['userId', 'section', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'section', 'createdAt']) &&
                        isValidUserActivity(incoming());
 
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
     }
 
     // --- OWNER ECOSYSTEM SCALE & HEALTH CONFIG ---

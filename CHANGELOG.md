@@ -4,6 +4,13 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Privacy & bot protection (Step 2)
+- **Analytics minimized**: visit/section events now store only account ID, track/section and server time. Display name, device type and free-text action details are no longer logged, and AI Sathi questions are never written to analytics. Owner dashboard shows aggregate counts with anonymous learner labels.
+- **Delete My Data**: profile dialog action permanently deletes the user's profile, progress, quiz attempts, roadmap items, interview reports and analytics events, then signs out.
+- **PRIVACY.md** added and linked from the README, describing stored data, analytics, retention and deletion honestly.
+- **Firestore rules hardened**: analytics writes require exact field sets and server timestamps (`== request.time`); users may delete their own analytics events; research `paperUrl` must be `https://`.
+- **Honest bot-protection wording**: the sign-in math check is labelled a speed bump, not verified security; README documents the Firebase console steps to enforce App Check.
+
 ### Added
 - **Wanda AI helper (web workspace, `docs/index.html`)**: floating "Ask Wanda" chat widget with a **Competitors** tab.
   - **On-device knowledge engine**: answers DataForge questions instantly and offline — fields, engineering problem briefs, coding resources, DSA topics and links, pathway estimates, plan previews, startup validation tips and reflections.

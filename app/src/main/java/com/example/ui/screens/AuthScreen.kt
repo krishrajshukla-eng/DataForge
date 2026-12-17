@@ -92,7 +92,9 @@ fun AuthScreen(
     var isCheckingSession by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    // Bot Protection ("I'm not a robot") interactive challenge state
+    // Simple on-device math check: a UX speed bump against casual automation only.
+    // It is NOT server-verified security; real bot protection is Firebase App Check
+    // with enforcement enabled in the Firebase console (see PRIVACY.md / README).
     var challengeSeed by remember { mutableIntStateOf(Random.nextInt(1000, 9999)) }
     val numA = remember(challengeSeed) { (challengeSeed % 8) + 2 }
     val numB = remember(challengeSeed) { ((challengeSeed / 7) % 8) + 3 }
@@ -207,7 +209,7 @@ fun AuthScreen(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
-                // BOT PROTECTION ("I'm not a robot") HUMAN VERIFICATION CARD — visible immediately above the fold
+                // MATH CHECK CARD (speed bump only, not server-verified bot protection)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -256,12 +258,12 @@ fun AuthScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Column {
                                     Text(
-                                        text = if (humanVerified) "Verified Human — Bot Check Passed" else "I'm not a robot",
+                                        text = if (humanVerified) "Math check passed" else "Quick math check",
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                         color = if (humanVerified) TrackDaAccent else SlateTextPrimary
                                     )
                                     Text(
-                                        text = "Protected by DataForge Anti-Bot + App Check reCAPTCHA",
+                                        text = "Slows casual bots. Real protection: Firebase App Check",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = SlateTextSecondary
                                     )

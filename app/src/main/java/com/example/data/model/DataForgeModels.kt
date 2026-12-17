@@ -141,9 +141,7 @@ data class InterviewReport(
 data class AppVisit(
     @DocumentId val id: String = "",
     val userId: String = "",
-    val displayName: String = "",
     val track: String = LearningTrack.DATA_SCIENTIST.name,
-    val deviceType: String = "ANDROID_PHONE",
     @ServerTimestamp val visitedAt: Timestamp? = null
 )
 
@@ -152,10 +150,7 @@ data class AppVisit(
 data class UserActivity(
     @DocumentId val id: String = "",
     val userId: String = "",
-    val displayName: String = "",
     val section: String = "LEARN",
-    val actionDetail: String = "",
-    val deviceType: String = "ANDROID_PHONE",
     @ServerTimestamp val createdAt: Timestamp? = null
 )
 

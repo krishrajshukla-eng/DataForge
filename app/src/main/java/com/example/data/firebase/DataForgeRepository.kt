@@ -655,9 +655,45 @@ class DataForgeRepository(
         }
     }
 
+    // --- PRIVACY: DELETE MY DATA ---
+    // Deletes the signed-in user's profile, progress subcollections and
+    // analytics logs. Public research posts/comments are community content
+    // and are not removed here; see PRIVACY.md.
+    suspend fun deleteMyData(): Result<Unit> {
+        return try {
+            val uid = requireUserId()
+            val userRef = db.collection("users").document(uid)
+            for (sub in listOf("quiz_attempts", "roadmap_items", "interview_reports")) {
+                val docs = userRef.collection(sub).get().await().documents
+                for (chunk in docs.chunked(400)) {
+                    val batch = db.batch()
+                    chunk.forEach { batch.delete(it.reference) }
+                    batch.commit().await()
+                }
+            }
+            for (col in listOf("app_visits", "user_activities")) {
+                val docs = db.collection(col).whereEqualTo("userId", uid).get().await().documents
+                for (chunk in docs.chunked(400)) {
+                    val batch = db.batch()
+                    chunk.forEach { batch.delete(it.reference) }
+                    batch.commit().await()
+                }
+            }
+            userRef.delete().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, "users/${auth.currentUser?.uid}")
+            Result.failure(e)
+        }
+    }
+
     // --- OWNER MODE: APP VISITOR TRACKING ---
 
-    suspend fun logAppVisit(track: LearningTrack, isWideScreen: Boolean): Result<Unit> {
+    // Privacy: visit log carries no display name or device details, only the
+    // account id, chosen track and server time, for aggregate owner counts.
+    suspend fun logAppVisit(track: LearningTrack): Result<Unit> {
         var docPath = "app_visits"
         return try {
             val uid = requireUserId()
@@ -666,9 +702,7 @@ class DataForgeRepository(
             ref.set(
                 mapOf(
                     "userId" to uid,
-                    "displayName" to currentDisplayName(),
                     "track" to track.name,
-                    "deviceType" to if (isWideScreen) "TABLET_LAPTOP" else "ANDROID_PHONE",
                     "visitedAt" to FieldValue.serverTimestamp()
                 )
             ).await()
@@ -702,11 +736,9 @@ class DataForgeRepository(
 
     // --- OWNER MODE: USER ACTIVITY TREE ---
 
-    suspend fun logUserActivity(
-        section: String,
-        actionDetail: String,
-        isWideScreen: Boolean
-    ): Result<Unit> {
+    // Privacy: activity log records only which section was used. It never
+    // stores AI questions, titles, display names or device details.
+    suspend fun logUserActivity(section: String): Result<Unit> {
         var docPath = "user_activities"
         return try {
             val uid = requireUserId()
@@ -715,16 +747,12 @@ class DataForgeRepository(
                 "AI_SATHI", "TOPIC", "NOTEBOOK", "INTERVIEW", "ROADMAP"
             )
             val safeSection = if (section in allowedSections) section else "LEARN"
-            val cleanDetail = actionDetail.trim().ifEmpty { "Visited $safeSection" }.take(180)
             val ref = db.collection("user_activities").document()
             docPath = ref.path
             ref.set(
                 mapOf(
                     "userId" to uid,
-                    "displayName" to currentDisplayName(),
                     "section" to safeSection,
-                    "actionDetail" to cleanDetail,
-                    "deviceType" to if (isWideScreen) "TABLET_LAPTOP" else "ANDROID_PHONE",
                     "createdAt" to FieldValue.serverTimestamp()
                 )
             ).await()
