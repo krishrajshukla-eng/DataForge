@@ -60,7 +60,8 @@ fun rememberReducedMotion(): Boolean {
  */
 @Composable
 fun Modifier.breathingPulse(enabled: Boolean = true): Modifier {
-    if (!enabled || rememberReducedMotion()) return this
+    val reducedMotion = rememberReducedMotion()
+    if (!enabled || reducedMotion) return this
     val transition = rememberInfiniteTransition(label = "wandaPulse")
     val scale by transition.animateFloat(
         initialValue = 1f,
@@ -78,8 +79,9 @@ fun Modifier.breathingPulse(enabled: Boolean = true): Modifier {
 @Composable
 fun Modifier.pressScale(interactionSource: InteractionSource): Modifier {
     val pressed by interactionSource.collectIsPressedAsState()
+    val reducedMotion = rememberReducedMotion()
     val scale by animateFloatAsState(
-        targetValue = if (pressed && !rememberReducedMotion()) 0.97f else 1f,
+        targetValue = if (pressed && !reducedMotion) 0.97f else 1f,
         animationSpec = tween(durationMillis = 120),
         label = "pressScale"
     )
@@ -95,10 +97,11 @@ fun AnimatedProgressBar(
     trackColor: Color = MaterialTheme.colorScheme.surfaceVariant
 ) {
     val target = progress.coerceIn(0f, 1f)
+    val reducedMotion = rememberReducedMotion()
     val animated by animateFloatAsState(
         targetValue = target,
         animationSpec = tween(
-            durationMillis = if (rememberReducedMotion()) 0 else 650,
+            durationMillis = if (reducedMotion) 0 else 650,
             easing = FastOutSlowInEasing
         ),
         label = "xpProgress"
