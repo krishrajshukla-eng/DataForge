@@ -118,6 +118,7 @@ import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.NotebookScreen
 import com.example.ui.screens.OwnerDashboardScreen
 import com.example.ui.screens.PracticeScreen
+import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.ResearchFeedScreen
 import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
@@ -319,6 +320,7 @@ private fun DataForgeMainShell(
     var showAiSathi by rememberSaveable { mutableStateOf(false) }
     var showWanda by rememberSaveable { mutableStateOf(false) }
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
+    var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
@@ -353,6 +355,30 @@ private fun DataForgeMainShell(
             onSendMessage = { msg -> viewModel.sendWandaMessage(msg) },
             onClearChat = { viewModel.clearWandaChat() },
             onBack = { showWanda = false }
+        )
+        return
+    }
+
+    if (showProgressReport) {
+        BackHandler { showProgressReport = false }
+        ProgressReportScreen(
+            quizAttemptsState = quizAttemptsState,
+            interviewReportsState = interviewReportsState,
+            onBack = { showProgressReport = false },
+            onStartQuiz = {
+                showProgressReport = false
+                currentTab = MainTab.LEARN
+                learnSubTab = 0
+            },
+            onPracticeTopic = { topicTitle ->
+                val topic = CurriculumCatalog.topics.firstOrNull { it.title == topicTitle }
+                showProgressReport = false
+                if (topic != null) {
+                    activeTopicId = topic.id
+                } else {
+                    currentTab = MainTab.PRACTICE
+                }
+            }
         )
         return
     }
@@ -772,7 +798,6 @@ private fun DataForgeMainShell(
                         text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    // Level progress: every 500 XP is one level, bar animates on change.
                     AnimatedProgressBar(
                         progress = ((profile?.xp ?: 0) % 500) / 500f
                     )
@@ -819,6 +844,15 @@ private fun DataForgeMainShell(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(if (effectiveOwnerMode) "Switch to User Mode" else "Open Owner Mode")
                         }
+                    }
+                    Button(
+                        onClick = {
+                            showProfileDialog = false
+                            showProgressReport = true
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("open_progress_report_button")
+                    ) {
+                        Text("⭐ Meri Progress Report")
                     }
                     OutlinedButton(
                         onClick = {
