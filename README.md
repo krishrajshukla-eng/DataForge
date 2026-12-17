@@ -155,9 +155,9 @@ disabled until the values below are provided.
    ```
 
 ### Release Signing & Publishing
-Debug APKs are **not** published anymore. Pushes and pull requests only run
-tests, lint, and a debug build as a CI artifact. A signed release is published
-manually:
+Once the updated workflow is in place, debug APKs will **not** be published
+anymore: pushes and pull requests will only run tests, lint, and a debug
+build as a CI artifact, and a signed release will be published manually:
 
 1. Create a release keystore locally (once) and keep it and its passwords
    somewhere safe. Never commit the keystore or share the passwords.
