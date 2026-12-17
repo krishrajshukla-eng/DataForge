@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Wanda in the Android app + web portal focus
+- **Wanda (Android)**: floating red Wanda button on every main screen opens her chat, with her own original red mark drawn in code (no borrowed imagery). She reuses the existing Firebase AI service with her own persona, answers in simple Roman Hindi/English, and falls back to honest on-device knowledge when online AI is unavailable. Question text is never logged (Step 2 privacy rule).
+- **Wanda voice (free, on-device)**: Android TextToSpeech speaks her greeting on first open — "Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu." — and reads answers aloud with a voice on/off toggle. Mic input uses Android SpeechRecognizer (Hindi) with graceful permission handling; the app works fully without mic permission.
+- **Web portal**: clear **Sign in** and big **Download app** buttons in the header, big free-download button in the hero (always the latest signed APK), and gentle section scroll-snap so moving down feels page by page. No useless link tables existed to remove; footer links kept as they are all useful.
+
 ### Privacy & bot protection (Step 2)
 - **Analytics minimized**: visit/section events now store only account ID, track/section and server time. Display name, device type and free-text action details are no longer logged, and AI Sathi questions are never written to analytics. Owner dashboard shows aggregate counts with anonymous learner labels.
 - **Delete My Data**: profile dialog action permanently deletes the user's profile, progress, quiz attempts, roadmap items, interview reports and analytics events, then signs out.

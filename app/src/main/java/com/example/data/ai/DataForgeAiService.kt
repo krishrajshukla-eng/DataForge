@@ -296,11 +296,56 @@ class DataForgeAiService {
         historyPairs: List<Pair<Boolean, String>>,
         userMessage: String,
         onChunk: (String) -> Unit
+    ): String = streamChatReply(primarySathiModel, fallbackSathiModel, historyPairs, userMessage, onChunk)
+
+    // Wanda: DataForge's own helper persona (original identity, red theme in UI).
+    private val wandaSystemInstruction = content {
+        text(
+            "You are Wanda, the friendly helper inside the DataForge app. Your greeting is: " +
+                "\"Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu.\" " +
+                "Reply in the user's language; simple Roman Hindi mixed with easy English is welcome. " +
+                "Help with Data Science, Data Engineering, Analytics, DSA, GATE CS/DA, interview preparation, " +
+                "career decisions and motivation. Keep answers short, warm, practical and easy to read or hear on mobile. " +
+                "Never claim abilities you do not have; if unsure, say so honestly."
+        )
+    }
+
+    private fun createWandaModel(modelName: String, level: ThinkingLevel): GenerativeModel =
+        Firebase.ai.generativeModel(
+            modelName = modelName,
+            systemInstruction = wandaSystemInstruction,
+            generationConfig = generationConfig {
+                thinkingConfig = thinkingConfig {
+                    thinkingLevel = level
+                }
+            }
+        )
+
+    private val primaryWandaModel by lazy {
+        createWandaModel(modelName = "gemini-4-hydrogen", level = ThinkingLevel.LOW)
+    }
+
+    private val fallbackWandaModel by lazy {
+        createWandaModel(modelName = "gemini-3.5-flash-lite", level = ThinkingLevel.MINIMAL)
+    }
+
+    suspend fun streamWandaReply(
+        historyPairs: List<Pair<Boolean, String>>,
+        userMessage: String,
+        onChunk: (String) -> Unit
+    ): String = streamChatReply(primaryWandaModel, fallbackWandaModel, historyPairs, userMessage, onChunk)
+
+    private suspend fun streamChatReply(
+        primary: GenerativeModel,
+        fallback: GenerativeModel,
+        historyPairs: List<Pair<Boolean, String>>,
+        userMessage: String,
+        onChunk: (String) -> Unit
     ): String {
         val chatHistory = historyPairs.takeLast(10).map { (isUser, msg) ->
             content(if (isUser) "user" else "model") { text(msg) }
         }
-        return runWithFallback(primarySathiModel, fallbackSathiModel) { model ->
+        return runWithFallback(primary, fallback) { model ->
             val chat = model.startChat(history = chatHistory)
             val accumulated = StringBuilder()
             chat.sendMessageStream(userMessage).collect { chunk ->

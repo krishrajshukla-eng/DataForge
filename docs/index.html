@@ -166,6 +166,47 @@
 
     .coach-btn:hover { background: var(--brand-dark); }
 
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .signin-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border: 1.5px solid var(--brand);
+      color: var(--brand-dark);
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .signin-btn:hover { background: var(--brand); color: #fff; }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(122, 54, 28, 0.28);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .download-btn:hover { background: var(--brand); transform: translateY(-1px); }
+    .btn-download-hero { padding: 16px 30px; font-size: 1rem; }
+
+    /* Page-by-page feel: gentle snap so each section lands like a new page */
+    html { scroll-snap-type: y proximity; }
+    main > section { scroll-snap-align: start; }
+
     /* ---------- Shared section bits ---------- */
     section[id] { scroll-margin-top: 86px; }
 
@@ -1516,7 +1557,10 @@
         <a href="#pathfinder">Career paths</a>
         <a href="#plans">Plans</a>
       </nav>
-      <a class="coach-btn" href="#pathfinder">Career coach <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="signin-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" title="Sign in happens inside the Android app">Sign in</a>
+        <a class="download-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
+      </div>
     </div>
   </header>
 
@@ -1529,9 +1573,10 @@
           <h1 id="hero-title">Turn curiosity into <span>work you can show.</span></h1>
           <p class="hero-lead">Explore real-world problems across engineering and AI/ML, find a practical first approach, and shape a learning path around the time you actually have.</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#field-lab">Explore engineering problems</a>
-            <a class="btn-ghost" href="#pathfinder">Shape a learning path</a>
+            <a class="btn-primary btn-download-hero" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android app (free)</a>
+            <a class="btn-ghost" href="#field-lab">Explore engineering problems</a>
           </div>
+          <p class="hero-lead" style="font-size:0.92rem;margin-top:10px;">App kholte hi Google se sign in karo, Wanda tumhara swagat karegi. Web par bina sign in ke bhi sab free tools chalte hain.</p>
           <div class="hero-points">
             <span class="check-item">Start with free tools</span>
             <span class="check-item">Learn by solving real problems</span>
