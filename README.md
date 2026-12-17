@@ -1,6 +1,6 @@
 # DataForge — AI-Powered Data Science, Engineering & Career Ecosystem
 
-[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://raw.githack.com/krishrajshukla-eng/DataForge/main/docs/index.html)
+[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
 [![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-DataForge.apk%20(31MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
@@ -18,10 +18,10 @@ Anyone, anywhere, anytime can open **DataForge** directly in a browser or downlo
 
 | Access Option | Direct Link | Works On |
 | :--- | :--- | :--- |
-| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DataForge Web & Download Hub](https://raw.githack.com/krishrajshukla-eng/DataForge/main/docs/index.html)** | Android, iPhone, Windows, Mac, Linux |
+| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DataForge Web & Download Hub](https://krishrajshukla-eng.github.io/DataForge/)** | Android, iPhone, Windows, Mac, Linux |
 | **Download Android App (.apk) — Direct 1-Click** | **[Download DataForge-Android.apk (31 MB)](https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
 | **Browse APK File in Repo** *(Works on any repo name)* | **[docs/downloads/DataForge-Android.apk](docs/downloads/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
-| **GitHub Pages Live Mirror** | **[https://krishrajshukla-eng.github.io/DataForge/](https://krishrajshukla-eng.github.io/DataForge/)** | All Browsers |
+| **Web App Source (single file, MIT)** | **[docs/index.html](docs/index.html)** | Any static host or GitHub Pages |
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
