@@ -299,6 +299,7 @@ private fun DataForgeMainShell(
     var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
     var showAiSathi by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
 
     val profile = (profileState as? UiState.Success)?.data
@@ -318,7 +319,7 @@ private fun DataForgeMainShell(
             isLoading = sathiLoading,
             errorMessage = sathiError,
             onSendMessage = { msg ->
-                viewModel.logUserActivity("AI_SATHI", "Asked AI Sathi: ${msg.take(60)}", isWideScreenDevice)
+                viewModel.logUserActivity("AI_SATHI")
                 viewModel.sendSathiMessage(msg)
             },
             onClearChat = { viewModel.clearSathiChat() },
@@ -334,11 +335,11 @@ private fun DataForgeMainShell(
             isCompleted = profile?.completedTopicIds?.contains(activeTopic.id) == true,
             onBack = { activeTopicId = null },
             onMarkCompleted = {
-                viewModel.logUserActivity("TOPIC", "Completed topic: ${activeTopic.title}", isWideScreenDevice)
+                viewModel.logUserActivity("TOPIC")
                 viewModel.completeTopic(activeTopic.id)
             },
             onQuizSubmitted = { quizId, title, track, correct, total ->
-                viewModel.logUserActivity("TOPIC", "Scored $correct/$total on $title quiz", isWideScreenDevice)
+                viewModel.logUserActivity("TOPIC")
                 viewModel.saveQuizAttempt(quizId, title, track, correct, total)
             }
         )
@@ -351,7 +352,7 @@ private fun DataForgeMainShell(
             notebook = activeNotebook,
             mentorState = notebookMentorState,
             onAskMentor = { cellTitle, cellCode, output ->
-                viewModel.logUserActivity("NOTEBOOK", "Asked AI Mentor on ${activeNotebook.title}: $cellTitle", isWideScreenDevice)
+                viewModel.logUserActivity("NOTEBOOK")
                 viewModel.requestNotebookMentor(activeNotebook.title, cellTitle, cellCode, output)
             },
             onResetMentor = { viewModel.resetNotebookMentor() },
@@ -398,16 +399,12 @@ private fun DataForgeMainShell(
         isWideScreenDevice = useNavRail
 
         LaunchedEffect(currentUserId) {
-            viewModel.logSessionVisit(isWideScreen = useNavRail)
+            viewModel.logSessionVisit()
         }
 
         LaunchedEffect(currentTab, effectiveOwnerMode) {
             if (!effectiveOwnerMode) {
-                viewModel.logUserActivity(
-                    section = currentTab.activitySection,
-                    actionDetail = "Navigated to ${currentTab.label} Studio",
-                    isWideScreen = useNavRail
-                )
+                viewModel.logUserActivity(currentTab.activitySection)
             }
         }
 
@@ -480,7 +477,7 @@ private fun DataForgeMainShell(
                 if (!effectiveOwnerMode) {
                     ExtendedFloatingActionButton(
                         onClick = {
-                            viewModel.logUserActivity("AI_SATHI", "Opened AI Sathi Chat", useNavRail)
+                            viewModel.logUserActivity("AI_SATHI")
                             showAiSathi = true
                         },
                         icon = {
@@ -587,7 +584,7 @@ private fun DataForgeMainShell(
                                             selected = learnSubTab == 1,
                                             onClick = {
                                                 learnSubTab = 1
-                                                viewModel.logUserActivity("ROADMAP", "Opened Study Roadmap & Tracker", useNavRail)
+                                                viewModel.logUserActivity("ROADMAP")
                                             },
                                             shape = SegmentedButtonDefaults.itemShape(1, 2),
                                             modifier = Modifier.testTag("learn_subtab_roadmap")
@@ -600,19 +597,19 @@ private fun DataForgeMainShell(
                                             profile = profile,
                                             onOpenTopic = { topicId ->
                                                 val t = CurriculumCatalog.findTopic(topicId)
-                                                viewModel.logUserActivity("TOPIC", "Opened Topic: ${t?.title ?: topicId}", useNavRail)
+                                                viewModel.logUserActivity("TOPIC")
                                                 activeTopicId = topicId
                                             },
                                             onOpenNotebook = { nbId ->
                                                 val nb = NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == nbId }
-                                                viewModel.logUserActivity("NOTEBOOK", "Opened Notebook: ${nb?.title ?: nbId}", useNavRail)
+                                                viewModel.logUserActivity("NOTEBOOK")
                                                 activeNotebookId = nbId
                                             },
                                             onQuickOpenCoding = { currentTab = MainTab.PRACTICE },
                                             onQuickOpenCareer = { currentTab = MainTab.CAREER },
                                             onQuickOpenPeace = { currentTab = MainTab.WELLNESS },
                                             onQuickOpenAiSathi = {
-                                                viewModel.logUserActivity("AI_SATHI", "Opened AI Sathi Chat", useNavRail)
+                                                viewModel.logUserActivity("AI_SATHI")
                                                 showAiSathi = true
                                             },
                                             modifier = Modifier.weight(1f)
@@ -624,7 +621,7 @@ private fun DataForgeMainShell(
                                             quizAttemptsState = quizAttemptsState,
                                             roadmapGenState = roadmapGenState,
                                             onGenerateAiPlan = { track, level, mins, goal ->
-                                                viewModel.logUserActivity("ROADMAP", "Generated AI Plan (${track.label}, ${mins}m/day)", useNavRail)
+                                                viewModel.logUserActivity("ROADMAP")
                                                 viewModel.generateAndSaveAiRoadmap(track, level, mins, goal)
                                             },
                                             onAddCustomItem = { title, desc, track, wk, slot, mins, tip ->
@@ -641,19 +638,15 @@ private fun DataForgeMainShell(
                                 profile = profile,
                                 codeReviewState = codeReviewState,
                                 onChallengeSolved = { id, xp ->
-                                    viewModel.logUserActivity("DRILLS", "Solved problem: $id", useNavRail)
+                                    viewModel.logUserActivity("DRILLS")
                                     viewModel.markChallengeSolved(id, xp)
                                 },
                                 onToggleChallengeSolved = { id, solved, xp ->
-                                    viewModel.logUserActivity(
-                                        "DRILLS",
-                                        if (solved) "Marked Unsolved: $id" else "Marked Solved: $id",
-                                        useNavRail
-                                    )
+                                    viewModel.logUserActivity("DRILLS")
                                     viewModel.toggleChallengeSolved(id, solved, xp)
                                 },
                                 onRequestAiReview = { title, prompt, lang, code ->
-                                    viewModel.logUserActivity("DRILLS", "Requested AI review on $title", useNavRail)
+                                    viewModel.logUserActivity("DRILLS")
                                     viewModel.requestAiCodeReview(title, prompt, lang, code)
                                 },
                                 onResetAiReview = { viewModel.resetCodeReview() },
@@ -663,12 +656,12 @@ private fun DataForgeMainShell(
                                 interviewEvalState = interviewEvalState,
                                 interviewReportsState = interviewReportsState,
                                 onEvaluateInterview = { mode, name, sector, role, q, ans ->
-                                    viewModel.logUserActivity("INTERVIEW", "$mode Interview Eval ($sector • $role)", useNavRail)
+                                    viewModel.logUserActivity("INTERVIEW")
                                     viewModel.evaluateAndSaveInterview(mode, name, sector, role, q, ans)
                                 },
                                 onResetInterviewEval = { viewModel.resetInterviewEval() },
                                 onOpenPortfoliosHub = {
-                                    viewModel.logUserActivity("CAREER", "Opened Portfolios, GitHub & Books Library", useNavRail)
+                                    viewModel.logUserActivity("CAREER")
                                     showPortfoliosLibrary = true
                                 },
                                 modifier = contentModifier
@@ -678,14 +671,14 @@ private fun DataForgeMainShell(
                                 postsState = researchPostsState,
                                 observeComments = { postId -> viewModel.observeCommentsForPost(postId) },
                                 onCreatePost = { title, summary, domain, status, url ->
-                                    viewModel.logUserActivity("RESEARCH", "Published Research: ${title.take(60)}", useNavRail)
+                                    viewModel.logUserActivity("RESEARCH")
                                     viewModel.createResearchPost(title, summary, domain, status, url)
                                 },
                                 onToggleUpvote = { postId, upvoted ->
                                     viewModel.toggleResearchUpvote(postId, upvoted)
                                 },
                                 onPostComment = { postId, body, onSuccess ->
-                                    viewModel.logUserActivity("RESEARCH", "Commented on Research Thread $postId", useNavRail)
+                                    viewModel.logUserActivity("RESEARCH")
                                     viewModel.postComment(postId, body, onSuccess)
                                 },
                                 modifier = contentModifier
@@ -766,6 +759,15 @@ private fun DataForgeMainShell(
                             Text(if (effectiveOwnerMode) "Switch to User Mode" else "Open Owner Mode")
                         }
                     }
+                    OutlinedButton(
+                        onClick = {
+                            showProfileDialog = false
+                            showDeleteDataDialog = true
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("delete_my_data_button")
+                    ) {
+                        Text("Delete My Data")
+                    }
                 }
             },
             confirmButton = {
@@ -785,6 +787,35 @@ private fun DataForgeMainShell(
                 TextButton(onClick = { showProfileDialog = false }) {
                     Text("Close")
                 }
+            }
+        )
+    }
+
+    if (showDeleteDataDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDataDialog = false },
+            title = { Text("Delete my data?") },
+            text = {
+                Text(
+                    "This permanently deletes your profile, XP, quiz attempts, roadmap, " +
+                        "interview reports and activity logs, then signs you out. " +
+                        "Public research posts you published will remain; see PRIVACY.md. " +
+                        "This cannot be undone."
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showDeleteDataDialog = false
+                        viewModel.deleteMyData {
+                            signOutUser(credentialManager = credentialManager, scope = scope)
+                        }
+                    },
+                    modifier = Modifier.testTag("confirm_delete_my_data_button")
+                ) { Text("Delete permanently") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDataDialog = false }) { Text("Cancel") }
             }
         )
     }

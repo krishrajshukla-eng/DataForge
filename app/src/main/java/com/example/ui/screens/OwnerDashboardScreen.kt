@@ -104,7 +104,7 @@ private val ECOSYSTEM_LAYERS = listOf(
         accent = TrackDaAccent,
         components = listOf(
             "Interactive 'I'm not a robot' Challenge + Human Timing Guard on Sign-In",
-            "Firebase App Check (reCAPTCHA Attestation) blocking unauthorized scripts",
+            "Firebase App Check (reCAPTCHA) — blocks unauthorized scripts only after enforcement is enabled in Firebase console",
             "Google Sign-In via Credential Manager + Verified Owner Gate (krishrajshukla@gmail.com)"
         ),
         scaleGuarantee = "Blocks automated credential stuffing and unauthorized scraping before Firestore/AI execution."
@@ -355,17 +355,14 @@ fun OwnerDashboardScreen(
                             val userVisits = visits.filter { it.userId == uid }
                             val userActs = activities.filter { it.userId == uid }
                             val latestVisit = userVisits.firstOrNull()
-                            val displayName = latestVisit?.displayName
-                                ?: userActs.firstOrNull()?.displayName
-                                ?: "Data Explorer"
-                            val device = latestVisit?.deviceType ?: userActs.firstOrNull()?.deviceType ?: "ANDROID_PHONE"
+                            // Privacy: analytics no longer store names or device details.
+                            val displayName = "Learner ${uid.takeLast(4)}"
                             val track = LearningTrack.fromRaw(latestVisit?.track).label
                             val isExpanded = expandedUsers[uid] ?: true
 
                             UserActivityTreeCard(
                                 displayName = displayName,
                                 track = track,
-                                deviceType = device,
                                 visitCount = userVisits.size,
                                 activities = userActs,
                                 expanded = isExpanded,
@@ -583,7 +580,7 @@ fun OwnerDashboardScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text("Bot Protection ('I'm not a robot' + App Check)", style = MaterialTheme.typography.titleSmall)
                                     Text(
-                                        "Enforce human verification on sign-in & reCAPTCHA backend attestation.",
+                                        "App Check attestation status flag. Real enforcement is switched on in Firebase console; the in-app math check is only a speed bump, not security.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -644,7 +641,6 @@ fun OwnerDashboardScreen(
 private fun UserActivityTreeCard(
     displayName: String,
     track: String,
-    deviceType: String,
     visitCount: Int,
     activities: List<UserActivity>,
     expanded: Boolean,
@@ -653,7 +649,6 @@ private fun UserActivityTreeCard(
     val groupedBySection = remember(activities) {
         activities.groupBy { it.section }
     }
-    val deviceLabel = if (deviceType == "TABLET_LAPTOP") "Tablet / Laptop" else "Android Phone"
 
     Surface(
         modifier = Modifier
@@ -675,7 +670,7 @@ private fun UserActivityTreeCard(
                     Column {
                         Text(displayName, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
                         Text(
-                            text = "$track • $deviceLabel • $visitCount session(s) • ${activities.size} events",
+                            text = "$track • $visitCount session(s) • ${activities.size} events",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -716,7 +711,7 @@ private fun UserActivityTreeCard(
                                 SimpleDateFormat("hh:mm a", Locale.getDefault()).format(it)
                             } ?: "now"
                             Text(
-                                text = "$childIndent$leafPrefix ${act.actionDetail} ($timeStr)",
+                                text = "$childIndent$leafPrefix Used ${act.section} ($timeStr)",
                                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                 color = MaterialTheme.colorScheme.onSurface
                             )

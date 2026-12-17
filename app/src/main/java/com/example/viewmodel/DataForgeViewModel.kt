@@ -221,33 +221,36 @@ class DataForgeViewModel(
         }
     }
 
-    fun logSessionVisit(isWideScreen: Boolean) {
+    fun logSessionVisit() {
         if (hasLoggedSessionVisit) return
         hasLoggedSessionVisit = true
         viewModelScope.launch {
             val rawTrack = (userProfileState.value as? UiState.Success)?.data?.track
             val track = LearningTrack.fromRaw(rawTrack)
-            repository.logAppVisit(track = track, isWideScreen = isWideScreen).onFailure { err ->
+            repository.logAppVisit(track = track).onFailure { err ->
                 Log.w(TAG, "Visit log skipped: ${err.message}")
             }
         }
     }
 
-    fun logUserActivity(section: String, actionDetail: String, isWideScreen: Boolean) {
+    fun logUserActivity(section: String) {
         val now = System.currentTimeMillis()
-        val key = "$section::$actionDetail"
-        // Deduplicate identical consecutive actions within 8 seconds to conserve write quota at 5000+ user scale
-        if (key == lastActivityKey && now - lastActivityTimestampMs < 8_000L) return
-        lastActivityKey = key
+        // Aggregate-only analytics: at most one event per section per minute.
+        // This also limits write-quota abuse from rapid automated tapping.
+        if (section == lastActivityKey && now - lastActivityTimestampMs < 60_000L) return
+        lastActivityKey = section
         lastActivityTimestampMs = now
         viewModelScope.launch {
-            repository.logUserActivity(
-                section = section,
-                actionDetail = actionDetail,
-                isWideScreen = isWideScreen
-            ).onFailure { err ->
+            repository.logUserActivity(section = section).onFailure { err ->
                 Log.w(TAG, "Activity trace skipped: ${err.message}")
             }
+        }
+    }
+
+    fun deleteMyData(onDone: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val result = repository.deleteMyData()
+            onDone(result.isSuccess)
         }
     }
 
