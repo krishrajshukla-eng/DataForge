@@ -2,1275 +2,3017 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090e1a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="DataForge" />
-  <title>DataForge — Web &amp; Android/iOS Data Science, Coding &amp; Career Hub</title>
-  <meta name="description" content="Interactive Data Science, Engineering, LeetCode, HackerRank, GeeksforGeeks, Codeforces, CodeChef, Kaggle ML, GATE CS/DA, Career Growth, Research Frontiers & Mind Peace app by Krish Raj Shukla." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbf7f0" />
+  <title>DataForge — Engineering problems &amp; career pathways</title>
+  <meta name="description" content="Explore practical engineering challenges, build a study plan, and discover AI/ML career pathways with DataForge." />
+  <meta name="author" content="Krish Raj Shukla" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DataForge — Engineering problems &amp; career pathways" />
+  <meta property="og:description" content="Explore practical engineering challenges, build a study plan, and discover AI/ML career pathways with DataForge." />
+  <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080d18;
-      --bg-glow: radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.14), transparent 42%),
-                 radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.12), transparent 38%);
-      --surface: #111827;
-      --surface-alt: #182236;
-      --glass: rgba(12, 19, 34, 0.84);
-      --border: #25334d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --emerald: #10b981;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --orange: #fb923c;
-      --sky: #38bdf8;
-      --violet: #a78bfa;
-      --rose: #fb7185;
-      --radius: 18px;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+      --canvas: #fbf7f0;
+      --ink: #29251f;
+      --brand: #9b4e2f;
+      --brand-dark: #7f3d24;
+      --accent: #d5a84c;
+      --line: rgba(41, 37, 31, 0.1);
+      --line-strong: rgba(41, 37, 31, 0.16);
+      --card: #ffffff;
+      --warm: #fffaf4;
+      --muted: rgba(41, 37, 31, 0.68);
+      --faint: rgba(41, 37, 31, 0.52);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --shadow: 0 20px 60px rgba(41, 37, 31, 0.08);
+      --font-display: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    body.light {
-      --bg: #f4f7fb;
-      --bg-glow: radial-gradient(circle at 12% 0%, rgba(2, 132, 199, 0.10), transparent 45%),
-                 radial-gradient(circle at 88% 8%, rgba(5, 150, 105, 0.08), transparent 40%);
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --glass: rgba(255, 255, 255, 0.88);
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --cyan: #0284c7;
-      --emerald: #059669;
-      --green: #16a34a;
-      --amber: #d97706;
-      --orange: #ea580c;
-      --sky: #0284c7;
-      --violet: #7c3aed;
-      --rose: #e11d48;
-      --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { font-size: 16px; scroll-behavior: smooth; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-glow);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.55;
-      transition: background-color 0.2s, color 0.2s;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
+
+    img, svg { max-width: 100%; }
+
+    a { color: inherit; }
+
+    button, input, select { font: inherit; color: inherit; }
+
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
+      background: rgba(251, 247, 240, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: var(--glass);
-      border-bottom: 1px solid var(--border);
-      padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid var(--line);
     }
-    .topbar {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 12px 16px;
+
+    .header-in {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 72px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .main-nav a:hover {
+      background: rgba(41, 37, 31, 0.06);
+      color: var(--ink);
+    }
+
+    .coach-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--brand);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .coach-btn:hover { background: var(--brand-dark); }
+
+    /* ---------- Shared section bits ---------- */
+    section[id] { scroll-margin-top: 86px; }
+
+    .section { padding: 72px 0; }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid rgba(155, 78, 47, 0.18);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 18px 0 12px;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.72;
+      max-width: 640px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--brand);
+      color: #fff;
+      border: 1.5px solid var(--brand);
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 64px 0 56px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(155, 78, 47, 0.16);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(41, 37, 31, 0.04);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 22px 0 18px;
+      font-weight: 700;
+    }
+
+    .hero h1 span { color: var(--brand); }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .check-item { display: inline-flex; align-items: center; gap: 7px; }
+    .check-item::before { content: "✓"; color: var(--brand); font-weight: 700; }
+
+    /* Hero side card */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card-head {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .logo-badge {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(135deg, #22d3ee, #0ea5e9, #10b981);
-      display: grid; place-items: center;
-      font-weight: 900; color: #04131c; font-size: 1.05rem;
-      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.3);
-      flex-shrink: 0;
+
+    .hero-card-id { display: flex; align-items: center; gap: 12px; }
+
+    .hero-card-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-    .brand h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
-    .brand small { color: var(--cyan); display: block; font-size: 0.74rem; font-weight: 600; }
-    .controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      min-height: 38px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.84rem;
-      text-decoration: none;
+
+    .hero-card-kicker {
+      margin: 0;
+      color: var(--brand);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-card-sub { margin: 2px 0 0; font-size: 0.86rem; font-weight: 600; }
+
+    .loop-note {
+      background: var(--canvas);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .loop-list {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .loop-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.13);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .loop-num {
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(155, 78, 47, 0.16);
+      background: #fff;
+      color: var(--brand);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .loop-step strong {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+
+    .loop-step p { margin: 3px 0 0; font-size: 0.84rem; line-height: 1.5; }
+
+    .hero-dark-bar {
+      margin-top: 18px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-dark-bar small { display: block; color: rgba(255, 255, 255, 0.65); font-size: 0.72rem; }
+    .hero-dark-bar strong { display: block; margin-top: 2px; font-size: 0.88rem; }
+
+    .hero-dark-bar a {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { border-color: var(--cyan); }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
-      color: #031926;
-      border-color: transparent;
-      font-weight: 700;
-    }
-    .btn-emerald {
-      background: color-mix(in srgb, var(--emerald) 18%, var(--surface));
-      border-color: var(--emerald);
-      color: var(--emerald);
-      font-weight: 700;
-    }
-    .btn-amber {
-      background: color-mix(in srgb, var(--amber) 16%, var(--surface));
-      border-color: var(--amber);
-      color: var(--amber);
-      font-weight: 700;
-    }
-    .xp-chip {
-      padding: 6px 12px;
+      background: var(--accent);
+      color: var(--ink);
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: color-mix(in srgb, var(--emerald) 18%, var(--surface));
-      border: 1px solid color-mix(in srgb, var(--emerald) 45%, transparent);
-      color: var(--emerald);
-    }
-
-    /* Desktop / Tablet Top Tabs */
-    nav.tabs-desktop {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 6px 16px 12px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    nav.tabs-desktop::-webkit-scrollbar { display: none; }
-    .tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 8px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
+      padding: 9px 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
-    .tab.active {
-      background: color-mix(in srgb, var(--cyan) 18%, var(--surface));
-      border-color: var(--cyan);
-      color: var(--cyan);
+    .hero-dark-bar a:hover { background: #e3bb68; }
+
+    /* ---------- Filters & grids ---------- */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 24px;
     }
 
-    /* Mobile Android + iOS Native-Style Bottom Tab Dock */
-    nav.bottom-dock {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      background: var(--glass);
-      border-top: 1px solid var(--border);
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(6, 1fr);
-      gap: 2px;
-    }
-    .dock-item {
-      border: none;
-      background: transparent;
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 0.68rem;
-      font-weight: 600;
-      min-height: 48px;
-    }
-    .dock-item .dock-ico { font-size: 1.15rem; line-height: 1; }
-    .dock-item.active {
-      color: var(--cyan);
-      background: color-mix(in srgb, var(--cyan) 14%, transparent);
+      gap: 11px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    @media (max-width: 767px) {
-      nav.tabs-desktop { display: none; }
-      nav.bottom-dock { display: grid; }
-      .desktop-only { display: none !important; }
-    }
-    @media (min-width: 768px) {
-      body { padding-bottom: 32px; }
-    }
+    .problem-card:hover { border-color: var(--line-strong); box-shadow: 0 12px 34px rgba(41, 37, 31, 0.06); }
 
-    main {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 18px 16px 36px;
-    }
-    .hero {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 14%, var(--surface)), color-mix(in srgb, var(--emerald) 7%, var(--surface)));
-      border: 1px solid color-mix(in srgb, var(--cyan) 32%, var(--border));
-      border-radius: 22px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-    .hero h2 { margin: 8px 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
-    .hero p { margin: 0 0 14px; color: var(--muted); max-width: 820px; font-size: 0.94rem; }
+    .problem-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
-    .pill {
+    .field-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
+      gap: 6px;
+      color: var(--brand);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .field-tag .glyph { font-size: 0.82rem; }
+
+    .difficulty {
+      background: var(--canvas);
+      border: 1px solid var(--line);
       border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .problem-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .problem-card .situation { margin: 0; font-size: 0.88rem; line-height: 1.62; color: var(--muted); }
+
+    .impact {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .link-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      color: var(--brand);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .approach {
+      display: none;
+      border-top: 1px dashed var(--line-strong);
+      padding-top: 13px;
+    }
+    .approach.open { display: block; }
+
+    .approach-title {
+      margin: 0;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      background: color-mix(in srgb, var(--cyan) 15%, transparent);
-      color: var(--cyan);
-      border: 1px solid color-mix(in srgb, var(--cyan) 38%, transparent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-    .pill.emerald { background: color-mix(in srgb, var(--emerald) 16%, transparent); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 40%, transparent); }
-    .pill.green { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
-    .pill.amber { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
-    .pill.orange { background: color-mix(in srgb, var(--orange) 16%, transparent); color: var(--orange); border-color: color-mix(in srgb, var(--orange) 40%, transparent); }
-    .pill.sky { background: color-mix(in srgb, var(--sky) 16%, transparent); color: var(--sky); border-color: color-mix(in srgb, var(--sky) 40%, transparent); }
-    .pill.violet { background: color-mix(in srgb, var(--violet) 16%, transparent); color: var(--violet); border-color: color-mix(in srgb, var(--violet) 40%, transparent); }
-    .pill.rose { background: color-mix(in srgb, var(--rose) 16%, transparent); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 40%, transparent); }
 
-    .grid {
+    .approach ol {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
+      gap: 9px;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+
+    .approach li {
+      display: flex;
+      gap: 9px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: rgba(41, 37, 31, 0.82);
+    }
+
+    .step-dot {
+      display: grid;
+      place-items: center;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.18);
+      color: var(--brand);
+      font-size: 0.66rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .resource-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+
+    .resource-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.15);
+      border-radius: 999px;
+      padding: 6px 11px;
+      color: var(--brand);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .resource-chip:hover { background: rgba(213, 168, 76, 0.22); }
+
+    /* ---------- Coding lab ---------- */
+    .resource-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      box-shadow: var(--shadow);
-      transition: transform 0.14s ease, border-color 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { border-color: color-mix(in srgb, var(--cyan) 45%, var(--border)); }
-    .card h3 { margin: 2px 0; font-size: 1.04rem; letter-spacing: -0.01em; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.89rem; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .section-title { margin: 24px 0 10px; font-size: 1.18rem; letter-spacing: -0.01em; }
-    .sub-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-    }
-    .hidden { display: none !important; }
+    .resource-card:hover { border-color: var(--line-strong); box-shadow: 0 12px 34px rgba(41, 37, 31, 0.06); }
 
-    /* Mastery Progress Bar & Search */
-    .progress-track {
-      width: 100%;
-      height: 10px;
+    .resource-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .kind-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+
+    .topic-tag {
+      background: var(--canvas);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      padding: 3px 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .resource-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+
+    .resource-card p { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
+
+    .open-link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--brand);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding-top: 4px;
+    }
+    .open-link:hover { text-decoration: underline; }
+
+    .subhead {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 44px 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .subnote { margin: 0 0 16px; font-size: 0.86rem; color: var(--muted); }
+
+    .creator-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .creator-card strong { font-family: var(--font-display); font-size: 1rem; }
+    .creator-card p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+    .creator-card a { color: var(--brand); font-size: 0.78rem; font-weight: 700; text-decoration: none; margin-top: 4px; }
+    .creator-card a:hover { text-decoration: underline; }
+
+    .footnote { margin: 18px 0 0; font-size: 0.78rem; line-height: 1.6; color: var(--faint); }
+
+    /* ---------- DSA practice ---------- */
+    .dsa-head {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .dsa-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+    .stat-card .label {
+      margin: 0;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .stat-card .value {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .stat-card .value small { font-size: 0.85rem; font-weight: 500; color: var(--faint); }
+
+    .progress-track {
+      grid-column: 1 / -1;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(41, 37, 31, 0.08);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
       transition: width 0.35s ease;
     }
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--cyan); }
-    .chip-row {
+
+    .dsa-progress-note {
+      grid-column: 1 / -1;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-    .filter-chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
+      margin: 0;
+      font-size: 0.78rem;
       color: var(--muted);
-      padding: 6px 12px;
+    }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--brand);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .text-btn:hover { text-decoration: underline; }
+
+    .dsa-filters {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) minmax(170px, 0.8fr) minmax(150px, 0.6fr);
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.87rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(155, 78, 47, 0.14); }
+    select.field-input { appearance: auto; }
+
+    .dsa-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dsa-list { display: grid; gap: 8px; }
+
+    .dsa-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dsa-item.solved { background: #f4f9f5; border-color: rgba(47, 125, 79, 0.28); }
+
+    .dsa-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; flex-wrap: wrap; }
+
+    .dsa-title { font-weight: 600; font-size: 0.9rem; }
+    .dsa-item.solved .dsa-title::before { content: "✓ "; color: #2f7d4f; font-weight: 700; }
+
+    .dsa-link {
+      color: var(--brand);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .dsa-link:hover { text-decoration: underline; }
+
+    .dsa-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .status-btn {
+      background: var(--canvas);
+      border: 1px solid var(--line);
       border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .status-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .status-btn[aria-pressed="true"].solved-btn { background: #e3f1e8; border-color: #2f7d4f; color: #1f5c39; }
+    .status-btn[aria-pressed="true"].unsolved-btn { background: #f6ece8; border-color: var(--brand); color: var(--brand); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .page-btn {
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .catalog-note {
+      margin-top: 26px;
+      background: #fff;
+      border: 1px dashed rgba(155, 78, 47, 0.32);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .catalog-note strong { color: var(--brand); }
+
+    /* ---------- Pathfinder ---------- */
+    .path-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 44px;
+      align-items: start;
+      margin-top: 26px;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 44px rgba(41, 37, 31, 0.05);
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-card label { font-size: 0.84rem; font-weight: 600; margin-top: 8px; }
+    .form-card label:first-child { margin-top: 0; }
+
+    .hours-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .hours-head label { margin: 0; }
+    .hours-chip {
+      background: rgba(213, 168, 76, 0.24);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand);
+      margin-top: 10px;
+    }
+
+    .estimate-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(155, 78, 47, 0.06);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: rgba(41, 37, 31, 0.8);
+    }
+    .estimate-box strong { color: var(--ink); }
+
+    .path-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: 0 24px 70px rgba(41, 37, 31, 0.08);
+    }
+
+    .path-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+
+    .path-kicker {
+      margin: 0;
+      color: var(--brand);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .path-head h3 {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    .path-head p { margin: 8px 0 0; max-width: 480px; font-size: 0.87rem; line-height: 1.6; color: var(--muted); }
+
+    .field-chip {
+      background: var(--canvas);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(41, 37, 31, 0.72);
+      white-space: nowrap;
+    }
+
+    .milestones { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+
+    .milestone { display: flex; gap: 13px; align-items: flex-start; }
+
+    .ms-num {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--warm);
+      border: 1px solid rgba(155, 78, 47, 0.18);
+      color: var(--brand);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .ms-body { min-width: 0; flex: 1; }
+
+    .ms-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ms-title-row strong { font-size: 0.92rem; }
+    .ms-title-row span {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .ms-focus { margin: 2px 0 0; font-size: 0.84rem; line-height: 1.55; color: var(--muted); }
+    .ms-proof { margin: 5px 0 0; font-size: 0.8rem; line-height: 1.55; color: rgba(41, 37, 31, 0.78); }
+    .ms-proof strong { color: var(--brand); }
+
+    .path-resources { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .path-resources p {
+      margin: 0 0 8px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    /* ---------- People & perspective ---------- */
+    .people-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 8px; }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
       font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-chip.active {
-      background: color-mix(in srgb, var(--cyan) 18%, var(--surface));
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Bot Protection Bar */
-    .bot-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-    }
-    .bot-bar input[type="number"] {
-      width: 78px; padding: 7px 10px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      font-weight: 700;
-    }
-
-    /* Quiz & Breathing Orb */
-    .quiz-opt {
-      width: 100%; text-align: left; padding: 10px 13px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      cursor: pointer; font-size: 0.88rem; margin-top: 6px;
-    }
-    .quiz-opt.correct { border-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 16%, var(--surface)); }
-    .quiz-opt.wrong { border-color: var(--rose); background: color-mix(in srgb, var(--rose) 16%, var(--surface)); }
-    .breath-orb {
-      width: 118px; height: 118px; border-radius: 50%; margin: 12px auto;
-      background: radial-gradient(circle, color-mix(in srgb, var(--emerald) 65%, transparent), color-mix(in srgb, var(--cyan) 15%, transparent));
-      display: grid; place-items: center; font-weight: 800; color: #fff;
-      transition: transform 0.9s ease-in-out;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
-    }
-    .upi-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700; font-size: 1rem; color: var(--cyan);
-    }
-
-    /* Floating Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(92px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(16px);
-      background: var(--surface);
-      border: 1px solid var(--emerald);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 16px;
-      text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
+    }
+    .tab-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .tab-desc { margin: 6px 0 16px; font-size: 0.84rem; color: var(--muted); max-width: 620px; }
+
+    .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+
+    .person-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .person-name { margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; }
+    .person-label { margin: 2px 0 0; font-size: 0.76rem; color: var(--faint); }
+    .person-thought { margin: 9px 0 0; font-size: 0.86rem; line-height: 1.62; color: rgba(41, 37, 31, 0.82); }
+    .person-thought strong { color: var(--brand); }
+
+    /* ---------- Startup research ---------- */
+    .startup-shell { max-width: 820px; }
+
+    .research-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .research-form .field-input { flex: 1; min-width: 250px; }
+    .research-form .btn-primary { padding: 12px 22px; }
+
+    .form-hint { margin: 8px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .form-error { margin: 8px 0 0; font-size: 0.8rem; font-weight: 600; color: #a33a2a; }
+
+    .research-output {
+      display: none;
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 40px rgba(41, 37, 31, 0.05);
+    }
+    .research-output.show { display: block; }
+    .research-output h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; }
+    .research-output .offline-note { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+    .research-block { background: var(--warm); border: 1px solid rgba(155, 78, 47, 0.12); border-radius: 16px; padding: 14px; }
+    .research-block h4 { margin: 0 0 6px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+    .research-block ul { margin: 0; padding-left: 16px; font-size: 0.82rem; line-height: 1.55; color: rgba(41, 37, 31, 0.82); }
+    .research-block li + li { margin-top: 5px; }
+    .research-links { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .caveat {
+      margin: 16px 0 0;
+      background: #fff;
+      border: 1px dashed rgba(155, 78, 47, 0.3);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .startup-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .startup-step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .startup-step h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; }
+    .startup-step p { margin: 0; font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
+
+    /* ---------- Plans ---------- */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+    }
+    .plan-card.featured { border-color: rgba(155, 78, 47, 0.5); box-shadow: 0 20px 50px rgba(155, 78, 47, 0.1); }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .plan-name { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+    .plan-price {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .plan-price small { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 400; color: var(--faint); }
+
+    .plan-intro { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .plan-features { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 7px; }
+    .plan-features li { display: flex; gap: 8px; font-size: 0.83rem; line-height: 1.45; color: rgba(41, 37, 31, 0.82); }
+    .plan-features li::before { content: "✓"; color: var(--brand); font-weight: 700; }
+
+    .plan-btn {
+      margin-top: auto;
+      background: var(--canvas);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .plan-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .plan-btn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+    .plan-detail {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: rgba(41, 37, 31, 0.82);
+    }
+    .plan-detail strong { color: var(--ink); }
+
+    .plans-note { margin: 16px 0 0; font-size: 0.79rem; line-height: 1.65; color: var(--muted); max-width: 820px; }
+
+    .plans-cta { margin-top: 22px; }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      margin-top: 30px;
+      padding: 34px 0;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-in {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand p { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); max-width: 360px; }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.8rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--brand); text-decoration: underline; }
+
+    .footer-legal { margin-top: 16px; font-size: 0.74rem; color: var(--faint); width: 100%; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .header-in { flex-wrap: wrap; }
+      .main-nav {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: thin;
+      }
+      .main-nav a { white-space: nowrap; }
+      .coach-btn { margin-left: auto; }
+    }
+
+    @media (max-width: 920px) {
+      .hero { padding: 44px 0 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .dsa-head { grid-template-columns: 1fr; gap: 22px; }
+      .path-grid { grid-template-columns: 1fr; gap: 26px; }
+      .plans-grid { grid-template-columns: 1fr; gap: 26px; }
+      .dsa-filters { grid-template-columns: 1fr; }
+      .section { padding: 54px 0; }
+      .card-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .hero-actions .btn-primary, .hero-actions .btn-ghost { width: 100%; }
+      .card-grid { grid-template-columns: 1fr; }
+      .dsa-stats { grid-template-columns: 1fr; }
+      .dsa-item { align-items: flex-start; flex-direction: column; }
+      .plan-card { padding: 24px 18px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="topbar">
-      <div class="brand">
-        <div class="logo-badge">DF</div>
-        <div>
-          <h1>DataForge</h1>
-          <small id="zoom-status">Android • iOS • Web Edition • 100% Zoom</small>
-        </div>
-      </div>
-      <div class="controls">
-        <span class="xp-chip" id="header-xp">0 XP • 0 Solved</span>
-        <button class="btn" id="btn-zoom-out" aria-label="Zoom out">A-</button>
-        <button class="btn desktop-only" id="btn-zoom-reset" aria-label="Reset zoom">100%</button>
-        <button class="btn" id="btn-zoom-in" aria-label="Zoom in">A+</button>
-        <button class="btn" id="btn-theme" aria-label="Toggle Light or Dark theme">☀/🌙</button>
-        <button class="btn btn-emerald desktop-only" id="btn-top-download">⬇ Get App</button>
-        <a class="btn btn-primary desktop-only" id="link-github-repo" href="https://github.com/krishrajshukla-eng/DataForge" target="_blank" rel="noopener">GitHub</a>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="#top" aria-label="DataForge home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>DataForge</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#field-lab">Explore problems</a>
+        <a href="#coding-lab">Learn coding</a>
+        <a href="#dsa-practice">DSA practice</a>
+        <a href="#people-perspective">Inspiration</a>
+        <a href="#startup-opportunities">Startup ideas</a>
+        <a href="#pathfinder">Career paths</a>
+        <a href="#plans">Plans</a>
+      </nav>
+      <a class="coach-btn" href="#pathfinder">Career coach <span aria-hidden="true">↗</span></a>
     </div>
-    <nav class="tabs-desktop" role="tablist">
-      <button class="tab active" data-panel="learn">Home &amp; Learn</button>
-      <button class="tab" data-panel="drills">All Coding Sources &amp; GATE</button>
-      <button class="tab" data-panel="download">Download Android / iOS</button>
-      <button class="tab" data-panel="career">Career, Jobs &amp; Legends</button>
-      <button class="tab" data-panel="research">Engineering Frontiers</button>
-      <button class="tab" data-panel="peace">Motivation &amp; Peace</button>
-      <button class="tab" data-panel="support">Architecture &amp; UPI</button>
-    </nav>
   </header>
 
-  <main>
-    <!-- HOME & LEARN PANEL -->
-    <section id="panel-learn">
-      <div class="hero">
-        <div class="row" style="margin-bottom:4px;">
-          <span class="pill">SIMPLE • FREE • ANDROID + iOS + WEB</span>
-          <span class="pill emerald" id="device-badge">DETECTING DEVICE...</span>
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-pill">A calmer way to grow through engineering</span>
+          <h1 id="hero-title">Turn curiosity into <span>work you can show.</span></h1>
+          <p class="hero-lead">Explore real-world problems across engineering and AI/ML, find a practical first approach, and shape a learning path around the time you actually have.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#field-lab">Explore engineering problems</a>
+            <a class="btn-ghost" href="#pathfinder">Shape a learning path</a>
+          </div>
+          <div class="hero-points">
+            <span class="check-item">Start with free tools</span>
+            <span class="check-item">Learn by solving real problems</span>
+          </div>
         </div>
-        <h2>Welcome to DataForge 👋 Pick what you want to do!</h2>
-        <p>Everything is organized in 4 simple buttons below — solve coding questions (LeetCode, GeeksforGeeks, HackerRank, Codeforces &amp; GATE), download our Android App, plan your career, or relax in Mind Peace mode.</p>
-        <div class="controls">
-          <a class="btn btn-emerald" id="hero-apk-download" href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">⬇ Download Android App (.apk)</a>
-          <button class="btn btn-primary" onclick="switchPanel('drills')">▶ Start Coding Now</button>
-          <button class="btn" onclick="switchPanel('download')">All Download Mirrors</button>
-        </div>
-        <div id="apk-live-status" style="margin-top:10px;font-size:0.82rem;color:var(--emerald);font-weight:600;">Checking direct Android APK server...</div>
-      </div>
 
-      <!-- 4 BIG VISUAL BEGINNER-FRIENDLY TILES -->
-      <div class="grid" style="margin-bottom:18px;">
-        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--amber) 45%, var(--border));" onclick="switchPanel('drills')">
-          <span class="pill amber">1 • CODING &amp; GATE</span>
-          <h3>💻 Solve Coding Questions</h3>
-          <p>LeetCode, GeeksforGeeks, HackerRank, Codeforces, CodeChef, InterviewBit, Kaggle &amp; GATE. Tap Solved/Unsolved easily!</p>
-          <button class="btn btn-amber" type="button">Open Coding Arena →</button>
-        </div>
-        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--emerald) 45%, var(--border));" onclick="switchPanel('download')">
-          <span class="pill emerald">2 • INSTALL APP</span>
-          <h3>📱 Download Android / iOS App</h3>
-          <p>Get our Android APK in 1 tap or add DataForge to your iPhone/iPad Home Screen in 2 taps.</p>
-          <button class="btn btn-emerald" type="button">Open Download Hub →</button>
-        </div>
-        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--cyan) 45%, var(--border));" onclick="switchPanel('career')">
-          <span class="pill">3 • CAREER &amp; JOBS</span>
-          <h3>💼 Find Your Best Career</h3>
-          <p>Take the 1-click Stream Finder, see Job vs. Business paths, top companies &amp; LinkedIn mentors.</p>
-          <button class="btn btn-primary" type="button">Open Career Hub →</button>
-        </div>
-        <div class="card" style="cursor:pointer;border-color:color-mix(in srgb, var(--violet) 45%, var(--border));" onclick="switchPanel('peace')">
-          <span class="pill violet">4 • RELAX &amp; INSPIRE</span>
-          <h3>🧘 Mind Peace &amp; Legends</h3>
-          <p>Calm exam stress with 4-7-8 breathing, good-vibes music, and quotes from Dr. Kalam, Vivekananda &amp; Ramanujan.</p>
-          <button class="btn" type="button">Open Mind Peace →</button>
-        </div>
+        <aside class="hero-card" aria-label="DataForge field notes">
+          <div class="hero-card-head">
+            <div class="hero-card-id">
+              <span class="hero-card-icon" aria-hidden="true">FN</span>
+              <div>
+                <p class="hero-card-kicker">DataForge field notes</p>
+                <p class="hero-card-sub">From question to evidence</p>
+              </div>
+            </div>
+            <span class="loop-note">A repeatable loop</span>
+          </div>
+          <ol class="loop-list">
+            <li class="loop-step">
+              <span class="loop-num">01</span>
+              <div><strong>Frame</strong><p>What is failing, for whom, and under what constraints?</p></div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-num">02</span>
+              <div><strong>Try</strong><p>Choose a small test and make the assumptions visible.</p></div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-num">03</span>
+              <div><strong>Show</strong><p>Share the result, trade-offs, and what you would test next.</p></div>
+            </li>
+          </ol>
+          <div class="hero-dark-bar">
+            <div>
+              <small>A good first project starts small</small>
+              <strong>One clear question. One useful experiment.</strong>
+            </div>
+            <a href="#field-lab">See the field notes <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
       </div>
+    </section>
 
-      <!-- LIVE MASTERY & DAILY SPOTLIGHT WIDGET -->
-      <div class="card" style="margin-bottom:18px;border-color:color-mix(in srgb, var(--emerald) 40%, var(--border));">
-        <div class="row">
+    <!-- ================= FIELD LAB ================= -->
+    <section class="section" id="field-lab" aria-labelledby="field-lab-title">
+      <div class="wrap">
+        <span class="pill-label">Field explorer</span>
+        <h2 class="section-title" id="field-lab-title">Start with a problem that matters.</h2>
+        <p class="section-lead">Real engineering work begins with observation, constraints and a useful first experiment—not a perfect answer. Choose a field, unpack the thinking, then follow a course or an open-source trail.</p>
+        <div class="filter-row" id="field-filters" role="group" aria-label="Filter problems by engineering field"></div>
+        <div class="card-grid" id="field-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CODING LAB ================= -->
+    <section class="section" id="coding-lab" aria-labelledby="coding-lab-title">
+      <div class="wrap">
+        <span class="pill-label">Coding learning library</span>
+        <h2 class="section-title" id="coding-lab-title">Learn a language by building with it.</h2>
+        <p class="section-lead">Start with trusted documentation, add a video when you need another explanation, then practice in small steps. These are curated starting points, not endorsements. Follow a creator only if you want their coding lessons in your own feed; DataForge does not read, post to, or send updates through social accounts.</p>
+        <div class="filter-row" id="coding-filters" role="group" aria-label="Filter coding resources by topic"></div>
+        <div class="card-grid" id="coding-grid"></div>
+
+        <h3 class="subhead">Follow coding-focused channels by choice.</h3>
+        <p class="subnote">No feed or notifications are connected. Links open the creator&rsquo;s public YouTube profile. You choose whether to follow them there.</p>
+        <div class="card-grid" id="creator-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= DSA PRACTICE ================= -->
+    <section class="section" id="dsa-practice" aria-labelledby="dsa-title">
+      <div class="wrap">
+        <div class="dsa-head">
           <div>
-            <span class="pill emerald">YOUR PROGRESS</span>
-            <h3 id="home-mastery-title" style="margin-top:6px;">0 / 16 Problems Solved (0% Mastery)</h3>
-            <p id="home-mastery-sub">Tap Solved on any coding question to grow your XP bar.</p>
+            <span class="pill-label">Academic DSA practice</span>
+            <h2 class="section-title" id="dsa-title">One hundred problems. A clear record of your progress.</h2>
+            <p class="section-lead">Work through core data structures and algorithms by topic. Each practice link opens the problem on LeetCode; some external problems may require a LeetCode account or paid access.</p>
           </div>
-          <button class="btn btn-amber" id="btn-home-daily">🔥 Today's Daily Question</button>
-        </div>
-        <div class="progress-track"><div class="progress-fill" id="home-progress-fill"></div></div>
-      </div>
-
-      <!-- BOT PROTECTION BAR (Clean & Simple) -->
-      <div class="bot-bar" id="bot-bar">
-        <span class="pill emerald" id="bot-pill">BOT PROTECTION</span>
-        <span id="bot-label">Quick Human Check ("I'm not a robot"): Solve <strong id="bot-math"></strong></span>
-        <input type="number" id="bot-answer" placeholder="Ans" aria-label="Human verification answer" />
-        <button class="btn btn-emerald" id="bot-verify-btn">Verify</button>
-        <span id="bot-msg" style="font-size:0.84rem;color:var(--muted);"></span>
-      </div>
-
-      <h3 class="section-title">3 Easy Learning Tracks</h3>
-      <div class="grid" id="tracks-grid"></div>
-    </section>
-
-    <!-- ALL CODING SOURCES & GATE PANEL -->
-    <section id="panel-drills" class="hidden">
-      <div class="hero">
-        <span class="pill amber">LEETCODE • HACKERRANK • GEEKSFORGEEKS • CODEFORCES • CODECHEF • INTERVIEWBIT • KAGGLE</span>
-        <h2>All-Sources Problem Solving Arena (Solved &amp; Unsolved)</h2>
-        <p>Filter by source platform, search by topic (DP, SQL, Sliding Window, Graphs, ML), toggle Solved/Unsolved to earn XP, reveal hints, and jump straight to the official problem.</p>
-        <div class="progress-track" style="margin-top:10px;"><div class="progress-fill" id="drills-progress-fill"></div></div>
-        <div class="row" style="margin-top:8px;">
-          <small id="drills-stats-text" style="color:var(--emerald);font-weight:700;"></small>
-          <small id="drills-daily-note" style="color:var(--amber);font-weight:700;"></small>
-        </div>
-      </div>
-
-      <input type="search" id="problem-search" class="search-input" placeholder="Search LeetCode, GeeksforGeeks, HackerRank, Codeforces, CodeChef, SQL, DP, Kaggle..." aria-label="Search coding problems" />
-
-      <div class="chip-row" id="platform-chips"></div>
-      <div class="chip-row" id="status-chips">
-        <button class="filter-chip active" data-status="ALL">All Status</button>
-        <button class="filter-chip" data-status="SOLVED">✓ Solved Only</button>
-        <button class="filter-chip" data-status="UNSOLVED">○ Unsolved Only</button>
-      </div>
-
-      <div class="grid" id="problems-grid"></div>
-
-      <h3 class="section-title">GATE CS &amp; Data Science / AI (DA) Instant Graded Quiz</h3>
-      <div class="grid" id="gate-grid"></div>
-    </section>
-
-    <!-- DOWNLOAD ANDROID & iOS APP HUB -->
-    <section id="panel-download" class="hidden">
-      <div class="hero">
-        <span class="pill emerald">ANDROID APK • iOS SAFARI APP • DESKTOP WEB</span>
-        <h2>Download DataForge Android App or Add to iPhone / iPad</h2>
-        <p>Choose your platform below. Tap <strong>Download DataForge-Android.apk</strong> to download our signed 32 MB Android app immediately; iPhone/iPad &amp; laptop users can run the responsive Web App right here.</p>
-        <div class="controls">
-          <a class="btn btn-emerald" id="dl-main-apk" href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">⬇ Download DataForge-Android.apk (31 MB)</a>
-          <a class="btn btn-primary" id="dl-mirror-apk" href="https://github.com/krishrajshukla-eng/DataForge/raw/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">Mirror 2 (GitHub Raw) ↗</a>
-          <a class="btn btn-amber" id="dl-release-apk" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" target="_blank" rel="noopener">Mirror 3 (Latest Release APK) ↗</a>
-          <button class="btn" id="dl-copy-link" type="button">Copy APK Link</button>
-          <a class="btn" id="dl-releases-page" href="https://github.com/krishrajshukla-eng/DataForge/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>
-          <a class="btn" id="dl-source-zip" href="https://github.com/krishrajshukla-eng/DataForge/archive/refs/heads/main.zip" target="_blank" rel="noopener">Source Code (.zip)</a>
-        </div>
-        <div id="dl-hub-status" style="margin-top:10px;font-size:0.84rem;color:var(--emerald);font-weight:600;">Direct GitHub CDN ready — tap Download to start immediately.</div>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <span class="pill emerald">ANDROID PHONES &amp; TABLETS</span>
-          <h3>Install Native Kotlin + Compose APK</h3>
-          <p>Includes 24/7 AI Sathi Chatbot, Firebase Cloud Sync, AI Code Reviews, Interactive Python Notebooks, Candidate/Recruiter Interview Lab &amp; Verified Owner Mode.</p>
-          <div class="sub-box">1. Tap <strong>Download DataForge-Android.apk</strong><br>2. If using an in-app browser, tap <strong>Open in Chrome</strong> or <strong>Copy APK Link</strong><br>3. Open APK from Downloads → Allow install → Enjoy!</div>
-          <a class="btn btn-emerald" id="dl-card-apk" href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener">⬇ Download APK Now (31 MB)</a>
-        </div>
-        <div class="card">
-          <span class="pill sky">iPHONE &amp; iPAD (iOS / iPadOS)</span>
-          <h3>Add DataForge to iOS Home Screen</h3>
-          <p>Native iOS frosted bottom tab bar, safe-area support, dark/light themes, and offline Solved/Unsolved progress saved directly in Safari.</p>
-          <div class="sub-box">1. Open this link in <strong>Safari</strong><br>2. Tap the <strong>Share (↑)</strong> icon at the bottom<br>3. Tap <strong>Add to Home Screen</strong> → Enjoy like an iOS App!</div>
-          <button class="btn btn-primary" onclick="switchPanel('drills')">Start Using on iOS Now</button>
-        </div>
-        <div class="card">
-          <span class="pill violet">WINDOWS • MAC • LINUX • CHROMEBOOK</span>
-          <h3>Desktop Full-Screen Learning Studio</h3>
-          <p>Use A- / A+ zoom controls (80%–140%), open LeetCode/GFG/Codeforces side-by-side, and bookmark for instant daily GATE &amp; coding practice.</p>
-          <div class="sub-box">Press <strong>Ctrl + D</strong> (or <strong>Cmd + D</strong> on Mac) to bookmark DataForge permanently.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAREER PANEL -->
-    <section id="panel-career" class="hidden">
-      <div class="hero">
-        <span class="pill emerald">CAREER FINDER • JOBS VS BUSINESS • LINKEDIN LEGENDS</span>
-        <h2>Find Your Ideal Stream, Target Companies &amp; Mentors</h2>
-        <p>Tap what excites you most below to get an instant personalized career recommendation, or explore Corporate Job vs. Business/Startup paths and top hiring hubs.</p>
-        <div class="chip-row" style="margin-top:10px;" id="career-quiz-row">
-          <button class="btn" data-stream="ds">Math, AI &amp; Predictive Models</button>
-          <button class="btn" data-stream="de">Pipelines, SQL &amp; Cloud Scale</button>
-          <button class="btn" data-stream="da">Dashboards, Business &amp; Strategy</button>
-          <button class="btn" data-stream="core">GATE, ISRO/DRDO &amp; Core R&amp;D</button>
-        </div>
-        <div class="sub-box hidden" id="career-quiz-result" style="margin-top:10px;border-color:var(--emerald);"></div>
-      </div>
-      <h3 class="section-title">Job Ladder vs. Business / Startup Growth</h3>
-      <div class="grid" id="growth-grid"></div>
-      <h3 class="section-title">Target Companies &amp; Industrial Organizations</h3>
-      <div class="grid" id="companies-grid"></div>
-      <h3 class="section-title">LinkedIn, Instagram &amp; YouTube Career Legends</h3>
-      <div class="grid" id="mentors-grid"></div>
-    </section>
-
-    <!-- RESEARCH PANEL -->
-    <section id="panel-research" class="hidden">
-      <div class="hero">
-        <span class="pill rose">ALL-ENGINEERING UNSOLVED FRONTIERS</span>
-        <h2>Real-World Unsolved Problems Across Every Engineering Field</h2>
-        <p>Explore active open research frontiers spanning Computer Science/AI, Civil, Mechanical/Robotics, Electrical/Energy, Aerospace, Biomedical, and Climate Engineering.</p>
-      </div>
-      <div class="grid" id="research-grid"></div>
-    </section>
-
-    <!-- MOTIVATION & MIND PEACE PANEL -->
-    <section id="panel-peace" class="hidden">
-      <div class="hero">
-        <span class="pill amber">HALL OF LEGENDS • 4-7-8 MIND PEACE MODE</span>
-        <h2>Wisdom from Great Scientists &amp; Stress-Free Focus Reset</h2>
-        <p>Recharge with timeless inspiration from Dr. A.P.J. Abdul Kalam, Swami Vivekananda, Aryabhata, Srinivasa Ramanujan, Sir C.V. Raman, Einstein, Curie &amp; Tesla, or calm exam pressure with guided 4-7-8 breathing.</p>
-      </div>
-      <div class="card" style="text-align:center;margin-bottom:18px;">
-        <h3>Mind Peace Mode — 4-7-8 Guided Breathing</h3>
-        <div class="breath-orb" id="breath-orb">Calm</div>
-        <p id="breath-phase" style="font-weight:700;color:var(--emerald);">Tap Start for 4-7-8 Calm Reset</p>
-        <div><button class="btn btn-emerald" id="btn-breath">Start Breathing</button></div>
-      </div>
-      <h3 class="section-title">Good-Vibes &amp; Focus Song Suggestions</h3>
-      <div class="grid" id="songs-grid"></div>
-      <h3 class="section-title">Legendary Scientist Quotes</h3>
-      <div class="grid" id="quotes-grid"></div>
-    </section>
-
-    <!-- ARCHITECTURE & UPI SUPPORT PANEL -->
-    <section id="panel-support" class="hidden">
-      <div class="hero">
-        <span class="pill emerald">SUPPORT OPEN-SOURCE EDUCATION • UPI PAYMENTS</span>
-        <h2>Support DataForge &amp; 4-Tier Ecosystem Architecture</h2>
-        <p>Maintained open-source by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong>. Your UPI support keeps coding arenas, GATE practice, and AI tools free for every learner.</p>
-      </div>
-      <div class="grid" style="margin-bottom:20px;">
-        <div class="card">
-          <span class="pill emerald">PRIMARY UPI ID</span>
-          <h3>Google Pay / PhonePe / Paytm / BHIM</h3>
-          <div class="upi-code">8178456486@upi</div>
-          <p>Tap Copy or launch directly in your UPI app.</p>
-          <div class="controls">
-            <button class="btn btn-primary" onclick="copyUpi('8178456486@upi', this)">Copy UPI ID</button>
-            <a class="btn" href="upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge">Pay via UPI App</a>
+          <div class="dsa-stats" aria-label="DSA progress">
+            <div class="stat-card">
+              <p class="label">Solved</p>
+              <p class="value"><span id="dsa-solved">0</span> <small>/ <span id="dsa-total">100</span></small></p>
+            </div>
+            <div class="stat-card">
+              <p class="label">Still to solve</p>
+              <p class="value" id="dsa-remaining">100</p>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Problems solved" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dsa-progress">
+              <div class="progress-fill" id="dsa-progress-fill"></div>
+            </div>
+            <p class="dsa-progress-note">
+              <span>Your solved and unsolved marks are saved in this browser (no account needed).</span>
+              <button type="button" class="text-btn" id="dsa-reset" hidden>Reset progress</button>
+            </p>
           </div>
         </div>
-        <div class="card">
-          <span class="pill">SBI UPI ID</span>
-          <h3>YONO SBI / Google Pay / PhonePe / Paytm</h3>
-          <div class="upi-code">krishrajshukla@sbi</div>
-          <p>Alternate verified SBI UPI ID for supporting open-source development.</p>
-          <div class="controls">
-            <button class="btn btn-primary" onclick="copyUpi('krishrajshukla@sbi', this)">Copy UPI ID</button>
-            <a class="btn" href="upi://pay?pa=krishrajshukla@sbi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DataForge">Pay via UPI App</a>
+
+        <div class="dsa-filters">
+          <label>
+            <span class="sr-only" style="position:absolute;left:-9999px;">Search problems</span>
+            <input class="field-input" id="dsa-search" type="search" placeholder="Search problems — try ‘tree’ or ‘two sum’" autocomplete="off" />
+          </label>
+          <select class="field-input" id="dsa-topic" aria-label="Topic"></select>
+          <select class="field-input" id="dsa-status" aria-label="Progress">
+            <option value="all">All statuses</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Not solved</option>
+          </select>
+        </div>
+
+        <div class="dsa-meta">
+          <span><strong id="dsa-curated">100</strong> curated starter problems</span>
+          <span id="dsa-showing" aria-live="polite">Showing 1–20 of 100</span>
+        </div>
+
+        <div class="dsa-list" id="dsa-list"></div>
+
+        <nav class="pagination" aria-label="DSA practice pages">
+          <button type="button" class="page-btn" id="dsa-prev">Previous</button>
+          <span id="dsa-pageinfo">1 / 5</span>
+          <button type="button" class="page-btn" id="dsa-next">Next</button>
+        </nav>
+
+        <p class="catalog-note"><strong>Paid catalog ideas · not active yet.</strong> The ₹299 Premium plan is proposed for a 1,000-problem library, and ₹799 Pro for a 200,000-item catalog. Only the 100-question starter set is live today; no paid access or checkout is enabled. A selected practice site may ask you to create its own account.</p>
+      </div>
+    </section>
+
+    <!-- ================= PATHFINDER ================= -->
+    <section class="section" id="pathfinder" aria-labelledby="pathfinder-title">
+      <div class="wrap">
+        <span class="pill-label">Your next steps, not a vague promise</span>
+        <h2 class="section-title" id="pathfinder-title">Build a path that fits your real week.</h2>
+        <p class="section-lead">Pick a field, tell us where you are starting, and set a pace you can keep. The map turns into skills to practice and proof you can build.</p>
+
+        <div class="path-grid">
+          <div class="form-card">
+            <label for="path-field">Field of interest</label>
+            <select class="field-input" id="path-field"></select>
+
+            <label for="path-experience">Where are you today?</label>
+            <select class="field-input" id="path-experience">
+              <option value="starting">Starting fresh</option>
+              <option value="some">Some experience</option>
+              <option value="working">Already working</option>
+            </select>
+
+            <div class="hours-head">
+              <label for="study-hours">Time you can give each week</label>
+              <span class="hours-chip"><span id="hours-value">6</span> hrs</span>
+            </div>
+            <input id="study-hours" type="range" min="2" max="12" step="1" value="6" aria-describedby="hours-help" />
+            <p class="form-hint" id="hours-help">Two to twelve hours. A steady pace beats a perfect plan.</p>
+
+            <div class="estimate-box">
+              <span aria-hidden="true">◷</span>
+              <p style="margin:0;"><strong>A flexible estimate:</strong> around <span id="weeks-estimate">32</span> weeks at <span id="hours-echo">6</span> hours a week. Adjust it whenever life changes.</p>
+            </div>
+          </div>
+
+          <div class="path-card" aria-live="polite">
+            <div class="path-head">
+              <div>
+                <p class="path-kicker">Your pathway map</p>
+                <h3 id="path-headline">AI &amp; machine learning</h3>
+                <p id="path-summary">Move from Python and data foundations to evaluated, useful ML systems.</p>
+              </div>
+              <span class="field-chip" id="path-field-label">AI &amp; machine learning</span>
+            </div>
+            <ol class="milestones" id="path-stages"></ol>
+            <div class="path-resources">
+              <p>Good places to keep learning</p>
+              <div class="resource-links" id="path-resource-links"></div>
+            </div>
           </div>
         </div>
       </div>
-      <h3 class="section-title">4-Tier Ecosystem Architecture (5,000+ Concurrent User Ready)</h3>
-      <div class="grid" id="arch-grid"></div>
+    </section>
+
+    <!-- ================= PEOPLE & PERSPECTIVE ================= -->
+    <section class="section" id="people-perspective" aria-labelledby="people-title">
+      <div class="wrap">
+        <span class="pill-label">People &amp; perspective</span>
+        <h2 class="section-title" id="people-title">Big ideas start with how we think.</h2>
+        <p class="section-lead">A calm space for encouragement and perspective. These are original reflections inspired by public work and history—not direct quotations or claims about private beliefs.</p>
+        <div class="people-tabs" id="people-tabs" role="tablist" aria-label="Perspective categories"></div>
+        <p class="tab-desc" id="people-desc"></p>
+        <div class="people-grid" id="people-grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= STARTUP OPPORTUNITIES ================= -->
+    <section class="section" id="startup-opportunities" aria-labelledby="startup-title">
+      <div class="wrap startup-shell">
+        <span class="pill-label">Startup opportunity research</span>
+        <h2 class="section-title" id="startup-title">Explore a problem before you build a company.</h2>
+        <p class="section-lead">Ask for a current, cited scan of technology opportunities, customer pain, alternatives, and low-cost validation ideas.</p>
+
+        <form class="research-form" id="startup-form" novalidate>
+          <label for="startup-focus" style="position:absolute;left:-9999px;">Market or customer focus</label>
+          <input class="field-input" id="startup-focus" type="text" placeholder="For example: accessible AI tutoring in India" maxlength="120" autocomplete="off" aria-describedby="startup-hint" />
+          <button type="submit" class="btn-primary">Research startup ideas</button>
+        </form>
+        <p class="form-hint" id="startup-hint">2–80 characters. Research runs only when you press the button.</p>
+        <p class="form-error" id="startup-error" role="alert" hidden></p>
+
+        <div class="research-output" id="startup-output" aria-live="polite"></div>
+
+        <p class="caveat">A search snapshot is not a feasibility study. Validate demand, willingness to pay, costs, competition, and legal duties with real customers; no idea is guaranteed profitable.</p>
+
+        <div class="startup-steps">
+          <div class="startup-step">
+            <h3>Start with context</h3>
+            <p>Understand the people, constraints and risks before reaching for a solution.</p>
+          </div>
+          <div class="startup-step">
+            <h3>Test one idea</h3>
+            <p>Use a small, safe experiment to learn more than a polished guess can teach.</p>
+          </div>
+          <div class="startup-step">
+            <h3>Keep the evidence</h3>
+            <p>Turn your learning into a clear project story others can review and build on.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLANS ================= -->
+    <section class="section" id="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <span class="pill-label">Plans for every pace</span>
+        <h2 class="section-title" id="plans-title">Start free. Grow when you&rsquo;re ready.</h2>
+        <p class="section-lead">Useful engineering and AI/ML practice should be easy to reach. Core tools stay open while these paid tiers take shape.</p>
+
+        <div class="plans-grid" id="plans-grid"></div>
+        <div class="plan-detail" id="plan-detail" aria-live="polite"></div>
+        <p class="plans-note">Pricing is a launch preview; checkout is not connected and no payment is taken. The 100-question DSA starter set is open to everyone; the proposed 1,000- and 200,000-item paid catalogs are not active. The pathway builder and engineering explorer remain free for everyone.</p>
+        <div class="plans-cta">
+          <a class="btn-ghost" href="#field-lab">Try the free tools</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- MOBILE ANDROID & iOS BOTTOM TAB DOCK -->
-  <nav class="bottom-dock" aria-label="Mobile Navigation">
-    <button class="dock-item active" data-panel="learn"><span class="dock-ico">🏠</span><span>Home</span></button>
-    <button class="dock-item" data-panel="drills"><span class="dock-ico">💻</span><span>Code</span></button>
-    <button class="dock-item" data-panel="download"><span class="dock-ico">⬇</span><span>App</span></button>
-    <button class="dock-item" data-panel="career"><span class="dock-ico">💼</span><span>Career</span></button>
-    <button class="dock-item" data-panel="peace"><span class="dock-ico">🧘</span><span>Peace</span></button>
-    <button class="dock-item" data-panel="support"><span class="dock-ico">⚡</span><span>UPI</span></button>
-  </nav>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <footer>
-    DataForge Open-Source Ecosystem • Maintained by <strong>Krish Raj Shukla (@krishrajshukla-eng)</strong> • MIT License • Android, iOS &amp; Web Ready
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="DataForge home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span>DataForge</span>
+        </a>
+        <p>For curious builders finding their next direction. Start small. Build something real.</p>
+      </div>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/krishrajshukla-eng/DataForge" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+        <a href="https://raw.githubusercontent.com/krishrajshukla-eng/DataForge/main/docs/downloads/DataForge-Android.apk" target="_blank" rel="noopener noreferrer">Android app (APK) ↗</a>
+        <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
+        <a href="https://github.com/krishrajshukla-eng/DataForge/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a>
+      </nav>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+    </div>
   </footer>
 
   <script>
-    // --- DATA CATALOG ---
-    const TRACKS = [
-      { tag: "DATA SCIENTIST", color: "", title: "Statistics, Supervised ML & Deep Learning", desc: "Master Bayes theorem, bias-variance tradeoff, regularization, XGBoost, PyTorch, and leakage-free cross-validation.", tip: "Micro-Study: Derive Precision vs Recall on an imbalanced 1% fraud dataset in 10 minutes." },
-      { tag: "DATA ENGINEER", color: "amber", title: "SQL Internals, Spark, Kafka & Lakehouse", desc: "Design idempotent ETL pipelines, star schemas, Apache Iceberg/Delta Lake partitioning, and streaming event-time watermarks.", tip: "Micro-Study: Inspect an EXPLAIN ANALYZE plan to spot full table scans vs index seeks." },
-      { tag: "DATA ANALYST", color: "emerald", title: "Product Analytics, A/B Testing & Storytelling", desc: "Build cohort retention funnels, power calculations, CUPED variance reduction, and executive decision dashboards.", tip: "Micro-Study: Always pair a primary conversion metric with 2 guardrail metrics (latency & churn)." }
-    ];
+    (function () {
+      "use strict";
 
-    const PLATFORM_COLORS = {
-      "LeetCode": "amber",
-      "HackerRank": "emerald",
-      "GeeksforGeeks": "green",
-      "Codeforces": "sky",
-      "CodeChef": "orange",
-      "InterviewBit": "",
-      "Kaggle ML": "violet"
-    };
-
-    const PROBLEMS = [
-      // LeetCode
-      { id: "lc_1", code: "LC #1", plat: "LeetCode", diff: "Easy", lang: "Python", xp: 70, title: "Two Sum (Hash Map O(n))", url: "https://leetcode.com/problems/two-sum/", hint: "Store seen[num] = index. For each num, check if (target - num) is already in seen.", shortTip: "Short-Term (15m): Contrast O(n^2) loops vs O(n) dict lookup; unlocks 3Sum & Subarray Sum K.", longTip: "Long-Term: Hash indexing powers feature stores, Spark broadcast hash joins, and deduplication at scale." },
-      { id: "lc_53", code: "LC #53", plat: "LeetCode", diff: "Medium", lang: "Python", xp: 95, title: "Maximum Subarray — Kadane's Algorithm", url: "https://leetcode.com/problems/maximum-subarray/", hint: "curr = max(x, curr + x); best = max(best, curr).", shortTip: "Short-Term (20m): Trace Kadane on all-negative arrays; unlocks LC #152 Max Product Subarray.", longTip: "Long-Term: Online O(1)-memory DP powers streaming anomaly detection and financial drawdown monitors." },
-      { id: "lc_121", code: "LC #121", plat: "LeetCode", diff: "Easy", lang: "Python", xp: 75, title: "Best Time to Buy & Sell Stock", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", hint: "Track running min_price and update best = max(best, price - min_price) in one pass.", shortTip: "Short-Term (15m): Track running min_price in one forward pass without look-ahead.", longTip: "Long-Term: Causal single-pass state prevents target leakage in time-series forecasting pipelines." },
-      { id: "lc_185", code: "LC #185", plat: "LeetCode", diff: "Hard", lang: "SQL", xp: 120, title: "Department Top Three Salaries", url: "https://leetcode.com/problems/department-top-three-salaries/", hint: "Use DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC) <= 3.", shortTip: "Short-Term (25m): Distinguish ROW_NUMBER(), RANK(), and DENSE_RANK() on salary ties.", longTip: "Long-Term: Partitioned window functions run Top-K warehouse marts across BigQuery & Snowflake." },
-      { id: "lc_200", code: "LC #200", plat: "LeetCode", diff: "Medium", lang: "Python", xp: 110, title: "Number of Islands (DFS/BFS)", url: "https://leetcode.com/problems/number-of-islands/", hint: "When grid[r][c] == '1', increment islands and flood-fill 4 neighbors to '0'.", shortTip: "Short-Term (30m): Mark cells visited in-place to save O(M*N) auxiliary set memory.", longTip: "Long-Term: Connected components drive satellite imagery segmentation and fraud-ring graph detection." },
-      // HackerRank
-      { id: "hr_sql", code: "HR SQL", plat: "HackerRank", diff: "Medium", lang: "SQL", xp: 90, title: "Top Competitors Multi-Join", url: "https://www.hackerrank.com/challenges/full-score/problem", hint: "Join Submissions, Challenges, Difficulty, Hackers where s.score = d.score; GROUP BY + HAVING COUNT(DISTINCT challenge_id) > 1.", shortTip: "Short-Term (20m): Master FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> ORDER BY execution order.", longTip: "Long-Term: Normalized multi-table joins power SaaS revenue attribution and enterprise BI reporting." },
-      { id: "hr_diag", code: "HR Algo", plat: "HackerRank", diff: "Easy", lang: "Python", xp: 65, title: "Diagonal Difference (Matrix)", url: "https://www.hackerrank.com/challenges/diagonal-difference/problem", hint: "Sum arr[i][i] and arr[i][n-1-i] for i in range(n), then return abs(diff).", shortTip: "Short-Term (10m): Practice mirror indexing arr[i][n-1-i] and NumPy np.trace.", longTip: "Long-Term: Diagonal/trace operations are core to covariance matrices and confusion matrices." },
-      { id: "hr_dp", code: "HR DP", plat: "HackerRank", diff: "Medium", lang: "Python", xp: 115, title: "The Coin Change Problem (DP)", url: "https://www.hackerrank.com/challenges/coin-change/problem", hint: "Outer loop over coins, inner loop a from coin..amount: dp[a] += dp[a - coin].", shortTip: "Short-Term (25m): Iterate outer over coins to count combinations in O(N*M) time & O(N) space.", longTip: "Long-Term: Unbounded knapsack DP applies to cloud bin-packing and ad-budget optimization." },
-      // GeeksforGeeks
-      { id: "gfg_subarray", code: "GFG Top-50", plat: "GeeksforGeeks", diff: "Medium", lang: "Python", xp: 95, title: "Indexes of Subarray Sum (Sliding Window)", url: "https://www.geeksforgeeks.org/problems/subarray-with-given-sum-1587115621/1", hint: "Expand right pointer; while curr > target shrink left pointer; check curr == target for 1-based [left+1, right+1].", shortTip: "Short-Term (20m): Two-pointer sliding window solves non-negative subarray sums in O(n) time & O(1) space.", longTip: "Long-Term: Sliding windows power Kafka streaming metrics and real-time burst anomaly detection." },
-      { id: "gfg_missing", code: "GFG Must-Do", plat: "GeeksforGeeks", diff: "Easy", lang: "Python", xp: 65, title: "Missing in Array (Gauss Sum / XOR)", url: "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/1", hint: "Expected sum n*(n+1)//2 minus sum(arr) finds the missing number in O(n) time and O(1) space.", shortTip: "Short-Term (10m): Avoid O(n log n) sorting; know both Gauss Sum and XOR bit-cancellation tricks.", longTip: "Long-Term: Sequence-gap invariants catch missing log partitions and dropped payment transactions." },
-      { id: "gfg_cycle", code: "GFG DSA", plat: "GeeksforGeeks", diff: "Medium", lang: "Python", xp: 90, title: "Detect Loop in Linked List (Floyd's)", url: "https://www.geeksforgeeks.org/problems/detect-loop-in-linked-list/1", hint: "Move slow = slow.next and fast = fast.next.next; if slow == fast, a cycle exists.", shortTip: "Short-Term (15m): Floyd's Tortoise & Hare detects cycles in O(1) memory without hash sets.", longTip: "Long-Term: Cycle detection prevents infinite DAG loops in Airflow/dbt pipelines and graph DBs." },
-      // Codeforces
-      { id: "cf_4a", code: "CF 4A • 800", plat: "Codeforces", diff: "Easy", lang: "Python", xp: 60, title: "Watermelon — Parity & Edge Cases", url: "https://codeforces.com/problemset/problem/4/A", hint: "Check w > 2 and w % 2 == 0 (don't miss w == 2 -> 1+1!).", shortTip: "Short-Term (5m): Always test smallest boundary cases (w=2) before submitting competitive code.", longTip: "Long-Term: Boundary discipline prevents off-by-one bugs in production data validation rules." },
-      { id: "cf_455a", code: "CF 455A • 1500", plat: "Codeforces", diff: "Hard", lang: "Python", xp: 130, title: "Boredom — Value-Frequency DP", url: "https://codeforces.com/problemset/problem/455/A", hint: "Count frequencies with Counter, then run House Robber DP: curr = max(prev1, prev2 + v * freq[v]).", shortTip: "Short-Term (30m): Reduce value conflicts into a frequency array and solve with O(1)-space House Robber DP.", longTip: "Long-Term: Value-frequency aggregation simplifies ad-slot conflict scheduling & optimization." },
-      // CodeChef
-      { id: "cc_subarr", code: "CC CHEFARRP", plat: "CodeChef", diff: "Medium", lang: "Python", xp: 85, title: "Chef and Subarrays — Sum Equals Product", url: "https://www.codechef.com/problems/CHEFARRP", hint: "Maintain running s += arr[j] and p *= arr[j] in the inner loop; count whenever s == p.", shortTip: "Short-Term (15m): Running inner accumulation upgrades naive O(n^3) subarray scanning to O(n^2).", longTip: "Long-Term: Incremental state updates accelerate feature generation over tabular windows." },
-      // InterviewBit
-      { id: "ib_intervals", code: "IB Arrays", plat: "InterviewBit", diff: "Medium", lang: "Python", xp: 100, title: "Merge Overlapping Intervals", url: "https://www.interviewbit.com/problems/merge-overlapping-intervals/", hint: "Sort by start; if start <= merged[-1][1], set merged[-1][1] = max(merged[-1][1], end).", shortTip: "Short-Term (20m): Sort intervals by start time first — unlocks Meeting Rooms & Insert Interval.", longTip: "Long-Term: Interval merging drives user sessionization, cloud billing windows, and partition compaction." },
-      // Kaggle ML
-      { id: "kaggle_cv", code: "Kaggle ML", plat: "Kaggle ML", diff: "Medium", lang: "Python", xp: 115, title: "Leakage-Free Stratified K-Fold Pipeline", url: "https://www.kaggle.com/competitions/titanic", hint: "Wrap StandardScaler() + LogisticRegression() inside sklearn.pipeline.Pipeline before StratifiedKFold CV.", shortTip: "Short-Term (20m): Never fit scalers on full X before cross-validation; always isolate transforms inside Pipeline.", longTip: "Long-Term: Zero-leakage CV separates production-grade ML engineers from overfitted notebooks." }
-    ];
-
-    const GATE_QS = [
-      { id: "g1", subj: "Linear Algebra (GATE DA • 2 Marks)", q: "If A is a 3x3 real symmetric matrix with eigenvalues 2, 5, and -1, what are Trace(A²) and Det(A²)?", opts: ["Trace = 6, Det = -10", "Trace = 30, Det = 100", "Trace = 36, Det = 100", "Trace = 30, Det = -100"], ans: 1, exp: "Eigenvalues of A² are 4, 25, 1. Trace = 4+25+1 = 30; Det = 4*25*1 = 100." },
-      { id: "g2", subj: "Probability (GATE DA • 2 Marks)", q: "A fair die is rolled repeatedly until a 6 appears. What is the expected number of rolls?", opts: ["3", "5", "6", "12"], ans: 2, exp: "Geometric distribution with p = 1/6 gives E[X] = 1/p = 6 rolls." },
-      { id: "g3", subj: "Algorithms (GATE CS • 2 Marks)", q: "What is the tight time complexity of building a binary max-heap bottom-up from an unsorted array of n elements?", opts: ["O(n log n)", "O(n)", "O(log n)", "O(n²)"], ans: 1, exp: "Floyd's bottom-up heapify sums work over heights and converges to O(n)." },
-      { id: "g4", subj: "Machine Learning (GATE DA • 2 Marks)", q: "In PCA on centered data X, the first principal component unit vector w maximizes:", opts: ["L1 norm of projections", "Variance of projections wᵀΣw", "Number of non-zero weights", "Cross-entropy loss"], ans: 1, exp: "PCA selects the top eigenvector of covariance matrix Σ, maximizing projected variance wᵀΣw." }
-    ];
-
-    const STREAM_RECO = {
-      ds: "Recommended Track: Data Scientist & Applied AI — Start with Kaggle Stratified CV + LeetCode Kadane/DP + GATE DA Probability. Career Path: Junior DS → Staff ML Scientist or Vertical AI SaaS founder.",
-      de: "Recommended Track: Data Engineer & Cloud Architect — Start with LeetCode #185 SQL + HackerRank Joins + GeeksforGeeks Sliding Window + InterviewBit Intervals. Career Path: Analytics Engineer → Staff Data Architect or ETL FinOps consultancy.",
-      da: "Recommended Track: Data Analyst & Decision Intelligence — Start with SQL Top Competitors + Stock Profit Greedy + Cohort A/B Testing. Career Path: Product Analyst → Chief Data Officer or BI automation studio.",
-      core: "Recommended Track: GATE + Core Engineering R&D — Focus on GATE CS/DA Quiz + Codeforces/GFG fundamentals + ISRO/DRDO/Siemens Digital Twins. Career Path: IIT M.Tech / PSU Scientist or Industrial IoT startup."
-    };
-
-    const GROWTH = [
-      { title: "Data Science & Applied AI", job: "Junior DS → Senior DS → Staff Scientist → VP of AI", biz: "Vertical AI SaaS copilots, predictive APIs, or specialized AI consulting agency." },
-      { title: "Data Engineering & Cloud", job: "Analytics Engineer → Senior DE → Staff Data Architect", biz: "Data pipeline modernization consultancy or managed ETL/FinOps micro-SaaS." },
-      { title: "Analytics & Decision Intelligence", job: "Business Analyst → Product Analytics Lead → Chief Data Officer", biz: "Fractional Head of Analytics for SaaS/D2C brands or BI automation studio." },
-      { title: "Core Engineering + AI (GATE/R&D)", job: "GATE → IIT M.Tech / ISRO / DRDO / PSU Scientist → Chief Architect", biz: "Industrial IoT predictive maintenance, drone GIS inspection, or smart microgrid analytics." }
-    ];
-
-    const COMPANIES = [
-      { name: "Google / DeepMind", sector: "Big Tech & AI", roles: "Data Scientist, ML Engineer, Analytics Engineer", url: "https://www.google.com/about/careers/applications/" },
-      { name: "NVIDIA", sector: "AI Hardware & Compute", roles: "Deep Learning DS, GPU Pipeline Engineer", url: "https://www.nvidia.com/en-us/about-nvidia/careers/" },
-      { name: "Databricks", sector: "Lakehouse & Cloud", roles: "Solutions Architect, Data Platform Engineer", url: "https://www.databricks.com/company/careers" },
-      { name: "ISRO / DRDO", sector: "Aerospace & Defense R&D", roles: "Scientist 'SC', Satellite GIS Analyst", url: "https://www.isro.gov.in/Careers.html" },
-      { name: "Stripe", sector: "FinTech & Payments", roles: "Risk/Fraud DS, Data Infra Engineer", url: "https://stripe.com/jobs" },
-      { name: "Siemens / Bosch", sector: "Industrial IoT & Digital Twins", roles: "Industrial Data Scientist, Predictive Maintenance", url: "https://jobs.siemens.com/" }
-    ];
-
-    const MENTORS = [
-      { name: "Andrew Ng", plat: "LinkedIn", topic: "Deep Learning, AI Strategy & Agentic Workflows", url: "https://www.linkedin.com/in/andrewyng/" },
-      { name: "Zach Wilson", plat: "LinkedIn", topic: "Data Engineering, Spark, Iceberg & System Design", url: "https://www.linkedin.com/in/eczachly/" },
-      { name: "Chip Huyen", plat: "LinkedIn", topic: "ML Systems Design & AI Engineering", url: "https://www.linkedin.com/in/chiphuyen/" },
-      { name: "Raj Vikramaditya (Striver)", plat: "Instagram & YouTube", topic: "A2Z DSA, LeetCode/GFG Patterns & Placement Prep", url: "https://takeuforward.org/" },
-      { name: "Krish Naik", plat: "YouTube & LinkedIn", topic: "End-to-End Data Science, MLOps & GenAI", url: "https://www.linkedin.com/in/naikkrish/" },
-      { name: "Alex Freberg", plat: "YouTube & Instagram", topic: "Data Analytics, SQL, Power BI & Portfolios", url: "https://www.youtube.com/@AlexTheAnalyst" }
-    ];
-
-    const RESEARCH = [
-      { field: "LLM & AI Safety", title: "Verifiable Mathematical Reasoning & Zero-Hallucination Retrieval", desc: "Ensuring neural models stay grounded in formal proofs and verifiable evidence under distribution shift." },
-      { field: "Civil Engineering", title: "Self-Healing Concrete Using Micro-Encapsulated Bacteria", desc: "Autonomous crack repair in bridges & tunnels to triple structural lifespan and slash cement CO₂." },
-      { field: "Mechanical & Robotics", title: "General-Purpose Dexterous Manipulation in Unstructured Homes", desc: "Combining tactile force sensing with visuomotor policies for fragile real-world object handling." },
-      { field: "Energy & Electrical", title: "Solid-State Batteries & AI-Stabilized 100% Renewable Microgrids", desc: "Preventing dendrite failure in solid electrolytes and predicting sub-second grid frequency drops." },
-      { field: "Aerospace Engineering", title: "Reusable Hypersonic Thermal Protection & Autonomous Landing", desc: "Ultra-high-temperature ceramic composites and fault-tolerant real-time guidance." },
-      { field: "Biomedical Engineering", title: "Non-Invasive Brain-Computer Interfaces & De Novo Protein Design", desc: "High-SNR neural decoding without surgery and targeted generative therapeutics." }
-    ];
-
-    const SONGS = [
-      { title: "Raag Yaman — Evening Bansuri Flute", vibe: "Indian Classical Calm", url: "https://www.youtube.com/results?search_query=raag+yaman+bansuri+flute+peaceful+study" },
-      { title: "Midnight Lo-Fi — Deep Flow Coding Beats", vibe: "Focus & Flow", url: "https://www.youtube.com/results?search_query=lofi+hip+hop+radio+beats+to+relax+study+to" },
-      { title: "Gentle Monsoon Rain & Soft Piano", vibe: "Stress Relief", url: "https://www.youtube.com/results?search_query=gentle+rain+soft+piano+study+peace" },
-      { title: "40Hz Alpha/Gamma Concentration Soundscape", vibe: "Deep Study", url: "https://www.youtube.com/results?search_query=alpha+waves+study+focus+music+ambient" }
-    ];
-
-    const QUOTES = [
-      { name: "Dr. A.P.J. Abdul Kalam", role: "Missile Man of India • Aerospace Scientist", quote: "Dream is not that which you see while sleeping; it is something that does not let you sleep." },
-      { name: "Swami Vivekananda", role: "Philosopher & Youth Visionary", quote: "Arise, awake, and stop not till the goal is reached. Take up one idea. Make that one idea your life." },
-      { name: "Srinivasa Ramanujan", role: "Mathematical Genius", quote: "An equation for me has no meaning unless it expresses a thought of God." },
-      { name: "Aryabhata", role: "Mathematician & Astronomer (476–550 CE)", quote: "Just as a person in a boat moving forward sees stationary objects moving backward, so the stars appear to move westward as Earth rotates." },
-      { name: "Sir C.V. Raman", role: "Nobel Laureate in Physics", quote: "Ask the right questions, and nature will open the doors to her secrets." },
-      { name: "Albert Einstein", role: "Theoretical Physicist", quote: "It is not that I'm so smart, it's just that I stay with problems longer." },
-      { name: "Marie Curie", role: "Two-Time Nobel Laureate", quote: "Nothing in life is to be feared, it is only to be understood." },
-      { name: "Nikola Tesla", role: "Electrical Engineer & Inventor", quote: "The present is theirs; the future, for which I really worked, is mine." }
-    ];
-
-    const ARCH = [
-      { badge: "CLIENT TIER", title: "1. Adaptive Android, iOS & Desktop UI", desc: "Native Kotlin Jetpack Compose APK + iOS/Android Glassmorphic Web App with 80%–140% zoom and offline practice." },
-      { badge: "SECURITY TIER", title: "2. Bot Protection & Verified Owner Isolation", desc: "Interactive 'I'm not a robot' challenge, Firebase App Check reCAPTCHA, Google Credential Manager & verified owner-only rules." },
-      { badge: "DATA TIER", title: "3. Scalable Cloud Firestore (5,000+ Ready)", desc: "Bounded query pagination, 8s activity write throttling, offline persistence cache, and atomic batches." },
-      { badge: "AI TIER", title: "4. Resilient Firebase AI Logic", desc: "AI Sathi chat, Interview Capability Evaluator & Code Reviews with automatic fallback models and zero exposed client API keys." }
-    ];
-
-    // --- SAFE DOM & TOAST HELPERS ---
-    function el(tag, attrs = {}, text = "") {
-      const node = document.createElement(tag);
-      for (const [k, v] of Object.entries(attrs)) {
-        if (k === "class") node.className = v;
-        else if (k === "onclick") node.addEventListener("click", v);
-        else node.setAttribute(k, v);
-      }
-      if (text) node.textContent = text;
-      return node;
+      /* Updated web-workspace content (matches the latest DataForge release).
+         Kept inline so the whole site is open source, offline-friendly and static. */
+      var DATA = {
+  "fields": [
+    {
+      "id": "computer",
+      "label": "Computer science",
+      "short": "CS",
+      "icon": "⌘"
+    },
+    {
+      "id": "aiml",
+      "label": "AI & machine learning",
+      "short": "AI/ML",
+      "icon": "✳"
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical",
+      "short": "EE",
+      "icon": "ϟ"
+    },
+    {
+      "id": "mechanical",
+      "label": "Mechanical",
+      "short": "ME",
+      "icon": "⚙"
+    },
+    {
+      "id": "civil",
+      "label": "Civil & infrastructure",
+      "short": "CE",
+      "icon": "⌂"
     }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    // --- DEVICE DETECTION (ANDROID / iOS / DESKTOP) ---
-    (function detectPlatform() {
-      const ua = navigator.userAgent || "";
-      const badge = document.getElementById("device-badge");
-      if (/Android/i.test(ua)) {
-        badge.textContent = "ANDROID READY • APK + WEB";
-      } else if (/iPhone|iPad|iPod/i.test(ua)) {
-        badge.textContent = "iOS READY • ADD TO HOME SCREEN";
-      } else {
-        badge.textContent = "DESKTOP STUDIO • ANDROID + iOS + WEB";
-      }
-    })();
-
-    // --- NAVIGATION (DESKTOP TABS + MOBILE BOTTOM DOCK SYNC) ---
-    function switchPanel(name) {
-      document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
-      const target = document.getElementById("panel-" + name);
-      if (target) target.classList.remove("hidden");
-      document.querySelectorAll(".tab, .dock-item").forEach(t => {
-        t.classList.toggle("active", t.dataset.panel === name);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    document.querySelectorAll(".tab, .dock-item").forEach(t => {
-      t.addEventListener("click", () => switchPanel(t.dataset.panel));
-    });
-    document.getElementById("btn-top-download").addEventListener("click", () => switchPanel("download"));
-
-    // --- ZOOM & THEME ---
-    let zoom = 100;
-    function applyZoom() {
-      document.documentElement.style.fontSize = (16 * zoom / 100) + "px";
-      const resetBtn = document.getElementById("btn-zoom-reset");
-      if (resetBtn) resetBtn.textContent = zoom + "%";
-      document.getElementById("zoom-status").textContent = "Android • iOS • Web Edition • " + zoom + "% Zoom";
-    }
-    document.getElementById("btn-zoom-in").addEventListener("click", () => { zoom = Math.min(140, zoom + 10); applyZoom(); });
-    document.getElementById("btn-zoom-out").addEventListener("click", () => { zoom = Math.max(80, zoom - 10); applyZoom(); });
-    const resetZoomBtn = document.getElementById("btn-zoom-reset");
-    if (resetZoomBtn) resetZoomBtn.addEventListener("click", () => { zoom = 100; applyZoom(); });
-    document.getElementById("btn-theme").addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      showToast(document.body.classList.contains("light") ? "Light Mode Enabled" : "Dark Mode Enabled");
-    });
-
-    // --- BOT PROTECTION ("I'm not a robot") ---
-    const bA = Math.floor(Math.random() * 7) + 2;
-    const bB = Math.floor(Math.random() * 7) + 3;
-    document.getElementById("bot-math").textContent = bA + " + " + bB + " = ?";
-    document.getElementById("bot-verify-btn").addEventListener("click", () => {
-      const val = parseInt(document.getElementById("bot-answer").value, 10);
-      const msg = document.getElementById("bot-msg");
-      if (val === bA + bB) {
-        document.getElementById("bot-pill").textContent = "HUMAN VERIFIED";
-        document.getElementById("bot-label").textContent = "I'm not a robot check passed!";
-        document.getElementById("bot-answer").classList.add("hidden");
-        document.getElementById("bot-verify-btn").classList.add("hidden");
-        msg.textContent = "Protected session active.";
-        msg.style.color = "var(--emerald)";
-        showToast("Human verification passed!");
-      } else {
-        msg.textContent = "Incorrect sum — please try again.";
-        msg.style.color = "var(--rose)";
-      }
-    });
-
-    // --- RENDER TRACKS ---
-    const tracksGrid = document.getElementById("tracks-grid");
-    TRACKS.forEach(t => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill " + t.color }, t.tag));
-      c.appendChild(el("h3", {}, t.title));
-      c.appendChild(el("p", {}, t.desc));
-      c.appendChild(el("div", { class: "sub-box" }, t.tip));
-      tracksGrid.appendChild(c);
-    });
-
-    // --- MULTI-PLATFORM SOLVED / UNSOLVED ARENA ---
-    function loadSolved() {
-      try { return JSON.parse(localStorage.getItem("df_solved") || "[]"); } catch (_) { return []; }
-    }
-    function saveSolved(arr) {
-      try { localStorage.setItem("df_solved", JSON.stringify(arr)); } catch (_) {}
-    }
-    let solvedSet = new Set(loadSolved());
-    let activePlatform = "ALL";
-    let activeStatus = "ALL";
-    let searchTerm = "";
-
-    const dayIndex = Math.floor(Date.now() / 86400000) % PROBLEMS.length;
-    const dailyProblem = PROBLEMS[dayIndex];
-
-    document.getElementById("btn-home-daily").addEventListener("click", () => {
-      activePlatform = "ALL";
-      activeStatus = "ALL";
-      searchTerm = dailyProblem.title;
-      document.getElementById("problem-search").value = dailyProblem.title;
-      renderPlatformChips();
-      renderProblems();
-      switchPanel("drills");
-      showToast("Today's Pick: " + dailyProblem.plat + " — " + dailyProblem.title);
-    });
-
-    function updateProgressWidgets() {
-      const solvedCount = PROBLEMS.filter(p => solvedSet.has(p.id)).length;
-      const total = PROBLEMS.length;
-      const unsolvedCount = total - solvedCount;
-      const pct = Math.round((solvedCount * 100) / total);
-      const totalXp = PROBLEMS.filter(p => solvedSet.has(p.id)).reduce((acc, p) => acc + p.xp, 0);
-
-      document.getElementById("header-xp").textContent = totalXp + " XP • " + solvedCount + "/" + total;
-      document.getElementById("home-mastery-title").textContent = solvedCount + " / " + total + " Problems Solved (" + pct + "% Mastery)";
-      document.getElementById("home-mastery-sub").textContent = unsolvedCount + " Unsolved remaining • " + totalXp + " XP earned across 7 platforms";
-      document.getElementById("home-progress-fill").style.width = pct + "%";
-      document.getElementById("drills-progress-fill").style.width = pct + "%";
-      document.getElementById("drills-stats-text").textContent = "✓ " + solvedCount + " Solved  •  ○ " + unsolvedCount + " Unsolved  •  " + totalXp + " XP";
-      document.getElementById("drills-daily-note").textContent = "🔥 Daily Pick: " + dailyProblem.plat + " (" + dailyProblem.code + ")";
-    }
-
-    const platformList = ["ALL", ...Object.keys(PLATFORM_COLORS)];
-    function renderPlatformChips() {
-      const holder = document.getElementById("platform-chips");
-      holder.textContent = "";
-      platformList.forEach(plat => {
-        const count = plat === "ALL" ? PROBLEMS.length : PROBLEMS.filter(p => p.plat === plat).length;
-        const btn = el("button", {
-          class: "filter-chip" + (activePlatform === plat ? " active" : ""),
-          onclick: () => {
-            activePlatform = plat;
-            renderPlatformChips();
-            renderProblems();
-          }
-        }, (plat === "ALL" ? "All Sources" : plat) + " (" + count + ")");
-        holder.appendChild(btn);
-      });
-    }
-
-    document.querySelectorAll("#status-chips .filter-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeStatus = btn.dataset.status;
-        document.querySelectorAll("#status-chips .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
-        renderProblems();
-      });
-    });
-
-    document.getElementById("problem-search").addEventListener("input", (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderProblems();
-    });
-
-    function renderProblems() {
-      updateProgressWidgets();
-      const grid = document.getElementById("problems-grid");
-      grid.textContent = "";
-      const list = PROBLEMS.filter(p => {
-        const isS = solvedSet.has(p.id);
-        if (activePlatform !== "ALL" && p.plat !== activePlatform) return false;
-        if (activeStatus === "SOLVED" && !isS) return false;
-        if (activeStatus === "UNSOLVED" && isS) return false;
-        if (searchTerm) {
-          const hay = (p.title + " " + p.plat + " " + p.code + " " + p.lang + " " + p.diff + " " + p.shortTip).toLowerCase();
-          if (!hay.includes(searchTerm)) return false;
+  ],
+  "fieldProblems": [
+    {
+      "id": "fair-queue",
+      "field": "computer",
+      "title": "Keep a service fair during a traffic spike",
+      "situation": "A small booking service gets a sudden burst of requests. Some customers are retrying again and again while others cannot get through.",
+      "difficulty": "Starter",
+      "impact": "Reliability · systems thinking",
+      "approach": [
+        "Measure the request rate and identify the bottleneck before changing code.",
+        "Compare a queue, a rate limit and a retry policy; make overload visible instead of hiding it.",
+        "Test burst traffic and confirm that requests recover cleanly after the spike."
+      ],
+      "resources": [
+        {
+          "name": "HackerRank problem solving",
+          "kind": "Practice",
+          "url": "https://www.hackerrank.com/domains/algorithms"
+        },
+        {
+          "name": "OSSU computer science curriculum",
+          "kind": "Open source",
+          "url": "https://github.com/ossu/computer-science"
         }
-        return true;
-      });
-
-      if (list.length === 0) {
-        const empty = el("div", { class: "card" });
-        empty.appendChild(el("h3", {}, "No matching problems found"));
-        empty.appendChild(el("p", {}, "Try switching platform filter, status filter, or clearing your search box."));
-        grid.appendChild(empty);
-        return;
-      }
-
-      list.forEach(p => {
-        const isS = solvedSet.has(p.id);
-        const c = el("div", { class: "card" });
-        const top = el("div", { class: "row" });
-        const colorCls = PLATFORM_COLORS[p.plat] || "";
-        top.appendChild(el("span", { class: "pill " + colorCls }, p.plat + " • " + p.code + " • " + p.lang));
-
-        const toggleBtn = el("button", {
-          class: "btn " + (isS ? "btn-emerald" : ""),
-          onclick: () => {
-            if (solvedSet.has(p.id)) {
-              solvedSet.delete(p.id);
-              showToast("Marked Unsolved: " + p.code);
-            } else {
-              solvedSet.add(p.id);
-              showToast("Solved " + p.code + "! +" + p.xp + " XP");
-            }
-            saveSolved([...solvedSet]);
-            renderProblems();
-          }
-        }, isS ? "✓ SOLVED" : "○ UNSOLVED");
-        top.appendChild(toggleBtn);
-        c.appendChild(top);
-
-        c.appendChild(el("h3", {}, p.title + " (" + p.diff + " • +" + p.xp + " XP)"));
-        c.appendChild(el("div", { class: "sub-box" }, p.shortTip));
-        c.appendChild(el("p", {}, p.longTip));
-
-        const hintBox = el("div", { class: "sub-box hidden", style: "border-color:var(--amber);" }, "Pattern Hint: " + p.hint);
-        const actions = el("div", { class: "controls" });
-        actions.appendChild(el("a", { class: "btn btn-primary", href: p.url, target: "_blank", rel: "noopener" }, "Solve on " + p.plat + " ↗"));
-        actions.appendChild(el("button", {
-          class: "btn",
-          onclick: (e) => {
-            hintBox.classList.toggle("hidden");
-            e.currentTarget.textContent = hintBox.classList.contains("hidden") ? "Show Hint" : "Hide Hint";
-          }
-        }, "Show Hint"));
-        c.appendChild(actions);
-        c.appendChild(hintBox);
-        grid.appendChild(c);
-      });
-    }
-    renderPlatformChips();
-    renderProblems();
-
-    // --- RENDER GATE QUIZ ---
-    const gateGrid = document.getElementById("gate-grid");
-    GATE_QS.forEach(item => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill" }, item.subj));
-      c.appendChild(el("h3", {}, item.q));
-      const feedback = el("p", { style: "font-weight:600;margin-top:6px;" });
-      item.opts.forEach((opt, idx) => {
-        const btn = el("button", { class: "quiz-opt" }, String.fromCharCode(65 + idx) + ". " + opt);
-        btn.addEventListener("click", () => {
-          c.querySelectorAll(".quiz-opt").forEach((b, i) => {
-            b.classList.remove("correct", "wrong");
-            if (i === item.ans) b.classList.add("correct");
-            else if (i === idx) b.classList.add("wrong");
-          });
-          feedback.textContent = (idx === item.ans ? "Correct! " : "Explanation: ") + item.exp;
-          feedback.style.color = idx === item.ans ? "var(--emerald)" : "var(--amber)";
-        });
-        c.appendChild(btn);
-      });
-      c.appendChild(feedback);
-      gateGrid.appendChild(c);
-    });
-
-    // --- INTERACTIVE CAREER STREAM FINDER ---
-    document.querySelectorAll("#career-quiz-row button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const out = document.getElementById("career-quiz-result");
-        out.textContent = STREAM_RECO[btn.dataset.stream] || "";
-        out.classList.remove("hidden");
-      });
-    });
-
-    // --- RENDER CAREER, COMPANIES, MENTORS ---
-    GROWTH.forEach(g => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("h3", {}, g.title));
-      c.appendChild(el("div", { class: "sub-box" }, "Job Path: " + g.job));
-      c.appendChild(el("div", { class: "sub-box" }, "Business / Startup Path: " + g.biz));
-      document.getElementById("growth-grid").appendChild(c);
-    });
-    COMPANIES.forEach(co => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill" }, co.sector));
-      c.appendChild(el("h3", {}, co.name));
-      c.appendChild(el("p", {}, "Roles: " + co.roles));
-      c.appendChild(el("a", { class: "btn", href: co.url, target: "_blank", rel: "noopener" }, "Explore Careers ↗"));
-      document.getElementById("companies-grid").appendChild(c);
-    });
-    MENTORS.forEach(m => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill emerald" }, m.plat));
-      c.appendChild(el("h3", {}, m.name));
-      c.appendChild(el("p", {}, m.topic));
-      c.appendChild(el("a", { class: "btn", href: m.url, target: "_blank", rel: "noopener" }, "Follow Profile ↗"));
-      document.getElementById("mentors-grid").appendChild(c);
-    });
-
-    // --- RENDER RESEARCH ---
-    RESEARCH.forEach(r => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill rose" }, r.field));
-      c.appendChild(el("h3", {}, r.title));
-      c.appendChild(el("p", {}, r.desc));
-      document.getElementById("research-grid").appendChild(c);
-    });
-
-    // --- RENDER SONGS, QUOTES & BREATHING TIMER ---
-    SONGS.forEach(s => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill emerald" }, s.vibe));
-      c.appendChild(el("h3", {}, s.title));
-      c.appendChild(el("a", { class: "btn", href: s.url, target: "_blank", rel: "noopener" }, "Listen Good-Vibes Track ↗"));
-      document.getElementById("songs-grid").appendChild(c);
-    });
-    QUOTES.forEach(q => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill amber" }, q.role));
-      c.appendChild(el("h3", {}, q.name));
-      c.appendChild(el("p", {}, "“" + q.quote + "”"));
-      document.getElementById("quotes-grid").appendChild(c);
-    });
-
-    let breathTimer = null;
-    let breathSec = 0;
-    document.getElementById("btn-breath").addEventListener("click", () => {
-      const btn = document.getElementById("btn-breath");
-      const orb = document.getElementById("breath-orb");
-      const lbl = document.getElementById("breath-phase");
-      if (breathTimer) {
-        clearInterval(breathTimer);
-        breathTimer = null;
-        breathSec = 0;
-        btn.textContent = "Start Breathing";
-        orb.style.transform = "scale(1)";
-        orb.textContent = "Calm";
-        lbl.textContent = "Paused — Tap Start anytime";
-        return;
-      }
-      btn.textContent = "Pause Breathing";
-      const tick = () => {
-        if (breathSec < 4) { orb.style.transform = "scale(1.22)"; orb.textContent = "Inhale"; lbl.textContent = "Inhale Gently (" + (4 - breathSec) + "s)"; }
-        else if (breathSec < 11) { orb.style.transform = "scale(1.24)"; orb.textContent = "Hold"; lbl.textContent = "Hold Calmly (" + (11 - breathSec) + "s)"; }
-        else { orb.style.transform = "scale(0.84)"; orb.textContent = "Exhale"; lbl.textContent = "Exhale Slowly (" + (19 - breathSec) + "s)"; }
-        breathSec = (breathSec + 1) % 19;
-      };
-      tick();
-      breathTimer = setInterval(tick, 1000);
-    });
-
-    // --- RENDER ARCHITECTURE & COPY UPI ---
-    ARCH.forEach(a => {
-      const c = el("div", { class: "card" });
-      c.appendChild(el("span", { class: "pill" }, a.badge));
-      c.appendChild(el("h3", {}, a.title));
-      c.appendChild(el("p", {}, a.desc));
-      document.getElementById("arch-grid").appendChild(c);
-    });
-    function copyUpi(upi, btn) {
-      navigator.clipboard?.writeText(upi).then(() => {
-        const old = btn.textContent;
-        btn.textContent = "Copied!";
-        showToast("Copied UPI ID: " + upi);
-        setTimeout(() => { btn.textContent = old; }, 1600);
-      });
-    }
-
-    // --- AUTO-DETECT GITHUB REPO & SMART DIRECT APK DOWNLOAD RESOLVER ---
-    (function wireRepoLinks() {
-      let owner = "krishrajshukla-eng";
-      let repo = "DataForge";
-      let branch = "main";
-      try {
-        const host = window.location.hostname || "";
-        const parts = (window.location.pathname || "").split("/").filter(Boolean);
-        if (host.endsWith(".github.io") && parts.length >= 1) {
-          owner = host.replace(".github.io", "");
-          repo = parts[0];
-        } else if (host.includes("githack.com") && parts.length >= 3) {
-          owner = parts[0];
-          repo = parts[1];
-          branch = parts[2];
-        } else if (host.includes("githack.com") && parts.length >= 2) {
-          owner = parts[0];
-          repo = parts[1];
+      ]
+    },
+    {
+      "id": "motor-health",
+      "field": "aiml",
+      "title": "Spot a motor fault before a shutdown",
+      "situation": "A factory has vibration and temperature readings from healthy machines, plus a few labelled maintenance events. The goal is an early, explainable warning.",
+      "difficulty": "Intermediate",
+      "impact": "Signals · machine learning · safety",
+      "approach": [
+        "Plot sensor windows and check for missing values, drift and label leakage.",
+        "Build a simple threshold or logistic-regression baseline before trying a larger model.",
+        "Compare precision and recall at realistic alert rates; document what the model cannot know."
+      ],
+      "resources": [
+        {
+          "name": "Hugging Face course",
+          "kind": "Course",
+          "url": "https://huggingface.co/learn"
+        },
+        {
+          "name": "scikit-learn tutorials",
+          "kind": "Reference",
+          "url": "https://scikit-learn.org/stable/tutorial/index.html"
+        },
+        {
+          "name": "scikit-learn on GitHub",
+          "kind": "Open source",
+          "url": "https://github.com/scikit-learn/scikit-learn"
         }
-      } catch (_) {}
+      ]
+    },
+    {
+      "id": "battery-drift",
+      "field": "electrical",
+      "title": "Catch a battery pack drifting out of its safe range",
+      "situation": "A battery monitor sees voltage and temperature changes as a device works. A missed thermal warning can shorten pack life or create a safety risk.",
+      "difficulty": "Intermediate",
+      "impact": "Embedded systems · testing · safety",
+      "approach": [
+        "Write down the safe operating limits and the sensors needed to observe them.",
+        "Design a sampling and alert rule that accounts for noisy measurements and sensor failure.",
+        "Test normal, boundary and fault conditions with simulated inputs before connecting hardware."
+      ],
+      "resources": [
+        {
+          "name": "Arduino documentation",
+          "kind": "Reference",
+          "url": "https://docs.arduino.cc/"
+        },
+        {
+          "name": "All About Circuits textbook",
+          "kind": "Course",
+          "url": "https://www.allaboutcircuits.com/textbook/"
+        }
+      ]
+    },
+    {
+      "id": "fan-vibration",
+      "field": "mechanical",
+      "title": "Find the source of a fan that suddenly vibrates",
+      "situation": "After a bearing replacement, a ventilation fan is louder and draws more power. The team needs a safe, repeatable way to diagnose the change.",
+      "difficulty": "Starter",
+      "impact": "Measurement · design · maintenance",
+      "approach": [
+        "Record operating speed, vibration, sound and power under the same conditions.",
+        "Separate likely imbalance, alignment and bearing causes with one controlled change at a time.",
+        "Compare the measured result with the service baseline and set a clear maintenance threshold."
+      ],
+      "resources": [
+        {
+          "name": "OpenFOAM documentation",
+          "kind": "Reference",
+          "url": "https://www.openfoam.com/documentation/"
+        },
+        {
+          "name": "OpenFOAM on GitHub",
+          "kind": "Open source",
+          "url": "https://github.com/OpenFOAM/OpenFOAM-dev"
+        }
+      ]
+    },
+    {
+      "id": "street-flooding",
+      "field": "civil",
+      "title": "Reduce flooding after a street is repaved",
+      "situation": "Residents report water pooling after a road upgrade. You need to understand how slope, runoff and drain capacity interact before proposing a fix.",
+      "difficulty": "Stretch",
+      "impact": "Public infrastructure · data · resilience",
+      "approach": [
+        "Map the low points, catchments and existing drains; check rainfall assumptions and field observations.",
+        "Estimate runoff under more than one storm scenario and identify the biggest uncertainty.",
+        "Compare maintenance, drainage and permeable-surface options with safety and lifecycle cost in mind."
+      ],
+      "resources": [
+        {
+          "name": "FHWA hydraulics resources",
+          "kind": "Reference",
+          "url": "https://www.fhwa.dot.gov/engineering/hydraulics/"
+        },
+        {
+          "name": "OpenStreetMap data tools",
+          "kind": "Open source",
+          "url": "https://github.com/osm2pgsql-dev/osm2pgsql"
+        }
+      ]
+    }
+  ],
+  "codingTopics": [
+    "All",
+    "Python",
+    "JavaScript",
+    "Java",
+    "C++",
+    "HTML & CSS"
+  ],
+  "codingResources": [
+    {
+      "topic": "Python",
+      "title": "The Python Tutorial",
+      "kind": "Official guide",
+      "detail": "A hands-on introduction to Python syntax, data structures, modules, and errors.",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "topic": "Python",
+      "title": "Python beginner course videos",
+      "kind": "Video search",
+      "detail": "Choose a recent beginner lesson or full course at your own pace.",
+      "url": "https://www.youtube.com/results?search_query=Python+beginner+course+freeCodeCamp"
+    },
+    {
+      "topic": "Python",
+      "title": "Python exercises",
+      "kind": "Practice",
+      "detail": "Short coding challenges for building fluency with core concepts.",
+      "url": "https://www.hackerrank.com/domains/python"
+    },
+    {
+      "topic": "JavaScript",
+      "title": "JavaScript Guide",
+      "kind": "Official guide",
+      "detail": "The language guide from MDN, from first steps through asynchronous code.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "topic": "JavaScript",
+      "title": "JavaScript beginner course videos",
+      "kind": "Video search",
+      "detail": "Browse project-led JavaScript lessons and pick a course that fits your level.",
+      "url": "https://www.youtube.com/results?search_query=JavaScript+beginner+course+The+Net+Ninja"
+    },
+    {
+      "topic": "JavaScript",
+      "title": "JavaScript exercises",
+      "kind": "Practice",
+      "detail": "Practice language fundamentals with browser-based challenges.",
+      "url": "https://www.hackerrank.com/domains/javascript"
+    },
+    {
+      "topic": "Java",
+      "title": "Learn Java",
+      "kind": "Official guide",
+      "detail": "Structured learning material from the Java developer community.",
+      "url": "https://dev.java/learn/"
+    },
+    {
+      "topic": "Java",
+      "title": "Java beginner course videos",
+      "kind": "Video search",
+      "detail": "Find beginner-friendly Java courses and guided coding examples.",
+      "url": "https://www.youtube.com/results?search_query=Java+beginner+course+freeCodeCamp"
+    },
+    {
+      "topic": "Java",
+      "title": "Java practice",
+      "kind": "Practice",
+      "detail": "Solve programming exercises and check your understanding.",
+      "url": "https://www.hackerrank.com/domains/java"
+    },
+    {
+      "topic": "C++",
+      "title": "Learn C++",
+      "kind": "Official guide",
+      "detail": "A clear, comprehensive tutorial covering modern C++ step by step.",
+      "url": "https://www.learncpp.com/"
+    },
+    {
+      "topic": "C++",
+      "title": "C++ beginner course videos",
+      "kind": "Video search",
+      "detail": "Browse full courses and focused explanations for C++ fundamentals.",
+      "url": "https://www.youtube.com/results?search_query=C%2B%2B+beginner+course+freeCodeCamp"
+    },
+    {
+      "topic": "C++",
+      "title": "C++ practice",
+      "kind": "Practice",
+      "detail": "Build comfort with algorithms and language syntax through exercises.",
+      "url": "https://www.hackerrank.com/domains/cpp"
+    },
+    {
+      "topic": "HTML & CSS",
+      "title": "HTML and CSS learning paths",
+      "kind": "Official guide",
+      "detail": "MDN learning modules for accessible, semantic web pages and styling.",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+    },
+    {
+      "topic": "HTML & CSS",
+      "title": "Build a web page with video lessons",
+      "kind": "Video search",
+      "detail": "Find project-based beginner videos and follow along in your editor.",
+      "url": "https://www.youtube.com/results?search_query=HTML+CSS+beginner+project+freeCodeCamp"
+    },
+    {
+      "topic": "HTML & CSS",
+      "title": "Frontend Mentor challenges",
+      "kind": "Practice",
+      "detail": "Practice turning real interface designs into responsive pages.",
+      "url": "https://www.frontendmentor.io/challenges"
+    }
+  ],
+  "creators": [
+    {
+      "name": "freeCodeCamp",
+      "focus": "Long-form courses and practical coding projects.",
+      "url": "https://www.youtube.com/@freecodecamp"
+    },
+    {
+      "name": "CS50",
+      "focus": "Computer science foundations and guided problem solving.",
+      "url": "https://www.youtube.com/@cs50"
+    },
+    {
+      "name": "The Net Ninja",
+      "focus": "Focused web development tutorials and project series.",
+      "url": "https://www.youtube.com/@NetNinja"
+    }
+  ],
+  "dsaTopics": [
+    {
+      "topic": "Arrays & hashing",
+      "items": [
+        [
+          "Two Sum",
+          "two-sum"
+        ],
+        [
+          "Contains Duplicate",
+          "contains-duplicate"
+        ],
+        [
+          "Valid Anagram",
+          "valid-anagram"
+        ],
+        [
+          "Group Anagrams",
+          "group-anagrams"
+        ],
+        [
+          "Top K Frequent Elements",
+          "top-k-frequent-elements"
+        ],
+        [
+          "Product of Array Except Self",
+          "product-of-array-except-self"
+        ],
+        [
+          "Valid Sudoku",
+          "valid-sudoku"
+        ],
+        [
+          "Longest Consecutive Sequence",
+          "longest-consecutive-sequence"
+        ],
+        [
+          "Majority Element",
+          "majority-element"
+        ],
+        [
+          "Move Zeroes",
+          "move-zeroes"
+        ],
+        [
+          "Best Time to Buy and Sell Stock",
+          "best-time-to-buy-and-sell-stock"
+        ],
+        [
+          "Maximum Subarray",
+          "maximum-subarray"
+        ]
+      ]
+    },
+    {
+      "topic": "Two pointers",
+      "items": [
+        [
+          "Valid Palindrome",
+          "valid-palindrome"
+        ],
+        [
+          "Two Sum II — Input Array Is Sorted",
+          "two-sum-ii-input-array-is-sorted"
+        ],
+        [
+          "3Sum",
+          "3sum"
+        ],
+        [
+          "Container With Most Water",
+          "container-with-most-water"
+        ],
+        [
+          "Trapping Rain Water",
+          "trapping-rain-water"
+        ],
+        [
+          "Remove Duplicates from Sorted Array",
+          "remove-duplicates-from-sorted-array"
+        ],
+        [
+          "Sort Colors",
+          "sort-colors"
+        ],
+        [
+          "Merge Sorted Array",
+          "merge-sorted-array"
+        ]
+      ]
+    },
+    {
+      "topic": "Sliding window",
+      "items": [
+        [
+          "Longest Substring Without Repeating Characters",
+          "longest-substring-without-repeating-characters"
+        ],
+        [
+          "Longest Repeating Character Replacement",
+          "longest-repeating-character-replacement"
+        ],
+        [
+          "Permutation in String",
+          "permutation-in-string"
+        ],
+        [
+          "Minimum Window Substring",
+          "minimum-window-substring"
+        ],
+        [
+          "Sliding Window Maximum",
+          "sliding-window-maximum"
+        ],
+        [
+          "Find All Anagrams in a String",
+          "find-all-anagrams-in-a-string"
+        ]
+      ]
+    },
+    {
+      "topic": "Stack",
+      "items": [
+        [
+          "Valid Parentheses",
+          "valid-parentheses"
+        ],
+        [
+          "Min Stack",
+          "min-stack"
+        ],
+        [
+          "Evaluate Reverse Polish Notation",
+          "evaluate-reverse-polish-notation"
+        ],
+        [
+          "Generate Parentheses",
+          "generate-parentheses"
+        ],
+        [
+          "Daily Temperatures",
+          "daily-temperatures"
+        ],
+        [
+          "Car Fleet",
+          "car-fleet"
+        ],
+        [
+          "Largest Rectangle in Histogram",
+          "largest-rectangle-in-histogram"
+        ]
+      ]
+    },
+    {
+      "topic": "Binary search",
+      "items": [
+        [
+          "Binary Search",
+          "binary-search"
+        ],
+        [
+          "Search a 2D Matrix",
+          "search-a-2d-matrix"
+        ],
+        [
+          "Koko Eating Bananas",
+          "koko-eating-bananas"
+        ],
+        [
+          "Find Minimum in Rotated Sorted Array",
+          "find-minimum-in-rotated-sorted-array"
+        ],
+        [
+          "Search in Rotated Sorted Array",
+          "search-in-rotated-sorted-array"
+        ]
+      ]
+    },
+    {
+      "topic": "Linked lists",
+      "items": [
+        [
+          "Reverse Linked List",
+          "reverse-linked-list"
+        ],
+        [
+          "Linked List Cycle",
+          "linked-list-cycle"
+        ],
+        [
+          "Merge Two Sorted Lists",
+          "merge-two-sorted-lists"
+        ],
+        [
+          "Remove Nth Node From End of List",
+          "remove-nth-node-from-end-of-list"
+        ],
+        [
+          "Reorder List",
+          "reorder-list"
+        ],
+        [
+          "Add Two Numbers",
+          "add-two-numbers"
+        ],
+        [
+          "Copy List with Random Pointer",
+          "copy-list-with-random-pointer"
+        ]
+      ]
+    },
+    {
+      "topic": "Trees",
+      "items": [
+        [
+          "Invert Binary Tree",
+          "invert-binary-tree"
+        ],
+        [
+          "Maximum Depth of Binary Tree",
+          "maximum-depth-of-binary-tree"
+        ],
+        [
+          "Diameter of Binary Tree",
+          "diameter-of-binary-tree"
+        ],
+        [
+          "Balanced Binary Tree",
+          "balanced-binary-tree"
+        ],
+        [
+          "Same Tree",
+          "same-tree"
+        ],
+        [
+          "Subtree of Another Tree",
+          "subtree-of-another-tree"
+        ],
+        [
+          "Lowest Common Ancestor of a BST",
+          "lowest-common-ancestor-of-a-binary-search-tree"
+        ],
+        [
+          "Binary Tree Level Order Traversal",
+          "binary-tree-level-order-traversal"
+        ],
+        [
+          "Binary Tree Right Side View",
+          "binary-tree-right-side-view"
+        ],
+        [
+          "Validate Binary Search Tree",
+          "validate-binary-search-tree"
+        ],
+        [
+          "Kth Smallest Element in a BST",
+          "kth-smallest-element-in-a-bst"
+        ],
+        [
+          "Construct Binary Tree from Preorder and Inorder Traversal",
+          "construct-binary-tree-from-preorder-and-inorder-traversal"
+        ],
+        [
+          "Serialize and Deserialize Binary Tree",
+          "serialize-and-deserialize-binary-tree"
+        ],
+        [
+          "Binary Tree Maximum Path Sum",
+          "binary-tree-maximum-path-sum"
+        ]
+      ]
+    },
+    {
+      "topic": "Heaps",
+      "items": [
+        [
+          "Kth Largest Element in an Array",
+          "kth-largest-element-in-an-array"
+        ],
+        [
+          "Task Scheduler",
+          "task-scheduler"
+        ],
+        [
+          "Find Median from Data Stream",
+          "find-median-from-data-stream"
+        ]
+      ]
+    },
+    {
+      "topic": "Backtracking & tries",
+      "items": [
+        [
+          "Subsets",
+          "subsets"
+        ],
+        [
+          "Permutations",
+          "permutations"
+        ],
+        [
+          "Combination Sum",
+          "combination-sum"
+        ],
+        [
+          "Word Search",
+          "word-search"
+        ],
+        [
+          "Palindrome Partitioning",
+          "palindrome-partitioning"
+        ],
+        [
+          "Implement Trie (Prefix Tree)",
+          "implement-trie-prefix-tree"
+        ]
+      ]
+    },
+    {
+      "topic": "Graphs",
+      "items": [
+        [
+          "Number of Islands",
+          "number-of-islands"
+        ],
+        [
+          "Max Area of Island",
+          "max-area-of-island"
+        ],
+        [
+          "Clone Graph",
+          "clone-graph"
+        ],
+        [
+          "Course Schedule",
+          "course-schedule"
+        ],
+        [
+          "Pacific Atlantic Water Flow",
+          "pacific-atlantic-water-flow"
+        ],
+        [
+          "Redundant Connection",
+          "redundant-connection"
+        ],
+        [
+          "Word Ladder",
+          "word-ladder"
+        ]
+      ]
+    },
+    {
+      "topic": "Dynamic programming",
+      "items": [
+        [
+          "Climbing Stairs",
+          "climbing-stairs"
+        ],
+        [
+          "House Robber",
+          "house-robber"
+        ],
+        [
+          "Coin Change",
+          "coin-change"
+        ],
+        [
+          "Longest Increasing Subsequence",
+          "longest-increasing-subsequence"
+        ],
+        [
+          "Unique Paths",
+          "unique-paths"
+        ],
+        [
+          "Decode Ways",
+          "decode-ways"
+        ],
+        [
+          "Word Break",
+          "word-break"
+        ],
+        [
+          "Combination Sum IV",
+          "combination-sum-iv"
+        ],
+        [
+          "Longest Common Subsequence",
+          "longest-common-subsequence"
+        ],
+        [
+          "Edit Distance",
+          "edit-distance"
+        ]
+      ]
+    },
+    {
+      "topic": "Greedy & intervals",
+      "items": [
+        [
+          "Jump Game",
+          "jump-game"
+        ],
+        [
+          "Jump Game II",
+          "jump-game-ii"
+        ],
+        [
+          "Gas Station",
+          "gas-station"
+        ],
+        [
+          "Merge Intervals",
+          "merge-intervals"
+        ],
+        [
+          "Insert Interval",
+          "insert-interval"
+        ],
+        [
+          "Non-overlapping Intervals",
+          "non-overlapping-intervals"
+        ],
+        [
+          "Minimum Number of Arrows to Burst Balloons",
+          "minimum-number-of-arrows-to-burst-balloons"
+        ]
+      ]
+    },
+    {
+      "topic": "Bit & math",
+      "items": [
+        [
+          "Single Number",
+          "single-number"
+        ],
+        [
+          "Number of 1 Bits",
+          "number-of-1-bits"
+        ],
+        [
+          "Counting Bits",
+          "counting-bits"
+        ],
+        [
+          "Reverse Bits",
+          "reverse-bits"
+        ],
+        [
+          "Pow(x, n)",
+          "powx-n"
+        ],
+        [
+          "Plus One",
+          "plus-one"
+        ],
+        [
+          "Sqrt(x)",
+          "sqrtx"
+        ],
+        [
+          "Power of Two",
+          "power-of-two"
+        ]
+      ]
+    }
+  ],
+  "pathways": {
+    "computer": {
+      "headline": "Software engineering",
+      "summary": "Turn core programming skills into reliable software that solves a real need.",
+      "totalHours": 144,
+      "stages": [
+        {
+          "title": "Build your base",
+          "focus": "Programming fundamentals, data structures and Git.",
+          "proof": "Ship a small command-line tool with tests."
+        },
+        {
+          "title": "Think in systems",
+          "focus": "APIs, databases, networking and clear interfaces.",
+          "proof": "Design and build a small service end to end."
+        },
+        {
+          "title": "Practice like a team",
+          "focus": "Code review, debugging, accessibility and deployment.",
+          "proof": "Improve an open-source issue or collaborate on a project."
+        },
+        {
+          "title": "Show your craft",
+          "focus": "Choose a domain and make trade-offs visible.",
+          "proof": "Publish a polished project with a short design note."
+        }
+      ]
+    },
+    "aiml": {
+      "headline": "AI & machine learning",
+      "summary": "Move from Python and data foundations to evaluated, useful ML systems.",
+      "totalHours": 192,
+      "stages": [
+        {
+          "title": "Make the foundations steady",
+          "focus": "Python, algebra, probability, data handling and notebooks.",
+          "proof": "Explore a dataset and explain what it can and cannot tell you."
+        },
+        {
+          "title": "Learn classical ML",
+          "focus": "Baselines, features, train/test splits and scikit-learn.",
+          "proof": "Compare two models and document a sensible baseline."
+        },
+        {
+          "title": "Build with deep learning",
+          "focus": "Neural networks, embeddings and one focused PyTorch project.",
+          "proof": "Train a small model and track its experiments."
+        },
+        {
+          "title": "Evaluate for the real world",
+          "focus": "Error analysis, fairness, privacy, deployment and monitoring.",
+          "proof": "Publish a project card with limitations and next steps."
+        }
+      ]
+    },
+    "electrical": {
+      "headline": "Electrical & embedded systems",
+      "summary": "Connect circuit fundamentals to measured, dependable devices.",
+      "totalHours": 168,
+      "stages": [
+        {
+          "title": "Read the signals",
+          "focus": "Circuit basics, sensors, units and safe measurement.",
+          "proof": "Record a sensor signal and explain its noise."
+        },
+        {
+          "title": "Control a small system",
+          "focus": "Microcontrollers, sampling and simple feedback.",
+          "proof": "Build a sensor-to-action prototype."
+        },
+        {
+          "title": "Design for reliability",
+          "focus": "Power budgets, thermal behavior and fault handling.",
+          "proof": "Add a safe failure mode and test it."
+        },
+        {
+          "title": "Document the build",
+          "focus": "Schematics, firmware structure and repeatable tests.",
+          "proof": "Publish a build guide with measurements."
+        }
+      ]
+    },
+    "mechanical": {
+      "headline": "Mechanical engineering",
+      "summary": "Use physics, design and testing to make a mechanism work beyond the sketch.",
+      "totalHours": 168,
+      "stages": [
+        {
+          "title": "Model the forces",
+          "focus": "Statics, materials, free-body diagrams and units.",
+          "proof": "Check a simple load case by hand and in a model."
+        },
+        {
+          "title": "Design the part",
+          "focus": "CAD, tolerances, joints and manufacturability.",
+          "proof": "Create a part and explain its key constraints."
+        },
+        {
+          "title": "Test the behavior",
+          "focus": "Thermal or fluid basics, instrumentation and iteration.",
+          "proof": "Compare one measured result with your prediction."
+        },
+        {
+          "title": "Tell the engineering story",
+          "focus": "Trade-offs, safety factors and clear technical communication.",
+          "proof": "Share a short case study of a design revision."
+        }
+      ]
+    },
+    "civil": {
+      "headline": "Civil & environmental engineering",
+      "summary": "Understand site conditions, model constraints and design for people and place.",
+      "totalHours": 168,
+      "stages": [
+        {
+          "title": "Understand the site",
+          "focus": "Units, loads, material behavior and local context.",
+          "proof": "Map the constraints for a small site problem."
+        },
+        {
+          "title": "Model the system",
+          "focus": "Structures or water flow, assumptions and boundary conditions.",
+          "proof": "Build a transparent first-pass calculation."
+        },
+        {
+          "title": "Check impact and safety",
+          "focus": "Codes, uncertainty, sustainability and failure modes.",
+          "proof": "Run a sensitivity check and explain the limits."
+        },
+        {
+          "title": "Present a practical proposal",
+          "focus": "Evidence, stakeholder needs and maintainability.",
+          "proof": "Create a concise proposal with a risk checklist."
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "id": "technology-leaders",
+      "title": "Tech leaders",
+      "description": "Reflections on building useful technology, learning continuously, and thinking at scale.",
+      "people": [
+        {
+          "name": "Elon Musk",
+          "label": "Technology entrepreneur",
+          "thought": "Start with the constraint you can measure, test a small change, and let real results guide the next step."
+        },
+        {
+          "name": "Sundar Pichai",
+          "label": "Technology leader",
+          "thought": "Stay curious about everyday tools; thoughtful improvements can help people at enormous scale."
+        },
+        {
+          "name": "Bill Gates",
+          "label": "Technology founder and philanthropist",
+          "thought": "Keep learning beyond your current specialty, and make room for long-term research alongside delivery."
+        }
+      ]
+    },
+    {
+      "id": "innovators-and-visionaries",
+      "title": "Innovators & visionaries",
+      "description": "Different eras and disciplines, with a practical lesson to carry into your own work.",
+      "people": [
+        {
+          "name": "Albert Einstein",
+          "label": "Physicist",
+          "thought": "Ask clear questions and make your assumptions visible; a simple model is easier to test and improve."
+        },
+        {
+          "name": "James Bond",
+          "label": "Fictional problem-solver",
+          "thought": "As a story character, Bond is a reminder to prepare, adapt, and use tools carefully—not a historical innovator."
+        },
+        {
+          "name": "Thomas Edison",
+          "label": "Inventor and entrepreneur",
+          "thought": "Treat experiments as a way to gather evidence, including when the first approach does not work."
+        },
+        {
+          "name": "Aryabhata",
+          "label": "Mathematician and astronomer",
+          "thought": "Look for patterns, reason carefully, and explain methods so knowledge can travel beyond one person."
+        },
+        {
+          "name": "A. P. J. Abdul Kalam",
+          "label": "Aerospace scientist and public servant",
+          "thought": "Pair imagination with disciplined practice and direct your skills toward work that benefits people."
+        },
+        {
+          "name": "Swami Vivekananda",
+          "label": "Teacher and philosopher",
+          "thought": "Bring focus and purpose to the work in front of you, then keep showing up with care."
+        },
+        {
+          "name": "J. R. D. Tata",
+          "label": "Aviation and industry pioneer",
+          "thought": "Hold high standards while remembering the people affected by the systems you build."
+        },
+        {
+          "name": "Ratan Tata",
+          "label": "Business leader and philanthropist",
+          "thought": "Let trust, humility, and responsibility shape how an organization grows."
+        },
+        {
+          "name": "Jamsetji Tata",
+          "label": "Industrialist and institution builder",
+          "thought": "Think beyond the next transaction; durable institutions can create value for generations."
+        },
+        {
+          "name": "Dhirubhai Ambani",
+          "label": "Entrepreneur",
+          "thought": "Look for ways to make useful services accessible, while testing whether the economics can last."
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "price": "₹0",
+      "cadence": "always",
+      "intro": "A practical place to start.",
+      "features": [
+        "All field explorers",
+        "Career pathway builder",
+        "Starter problem playbooks"
+      ],
+      "detail": "Explore branches, work through guided problem breakdowns, and shape a study plan at your own pace."
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "price": "₹299",
+      "cadence": " / month",
+      "intro": "More structure for steady growth.",
+      "badge": "Most useful next step",
+      "features": [
+        "Everything in Free",
+        "Deeper problem-solving playbooks",
+        "AI/ML growth pathway packs",
+        "Weekly practice planner",
+        "Proposed catalog: 1,000 DSA problems"
+      ],
+      "detail": "A proposed guided practice tier: richer engineering cases, AI/ML skill packs, a weekly plan, and a target 1,000-problem DSA catalog. These paid features are not active yet."
+    },
+    {
+      "id": "pro",
+      "name": "Pro Premium",
+      "price": "₹799",
+      "cadence": " / month",
+      "intro": "For ambitious, research-minded builders.",
+      "features": [
+        "Everything in Premium",
+        "Research-style problem deep dives",
+        "Portfolio and capstone milestones",
+        "Advanced evaluation checklists",
+        "Proposed catalog: 200,000 practice items"
+      ],
+      "detail": "A proposed advanced tier built around problem framing, baselines, experiments, evaluation, portfolio milestones, and a target 200,000-item practice catalog. These paid features are not active yet, and this is not a promise of affiliation with any research lab."
+    }
+  ]
+};
 
-      const repoUrl = "https://github.com/" + owner + "/" + repo;
-      const releasesUrl = repoUrl + "/releases";
-      const rawCdnApkUrl = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + branch + "/docs/downloads/DataForge-Android.apk";
-      const rawCdnAltBranch = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + (branch === "main" ? "master" : "main") + "/docs/downloads/DataForge-Android.apk";
-      const mirrorApkUrl = repoUrl + "/raw/" + branch + "/docs/downloads/DataForge-Android.apk";
-      const releaseLatestApkUrl = repoUrl + "/releases/latest/download/DataForge-Android.apk";
-      const zipUrl = repoUrl + "/archive/refs/heads/" + branch + ".zip";
+      var $ = function (sel, root) { return (root || document).querySelector(sel); };
+      var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-      let activeApkUrl = rawCdnApkUrl;
-      const primaryIds = ["hero-apk-download", "dl-main-apk", "dl-card-apk"];
-      const setHref = (id, url) => { const node = document.getElementById(id); if (node) node.href = url; };
-      const applyPrimaryUrl = (url) => {
-        activeApkUrl = url;
-        primaryIds.forEach(id => setHref(id, url));
-      };
-      const setStatus = (text, color) => {
-        ["apk-live-status", "dl-hub-status"].forEach(id => {
-          const n = document.getElementById(id);
-          if (n) { n.textContent = text; n.style.color = color; }
+      function esc(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function arrow() { return '<span aria-hidden="true">↗</span>'; }
+
+      /* ---------------- Field lab ---------------- */
+      var fieldMap = {};
+      DATA.fields.forEach(function (f) { fieldMap[f.id] = f; });
+
+      var fieldState = { filter: "all", open: {} };
+      fieldState.open[DATA.fieldProblems[0].id] = true;
+
+      function renderFieldFilters() {
+        var html = '<button type="button" class="filter-btn" data-field="all" aria-pressed="' + (fieldState.filter === "all") + '">All fields</button>';
+        DATA.fields.forEach(function (f) {
+          html += '<button type="button" class="filter-btn" data-field="' + esc(f.id) + '" aria-pressed="' + (fieldState.filter === f.id) + '">' + esc(f.label) + '</button>';
         });
-      };
+        $("#field-filters").innerHTML = html;
+      }
 
-      // Wire all links immediately (never route .apk through raw.githack.com!)
-      applyPrimaryUrl(rawCdnApkUrl);
-      setHref("link-github-repo", repoUrl);
-      setHref("dl-mirror-apk", mirrorApkUrl);
-      setHref("dl-release-apk", releaseLatestApkUrl);
-      setHref("dl-releases-page", releasesUrl);
-      setHref("dl-source-zip", zipUrl);
+      function renderFieldGrid() {
+        var problems = DATA.fieldProblems.filter(function (p) {
+          return fieldState.filter === "all" || p.field === fieldState.filter;
+        });
+        $("#field-grid").innerHTML = problems.map(function (p) {
+          var f = fieldMap[p.field] || { label: p.field, icon: "" };
+          var isOpen = !!fieldState.open[p.id];
+          var steps = p.approach.map(function (step, i) {
+            return '<li><span class="step-dot" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(step) + '</span></li>';
+          }).join("");
+          var links = p.resources.map(function (r) {
+            return '<a class="resource-chip" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + ' ' + arrow() + '</a>';
+          }).join("");
+          return '<article class="problem-card">' +
+            '<div class="problem-top">' +
+              '<span class="field-tag"><span class="glyph" aria-hidden="true">' + esc(f.icon) + '</span>' + esc(f.label) + '</span>' +
+              '<span class="difficulty">' + esc(p.difficulty) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(p.title) + '</h3>' +
+            '<p class="situation">' + esc(p.situation) + '</p>' +
+            '<span class="impact">' + esc(p.impact) + '</span>' +
+            '<button type="button" class="link-btn" data-toggle="' + esc(p.id) + '" aria-expanded="' + isOpen + '">' +
+              (isOpen ? 'Hide approach' : 'Unpack the approach') + ' <span aria-hidden="true">' + (isOpen ? '↑' : '↓') + '</span>' +
+            '</button>' +
+            '<div class="approach' + (isOpen ? ' open' : '') + '" id="approach-' + esc(p.id) + '">' +
+              '<p class="approach-title">A useful first pass</p>' +
+              '<ol>' + steps + '</ol>' +
+              '<div class="resource-links">' + links + '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
 
-      // Click handler that guarantees direct download feedback on mobile & desktop
-      primaryIds.forEach(id => {
-        const btn = document.getElementById(id);
+      $("#field-filters").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-field]");
         if (!btn) return;
-        btn.addEventListener("click", () => {
-          showToast("Starting DataForge-Android.apk download...");
-        });
+        fieldState.filter = btn.getAttribute("data-field");
+        renderFieldFilters();
+        renderFieldGrid();
       });
 
-      const copyBtn = document.getElementById("dl-copy-link");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", () => {
-          navigator.clipboard?.writeText(activeApkUrl).then(() => {
-            showToast("Copied direct APK download link! Paste in Chrome to download.");
-          }).catch(() => {
-            showToast("APK URL: " + activeApkUrl);
-          });
+      $("#field-grid").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-toggle]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-toggle");
+        fieldState.open[id] = !fieldState.open[id];
+        renderFieldGrid();
+      });
+
+      /* ---------------- Coding lab ---------------- */
+      var codingState = { topic: "All" };
+
+      function renderCodingFilters() {
+        var html = DATA.codingTopics.map(function (topic) {
+          return '<button type="button" class="filter-btn" data-coding-topic="' + esc(topic) + '" aria-pressed="' + (codingState.topic === topic) + '">' + esc(topic) + '</button>';
+        }).join("");
+        $("#coding-filters").innerHTML = html;
+      }
+
+      function renderCodingGrid() {
+        var items = DATA.codingResources.filter(function (r) {
+          return codingState.topic === "All" || r.topic === codingState.topic;
+        });
+        $("#coding-grid").innerHTML = items.map(function (r) {
+          return '<article class="resource-card">' +
+            '<div class="resource-top">' +
+              '<span class="kind-tag">' + esc(r.kind) + '</span>' +
+              '<span class="topic-tag">' + esc(r.topic) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(r.title) + '</h3>' +
+            '<p>' + esc(r.detail) + '</p>' +
+            '<a class="open-link" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open resource ' + arrow() + '</a>' +
+          '</article>';
+        }).join("");
+      }
+
+      function renderCreators() {
+        $("#creator-grid").innerHTML = DATA.creators.map(function (c) {
+          return '<article class="creator-card">' +
+            '<strong>' + esc(c.name) + '</strong>' +
+            '<p>' + esc(c.focus) + '</p>' +
+            '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">Open YouTube channel ' + arrow() + '</a>' +
+          '</article>';
+        }).join("");
+      }
+
+      $("#coding-filters").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-coding-topic]");
+        if (!btn) return;
+        codingState.topic = btn.getAttribute("data-coding-topic");
+        renderCodingFilters();
+        renderCodingGrid();
+      });
+
+      /* ---------------- DSA practice ---------------- */
+      var STORAGE_KEY = "dataforge.dsa.progress.v1";
+      var PAGE_SIZE = 20;
+      var dsaProblems = DATA.dsaTopics.flatMap(function (group) {
+        return group.items.map(function (item) {
+          return { id: item[1], title: item[0], topic: group.topic, url: "https://leetcode.com/problems/" + item[1] + "/" };
+        });
+      });
+      var dsaValidIds = {};
+      dsaProblems.forEach(function (p) { dsaValidIds[p.id] = true; });
+
+      function loadSolved() {
+        var set = {};
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            JSON.parse(raw).forEach(function (id) { if (dsaValidIds[id]) set[id] = true; });
+          }
+        } catch (err) { /* storage unavailable: progress stays in memory */ }
+        return set;
+      }
+
+      function saveSolved() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.keys(dsaState.solved)));
+        } catch (err) { /* ignore */ }
+      }
+
+      var dsaState = {
+        search: "",
+        topic: "All topics",
+        status: "all",
+        page: 0,
+        solved: loadSolved()
+      };
+
+      function fillDsaTopics() {
+        var topics = ["All topics"].concat(DATA.dsaTopics.map(function (g) { return g.topic; }));
+        $("#dsa-topic").innerHTML = topics.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join("");
+      }
+
+      function filteredDsa() {
+        var q = dsaState.search.trim().toLowerCase();
+        return dsaProblems.filter(function (p) {
+          var status = dsaState.solved[p.id] ? "solved" : "unsolved";
+          var matchesText = !q || (p.title + " " + p.topic).toLowerCase().indexOf(q) !== -1;
+          var matchesTopic = dsaState.topic === "All topics" || p.topic === dsaState.topic;
+          var matchesStatus = dsaState.status === "all" || dsaState.status === status;
+          return matchesText && matchesTopic && matchesStatus;
         });
       }
 
-      // Live CORS-enabled verification: verify raw CDN APK first, then alt branch, then GitHub Releases API
-      (async function verifyBestApkMirror() {
-        try {
-          const head1 = await fetch(rawCdnApkUrl, { method: "HEAD" });
-          if (head1.ok) {
-            const bytes = parseInt(head1.headers.get("content-length") || "0", 10);
-            const mb = bytes > 0 ? " (" + (bytes / 1048576).toFixed(1) + " MB)" : "";
-            applyPrimaryUrl(rawCdnApkUrl);
-            setStatus("✓ Direct APK Verified" + mb + " — 1-Tap Download Ready!", "var(--emerald)");
-            return;
-          }
-        } catch (_) {}
+      function renderDsa() {
+        var total = dsaProblems.length;
+        var solvedCount = Object.keys(dsaState.solved).length;
+        var remaining = total - solvedCount;
+        var pct = total ? Math.round((solvedCount / total) * 100) : 0;
 
-        try {
-          const head2 = await fetch(rawCdnAltBranch, { method: "HEAD" });
-          if (head2.ok) {
-            applyPrimaryUrl(rawCdnAltBranch);
-            setStatus("✓ Direct APK Verified — 1-Tap Download Ready!", "var(--emerald)");
-            return;
-          }
-        } catch (_) {}
+        $("#dsa-solved").textContent = solvedCount;
+        $("#dsa-total").textContent = total;
+        $("#dsa-remaining").textContent = remaining;
+        $("#dsa-curated").textContent = total;
+        $("#dsa-progress-fill").style.width = pct + "%";
+        $("#dsa-progress").setAttribute("aria-valuenow", String(solvedCount));
+        $("#dsa-progress").setAttribute("aria-valuemax", String(total));
+        $("#dsa-reset").hidden = solvedCount === 0;
 
-        try {
-          const relRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest");
-          if (relRes.ok) {
-            const relData = await relRes.json();
-            const apkAsset = (relData.assets || []).find(a => (a.name || "").toLowerCase().endsWith(".apk"));
-            if (apkAsset && apkAsset.browser_download_url) {
-              applyPrimaryUrl(apkAsset.browser_download_url);
-              setHref("dl-release-apk", apkAsset.browser_download_url);
-              const mb = apkAsset.size ? " (" + (apkAsset.size / 1048576).toFixed(1) + " MB)" : "";
-              setStatus("✓ Latest Release APK Verified" + mb + " — 1-Tap Download Ready!", "var(--emerald)");
-              return;
-            }
-          }
-        } catch (_) {}
+        var items = filteredDsa();
+        var pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+        if (dsaState.page > pages - 1) dsaState.page = pages - 1;
+        if (dsaState.page < 0) dsaState.page = 0;
+        var start = dsaState.page * PAGE_SIZE;
+        var pageItems = items.slice(start, start + PAGE_SIZE);
 
-        // If neither direct raw file nor release exists yet, still point to GitHub Releases fallback cleanly
-        applyPrimaryUrl(releaseLatestApkUrl);
-        setStatus("ℹ Tap Download APK — if download doesn't start, push latest files to GitHub or open Releases.", "var(--amber)");
-      })();
+        if (items.length === 0) {
+          $("#dsa-showing").textContent = "No problems match your filters";
+          $("#dsa-list").innerHTML = '<div class="empty-state">No problems match your search or filters. Try clearing the search or choosing “All topics”.</div>';
+        } else {
+          var first = start + 1;
+          var last = Math.min(start + PAGE_SIZE, items.length);
+          $("#dsa-showing").textContent = "Showing " + first + "–" + last + " of " + items.length;
+          $("#dsa-list").innerHTML = pageItems.map(function (p) {
+            var isSolved = !!dsaState.solved[p.id];
+            return '<div class="dsa-item' + (isSolved ? ' solved' : '') + '">' +
+              '<div class="dsa-left">' +
+                '<span class="topic-tag">' + esc(p.topic) + '</span>' +
+                '<span class="dsa-title">' + esc(p.title) + '</span>' +
+                '<a class="dsa-link" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Open practice problem ' + arrow() + '</a>' +
+              '</div>' +
+              '<div class="dsa-actions">' +
+                '<button type="button" class="status-btn solved-btn" data-mark="' + esc(p.id) + '" data-value="solved" aria-pressed="' + isSolved + '">Solved</button>' +
+                '<button type="button" class="status-btn unsolved-btn" data-mark="' + esc(p.id) + '" data-value="unsolved" aria-pressed="' + (!isSolved) + '">Not solved</button>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+
+        $("#dsa-pageinfo").textContent = (dsaState.page + 1) + " / " + pages;
+        $("#dsa-prev").disabled = dsaState.page === 0;
+        $("#dsa-next").disabled = dsaState.page >= pages - 1;
+      }
+
+      $("#dsa-search").addEventListener("input", function (e) {
+        dsaState.search = e.target.value;
+        dsaState.page = 0;
+        renderDsa();
+      });
+      $("#dsa-topic").addEventListener("change", function (e) {
+        dsaState.topic = e.target.value;
+        dsaState.page = 0;
+        renderDsa();
+      });
+      $("#dsa-status").addEventListener("change", function (e) {
+        dsaState.status = e.target.value;
+        dsaState.page = 0;
+        renderDsa();
+      });
+      $("#dsa-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-mark]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-mark");
+        if (btn.getAttribute("data-value") === "solved") dsaState.solved[id] = true;
+        else delete dsaState.solved[id];
+        saveSolved();
+        renderDsa();
+      });
+      $("#dsa-prev").addEventListener("click", function () {
+        if (dsaState.page > 0) { dsaState.page -= 1; renderDsa(); }
+      });
+      $("#dsa-next").addEventListener("click", function () {
+        var pages = Math.max(1, Math.ceil(filteredDsa().length / PAGE_SIZE));
+        if (dsaState.page < pages - 1) { dsaState.page += 1; renderDsa(); }
+      });
+      $("#dsa-reset").addEventListener("click", function () {
+        dsaState.solved = {};
+        saveSolved();
+        dsaState.page = 0;
+        renderDsa();
+      });
+
+      /* ---------------- Pathfinder ---------------- */
+      var pathState = { field: "aiml", exp: "starting", hours: 6 };
+
+      function fillPathFields() {
+        $("#path-field").innerHTML = DATA.fields.map(function (f) {
+          return '<option value="' + esc(f.id) + '">' + esc(f.label) + '</option>';
+        }).join("");
+      }
+
+      function renderPathfinder() {
+        var path = DATA.pathways[pathState.field];
+        var expMult = pathState.exp === "working" ? 0.78 : pathState.exp === "some" ? 0.9 : 1;
+        var weeks = Math.ceil((path.totalHours * expMult) / pathState.hours);
+        var fieldLabel = fieldMap[pathState.field] ? fieldMap[pathState.field].label : path.headline;
+
+        $("#hours-value").textContent = pathState.hours;
+        $("#hours-echo").textContent = pathState.hours;
+        $("#weeks-estimate").textContent = weeks;
+
+        $("#path-headline").textContent = path.headline;
+        $("#path-summary").textContent = path.summary;
+        $("#path-field-label").textContent = fieldLabel;
+
+        $("#path-stages").innerHTML = path.stages.map(function (stage, i) {
+          return '<li class="milestone">' +
+            '<span class="ms-num" aria-hidden="true">0' + (i + 1) + '</span>' +
+            '<div class="ms-body">' +
+              '<div class="ms-title-row"><strong>' + esc(stage.title) + '</strong><span>Milestone 0' + (i + 1) + '</span></div>' +
+              '<p class="ms-focus">' + esc(stage.focus) + '</p>' +
+              '<p class="ms-proof"><strong>Show your progress:</strong> ' + esc(stage.proof) + '</p>' +
+            '</div>' +
+          '</li>';
+        }).join("");
+
+        var problem = DATA.fieldProblems.find(function (p) { return p.field === pathState.field; });
+        var resources = problem ? problem.resources : [];
+        $("#path-resource-links").innerHTML = resources.map(function (r) {
+          return '<a class="resource-chip" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + ' ' + arrow() + '</a>';
+        }).join("");
+      }
+
+      $("#path-field").addEventListener("change", function (e) {
+        pathState.field = e.target.value;
+        renderPathfinder();
+      });
+      $("#path-experience").addEventListener("change", function (e) {
+        pathState.exp = e.target.value;
+        renderPathfinder();
+      });
+      $("#study-hours").addEventListener("input", function (e) {
+        pathState.hours = Number(e.target.value);
+        renderPathfinder();
+      });
+
+      /* ---------------- People & perspective ---------------- */
+      var peopleState = { category: 0 };
+
+      function renderPeopleTabs() {
+        $("#people-tabs").innerHTML = DATA.people.map(function (group, i) {
+          return '<button type="button" class="tab-btn" role="tab" id="people-tab-' + i + '" aria-selected="' + (peopleState.category === i) + '" aria-controls="people-grid" data-people-tab="' + i + '">' + esc(group.title) + '</button>';
+        }).join("");
+      }
+
+      function renderPeople() {
+        var group = DATA.people[peopleState.category] || DATA.people[0];
+        $("#people-desc").textContent = group.description;
+        $$("#people-tabs [role=tab]").forEach(function (tab) {
+          tab.setAttribute("aria-selected", String(Number(tab.getAttribute("data-people-tab")) === peopleState.category));
+        });
+        $("#people-grid").setAttribute("aria-labelledby", "people-tab-" + peopleState.category);
+        $("#people-grid").innerHTML = group.people.map(function (person) {
+          return '<article class="person-card">' +
+            '<h3 class="person-name">' + esc(person.name) + '</h3>' +
+            '<p class="person-label">' + esc(person.label) + '</p>' +
+            '<p class="person-thought"><strong>Reflection:</strong> ' + esc(person.thought) + '</p>' +
+          '</article>';
+        }).join("");
+      }
+
+      $("#people-tabs").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-people-tab]");
+        if (!btn) return;
+        peopleState.category = Number(btn.getAttribute("data-people-tab"));
+        renderPeople();
+      });
+
+      /* ---------------- Startup opportunity research (offline starter) ---------------- */
+      $("#startup-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = $("#startup-focus");
+        var focus = input.value.trim();
+        var errorEl = $("#startup-error");
+        var output = $("#startup-output");
+
+        if (focus.length < 2 || focus.length > 80) {
+          errorEl.hidden = false;
+          errorEl.textContent = focus.length < 2
+            ? "Enter a market or customer focus using at least 2 characters."
+            : "Keep the market or customer focus under 80 characters.";
+          input.setAttribute("aria-invalid", "true");
+          output.classList.remove("show");
+          output.innerHTML = "";
+          return;
+        }
+        errorEl.hidden = true;
+        input.removeAttribute("aria-invalid");
+
+        var q = encodeURIComponent(focus);
+        output.innerHTML =
+          '<h3>Research starter: ' + esc(focus) + '</h3>' +
+          '<p class="offline-note">This open-source web edition has no AI or search backend connected, so it builds an offline starter brief instead of a live cited scan. Use the evidence links to check current facts yourself.</p>' +
+          '<div class="research-grid">' +
+            '<div class="research-block"><h4>Frame the customer</h4><ul>' +
+              '<li>Who feels this problem most often, and what do they do today?</li>' +
+              '<li>What does the problem cost them in time, money or risk?</li>' +
+              '<li>Which constraints (budget, trust, regulation, access) matter most?</li>' +
+            '</ul></div>' +
+            '<div class="research-block"><h4>Low-cost validation</h4><ul>' +
+              '<li>Talk to 5–10 potential customers before building anything.</li>' +
+              '<li>Test one clear promise with a simple landing page or waitlist.</li>' +
+              '<li>Run one manual or concierge pilot and measure whether people return.</li>' +
+            '</ul></div>' +
+            '<div class="research-block"><h4>Check current evidence</h4>' +
+              '<div class="research-links">' +
+                '<a class="resource-chip" href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener noreferrer">Web search ' + arrow() + '</a>' +
+                '<a class="resource-chip" href="https://news.google.com/search?q=' + q + '" target="_blank" rel="noopener noreferrer">Recent news ' + arrow() + '</a>' +
+                '<a class="resource-chip" href="https://scholar.google.com/scholar?q=' + q + '" target="_blank" rel="noopener noreferrer">Research papers ' + arrow() + '</a>' +
+                '<a class="resource-chip" href="https://trends.google.com/trends/explore?q=' + q + '" target="_blank" rel="noopener noreferrer">Search trends ' + arrow() + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        output.classList.add("show");
+      });
+
+      /* ---------------- Plans ---------------- */
+      var planState = { selected: "premium" };
+
+      function renderPlans() {
+        $("#plans-grid").innerHTML = DATA.plans.map(function (plan) {
+          var selected = planState.selected === plan.id;
+          return '<article class="plan-card' + (plan.id === "premium" ? ' featured' : '') + '">' +
+            (plan.badge ? '<span class="plan-badge">' + esc(plan.badge) + '</span>' : '') +
+            '<p class="plan-name">' + esc(plan.name) + '</p>' +
+            '<p class="plan-price">' + esc(plan.price) + ' <small>' + esc(plan.cadence) + '</small></p>' +
+            '<p class="plan-intro">' + esc(plan.intro) + '</p>' +
+            '<ul class="plan-features">' + plan.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>' +
+            '<button type="button" class="plan-btn" data-plan="' + esc(plan.id) + '" aria-pressed="' + selected + '">' + (selected ? 'Viewing this plan' : 'View plan details') + '</button>' +
+          '</article>';
+        }).join("");
+
+        var active = DATA.plans.find(function (p) { return p.id === planState.selected; }) || DATA.plans[0];
+        var prefix = active.id === "free" ? "Viewing" : "Previewing";
+        $("#plan-detail").innerHTML = '<strong>' + prefix + ' ' + esc(active.name) + ':</strong> ' + esc(active.detail);
+      }
+
+      $("#plans-grid").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-plan]");
+        if (!btn) return;
+        planState.selected = btn.getAttribute("data-plan");
+        renderPlans();
+      });
+
+      /* ---------------- Boot ---------------- */
+      renderFieldFilters();
+      renderFieldGrid();
+      renderCodingFilters();
+      renderCodingGrid();
+      renderCreators();
+      fillDsaTopics();
+      renderDsa();
+      fillPathFields();
+      $("#path-field").value = pathState.field;
+      renderPathfinder();
+      renderPeopleTabs();
+      renderPeople();
+      renderPlans();
     })();
   </script>
 </body>

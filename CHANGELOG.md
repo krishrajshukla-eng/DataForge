@@ -2,6 +2,20 @@
 
 All notable changes to **DataForge** are documented in this file.
 
+## [1.2.0] - 2026-12-17
+
+### Changed
+- **Rebuilt Open-Source Web Workspace (`docs/index.html`)** to match the updated DataForge web experience, as a single self-contained static page (no proprietary backend required, MIT licensed):
+  - **Field Explorer**: 5 engineering problem briefs across Computer Science, AI/ML, Electrical, Mechanical, and Civil & Infrastructure with expandable first-pass approaches, curated open-source/practice links, and field filters.
+  - **Coding Learning Library**: 15 curated Python, JavaScript, Java, C++, and HTML & CSS resources with topic filters, plus optional coding-channel links (no feeds or notifications connected).
+  - **Academic DSA Practice**: 100 LeetCode-linked problems across 13 topics with search, topic/status filters, pagination (20 per page), solved/unsolved tracking, and progress saved in-browser via `localStorage`.
+  - **Pathway Builder (Career Coach)**: Field + experience + weekly-hours inputs generate a 4-milestone pathway map with a flexible weeks estimate and recommended resources.
+  - **People & Perspective**: 13 original reflections across Tech leaders and Innovators & visionaries.
+  - **Startup Opportunity Research**: Offline research starter with customer-framing prompts, low-cost validation steps, and live evidence search links.
+  - **Plans Preview**: Free / Premium (₹299) / Pro Premium (₹799) preview with plan details; paid tiers remain inactive and no payments are collected.
+  - Warm terracotta-and-cream visual refresh, responsive layout for phones/tablets/desktops, keyboard-accessible controls, and no console errors.
+- Added footer links to the GitHub repository, Android APK download, MIT License, and issue tracker.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
