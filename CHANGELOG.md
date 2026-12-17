@@ -4,6 +4,8 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-18
+
 ### Wanda in the Android app + web portal focus
 - **Wanda (Android)**: floating red Wanda button on every main screen opens her chat, with her own original red mark drawn in code (no borrowed imagery). She reuses the existing Firebase AI service with her own persona, answers in simple Roman Hindi/English, and falls back to honest on-device knowledge when online AI is unavailable. Question text is never logged (Step 2 privacy rule).
 - **Wanda voice (free, on-device)**: Android TextToSpeech speaks her greeting on first open — "Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu." — and reads answers aloud with a voice on/off toggle. Mic input uses Android SpeechRecognizer (Hindi) with graceful permission handling; the app works fully without mic permission.
@@ -26,7 +28,7 @@ All notable changes to **DataForge** are documented in this file.
 
 ### Changed
 - **Release pipeline**: CI is being changed to run unit tests, lint, and a debug build as an artifact only; debug APKs are no longer published to GitHub Releases (each CI run previously generated a fresh debug keystore, so published APK signatures could rotate between releases). Signed releases will be published manually via the workflow, using release signing secrets (workflow file change pending GitHub App workflows permission; see PR #1).
-- **Version sync**: app version is now 1.2.0 (versionCode 3), matching this changelog.
+- **Version sync**: app version is now 1.3.0 (versionCode 4), matching this changelog.
 - **Fresh-clone build**: the app compiles without `app/google-services.json`; the Google Sign-In web client ID comes from the `DEFAULT_WEB_CLIENT_ID` environment variable / Gradle property instead of a generated string resource, and sign-in stays disabled when it is not set.
 
 ## [1.2.0] - 2026-12-17
