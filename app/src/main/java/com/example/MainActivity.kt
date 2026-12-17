@@ -40,7 +40,6 @@ import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.WorkOutline
 import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material.icons.outlined.ZoomOut
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -109,6 +108,9 @@ import com.example.ui.screens.PracticeScreen
 import com.example.ui.screens.ResearchFeedScreen
 import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
+import com.example.ui.screens.WandaMark
+import com.example.ui.screens.WandaRed
+import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DataForgeTheme
 import com.example.ui.theme.TrackDeAccent
@@ -278,6 +280,9 @@ private fun DataForgeMainShell(
     val sathiStreamingText by viewModel.sathiStreamingText.collectAsStateWithLifecycle()
     val sathiLoading by viewModel.sathiLoading.collectAsStateWithLifecycle()
     val sathiError by viewModel.sathiError.collectAsStateWithLifecycle()
+    val wandaMessages by viewModel.wandaMessages.collectAsStateWithLifecycle()
+    val wandaStreamingText by viewModel.wandaStreamingText.collectAsStateWithLifecycle()
+    val wandaLoading by viewModel.wandaLoading.collectAsStateWithLifecycle()
     val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -298,6 +303,7 @@ private fun DataForgeMainShell(
     var activeNotebookId by rememberSaveable { mutableStateOf<String?>(null) }
     var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
     var showAiSathi by rememberSaveable { mutableStateOf(false) }
+    var showWanda by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
@@ -309,6 +315,19 @@ private fun DataForgeMainShell(
     val activeTopic = activeTopicId?.let { CurriculumCatalog.findTopic(it) }
     val activeNotebook = activeNotebookId?.let { id ->
         NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == id }
+    }
+
+    if (showWanda) {
+        BackHandler { showWanda = false }
+        WandaScreen(
+            messages = wandaMessages,
+            streamingText = wandaStreamingText,
+            isLoading = wandaLoading,
+            onSendMessage = { msg -> viewModel.sendWandaMessage(msg) },
+            onClearChat = { viewModel.clearWandaChat() },
+            onBack = { showWanda = false }
+        )
+        return
     }
 
     if (showAiSathi) {
@@ -476,18 +495,12 @@ private fun DataForgeMainShell(
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
                     ExtendedFloatingActionButton(
-                        onClick = {
-                            viewModel.logUserActivity("AI_SATHI")
-                            showAiSathi = true
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
-                                contentDescription = null
-                            )
-                        },
-                        text = { Text("AI Sathi") },
-                        modifier = Modifier.testTag("open_ai_sathi_fab")
+                        onClick = { showWanda = true },
+                        containerColor = WandaRed,
+                        contentColor = androidx.compose.ui.graphics.Color.White,
+                        icon = { WandaMark(modifier = Modifier.size(26.dp)) },
+                        text = { Text("Wanda") },
+                        modifier = Modifier.testTag("open_wanda_fab")
                     )
                 }
             },

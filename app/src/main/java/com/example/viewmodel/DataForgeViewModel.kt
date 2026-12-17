@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ai.DataForgeAiService
+import com.example.data.ai.WandaLocalKnowledge
 import com.example.data.firebase.DataForgeRepository
 import com.example.data.model.AiChatMessage
 import com.example.data.model.AppVisit
@@ -155,6 +156,27 @@ class DataForgeViewModel(
 
     private val _sathiError = MutableStateFlow<String?>(null)
     val sathiError: StateFlow<String?> = _sathiError.asStateFlow()
+
+    // Wanda chat state. Privacy (Step 2): question text is never logged to
+    // analytics or Firestore; it lives only in this in-memory list.
+    private val _wandaMessages = MutableStateFlow(
+        listOf(
+            AiChatMessage(
+                id = "welcome_wanda",
+                isUser = false,
+                text = WandaLocalKnowledge.GREETING +
+                    " Padhai, coding, GATE, career ya motivation — jo chaho poochho, " +
+                    "likh kar ya mic dabakar bol kar."
+            )
+        )
+    )
+    val wandaMessages: StateFlow<List<AiChatMessage>> = _wandaMessages.asStateFlow()
+
+    private val _wandaStreamingText = MutableStateFlow<String?>(null)
+    val wandaStreamingText: StateFlow<String?> = _wandaStreamingText.asStateFlow()
+
+    private val _wandaLoading = MutableStateFlow(false)
+    val wandaLoading: StateFlow<Boolean> = _wandaLoading.asStateFlow()
 
     private val _interviewEvalState = MutableStateFlow<InterviewEvalUiState>(InterviewEvalUiState.Idle)
     val interviewEvalState: StateFlow<InterviewEvalUiState> = _interviewEvalState.asStateFlow()
@@ -331,6 +353,57 @@ class DataForgeViewModel(
                 id = "welcome_sathi_reset",
                 isUser = false,
                 text = "Fresh session started! What topic, coding problem, GATE concept, or career decision can AI Sathi help you with?"
+            )
+        )
+    }
+
+    // --- WANDA HELPER ---
+
+    fun sendWandaMessage(rawText: String) {
+        val trimmed = rawText.trim().take(1000)
+        if (trimmed.isEmpty() || _wandaLoading.value) return
+        val historySnapshot = _wandaMessages.value.map { it.isUser to it.text }
+        _wandaMessages.value = _wandaMessages.value +
+            AiChatMessage(id = UUID.randomUUID().toString(), isUser = true, text = trimmed)
+        _wandaStreamingText.value = null
+        _wandaLoading.value = true
+
+        viewModelScope.launch {
+            try {
+                val reply = aiService.streamWandaReply(
+                    historyPairs = historySnapshot,
+                    userMessage = trimmed,
+                    onChunk = { partial -> _wandaStreamingText.value = partial }
+                ).trim()
+                val finalReply = reply.ifEmpty { WandaLocalKnowledge.answer(trimmed) }
+                _wandaMessages.value = _wandaMessages.value +
+                    AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = finalReply)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Honest fallback: online AI unavailable, answer on-device.
+                Log.w(TAG, "Wanda online AI unavailable, using local knowledge: ${e.message}")
+                _wandaMessages.value = _wandaMessages.value + AiChatMessage(
+                    id = UUID.randomUUID().toString(),
+                    isUser = false,
+                    text = "Online AI abhi nahi mil raha, lekin main yahin se madad karti hu. " +
+                        WandaLocalKnowledge.answer(trimmed)
+                )
+            } finally {
+                _wandaStreamingText.value = null
+                _wandaLoading.value = false
+            }
+        }
+    }
+
+    fun clearWandaChat() {
+        if (_wandaLoading.value) return
+        _wandaStreamingText.value = null
+        _wandaMessages.value = listOf(
+            AiChatMessage(
+                id = "welcome_wanda_reset",
+                isUser = false,
+                text = WandaLocalKnowledge.GREETING + " Batao, aaj kya halka karna hai?"
             )
         )
     }
