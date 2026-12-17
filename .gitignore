@@ -19,3 +19,10 @@ debug.keystore
 .android-preview/
 *-debug.log
 
+# Signing keys and Firebase config: never commit these.
+# CI restores them from GitHub Actions secrets instead.
+*.jks
+*.keystore
+my-upload-key.jks
+release.keystore
+app/google-services.json

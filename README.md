@@ -134,12 +134,48 @@ cd DataForge
 ```
 
 ### Firebase Configuration
-1. Place your Firebase Android config file at `app/google-services.json`.
-2. Ensure `app/src/main/res/values/firebase_applet_config.xml` contains your `firestore_database_id` and `default_web_client_id`.
-3. Deploy the included zero-trust security rules:
+A fresh clone compiles without any Firebase files; Google Sign-In simply stays
+disabled until the values below are provided.
+
+1. Place your Firebase Android config file at `app/google-services.json`
+   (download it from the Firebase console). It is gitignored; in CI it is
+   restored from the `GOOGLE_SERVICES_JSON_BASE64` Actions secret
+   (the base64 encoding of the file).
+2. Provide the Google Sign-In web client ID (from the Firebase console /
+   `google-services.json`) as the `DEFAULT_WEB_CLIENT_ID` environment
+   variable or Gradle property, for example:
+   ```bash
+   DEFAULT_WEB_CLIENT_ID="your-web-client-id" ./gradlew :app:assembleDebug
+   ```
+   In CI it can be set as the `DEFAULT_WEB_CLIENT_ID` Actions secret.
+3. Ensure `app/src/main/res/values/firebase_applet_config.xml` contains your `firestore_database_id`.
+4. Deploy the included zero-trust security rules:
    ```bash
    firebase deploy --only firestore:rules
    ```
+
+### Release Signing & Publishing
+Once the updated workflow is in place, debug APKs will **not** be published
+anymore: pushes and pull requests will only run tests, lint, and a debug
+build as a CI artifact, and a signed release will be published manually:
+
+1. Create a release keystore locally (once) and keep it and its passwords
+   somewhere safe. Never commit the keystore or share the passwords.
+2. Add these GitHub Actions secrets (Settings > Secrets and variables >
+   Actions):
+   - `KEYSTORE_BASE64` — base64 encoding of the release keystore file
+   - `STORE_PASSWORD` — keystore password
+   - `KEY_PASSWORD` — key password
+   - `KEY_ALIAS` — optional, defaults to `upload`
+   - `GOOGLE_SERVICES_JSON_BASE64` — base64 encoding of `app/google-services.json`
+   - `DEFAULT_WEB_CLIENT_ID` — Google Sign-In web client ID
+3. Run the **DataForge Android CI** workflow manually
+   (Actions tab > Run workflow), enter the release tag (for example
+   `v1.2.0`), and it builds the signed release APK and publishes it to that
+   GitHub Release as `DataForge-Android.apk`.
+
+Note: users who installed an older debug-signed APK must uninstall it once
+before installing the first signed release, because the signing key changes.
 
 ---
 
