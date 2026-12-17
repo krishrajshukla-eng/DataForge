@@ -4,6 +4,13 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Interactive animations + hackathon demo
+- **Live movement (Android)**: Wanda button gently breathes (stops when her chat is open or system animations are off), main sections slide/fade between tabs, XP progress bar animates on change with a flickering streak flame in the profile, and GATE quiz answers give instant feedback — correct option grows with a green tick, wrong pick shakes once. All animation uses built-in Jetpack Compose, no new dependencies or assets, so APK size impact is negligible.
+- **Hackathon demo mode**: profile menu opens a 2-minute offline guided demo (5 steps, next/back, progress bar and dots, judge lines in simple Hindi/English) ending with a direct jump to Wanda. No network, no tracking.
+- **Equal Learn tabs**: "Curriculum & Notebooks" and "Roadmap & Tracker" are now exactly equal width/height with clean centered text, clear selected state and consistent radius/padding (user screenshot feedback).
+- **Web portal**: sections reveal gently on scroll (IntersectionObserver), hero counters animate (100 DSA problems, 5 fields, 15 coding resources), and cards lift on hover. `prefers-reduced-motion` disables all of it; sign-in/download prominence and section scroll-snap unchanged.
+
+
 ### Refreshment section (Legend cards + Mind Chill + Playlist)
 - **Refreshment** purane Peace tab ki jagah: teen hisse — Legends, Mind Chill, Playlist. Koi nayi tracking nahi.
 - **Legend cards**: Aryabhata, Kalam, Einstein, Ramanujan, Ada Lovelace, Turing, C.V. Raman, Marie Curie, Bill Gates, Jeff Bezos, Elon Musk, Sundar Pichai, Soichiro Honda (Japan), Osho, Socrates aur Aristotle — chaar categories me: Bharat ke Legend, Science Legend, Tech Legend, Sochne Wale, filter chips ke saath. Jeete-ji legends ki bhi koi photo nahi, koi endorsement ka daava nahi. Card tap karne par flip hokar seekh aur "aaj ka action" khulta hai. Koi nakli quote nahi — seekh hamare apne shabdon me hai, aur photo ki jagah original monogram gradient ring ke saath hai taaki copyright ka koi issue na ho.
