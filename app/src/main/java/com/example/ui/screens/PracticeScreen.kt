@@ -921,6 +921,7 @@ private fun GateQuestionCard(
     submitted: Boolean,
     onSelectOption: (Int) -> Unit
 ) {
+    val reducedMotion = rememberReducedMotion()
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -959,7 +960,6 @@ private fun GateQuestionCard(
                     else -> MaterialTheme.colorScheme.surface
                 }
                 // Answer feedback: correct option gently grows, wrong pick shakes once.
-                val reducedMotion = rememberReducedMotion()
                 val optionScale by animateFloatAsState(
                     targetValue = if (submitted && isCorrect && !reducedMotion) 1.03f else 1f,
                     animationSpec = tween(durationMillis = 350),
