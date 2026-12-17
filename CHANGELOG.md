@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Interactive animations + hackathon demo
+- **Live movement (Android)**: Wanda button gently breathes (stops when her chat is open or system animations are off), main sections slide/fade between tabs, XP progress bar animates on change with a flickering streak flame in the profile, and GATE quiz answers give instant feedback — correct option grows with a green tick, wrong pick shakes once. All animation uses built-in Jetpack Compose, no new dependencies or assets, so APK size impact is negligible.
+- **Hackathon demo mode**: profile menu opens a 2-minute offline guided demo (5 steps, next/back, progress bar and dots, judge lines in simple Hindi/English) ending with a direct jump to Wanda. No network, no tracking.
+- **Web portal**: sections reveal gently on scroll (IntersectionObserver), hero counters animate (100 DSA problems, 5 fields, 15 coding resources), and cards lift on hover. `prefers-reduced-motion` disables all of it; sign-in/download prominence and section scroll-snap unchanged.
+
 ## [1.3.0] - 2026-12-18
 
 ### Wanda in the Android app + web portal focus
