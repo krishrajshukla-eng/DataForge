@@ -9,6 +9,12 @@ All notable changes to **DataForge** are documented in this file.
 - **Hackathon demo mode**: profile menu opens a 2-minute offline guided demo (5 steps, next/back, progress bar and dots, judge lines in simple Hindi/English) ending with a direct jump to Wanda. No network, no tracking.
 - **Web portal**: sections reveal gently on scroll (IntersectionObserver), hero counters animate (100 DSA problems, 5 fields, 15 coding resources), and cards lift on hover. `prefers-reduced-motion` disables all of it; sign-in/download prominence and section scroll-snap unchanged.
 
+### Quiz + Interview Progress Report
+- **Progress Report screen** (profile se khulta hai): quiz accuracy, attempts, best quiz, interview average aur topic-wise report card, sab user ke asli attempts se — koi nakli data nahi, data na ho to imaandar empty state with "Pehla quiz do" button.
+- **Star rating (1-5)** saaf formula se: performance = quiz accuracy ka 70% + interview average ka 30%; 85%+ = 5 star (kam se kam 5 attempts ke saath), 70%+ = 4, 55%+ = 3, 40%+ = 2. Star ek-ek karke chamakte hue aate hain aur formula Hindi me samjhaya gaya hai.
+- **Kamzor topic salah**: sabse kam accuracy wale topic par practice button seedha usi topic par le jata hai.
+- **Report share**: Android share sheet se text summary (star, accuracy, attempts) — koi private jaankari share nahi hoti.
+
 ## [1.3.0] - 2026-12-18
 
 ### Wanda in the Android app + web portal focus
