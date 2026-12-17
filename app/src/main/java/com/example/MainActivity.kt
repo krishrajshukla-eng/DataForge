@@ -5,6 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -99,6 +107,11 @@ import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
 import com.example.ui.screens.AiSathiScreen
 import com.example.ui.screens.AuthScreen
+import com.example.ui.components.AnimatedProgressBar
+import com.example.ui.components.StreakFlame
+import com.example.ui.components.breathingPulse
+import com.example.ui.components.pressScale
+import com.example.ui.components.rememberReducedMotion
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
 import com.example.ui.screens.LibraryScreen
@@ -111,6 +124,7 @@ import com.example.ui.screens.TopicDetailScreen
 import com.example.ui.screens.WandaMark
 import com.example.ui.screens.WandaRed
 import com.example.ui.screens.WandaScreen
+import com.example.ui.screens.HackathonDemoScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DataForgeTheme
 import com.example.ui.theme.TrackDeAccent
@@ -304,6 +318,7 @@ private fun DataForgeMainShell(
     var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
     var showAiSathi by rememberSaveable { mutableStateOf(false) }
     var showWanda by rememberSaveable { mutableStateOf(false) }
+    var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
@@ -315,6 +330,18 @@ private fun DataForgeMainShell(
     val activeTopic = activeTopicId?.let { CurriculumCatalog.findTopic(it) }
     val activeNotebook = activeNotebookId?.let { id ->
         NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == id }
+    }
+
+    if (showHackathonDemo) {
+        BackHandler { showHackathonDemo = false }
+        HackathonDemoScreen(
+            onClose = { showHackathonDemo = false },
+            onOpenWanda = {
+                showHackathonDemo = false
+                showWanda = true
+            }
+        )
+        return
     }
 
     if (showWanda) {
@@ -494,13 +521,15 @@ private fun DataForgeMainShell(
             },
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
+                    val wandaInteraction = remember { MutableInteractionSource() }
                     ExtendedFloatingActionButton(
                         onClick = { showWanda = true },
+                        interactionSource = wandaInteraction,
                         containerColor = WandaRed,
                         contentColor = androidx.compose.ui.graphics.Color.White,
                         icon = { WandaMark(modifier = Modifier.size(26.dp)) },
                         text = { Text("Wanda") },
-                        modifier = Modifier.testTag("open_wanda_fab")
+                        modifier = Modifier.breathingPulse(enabled = !showWanda).pressScale(wandaInteraction).testTag("open_wanda_fab")
                     )
                 }
             },
@@ -577,7 +606,20 @@ private fun DataForgeMainShell(
                             modifier = contentModifier
                         )
                     } else {
-                        when (currentTab) {
+                        val reducedMotion = rememberReducedMotion()
+                        AnimatedContent(
+                            targetState = currentTab,
+                            transitionSpec = {
+                                if (reducedMotion) {
+                                    fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                                } else {
+                                    (slideInHorizontally(tween(280)) { it / 4 } + fadeIn(tween(280))) togetherWith
+                                        (slideOutHorizontally(tween(220)) { -it / 4 } + fadeOut(tween(180)))
+                                }
+                            },
+                            label = "mainTabTransition"
+                        ) { animatedTab ->
+                        when (animatedTab) {
                             MainTab.LEARN -> {
                                 Column(modifier = contentModifier) {
                                     SingleChoiceSegmentedButtonRow(
@@ -700,6 +742,7 @@ private fun DataForgeMainShell(
                                 modifier = contentModifier
                             )
                         }
+                        }
                     }
                 }
             }
@@ -726,9 +769,14 @@ private fun DataForgeMainShell(
                         )
                     }
                     Text(
-                        text = "XP: ${profile?.xp ?: 0} • Streak: ${profile?.streakDays ?: 1} day(s)",
+                        text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                    // Level progress: every 500 XP is one level, bar animates on change.
+                    AnimatedProgressBar(
+                        progress = ((profile?.xp ?: 0) % 500) / 500f
+                    )
+                    StreakFlame(days = profile?.streakDays ?: 1)
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
                         style = MaterialTheme.typography.bodySmall,
@@ -771,6 +819,15 @@ private fun DataForgeMainShell(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(if (effectiveOwnerMode) "Switch to User Mode" else "Open Owner Mode")
                         }
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            showProfileDialog = false
+                            showHackathonDemo = true
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("hackathon_demo_button")
+                    ) {
+                        Text("Hackathon Demo (2 min, offline)")
                     }
                     OutlinedButton(
                         onClick = {
