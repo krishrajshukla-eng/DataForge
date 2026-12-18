@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -67,6 +68,7 @@ import com.example.data.model.UserProfile
 import com.example.ui.components.AccentPill
 import com.example.ui.components.MetricBadgeTile
 import com.example.ui.components.SectionHeader
+import com.example.ui.components.SlidingSectionPager
 import com.example.ui.components.trackAccentColor
 import com.example.ui.theme.CyanPrimaryDark
 import com.example.ui.theme.TrackDaAccent
@@ -95,11 +97,20 @@ fun LearnScreen(
     val completedCount = CurriculumCatalog.topics.count { it.id in completedIds }
     val completionFraction = if (totalTopics == 0) 0f else completedCount.toFloat() / totalTopics.toFloat()
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
+    SlidingSectionPager(
+        tabs = listOf("Home", "Notebooks", "Curriculum"),
+        tabTestTags = listOf("learn_tab_home", "learn_tab_notebooks", "learn_tab_curriculum"),
+        pagerState = pagerState,
+        modifier = modifier
+    ) { page ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            when (page) {
+                0 -> {
         item {
             LearnHeroCard(
                 displayName = profile?.displayName ?: "Data Explorer",
@@ -195,6 +206,8 @@ fun LearnScreen(
             }
         }
 
+                }
+                1 -> {
         // Interactive Python Notebooks Shelf
         item {
             SectionHeader(
@@ -216,6 +229,8 @@ fun LearnScreen(
             }
         }
 
+                }
+                else -> {
         // Curriculum Tracks & Offline Quizzes
         item {
             SectionHeader(
@@ -258,6 +273,9 @@ fun LearnScreen(
                 isCompleted = topic.id in completedIds,
                 onClick = { onOpenTopic(topic.id) }
             )
+        }
+                }
+            }
         }
     }
 }
