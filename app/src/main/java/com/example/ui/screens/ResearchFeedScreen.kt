@@ -122,7 +122,7 @@ fun ResearchFeedScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(22.dp),
                 color = Color(0xFF0B1120),
-                border = BorderStroke(1.dp, Color(0xFF223047))
+                border = BorderStroke(1.dp, Color(0xFF6E5F4E))
             ) {
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Image(

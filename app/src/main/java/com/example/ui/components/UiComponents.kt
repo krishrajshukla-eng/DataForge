@@ -97,7 +97,7 @@ fun MonospaceCodeBlock(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
         color = CodeSurfaceBg,
-        border = BorderStroke(1.dp, Color(0xFF1E293B))
+        border = BorderStroke(1.dp, Color(0xFF8A7967))
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             if (!label.isNullOrBlank()) {
@@ -114,7 +114,7 @@ fun MonospaceCodeBlock(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFF94A3B8)
+                        color = Color(0xFF7C6A58)
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))

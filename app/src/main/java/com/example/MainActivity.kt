@@ -19,11 +19,9 @@ import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.rememberBreathingScale
 import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
-import com.example.ui.components.AvatarPairCard
 import com.example.ui.components.LegendCreditText
 import com.example.ui.components.LegendPhoto
 import com.example.ui.components.LiveBadge
-import com.example.ui.components.avatarPairMessage
 import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
@@ -109,7 +107,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -370,15 +367,6 @@ private fun DataForgeMainShell(
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
-    var avatarDismissed by rememberSaveable { mutableStateOf(false) }
-    var avatarMinutes by rememberSaveable { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
-        val startedAt = System.currentTimeMillis()
-        while (true) {
-            avatarMinutes = (System.currentTimeMillis() - startedAt) / 60000L
-            kotlinx.coroutines.delay(60000L)
-        }
-    }
 
     val profile = (profileState as? UiState.Success)?.data
     val zoomPercent = (zoomScale * 100f).roundToInt()
@@ -821,21 +809,6 @@ private fun DataForgeMainShell(
                 }
                 }
             }
-            if (!effectiveOwnerMode && !avatarDismissed) {
-                AvatarPairCard(
-                    message = avatarPairMessage(
-                        minutes = avatarMinutes,
-                        lang = welcomeLang,
-                        name = (profile?.displayName ?: userDisplayName).substringBefore(" ")
-                    ),
-                    onClose = { avatarDismissed = true },
-                    compact = true,
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(start = 12.dp, bottom = 12.dp)
-                        .widthIn(max = 270.dp)
-                )
-            }
         }
     }
 
@@ -1191,7 +1164,7 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(999.dp))
                     .background(
-                        if (selected) androidx.compose.ui.graphics.Color(0xFF14532D)
+                        if (selected) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.surfaceContainerLow
                     )
                     .selectable(selected = selected, role = Role.Tab) { onSelect(tab) }
@@ -1207,7 +1180,7 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
                         contentDescription = tab.label,
                         modifier = Modifier.size(17.dp),
-                        tint = if (selected) androidx.compose.ui.graphics.Color.White
+                        tint = if (selected) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
@@ -1215,7 +1188,7 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                         ),
-                        color = if (selected) androidx.compose.ui.graphics.Color.White
+                        color = if (selected) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1
                     )
@@ -1410,7 +1383,7 @@ private fun WandaFab(onClick: () -> Unit) {
         onClick = onClick,
         interactionSource = interaction,
         containerColor = WandaRed,
-        contentColor = androidx.compose.ui.graphics.Color.White,
+        contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
         icon = { Text("🕵️‍♀️", fontSize = 22.sp) },
         text = { Text("Wanda") },
         modifier = Modifier
@@ -1461,7 +1434,6 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
     )
     val legends = welcomeIds.mapNotNull { id -> RefreshmentCatalog.legends.firstOrNull { it.id == id } }
     var index by rememberSaveable { mutableIntStateOf(0) }
-    var avatarDismissed by rememberSaveable { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) {
             kotlinx.coroutines.delay(2200)
@@ -1469,10 +1441,10 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
         }
     }
     val colors = listOf(
-        androidx.compose.ui.graphics.Color(0xFF4ADE80),
-        androidx.compose.ui.graphics.Color(0xFF38BDF8),
-        androidx.compose.ui.graphics.Color(0xFFE2E8F0),
-        androidx.compose.ui.graphics.Color(0xFFFB923C)
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.secondary,
+        MaterialTheme.colorScheme.tertiary,
+        MaterialTheme.colorScheme.secondary
     )
     val legend = legends.getOrNull(index)
 
@@ -1491,29 +1463,29 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             )
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {
-                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(
-                    avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
+                    when (lang) { "english" -> "Welcome, friend — learn a little every day, go far."; "hindi" -> "स्वागत है दोस्त — रोज़ थोड़ा सीखो, बहुत आगे जाओ।"; else -> "Aaiye dost — roz thoda seekho, rukna nahi hai, bahut aage jana hai." },
                     style = MaterialTheme.typography.bodyLarge,
-                    color = androidx.compose.ui.graphics.Color(0xFFFB923C),
+                    color = MaterialTheme.colorScheme.secondary,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                Text("Bhasha / Language", style = MaterialTheme.typography.labelLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text("Bhasha / Language", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
                         val selected = lang == code
                         OutlinedButton(
                             onClick = { onLangChange(code) },
                             colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = if (selected) androidx.compose.ui.graphics.Color(0xFF14532D)
-                                    else androidx.compose.ui.graphics.Color(0xFF111827),
-                                contentColor = androidx.compose.ui.graphics.Color.White
+                                containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surface,
+                                contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                             ),
                             border = BorderStroke(
                                 2.dp,
-                                if (selected) androidx.compose.ui.graphics.Color(0xFF4ADE80)
-                                else androidx.compose.ui.graphics.Color(0xFFCBD5E1)
+                                if (selected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.outline
                             )
                         ) { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
                     }
@@ -1521,13 +1493,13 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                 Text(
                     "Engineer ne engineer ke liye banaya hai",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = androidx.compose.ui.graphics.Color(0xFFE2E8F0)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 if (legend != null) {
                     Surface(
                         shape = RoundedCornerShape(24.dp),
-                        color = androidx.compose.ui.graphics.Color(0xFF111827),
+                        color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, colors[index % colors.size])
                     ) {
                         Column(
@@ -1536,11 +1508,11 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             LegendPhoto(legend = legend, sizeDp = 104)
-                            Text(legend.name, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White, textAlign = TextAlign.Center)
-                            Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), textAlign = TextAlign.Center)
+                            Text(legend.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
+                            Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                             LegendCreditText(
                                 legend = legend,
-                                color = androidx.compose.ui.graphics.Color(0xFFBFDBFE)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -1552,7 +1524,7 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                 Text(
                     "Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = androidx.compose.ui.graphics.Color(0xFFCBD5E1),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
             } else {
@@ -1580,46 +1552,15 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             Text(
                 "Developed and Designed by Krishraj Shukla — ek student engineer, tumhaare jaise doston ke liye ☕",
                 style = MaterialTheme.typography.bodySmall,
-                color = androidx.compose.ui.graphics.Color(0xFFE2E8F0),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
         }
     }
 
-    Surface(modifier = Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFF070B14)) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            if (maxWidth >= 760.dp) {
-                Row(
-                    modifier = Modifier.fillMaxSize().padding(20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    WelcomeContent(modifier = Modifier.weight(1.25f))
-                    if (!avatarDismissed) {
-                        AvatarPairCard(
-                            message = avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
-                            onClose = { avatarDismissed = true },
-                            modifier = Modifier.widthIn(min = 280.dp, max = 330.dp)
-                        )
-                    }
-                }
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    WelcomeContent(modifier = Modifier.fillMaxWidth(), scrollable = false)
-                    if (!avatarDismissed) {
-                        AvatarPairCard(
-                            message = avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
-                            onClose = { avatarDismissed = true },
-                            compact = true,
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)
-                        )
-                    }
-                }
-            }
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            WelcomeContent(modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth())
         }
     }
 }
