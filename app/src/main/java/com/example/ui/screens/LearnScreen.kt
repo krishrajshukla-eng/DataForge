@@ -301,6 +301,17 @@ fun LearnScreen(
                     }
                     item {
                         SectionHeader(
+                            title = "🤖 AI/ML Hub — hamara main perspective",
+                            subtitle = "Career raaste, project ideas aur pakke resources — box bhara hua, boss"
+                        )
+                    }
+                    items(AI_ML_CAREERS, key = { it.first }) { (title, body) -> VibeInfoCard(title = title, body = body) }
+                    item { SectionHeader(title = "💡 AI/ML project ideas — aaj se shuru karo", subtitle = "Chhota banao, asal user ko dikhao, phir bada karo") }
+                    items(AI_ML_PROJECTS, key = { it.first }) { (title, body) -> VibeInfoCard(title = title, body = body) }
+                    item { SectionHeader(title = "📖 AI/ML resources: Guide, Video, Practice", subtitle = "Official, legal, free source hi") }
+                    items(AI_ML_RESOURCES, key = { it.name }) { lang -> LanguageCard(lang = lang) }
+                    item {
+                        SectionHeader(
                             title = "Upcoming branches — aage aur broader 🚀",
                             subtitle = "Taiyaari me hain, imaandari se coming soon — jhootha daava nahi"
                         )
@@ -624,7 +635,7 @@ private data class LanguageGuide(
 )
 
 private val UPCOMING_BRANCHES = listOf(
-    "🤖 AI & Generative AI — Coming soon" to "LLM, agents, RAG aur AI product banana.",
+    "🤖 AI & Generative AI — Chalu hai" to "AI/ML Hub upar chalu hai; advanced GenAI taiyaari me hai.",
     "📊 Data Science Advanced — Coming soon" to "Gehri statistics, experimentation aur bade data par kaam.",
     "💹 Finance & FinTech — Coming soon" to "Trading ke peeche ka data, risk aur paisa samajhna.",
     "🛡️ Cybersecurity — Coming soon" to "Surakshit system banana aur raksha karna.",
@@ -633,6 +644,33 @@ private val UPCOMING_BRANCHES = listOf(
     "⛓️ Blockchain & Web3 — Coming soon" to "Smart contract aur vikendrit system.",
     "🧬 HealthTech & Bioinformatics — Coming soon" to "Data se ilaaj aur jeevan vigyaan me madad.",
     "🚀 SpaceTech — Coming soon" to "Satellite data aur antariksh ke bade sapne."
+)
+
+private val AI_ML_CAREERS = listOf(
+    "🧠 ML Engineer" to "Model banana, train karna, deploy karna. Python, scikit-learn, PyTorch aur API ki samajh.",
+    "📊 Data Scientist" to "Data se sawaal ka jawab: statistics, experiment, chart aur kahani. Business samajh sabse badi taakat.",
+    "💬 GenAI / LLM Engineer" to "Prompt, RAG, agent aur AI product banana. Wanda jaisi cheez isi raaste se banti hai.",
+    "👁️ Computer Vision" to "Photo/video se samajh: detection, OCR, quality check. Factory aur hospital me badi maang.",
+    "⚙️ MLOps Engineer" to "Model ko asal duniya me chalana: pipeline, monitoring, kharcha aur bharosa.",
+    "🚀 AI Product Builder" to "Chhota AI product bana kar asal user tak le jana — hackathon aur startup ka raasta."
+)
+
+private val AI_ML_PROJECTS = listOf(
+    "📚 Notes se sawaal-jawab (RAG)" to "Apne class notes daalo, AI unhi se jawab de. Seekh: embedding, search, imaandaar jawab.",
+    "🏭 Machine kharab hone se pehle chetaavni" to "Vibration/temperature data se fault pehle pakdo — Field Lab wala asal problem.",
+    "📰 Khabar ka saral saar" to "Official RSS headline ko saral Hindi me samjhao, source link ke saath. Copy nahi, saar apne shabdo me.",
+    "🧾 Dukaan ka hisaab dost" to "Chhoti dukaan ki bikri ka andaza aur stock salah — data chhota, fayda asal.",
+    "🎓 Padhai plan agent" to "Samay aur lakshya do, roz ka plan bane. Wanda se baat karke shuru karo.",
+    "🌦️ Kisaan mausam dost" to "Mausam data saral bhasha me: kab boyein, kab paani dein. Gaon ke liye asal kaam."
+)
+
+private val AI_ML_RESOURCES = listOf(
+    LanguageGuide("Google ML Crash Course", "ML ki neev saral shabdo me, practice ke saath.", "https://developers.google.com/machine-learning/crash-course", "https://www.youtube.com/results?search_query=machine+learning+course+freeCodeCamp", "https://www.kaggle.com/learn"),
+    LanguageGuide("Hugging Face Learn", "NLP, LLM aur model istemal karna seekho.", "https://huggingface.co/learn", "https://www.youtube.com/results?search_query=hugging+face+transformers+course", "https://huggingface.co/spaces"),
+    LanguageGuide("PyTorch Tutorials", "Deep learning ka official raasta, code ke saath.", "https://pytorch.org/tutorials/", "https://www.youtube.com/results?search_query=pytorch+course+beginner", "https://www.kaggle.com/competitions"),
+    LanguageGuide("scikit-learn Guide", "Classic ML ke har model ki official samajh.", "https://scikit-learn.org/stable/user_guide.html", "https://www.youtube.com/results?search_query=scikit+learn+course", "https://www.kaggle.com/learn/intro-to-machine-learning"),
+    LanguageGuide("fast.ai Course", "Upar se neeche, pehle bana kar seekho.", "https://course.fast.ai/", "https://www.youtube.com/results?search_query=fastai+practical+deep+learning", "https://www.kaggle.com/competitions"),
+    LanguageGuide("Gemini API Docs", "AI product banana: API, prompt aur suraksha.", "https://ai.google.dev/gemini-api/docs", "https://www.youtube.com/results?search_query=build+AI+app+gemini+api+tutorial", "https://aistudio.google.com/")
 )
 
 private val VIBE_CODING_STEPS = listOf(

@@ -60,6 +60,9 @@ import com.example.data.firebase.dataForgeFirestore
 import com.example.data.catalog.CareerAndWellnessCatalog
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -900,25 +903,30 @@ private fun decodeXml(text: String): String = text
     .replace(Regex("<[^>]+>"), "").trim()
 
 private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
-    val items = mutableListOf<NewsItem>()
-    for ((cat, source, feedUrl) in NEWS_FEEDS) {
-        runCatching {
-            val conn = URL(feedUrl).openConnection() as HttpURLConnection
-            conn.connectTimeout = 12000
-            conn.readTimeout = 12000
-            conn.setRequestProperty("User-Agent", "Mozilla/5.0 DataForge")
-            val xml = conn.inputStream.bufferedReader().use { it.readText() }
-            xml.split(Regex("<item[\\s>]")).drop(1).take(15).forEach { block ->
-                val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
-                val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
-                val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
-                if (title.isNotBlank() && link.startsWith("http")) {
-                    items.add(NewsItem(cat, source, title, link, date))
-                }
+    // Saare feed ek saath (parallel) — pehle ek ke baad ek aate the, isliye News slow tha.
+    val perFeed = coroutineScope {
+        NEWS_FEEDS.map { (cat, source, feedUrl) ->
+            async {
+                runCatching {
+                    val conn = URL(feedUrl).openConnection() as HttpURLConnection
+                    conn.connectTimeout = 7000
+                    conn.readTimeout = 7000
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DataForge")
+                    val xml = conn.inputStream.bufferedReader().use { it.readText() }
+                    xml.split(Regex("<item[\\s>]")).drop(1).take(15).mapNotNull { block ->
+                        val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
+                        val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
+                        val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
+                        if (title.isNotBlank() && link.startsWith("http")) NewsItem(cat, source, title, link, date) else null
+                    }
+                }.getOrDefault(emptyList())
             }
-        }
+        }.awaitAll()
     }
-    items.distinctBy { it.title }.take(100)
+    // Trending = sabse taaza khabar sabse upar, saari shreni mili hui.
+    perFeed.flatten().distinctBy { it.title }
+        .sortedByDescending { runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L) }
+        .take(100)
 }
 
 @Composable
@@ -947,7 +955,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
             val perPage = 10
             val pages = maxOf(1, (filtered.size + perPage - 1) / perPage)
             val safePage = page.coerceIn(0, pages - 1)
-            Text("${filtered.size} khabar · har card par srot ka naam hai", style = MaterialTheme.typography.bodySmall)
+            Text("🔥 Trending taaza khabar · ${filtered.size} khabar · har card par srot ka naam hai", style = MaterialTheme.typography.bodySmall)
             filtered.drop(safePage * perPage).take(perPage).forEach { item ->
                 Surface(
                     modifier = Modifier.fillMaxWidth().clickable { openUrl(item.url) },
@@ -956,7 +964,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        AccentPill(text = item.category, accentColor = TrackDeAccent)
+                        AccentPill(text = if (category == "Sab" && safePage == 0) "🔥 Trending · ${item.category}" else item.category, accentColor = TrackDeAccent)
                         Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(
                             item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",

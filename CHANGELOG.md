@@ -4,6 +4,13 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.5] - 2026-12-18
+
+- **AI/ML Hub bhara hua**: AI/ML hamara main perspective hai, isliye Learn me poora hub — 6 career raaste (ML Engineer, Data Scientist, GenAI/LLM, Computer Vision, MLOps, AI Product Builder), 6 project ideas, aur official/legal/free resources guide-video-practice roop me. Web + app.
+- **News trending asal me dikhega**: website par khabar khaali aa rahi thi (deploy snapshot me khabar ghusi hi nahi thi). Ab browser seedha official RSS sroto se taaza khabar laata hai, saare feed ek saath, sabse taaza upar 🔥 Trending nishan ke saath, category filter kaam karta hai. App me bhi saare feed parallel aur taaza pehle. Headline, srot, tareekh aur official link hi — khabar copy nahi.
+- **Wanda tez**: pehle model ek ke baad ek 18-18 second lete the. Ab do model ek saath daudte hain, jo pehle jawab de wahi (9 second seema), Horde 25 second se zyada nahi, baat-cheet ka bojh kam. App me primary seema 25 se 12 second, fallback 35 se 18 second, jawab chhota aur streaming pehle jaisa.
+- **Greeting me boss**: sir/ma'am hata kar boss, naam ho to naam. Web + app.
+
 ## [1.6.4] - 2026-12-18
 
 - **Bot checker pakka — "I am not a robot" + sum**: Welcome par Explore dabane se seedha andar nahi; pehle tick aur jod-ghata sum ki jaanch, phir Explore. Login aur register dono par wahi jaanch (pehle sirf register par thi), Google sign-in par bhi. Bahut tez jawab (900ms se kam) bot jaisi gati maana jata hai, galat jawab par naya sum, 3 galti par 30 second ki rukawat jo dugni hoti jati hai. Web + app dono. Imaandari se: ye casual bots rokti hai, asal suraksha Firebase App Check aur Firestore rules hai.
