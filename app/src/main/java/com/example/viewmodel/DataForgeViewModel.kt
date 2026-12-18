@@ -316,7 +316,7 @@ class DataForgeViewModel(
             try {
                 val reply = aiService.streamSathiReply(
                     historyPairs = historySnapshot,
-                    userMessage = langInstruction + trimmed,
+                    userMessage = trimmed,
                     onChunk = { partial -> _sathiStreamingText.value = partial }
                 )
                 val finalReply = reply.trim()
