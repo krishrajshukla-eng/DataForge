@@ -686,6 +686,1004 @@ object CareerAndWellnessCatalog {
                 ChallengeTestRule("Includes LogisticRegression inside Pipeline", listOf("LogisticRegression")),
                 ChallengeTestRule("Uses StratifiedKFold with roc_auc", listOf("StratifiedKFold", "roc_auc"))
             )
+        ),
+        CodingChallenge(
+            id = "df_second_largest",
+            title = "Second Largest Distinct Value",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 60,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Return the second largest distinct number in a list, or None if it does not exist. Use one pass.",
+            sampleInput = "nums = [4, 9, 9, 2, 7]",
+            expectedOutput = "7",
+            starterCode = """
+def second_largest(nums):
+    largest = second = None
+    # one pass yahan likho
+    return second
+            """.trimIndent(),
+            hint = "Track largest and second separately; skip duplicates of largest.",
+            referenceSolution = """
+def second_largest(nums):
+    largest = second = None
+    for x in nums:
+        if largest is None or x > largest:
+            second = largest
+            largest = x
+        elif x != largest and (second is None or x > second):
+            second = x
+    return second
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses largest", listOf("largest")),
+                ChallengeTestRule("Uses second", listOf("second")),
+                ChallengeTestRule("Uses for x in nums", listOf("for x in nums"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_move_zeroes",
+            title = "Stable Zero Shift",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 60,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Move all zeroes to the end while keeping the relative order of non-zero values. Return a new list.",
+            sampleInput = "nums = [0, 3, 0, 5, 1]",
+            expectedOutput = "[3, 5, 1, 0, 0]",
+            starterCode = """
+def move_zeroes(nums):
+    # order bigde bina zero peeche bhejo
+    return nums
+            """.trimIndent(),
+            hint = "Collect non-zero values first, then append the counted zeroes.",
+            referenceSolution = """
+def move_zeroes(nums):
+    kept = [x for x in nums if x != 0]
+    return kept + [0] * (len(nums) - len(kept))
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses kept", listOf("kept")),
+                ChallengeTestRule("Uses len(nums)", listOf("len(nums)"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_rotate_array",
+            title = "Rotate List by k Places",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 65,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Rotate a list to the right by k places. k may be larger than the list length.",
+            sampleInput = "nums = [1, 2, 3, 4], k = 6",
+            expectedOutput = "[3, 4, 1, 2]",
+            starterCode = """
+def rotate(nums, k):
+    if not nums:
+        return nums
+    # k ko chhota karo, phir slice jodo
+    return nums
+            """.trimIndent(),
+            hint = "First reduce k with modulo, then join the two slices.",
+            referenceSolution = """
+def rotate(nums, k):
+    if not nums:
+        return nums
+    k %= len(nums)
+    return nums[-k:] + nums[:-k] if k else nums[:]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses k %= len(nums)", listOf("k %= len(nums)")),
+                ChallengeTestRule("Uses nums[-k:]", listOf("nums[-k:]"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_prefix_range",
+            title = "Range Sum with Prefix Sums",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 70,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Build prefix sums and answer the sum of nums[left:right+1] in O(1) after O(n) preparation.",
+            sampleInput = "nums = [2, 5, 1, 4], left = 1, right = 3",
+            expectedOutput = "10",
+            starterCode = """
+def range_sum(nums, left, right):
+    prefix = [0]
+    # prefix banao
+    return 0
+            """.trimIndent(),
+            hint = "prefix[i+1] = prefix[i] + nums[i]; answer = prefix[right+1] - prefix[left].",
+            referenceSolution = """
+def range_sum(nums, left, right):
+    prefix = [0]
+    for x in nums:
+        prefix.append(prefix[-1] + x)
+    return prefix[right + 1] - prefix[left]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses prefix.append", listOf("prefix.append")),
+                ChallengeTestRule("Uses prefix[right + 1]", listOf("prefix[right + 1]"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_longest_unique",
+            title = "Longest Window Without Repeats",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 95,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Find the length of the longest substring without repeating characters using a sliding window.",
+            sampleInput = "s = 'abcaefb'",
+            expectedOutput = "5",
+            starterCode = """
+def longest_unique(s):
+    seen = {}
+    left = best = 0
+    # window aage badhao
+    return best
+            """.trimIndent(),
+            hint = "Keep last seen index; move left past a repeat inside the window.",
+            referenceSolution = """
+def longest_unique(s):
+    seen = {}
+    left = best = 0
+    for right, ch in enumerate(s):
+        if ch in seen and seen[ch] >= left:
+            left = seen[ch] + 1
+        seen[ch] = right
+        best = max(best, right - left + 1)
+    return best
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses seen[ch]", listOf("seen[ch]")),
+                ChallengeTestRule("Uses left = seen[ch] + 1", listOf("left = seen[ch] + 1")),
+                ChallengeTestRule("Uses enumerate(s)", listOf("enumerate(s)"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_valid_brackets",
+            title = "Balanced Brackets Check",
+            track = LearningTrack.FULL_STACK_DATA,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 70,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Return True if brackets (), [] and {} are correctly opened and closed in order.",
+            sampleInput = "s = '{[()]}'",
+            expectedOutput = "True",
+            starterCode = """
+def is_balanced(s):
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+    # stack se jaancho
+    return not stack
+            """.trimIndent(),
+            hint = "Push opening brackets; a closing bracket must match the stack top.",
+            referenceSolution = """
+def is_balanced(s):
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for ch in s:
+        if ch in pairs.values():
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+    return not stack
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses stack.append", listOf("stack.append")),
+                ChallengeTestRule("Uses stack.pop()", listOf("stack.pop()")),
+                ChallengeTestRule("Uses pairs[ch]", listOf("pairs[ch]"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_min_stack",
+            title = "Stack That Knows Its Minimum",
+            track = LearningTrack.FULL_STACK_DATA,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 90,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Implement push, pop, top and get_min so every operation is O(1).",
+            sampleInput = "push 5, push 3, push 7, get_min, pop, get_min",
+            expectedOutput = "3, then 3",
+            starterCode = """
+class MinStack:
+    def __init__(self):
+        self.items = []
+    # push, pop, top, get_min likho
+            """.trimIndent(),
+            hint = "Store pairs of value and minimum-so-far.",
+            referenceSolution = """
+class MinStack:
+    def __init__(self):
+        self.items = []
+    def push(self, x):
+        current_min = x if not self.items else min(x, self.items[-1][1])
+        self.items.append((x, current_min))
+    def pop(self):
+        return self.items.pop()[0]
+    def top(self):
+        return self.items[-1][0]
+    def get_min(self):
+        return self.items[-1][1]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses current_min", listOf("current_min")),
+                ChallengeTestRule("Uses self.items.append", listOf("self.items.append")),
+                ChallengeTestRule("Uses get_min", listOf("get_min"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_first_occurrence",
+            title = "First Occurrence by Binary Search",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 70,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "In a sorted list, return the first index of target, or -1. Use binary search, not a linear scan.",
+            sampleInput = "nums = [1, 2, 2, 2, 5], target = 2",
+            expectedOutput = "1",
+            starterCode = """
+def first_index(nums, target):
+    lo, hi, ans = 0, len(nums) - 1, -1
+    # beech se jaancho
+    return ans
+            """.trimIndent(),
+            hint = "When you find target, record it and keep searching the left half.",
+            referenceSolution = """
+def first_index(nums, target):
+    lo, hi, ans = 0, len(nums) - 1, -1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            ans = mid
+            hi = mid - 1
+        elif nums[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return ans
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses while lo <= hi", listOf("while lo <= hi")),
+                ChallengeTestRule("Uses mid = (lo + hi) // 2", listOf("mid = (lo + hi) // 2")),
+                ChallengeTestRule("Uses hi = mid - 1", listOf("hi = mid - 1"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_pair_sorted",
+            title = "Pair Sum in a Sorted List",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 65,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "A sorted list is given. Return two values that add to target using two pointers, or an empty list.",
+            sampleInput = "nums = [1, 3, 4, 6, 9], target = 10",
+            expectedOutput = "[1, 9]",
+            starterCode = """
+def pair_sum(nums, target):
+    left, right = 0, len(nums) - 1
+    # dono sire se chalo
+    return []
+            """.trimIndent(),
+            hint = "Sum too small: move left pointer. Sum too big: move right pointer.",
+            referenceSolution = """
+def pair_sum(nums, target):
+    left, right = 0, len(nums) - 1
+    while left < right:
+        total = nums[left] + nums[right]
+        if total == target:
+            return [nums[left], nums[right]]
+        if total < target:
+            left += 1
+        else:
+            right -= 1
+    return []
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses left < right", listOf("left < right")),
+                ChallengeTestRule("Uses total = nums[left] + nums[right]", listOf("total = nums[left] + nums[right]"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_merge_sorted",
+            title = "Merge Two Sorted Lists",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 65,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Merge two sorted lists into one sorted list in linear time without using sort().",
+            sampleInput = "a = [1, 4, 7], b = [2, 3, 8]",
+            expectedOutput = "[1, 2, 3, 4, 7, 8]",
+            starterCode = """
+def merge_sorted(a, b):
+    i = j = 0
+    out = []
+    # chhota wala pehle lo
+    return out
+            """.trimIndent(),
+            hint = "Compare both heads and take the smaller one each time.",
+            referenceSolution = """
+def merge_sorted(a, b):
+    i = j = 0
+    out = []
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            out.append(a[i]); i += 1
+        else:
+            out.append(b[j]); j += 1
+    return out + a[i:] + b[j:]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses while i < len(a)", listOf("while i < len(a)")),
+                ChallengeTestRule("Uses out.append", listOf("out.append"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_reverse_words",
+            title = "Reverse Word Order, Keep Words Intact",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 55,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Reverse the order of words in a sentence. Extra spaces should not create empty words.",
+            sampleInput = "s = '  data  forge seekho '",
+            expectedOutput = "'seekho forge data'",
+            starterCode = """
+def reverse_words(s):
+    # shabdo ka kram ulta karo
+    return s
+            """.trimIndent(),
+            hint = "split() removes extra spaces; then reverse and join.",
+            referenceSolution = """
+def reverse_words(s):
+    return ' '.join(reversed(s.split()))
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses s.split()", listOf("s.split()")),
+                ChallengeTestRule("Uses reversed", listOf("reversed"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_anagram_groups",
+            title = "Group Words by Their Letters",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 85,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Group words that are anagrams of each other. Order inside a group follows input order.",
+            sampleInput = "words = ['eat', 'tea', 'tan', 'ate', 'nat']",
+            expectedOutput = "[['eat', 'tea', 'ate'], ['tan', 'nat']]",
+            starterCode = """
+def group_anagrams(words):
+    groups = {}
+    # sorted akshar key banao
+    return list(groups.values())
+            """.trimIndent(),
+            hint = "Sorted letters make a perfect dictionary key.",
+            referenceSolution = """
+def group_anagrams(words):
+    groups = {}
+    for word in words:
+        key = ''.join(sorted(word))
+        groups.setdefault(key, []).append(word)
+    return list(groups.values())
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses sorted(word)", listOf("sorted(word)")),
+                ChallengeTestRule("Uses setdefault", listOf("setdefault"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_top_k_frequent",
+            title = "Most Frequent k Values",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 90,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Return the k most frequent values. If frequencies tie, smaller value comes first.",
+            sampleInput = "nums = [4, 4, 2, 2, 2, 7], k = 2",
+            expectedOutput = "[2, 4]",
+            starterCode = """
+from collections import Counter
+
+def top_k(nums, k):
+    counts = Counter(nums)
+    # frequency ke hisaab se chhanto
+    return []
+            """.trimIndent(),
+            hint = "Count with Counter, then sort by (-frequency, value).",
+            referenceSolution = """
+from collections import Counter
+
+def top_k(nums, k):
+    counts = Counter(nums)
+    ranked = sorted(counts, key=lambda x: (-counts[x], x))
+    return ranked[:k]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses Counter(nums)", listOf("Counter(nums)")),
+                ChallengeTestRule("Uses -counts[x]", listOf("-counts[x]"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_kth_largest",
+            title = "k-th Largest with a Small Heap",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 90,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Find the k-th largest value using a heap of size k, not by sorting everything.",
+            sampleInput = "nums = [7, 2, 9, 4, 9], k = 2",
+            expectedOutput = "9",
+            starterCode = """
+import heapq
+
+def kth_largest(nums, k):
+    heap = []
+    # heap ka size k rakho
+    return heap[0]
+            """.trimIndent(),
+            hint = "Keep only k largest in a min-heap; its top is the answer.",
+            referenceSolution = """
+import heapq
+
+def kth_largest(nums, k):
+    heap = []
+    for x in nums:
+        heapq.heappush(heap, x)
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return heap[0]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses heappush", listOf("heappush")),
+                ChallengeTestRule("Uses heappop", listOf("heappop")),
+                ChallengeTestRule("Uses len(heap) > k", listOf("len(heap) > k"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_grid_bfs",
+            title = "Shortest Path in a Grid Maze",
+            track = LearningTrack.FULL_STACK_DATA,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 105,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Grid cells: 0 is open, 1 is wall. Return shortest steps from top-left to bottom-right moving 4-directionally, or -1.",
+            sampleInput = "grid = [[0,0,1],[1,0,0],[1,1,0]]",
+            expectedOutput = "4",
+            starterCode = """
+from collections import deque
+
+def shortest_path(grid):
+    # BFS queue banao
+    return -1
+            """.trimIndent(),
+            hint = "Breadth-first search explores in increasing distance.",
+            referenceSolution = """
+from collections import deque
+
+def shortest_path(grid):
+    rows, cols = len(grid), len(grid[0])
+    if grid[0][0] or grid[-1][-1]:
+        return -1
+    queue = deque([(0, 0, 0)])
+    seen = {(0, 0)}
+    while queue:
+        r, c, dist = queue.popleft()
+        if (r, c) == (rows - 1, cols - 1):
+            return dist
+        for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and not grid[nr][nc] and (nr, nc) not in seen:
+                seen.add((nr, nc))
+                queue.append((nr, nc, dist + 1))
+    return -1
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses deque", listOf("deque")),
+                ChallengeTestRule("Uses popleft", listOf("popleft")),
+                ChallengeTestRule("Uses seen.add", listOf("seen.add"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_components",
+            title = "Count Connected Groups",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 95,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Given n nodes and undirected edges, count connected components using DFS or BFS.",
+            sampleInput = "n = 5, edges = [(0,1),(1,2),(3,4)]",
+            expectedOutput = "2",
+            starterCode = """
+def count_components(n, edges):
+    graph = {i: [] for i in range(n)}
+    # adjacency banao, phir DFS
+    return 0
+            """.trimIndent(),
+            hint = "Build adjacency, visit each unseen node and flood its group.",
+            referenceSolution = """
+def count_components(n, edges):
+    graph = {i: [] for i in range(n)}
+    for a, b in edges:
+        graph[a].append(b)
+        graph[b].append(a)
+    seen = set()
+    groups = 0
+    for start in range(n):
+        if start in seen:
+            continue
+        groups += 1
+        stack = [start]
+        while stack:
+            node = stack.pop()
+            if node in seen:
+                continue
+            seen.add(node)
+            stack.extend(graph[node])
+    return groups
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses graph[a].append(b)", listOf("graph[a].append(b)")),
+                ChallengeTestRule("Uses stack.pop()", listOf("stack.pop()")),
+                ChallengeTestRule("Uses seen.add(node)", listOf("seen.add(node)"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_topo_order",
+            title = "Course Order Without Cycles",
+            track = LearningTrack.FULL_STACK_DATA,
+            difficulty = "Hard",
+            language = "Python",
+            xpReward = 120,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Given prerequisites pairs (before, after), return a valid order of all courses, or an empty list if a cycle exists.",
+            sampleInput = "n = 4, pairs = [(0,1),(0,2),(1,3),(2,3)]",
+            expectedOutput = "[0, 1, 2, 3] (any valid order)",
+            starterCode = """
+from collections import deque
+
+def course_order(n, pairs):
+    # indegree ginno
+    return []
+            """.trimIndent(),
+            hint = "Kahn method: repeatedly take nodes with indegree zero.",
+            referenceSolution = """
+from collections import deque
+
+def course_order(n, pairs):
+    graph = {i: [] for i in range(n)}
+    indegree = [0] * n
+    for before, after in pairs:
+        graph[before].append(after)
+        indegree[after] += 1
+    queue = deque([i for i in range(n) if indegree[i] == 0])
+    order = []
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for nxt in graph[node]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    return order if len(order) == n else []
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses indegree[after] += 1", listOf("indegree[after] += 1")),
+                ChallengeTestRule("Uses popleft", listOf("popleft")),
+                ChallengeTestRule("Uses len(order) == n", listOf("len(order) == n"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_coin_change",
+            title = "Fewest Coins for an Amount",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 100,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Given coin values and an amount, return the fewest coins needed, or -1 if impossible. Unlimited coins.",
+            sampleInput = "coins = [1, 3, 4], amount = 6",
+            expectedOutput = "2",
+            starterCode = """
+def fewest_coins(coins, amount):
+    dp = [10**9] * (amount + 1)
+    dp[0] = 0
+    # har rakam ke liye best bharo
+    return -1
+            """.trimIndent(),
+            hint = "dp[x] = 1 + min(dp[x-coin]) over usable coins.",
+            referenceSolution = """
+def fewest_coins(coins, amount):
+    dp = [10**9] * (amount + 1)
+    dp[0] = 0
+    for value in range(1, amount + 1):
+        for coin in coins:
+            if coin <= value:
+                dp[value] = min(dp[value], dp[value - coin] + 1)
+    return dp[amount] if dp[amount] != 10**9 else -1
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses dp[value - coin]", listOf("dp[value - coin]")),
+                ChallengeTestRule("Uses for coin in coins", listOf("for coin in coins"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_edit_distance",
+            title = "Edit Distance Between Words",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Hard",
+            language = "Python",
+            xpReward = 125,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Minimum insertions, deletions or replacements to turn word a into word b.",
+            sampleInput = "a = 'kitten', b = 'sitting'",
+            expectedOutput = "3",
+            starterCode = """
+def edit_distance(a, b):
+    # dp table banao
+    return 0
+            """.trimIndent(),
+            hint = "DP table: equal letters copy diagonal, else 1 + min of three neighbours.",
+            referenceSolution = """
+def edit_distance(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1):
+        dp[i][0] = i
+    for j in range(len(b) + 1):
+        dp[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            dp[i][j] = min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + cost)
+    return dp[-1][-1]
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses dp[i-1][j-1]", listOf("dp[i-1][j-1]")),
+                ChallengeTestRule("Uses cost = 0 if", listOf("cost = 0 if"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_lis",
+            title = "Longest Increasing Run (Not Necessarily Adjacent)",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Hard",
+            language = "Python",
+            xpReward = 120,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Length of the longest strictly increasing subsequence. Aim for O(n log n).",
+            sampleInput = "nums = [3, 1, 4, 1, 5, 9, 2, 6]",
+            expectedOutput = "4",
+            starterCode = """
+import bisect
+
+def lis_length(nums):
+    tails = []
+    # har number ko sahi jagah rakho
+    return len(tails)
+            """.trimIndent(),
+            hint = "Keep smallest possible tail for each length; binary search the place.",
+            referenceSolution = """
+import bisect
+
+def lis_length(nums):
+    tails = []
+    for x in nums:
+        pos = bisect.bisect_left(tails, x)
+        if pos == len(tails):
+            tails.append(x)
+        else:
+            tails[pos] = x
+    return len(tails)
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses bisect_left", listOf("bisect_left")),
+                ChallengeTestRule("Uses tails[pos] = x", listOf("tails[pos] = x"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_interval_schedule",
+            title = "Maximum Non-Overlapping Meetings",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 95,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Given meeting (start, end) pairs, select the maximum number that do not overlap. Touching at endpoints is allowed.",
+            sampleInput = "meetings = [(1,3),(2,4),(3,5),(5,6)]",
+            expectedOutput = "3",
+            starterCode = """
+def max_meetings(meetings):
+    # end time se sort karo
+    return 0
+            """.trimIndent(),
+            hint = "Sort by end time and greedily take meetings that start after the last taken end.",
+            referenceSolution = """
+def max_meetings(meetings):
+    count = 0
+    last_end = None
+    for start, end in sorted(meetings, key=lambda m: m[1]):
+        if last_end is None or start >= last_end:
+            count += 1
+            last_end = end
+    return count
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses key=lambda m: m[1]", listOf("key=lambda m: m[1]")),
+                ChallengeTestRule("Uses start >= last_end", listOf("start >= last_end"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_fractional_knapsack",
+            title = "Best Value per Kilo (Fractional Bag)",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 95,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Items have value and weight; fractions allowed. Fill capacity for maximum value, rounded to 2 decimals.",
+            sampleInput = "items = [(60,10),(100,20),(120,30)], capacity = 50",
+            expectedOutput = "240.0",
+            starterCode = """
+def best_value(items, capacity):
+    # value/weight ke hisaab se sort karo
+    return 0.0
+            """.trimIndent(),
+            hint = "Sort by value per weight, take greedily.",
+            referenceSolution = """
+def best_value(items, capacity):
+    total = 0.0
+    for value, weight in sorted(items, key=lambda x: x[0] / x[1], reverse=True):
+        take = min(weight, capacity)
+        total += value * take / weight
+        capacity -= take
+        if capacity == 0:
+            break
+    return round(total, 2)
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses x[0] / x[1]", listOf("x[0] / x[1]")),
+                ChallengeTestRule("Uses take = min(weight, capacity)", listOf("take = min(weight, capacity)"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_union_find_cycle",
+            title = "Detect a Cycle with Union-Find",
+            track = LearningTrack.DATA_ENGINEER,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 100,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Given undirected edges, return True if any edge connects nodes already in the same set.",
+            sampleInput = "n = 3, edges = [(0,1),(1,2),(2,0)]",
+            expectedOutput = "True",
+            starterCode = """
+def has_cycle(n, edges):
+    parent = list(range(n))
+    # find aur union likho
+    return False
+            """.trimIndent(),
+            hint = "Find roots with path compression; same root means cycle.",
+            referenceSolution = """
+def has_cycle(n, edges):
+    parent = list(range(n))
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a, b in edges:
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            return True
+        parent[ra] = rb
+    return False
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses parent[parent[x]]", listOf("parent[parent[x]]")),
+                ChallengeTestRule("Uses ra == rb", listOf("ra == rb"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_trie_prefix",
+            title = "Count Words with a Prefix",
+            track = LearningTrack.FULL_STACK_DATA,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 95,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Build a simple trie from words and count how many words start with a given prefix.",
+            sampleInput = "words = ['data','database','date','forge'], prefix = 'dat'",
+            expectedOutput = "3",
+            starterCode = """
+class Trie:
+    def __init__(self):
+        self.root = {}
+    # insert aur count_prefix likho
+            """.trimIndent(),
+            hint = "Each node stores how many words pass through it.",
+            referenceSolution = """
+class Trie:
+    def __init__(self):
+        self.root = {'count': 0}
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.setdefault(ch, {'count': 0})
+            node['count'] += 1
+    def count_prefix(self, prefix):
+        node = self.root
+        for ch in prefix:
+            if ch not in node:
+                return 0
+            node = node[ch]
+        return node['count']
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses setdefault", listOf("setdefault")),
+                ChallengeTestRule("Uses node['count'] += 1", listOf("node['count'] += 1")),
+                ChallengeTestRule("Uses count_prefix", listOf("count_prefix"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_sql_second_salary",
+            title = "SQL: Second Highest Distinct Salary",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Easy",
+            language = "SQL",
+            xpReward = 70,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Table employees(id, salary). Write a query returning the second highest distinct salary, or NULL if none.",
+            sampleInput = "salaries: 900, 700, 900, 500",
+            expectedOutput = "700",
+            starterCode = """
+-- employees table se dusri sabse badi salary
+SELECT NULL;
+            """.trimIndent(),
+            hint = "Use a subquery for the maximum, then max below it.",
+            referenceSolution = """
+SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses MAX(salary)", listOf("MAX(salary)")),
+                ChallengeTestRule("Uses salary <", listOf("salary <"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_sql_dept_above_avg",
+            title = "SQL: Departments Paying Above Overall Average",
+            track = LearningTrack.DATA_ANALYST,
+            difficulty = "Medium",
+            language = "SQL",
+            xpReward = 90,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Table employees(id, dept, salary). List departments whose average salary is above the company average, with that average.",
+            sampleInput = "dept A avg 800, dept B avg 500, company avg 650",
+            expectedOutput = "A | 800",
+            starterCode = """
+-- department average ko company average se compare karo
+SELECT dept FROM employees;
+            """.trimIndent(),
+            hint = "GROUP BY dept, HAVING AVG(salary) greater than a scalar subquery.",
+            referenceSolution = """
+SELECT dept, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY dept
+HAVING AVG(salary) > (SELECT AVG(salary) FROM employees);
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses GROUP BY dept", listOf("GROUP BY dept")),
+                ChallengeTestRule("Uses HAVING AVG(salary)", listOf("HAVING AVG(salary)"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_pandas_group_filter",
+            title = "Pandas: City Average Above a Threshold",
+            track = LearningTrack.DATA_SCIENTIST,
+            difficulty = "Medium",
+            language = "Python",
+            xpReward = 85,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "DataFrame df has city and marks. Return cities whose mean marks exceed 70, sorted by mean descending.",
+            sampleInput = "Delhi mean 82, Patna mean 64, Pune mean 76",
+            expectedOutput = "Delhi 82, Pune 76",
+            starterCode = """
+import pandas as pd
+
+def strong_cities(df):
+    # city wise mean nikalo
+    return df
+            """.trimIndent(),
+            hint = "groupby mean, filter, then sort_values descending.",
+            referenceSolution = """
+import pandas as pd
+
+def strong_cities(df):
+    means = df.groupby('city')['marks'].mean()
+    return means[means > 70].sort_values(ascending=False)
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses groupby('city')", listOf("groupby('city')")),
+                ChallengeTestRule("Uses sort_values(ascending=False)", listOf("sort_values(ascending=False)"))
+            )
+        ),
+        CodingChallenge(
+            id = "df_binary_tree_height",
+            title = "Height of a Binary Tree",
+            track = LearningTrack.FULL_STACK_DATA,
+            difficulty = "Easy",
+            language = "Python",
+            xpReward = 70,
+            platform = ProblemPlatform.DATAFORGE,
+            problemCode = "DataForge Original",
+            prompt = "Node has left and right children or None. Return tree height in nodes; empty tree is 0.",
+            sampleInput = "root with left child only",
+            expectedOutput = "2",
+            starterCode = """
+def height(node):
+    if node is None:
+        return 0
+    # dono taraf ki unchai lo
+    return 1
+            """.trimIndent(),
+            hint = "Height = 1 + max(height of children).",
+            referenceSolution = """
+def height(node):
+    if node is None:
+        return 0
+    return 1 + max(height(node.left), height(node.right))
+            """.trimIndent(),
+            testRules = listOf(
+                ChallengeTestRule("Uses height(node.left)", listOf("height(node.left)")),
+                ChallengeTestRule("Uses height(node.right)", listOf("height(node.right)"))
+            )
         )
     )
 
@@ -749,6 +1747,266 @@ object CareerAndWellnessCatalog {
             ),
             correctIndex = 1,
             explanation = "PCA selects the unit eigenvector of the covariance matrix Σ corresponding to the largest eigenvalue, maximizing projected variance wᵀΣw."
+        ),
+        GateQuestion(
+            id = "gate_os_1",
+            subject = "Operating Systems (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "A process in the ready queue is selected by the scheduler to run on the CPU. Which state transition is this?",
+            options = listOf("Ready to Running", "Running to Waiting", "Waiting to Ready", "New to Ready"),
+            correctIndex = 0,
+            explanation = "Dispatching moves a ready process to running."
+        ),
+        GateQuestion(
+            id = "gate_os_2",
+            subject = "Operating Systems (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Frames initially contain pages 1,2,3,4 with 1 least recently used, then 2,3,4 in that order. References are 1,2,5,3 under LRU. How many page faults occur?",
+            options = listOf("1", "2", "3", "4"),
+            correctIndex = 1,
+            explanation = "1 and 2 hit and become recent; LRU order becomes 3,4,1,2, so 5 faults and evicts 3; then 3 faults and evicts 4. That is 2 faults."
+        ),
+        GateQuestion(
+            id = "gate_cn_1",
+            subject = "Computer Networks (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Which layer is responsible for end-to-end delivery and port addressing in the TCP/IP model?",
+            options = listOf("Network", "Transport", "Data Link", "Physical"),
+            correctIndex = 1,
+            explanation = "Transport layer (TCP/UDP) uses port numbers for process-to-process delivery."
+        ),
+        GateQuestion(
+            id = "gate_cn_2",
+            subject = "Computer Networks (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A channel has bandwidth 10 MHz and signal-to-noise ratio 1023 (linear). By Shannon capacity, the maximum data rate is approximately:",
+            options = listOf("10 Mbps", "50 Mbps", "100 Mbps", "1023 Mbps"),
+            correctIndex = 2,
+            explanation = "Capacity = B log2(1+SNR) = 10 MHz x log2(1024) = 10 x 10 = 100 Mbps."
+        ),
+        GateQuestion(
+            id = "gate_toc_1",
+            subject = "Theory of Computation (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "The language of strings over {a,b} with an even number of a's is:",
+            options = listOf("Regular", "Context-free but not regular", "Context-sensitive only", "Undecidable"),
+            correctIndex = 0,
+            explanation = "A two-state DFA tracking parity of a's accepts it, so it is regular."
+        ),
+        GateQuestion(
+            id = "gate_toc_2",
+            subject = "Theory of Computation (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Which statement about the halting problem is correct?",
+            options = listOf("It is decidable by a DFA", "It is undecidable for Turing machines", "It is solvable in polynomial time", "It applies only to finite automata"),
+            correctIndex = 1,
+            explanation = "No Turing machine can decide halting for all program-input pairs."
+        ),
+        GateQuestion(
+            id = "gate_coa_1",
+            subject = "Computer Organization (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A 5-stage pipeline has stage delays 2,3,2,4,2 ns and pipeline register delay 1 ns. The clock period must be at least:",
+            options = listOf("3 ns", "4 ns", "5 ns", "13 ns"),
+            correctIndex = 2,
+            explanation = "Clock period = max stage delay + register delay = 4 + 1 = 5 ns."
+        ),
+        GateQuestion(
+            id = "gate_coa_2",
+            subject = "Computer Organization (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "In a direct-mapped cache, two memory blocks that map to the same line will:",
+            options = listOf("Always coexist", "Cause conflict misses when alternately accessed", "Increase associativity", "Be stored in registers"),
+            correctIndex = 1,
+            explanation = "Same line mapping means each access can evict the other: conflict misses."
+        ),
+        GateQuestion(
+            id = "gate_ds_1",
+            subject = "Data Structures (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "A binary search tree is built by inserting 10,5,15,3,7 in order. The inorder traversal is:",
+            options = listOf("10,5,3,7,15", "3,5,7,10,15", "3,7,5,15,10", "15,10,7,5,3"),
+            correctIndex = 1,
+            explanation = "Inorder traversal of a BST gives keys in sorted order."
+        ),
+        GateQuestion(
+            id = "gate_ds_2",
+            subject = "Data Structures (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A hash table uses open addressing with linear probing and load factor 0.5. Compared with chaining at the same load, linear probing mainly suffers from:",
+            options = listOf("Primary clustering", "Pointer chasing only", "No deletions possible", "Quadratic space"),
+            correctIndex = 0,
+            explanation = "Linear probing forms primary clusters that grow and slow searches."
+        ),
+        GateQuestion(
+            id = "gate_algo_1",
+            subject = "Algorithms (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "The recurrence T(n) = 2T(n/2) + n log n, with T(1)=1, solves to:",
+            options = listOf("Theta(n log n)", "Theta(n log^2 n)", "Theta(n^2)", "Theta(log n)"),
+            correctIndex = 1,
+            explanation = "At each of log n levels total work is n log n at top decreasing; master theorem case with log factor gives Theta(n log^2 n)."
+        ),
+        GateQuestion(
+            id = "gate_dbms_1",
+            subject = "DBMS (GATE CS/DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Relation R(A,B,C) has functional dependencies A->B and B->C. The candidate key is:",
+            options = listOf("A", "B", "C", "AB"),
+            correctIndex = 0,
+            explanation = "A determines B and through B determines C, so A is a key; no smaller nonempty set works."
+        ),
+        GateQuestion(
+            id = "gate_dbms_2",
+            subject = "DBMS (GATE CS/DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "In SQL, which clause filters groups after GROUP BY aggregation?",
+            options = listOf("WHERE", "HAVING", "ORDER BY", "LIMIT"),
+            correctIndex = 1,
+            explanation = "HAVING filters aggregated groups; WHERE filters rows before grouping."
+        ),
+        GateQuestion(
+            id = "gate_la_1",
+            subject = "Linear Algebra (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "If a 3x3 matrix has rank 2, the dimension of its null space is:",
+            options = listOf("0", "1", "2", "3"),
+            correctIndex = 1,
+            explanation = "Rank-nullity: rank + nullity = number of columns = 3, so nullity = 1."
+        ),
+        GateQuestion(
+            id = "gate_la_2",
+            subject = "Linear Algebra (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Vectors (1,2) and (2,4) in R2 are:",
+            options = listOf("Linearly independent", "Linearly dependent", "Orthogonal", "A basis of R2"),
+            correctIndex = 1,
+            explanation = "Second vector is twice the first, so they are dependent and not orthogonal."
+        ),
+        GateQuestion(
+            id = "gate_prob_1",
+            subject = "Probability (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "X is Poisson with mean 3. E[X(X-1)] equals:",
+            options = listOf("3", "6", "9", "12"),
+            correctIndex = 2,
+            explanation = "For Poisson, factorial moment E[X(X-1)] = lambda^2 = 9."
+        ),
+        GateQuestion(
+            id = "gate_prob_2",
+            subject = "Probability (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Events A and B are independent with P(A)=0.4 and P(B)=0.5. P(A union B) is:",
+            options = listOf("0.7", "0.9", "0.2", "0.6"),
+            correctIndex = 0,
+            explanation = "P(A)+P(B)-P(A)P(B)=0.4+0.5-0.2=0.7."
+        ),
+        GateQuestion(
+            id = "gate_calc_1",
+            subject = "Calculus (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "The derivative of x^x for x>0 is:",
+            options = listOf("x^x", "x^x (ln x + 1)", "x^(x-1)", "ln x"),
+            correctIndex = 1,
+            explanation = "Take logs: ln y = x ln x, so y'/y = ln x + 1."
+        ),
+        GateQuestion(
+            id = "gate_stats_1",
+            subject = "Statistics (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A sample of size 100 has standard deviation 20. The standard error of the sample mean is:",
+            options = listOf("0.2", "2", "20", "200"),
+            correctIndex = 1,
+            explanation = "Standard error = sigma/sqrt(n) = 20/10 = 2."
+        ),
+        GateQuestion(
+            id = "gate_ml_1",
+            subject = "Machine Learning (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "In logistic regression, the sigmoid output is interpreted as:",
+            options = listOf("A class label only", "Probability of the positive class", "A distance", "A cluster centre"),
+            correctIndex = 1,
+            explanation = "Sigmoid maps the linear score to a probability between 0 and 1."
+        ),
+        GateQuestion(
+            id = "gate_ml_2",
+            subject = "Machine Learning (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A model has very low training error but high test error. This most directly indicates:",
+            options = listOf("Underfitting", "Overfitting", "Perfect generalisation", "Label leakage is impossible"),
+            correctIndex = 1,
+            explanation = "Memorising training data while failing on unseen data is overfitting."
+        ),
+        GateQuestion(
+            id = "gate_ml_3",
+            subject = "Machine Learning (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "For k-means clustering, the objective minimised is:",
+            options = listOf("Cross-entropy", "Sum of squared distances to assigned centroids", "Margin width", "Log-likelihood of labels"),
+            correctIndex = 1,
+            explanation = "K-means minimises within-cluster sum of squared Euclidean distances."
+        ),
+        GateQuestion(
+            id = "gate_disc_1",
+            subject = "Discrete Mathematics (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Number of ways to choose a committee of 3 from 10 people where one specified person must be included:",
+            options = listOf("36", "84", "120", "720"),
+            correctIndex = 0,
+            explanation = "Fix the specified person, choose other 2 from 9: C(9,2)=36."
+        ),
+        GateQuestion(
+            id = "gate_digital_1",
+            subject = "Digital Logic (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "A 4-to-1 multiplexer needs how many select lines?",
+            options = listOf("1", "2", "3", "4"),
+            correctIndex = 1,
+            explanation = "2 select lines choose among 2^2 = 4 inputs."
+        ),
+        GateQuestion(
+            id = "gate_compiler_1",
+            subject = "Compiler Design (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Which phase checks type correctness of expressions?",
+            options = listOf("Lexical analysis", "Semantic analysis", "Code generation", "Register allocation"),
+            correctIndex = 1,
+            explanation = "Semantic analysis performs type checking and scope resolution."
+        ),
+        GateQuestion(
+            id = "gate_ai_1",
+            subject = "Artificial Intelligence (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "In A* search, if heuristic h(n) never overestimates true remaining cost, it is called:",
+            options = listOf("Inadmissible", "Admissible", "Consistent only if zero", "Greedy"),
+            correctIndex = 1,
+            explanation = "An admissible heuristic never overestimates, guaranteeing optimal A* with tree search."
         )
     )
 

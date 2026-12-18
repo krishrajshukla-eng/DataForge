@@ -64,7 +64,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **8 Major Question Sources**: Curated Python, SQL, DSA & ML problems from **LeetCode, HackerRank, GeeksforGeeks (GFG), Codeforces, CodeChef, InterviewBit, Kaggle ML, and DataForge**.
 - **Solved / Unsolved Mastery Tracker**: Live progress bar, XP counter, daily spotlight challenge, instant search, platform filters, pattern hints, direct official links, offline test checks, and streaming AI code reviews.
 - **Short-Term & Long-Term Growth Tips**: Every problem includes actionable 10–30 minute interview takeaways plus long-term systems engineering context.
-- **GATE CS & Data Science/AI (DA)**: Offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, and Machine Learning with detailed solutions.
+- **50 coding challenges in the app** (curated platform problems plus DataForge originals with hints, reference solutions and test rules) and **31 GATE CS & Data Science/AI (DA) questions** — offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, OS, Networks, TOC, ML and more, each with a detailed explanation. Counts shown in the app are the real counts.
 - **Android + iOS Adaptive UI**: Native Material 3 Jetpack Compose APK for Android phones/tablets plus an iOS-friendly frosted bottom-tab Web Edition (works via Safari *Add to Home Screen* on iPhone/iPad and desktop browsers).
 
 ### 3. AI Sathi Companion
