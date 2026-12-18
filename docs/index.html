@@ -2698,7 +2698,8 @@
       </div>
       <div class="wanda-foot">
         <label for="wanda-online"><input type="checkbox" id="wanda-online" checked /> Online AI se normal chat</label>
-        <label for="wanda-voice"><input type="checkbox" id="wanda-voice" /> Wanda ki awaaz (Hindi)</label>
+        <label for="wanda-voice"><input type="checkbox" id="wanda-voice" /> Wanda ki awaaz</label>
+        <label for="wanda-lang">Bhasha <select id="wanda-lang"><option value="hinglish">Hinglish</option><option value="hindi">Hindi</option><option value="english">English</option></select></label>
         <span class="wanda-foot-actions">
           <button type="button" id="wanda-settings-toggle" aria-expanded="false" aria-controls="wanda-settings">AI settings</button>
           <button type="button" id="wanda-clear">Clear chat</button>
@@ -5288,8 +5289,22 @@
         });
       }
 
+      function wandaLang() {
+        var sel = document.getElementById("wanda-lang");
+        var v = sel ? sel.value : "";
+        if (v !== "hindi" && v !== "english" && v !== "hinglish") {
+          try { v = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || "hinglish"; } catch (e) { v = "hinglish"; }
+        }
+        return v;
+      }
+      function wandaLangInstruction() {
+        var l = wandaLang();
+        if (l === "hindi") return " Jawab Devanagari Hindi me do.";
+        if (l === "english") return " Reply in simple English.";
+        return " Jawab Roman Hindi (Hinglish) me do, aasan English shabd mila sakte ho.";
+      }
       function wandaChatMessages(text) {
-        var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT }];
+        var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT + wandaLangInstruction() }];
         wandaHistory.slice(-6).forEach(function (m) { messages.push({ role: m.role, content: m.content }); });
         messages.push({ role: "user", content: text });
         return messages;
@@ -5297,7 +5312,7 @@
 
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
-        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable.";
+        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable." + wandaLangInstruction();
         var hist = wandaHistory.slice(-6).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
         var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
@@ -5534,13 +5549,14 @@
         if (!text) return;
         window.speechSynthesis.cancel();
         var voices = window.speechSynthesis.getVoices() || [];
-        var voice = voices.filter(function (v) { return /^hi/i.test(v.lang || ""); })
+        var wantLang = wandaLang() === "english" ? /^en/i : /^hi/i;
+        var voice = voices.filter(function (v) { return wantLang.test(v.lang || ""); })
           .sort(function (a, b) { return (/hi-IN/i.test(b.lang) ? 1 : 0) - (/hi-IN/i.test(a.lang) ? 1 : 0); })[0] || null;
         var parts = text.match(/[^.!?।]+[.!?।]?/g) || [text];
         var chunk = "";
         var speakPart = function (part) {
           var u = new SpeechSynthesisUtterance(part.trim());
-          u.lang = "hi-IN";
+          u.lang = wandaLang() === "english" ? "en-IN" : "hi-IN";
           if (voice) u.voice = voice;
           u.rate = 0.95;
           u.pitch = 1.05;
@@ -5811,6 +5827,11 @@
           wandaSend(chip.getAttribute("data-wanda-suggest"));
         });
         $("#wanda-clear").addEventListener("click", wandaReset);
+        var langSel = document.getElementById("wanda-lang");
+        if (langSel) {
+          try { langSel.value = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
+          langSel.addEventListener("change", function () { try { localStorage.setItem("df-wanda-lang", langSel.value); } catch (e) {} });
+        }
         var voiceBox = $("#wanda-voice");
         if (voiceBox) {
           voiceBox.addEventListener("change", function (e) {

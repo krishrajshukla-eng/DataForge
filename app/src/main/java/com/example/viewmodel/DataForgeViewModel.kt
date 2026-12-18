@@ -316,7 +316,7 @@ class DataForgeViewModel(
             try {
                 val reply = aiService.streamSathiReply(
                     historyPairs = historySnapshot,
-                    userMessage = trimmed,
+                    userMessage = langInstruction + trimmed,
                     onChunk = { partial -> _sathiStreamingText.value = partial }
                 )
                 val finalReply = reply.trim()
@@ -362,7 +362,14 @@ class DataForgeViewModel(
     private var wandaOfflineNoticeShown = false
 
     fun sendWandaMessage(rawText: String) {
-        val trimmed = rawText.trim().take(1000)
+        val langTag = Regex("^\\[lang:(hinglish|hindi|english)]\\s*").find(rawText.trim())
+        val wandaLang = langTag?.groupValues?.get(1) ?: "hinglish"
+        val langInstruction = when (wandaLang) {
+            "hindi" -> "Jawab Devanagari Hindi me do. "
+            "english" -> "Reply in simple English. "
+            else -> "Jawab Roman Hindi (Hinglish) me do, aasan English shabd mila sakte ho. "
+        }
+        val trimmed = rawText.trim().removePrefix(langTag?.value ?: "").take(1000)
         if (trimmed.isEmpty() || _wandaLoading.value) return
         val historySnapshot = _wandaMessages.value.map { it.isUser to it.text }
         _wandaMessages.value = _wandaMessages.value +
@@ -379,7 +386,7 @@ class DataForgeViewModel(
                     try {
                         reply = aiService.streamWandaReply(
                             historyPairs = historySnapshot,
-                            userMessage = trimmed,
+                            userMessage = langInstruction + trimmed,
                             onChunk = { partial -> _wandaStreamingText.value = partial }
                         ).trim()
                         if (reply.isNotEmpty()) break
