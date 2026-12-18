@@ -867,7 +867,7 @@ private fun DataForgeMainShell(
                                     .whereEqualTo("userId", uid).limit(20).get()
                                     .let { task ->
                                         kotlinx.coroutines.suspendCancellableCoroutine { cont ->
-                                            task.addOnSuccessListener { cont.resume(it) {} }
+                                            task.addOnSuccessListener { cont.resume(it) }
                                                 .addOnFailureListener { cont.resumeWithException(it) }
                                         }
                                     }.documents
@@ -895,7 +895,7 @@ private fun DataForgeMainShell(
                                 val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
                                 suspend fun fetch(task: com.google.android.gms.tasks.Task<com.google.firebase.firestore.QuerySnapshot>) =
                                     kotlinx.coroutines.suspendCancellableCoroutine<com.google.firebase.firestore.QuerySnapshot> { cont ->
-                                        task.addOnSuccessListener { cont.resume(it) {} }
+                                        task.addOnSuccessListener { cont.resume(it) }
                                             .addOnFailureListener { cont.resumeWithException(it) }
                                     }
                                 val lines = mutableListOf<Pair<Long, String>>()
