@@ -1,6 +1,12 @@
 package com.example
 
 import android.os.Bundle
+import android.widget.Toast
+import android.net.Uri
+import android.content.Intent
+import android.content.Context
+import android.content.ClipboardManager
+import android.content.ClipData
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -1216,6 +1222,19 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
 
 @Composable
 private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var payPlan by rememberSaveable { mutableStateOf("Premium ₹199") }
+    var payEmail by rememberSaveable { mutableStateOf("") }
+    var payTxn by rememberSaveable { mutableStateOf("") }
+    fun openUpi(amount: Int, planName: String) {
+        payPlan = planName
+        val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DataForge%20" + planName.substringBefore(" "))
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (e: Exception) {
+            Toast.makeText(context, "UPI app nahi mila. Website par QR scan karo ya UPI ID copy karke bhejo.", Toast.LENGTH_LONG).show()
+        }
+    }
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -1241,7 +1260,49 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
                     Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(body, style = MaterialTheme.typography.bodyMedium)
                     Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                    if (title.startsWith("Premium")) {
+                        Button(onClick = { openUpi(199, "Premium ₹199") }, modifier = Modifier.fillMaxWidth()) { Text("UPI se Premium ₹199 bhejo") }
+                    }
+                    if (title.startsWith("Pro")) {
+                        Button(onClick = { openUpi(499, "Pro ₹499") }, modifier = Modifier.fillMaxWidth()) { Text("UPI se Pro ₹499 bhejo") }
+                    }
                 }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Payment ke baad transaction ID bhejo", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    "UPI button se app khulega, rakam bhari milegi. Bhugtan se pehle naam jaanch lena — KRISHRAJ SHUKLA dikhna chahiye. Laptop par ho to website Plans me QR scan karo. Payment ke baad apna email aur transaction / UTR ID yahan se owner ko bhejo; owner jaanch karke activation code email karega. Nakli checkout nahi, asal manual UPI raasta hai.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedButton(onClick = {
+                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    cm.setPrimaryClip(ClipData.newPlainText("DataForge UPI", "shuklakrishraj@nyes"))
+                    Toast.makeText(context, "UPI ID copy ho gayi. Naam KRISHRAJ SHUKLA jaanch kar bhejo.", Toast.LENGTH_LONG).show()
+                }, modifier = Modifier.fillMaxWidth()) { Text("UPI ID copy karo") }
+                OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text("Plan") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text("Tumhara email (activation code yahi aayega)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = payTxn, onValueChange = { payTxn = it }, label = { Text("UPI transaction / UTR ID") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                Button(onClick = {
+                    if (!payEmail.contains("@") || payTxn.trim().length < 6) {
+                        Toast.makeText(context, "Sahi email aur transaction ID likho.", Toast.LENGTH_LONG).show()
+                    } else {
+                        val subject = Uri.encode("DataForge " + payPlan + " activation — transaction " + payTxn.trim())
+                        val bodyText = Uri.encode("Namaste,\n\nMaine DataForge " + payPlan + " ke liye UPI payment kiya hai.\nMera email: " + payEmail.trim() + "\nUPI transaction / UTR ID: " + payTxn.trim() + "\n\nKripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.")
+                        try {
+                            context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:krishrajshukla@gmail.com?subject=" + subject + "&body=" + bodyText)))
+                        } catch (e: Exception) {
+                            Toast.makeText(context, "Email app nahi mila. Help & Feedback se sampark karo.", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Owner ko email bhejo") }
             }
         }
         Surface(
