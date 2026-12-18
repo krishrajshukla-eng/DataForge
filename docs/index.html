@@ -6176,9 +6176,9 @@
       function timeGreeting(lang, who) {
         var h = new Date().getHours();
         var part = h < 5 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
-        if (lang === "english") return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : part === "evening" ? "Good evening" : "Good evening") + ", " + who + ". Welcome to DataForge — let us begin your career growth, one honest step at a time.";
-        if (lang === "hindi") return (part === "morning" ? "सुप्रभात" : part === "afternoon" ? "नमस्कार" : "शुभ संध्या") + ", " + who + "। DataForge में आपका स्वागत है — आइए, आपके career की growth की शुरुआत करते हैं, एक-एक सच्चे कदम के साथ।";
-        return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening") + ", " + who + ". DataForge me aapka swagat hai — aaiye, aapke career growth ki shuruaat karte hain, ek-ek sacche kadam ke saath.";
+        if (lang === "english") return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : part === "evening" ? "Good evening" : "Good evening") + ", " + who + ". Welcome to DataForge, where small daily effort is forged into a career. Let us take today's first step.";
+        if (lang === "hindi") return (part === "morning" ? "सुप्रभात" : part === "afternoon" ? "शुभ दोपहर" : "शुभ संध्या") + ", " + who + "। DataForge में आपका स्वागत है — जहाँ रोज़ की छोटी मेहनत career में ढलती है। आइए, आज का पहला कदम लेते हैं।";
+        return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening") + ", " + who + ". Aapka swagat hai DataForge me — jahan roz ki chhoti mehnat career me dhalti hai. Aaiye, aaj ka pehla kadam lete hain.";
       }
       function avatarMessage(mins, lang, name) {
         var who = name ? name : (lang === "hindi" ? "सर/मैम" : "sir/ma'am");
