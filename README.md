@@ -3,7 +3,7 @@
 # DataForge — AI-Powered Data Science, Engineering & Career Ecosystem
 
 [![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
-[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-DataForge.apk%20(7MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)
+[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-DataForge.apk%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
@@ -21,7 +21,7 @@ Anyone, anywhere, anytime can open **DataForge** directly in a browser or downlo
 | Access Option | Direct Link | Works On |
 | :--- | :--- | :--- |
 | **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DataForge Web & Download Hub](https://krishrajshukla-eng.github.io/DataForge/)** | Android, iPhone, Windows, Mac, Linux |
-| **Download Android App (.apk) — Direct 1-Click** | **[Download DataForge-Android.apk (about 7 MB)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
+| **Download Android App (.apk) — Direct 1-Click** | **[Download DataForge-Android.apk (about 6 MB)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
 | **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DataForge/releases)** | Android 7.0+ Phones & Tablets |
 | **Web App Source (single file, MIT)** | **[docs/index.html](docs/index.html)** | Any static host or GitHub Pages |
 
@@ -35,7 +35,7 @@ Anyone, anywhere, anytime can open **DataForge** directly in a browser or downlo
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
-> **Self-contained open-source web workspace (`docs/index.html`)**: a single MIT-licensed file with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, plan previews, and **Wanda** — an AI helper with on-device DataForge knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
+> **Self-contained open-source web workspace (`docs/index.html`)**: a single MIT-licensed file with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DataForge knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
 
 ---
 
@@ -57,7 +57,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 
 ### 1. Multi-Track Curriculum, Offline Quizzes & Interactive Python Notebooks
 - **3 Core Tracks**: Data Scientist, Data Engineer, and Data Analyst modules with concise lessons, formulas, micro-study tips, and offline-ready quizzes with instant explanations.
-- **Interactive Python Notebooks**: Edit and execute notebook cells locally with an on-demand streaming AI Notebook Mentor.
+- **Interactive Python Notebooks**: Edit notebook cells and try small Python expressions locally (a light built-in evaluator, not full Python/NumPy/Pandas), with an on-demand streaming AI Notebook Mentor.
 - **Personalized AI Study Roadmap & Progress Tracker**: Generates time-blocked weekly schedules tailored to your skill level and daily available minutes, synced to Cloud Firestore.
 
 ### 2. All-Sources Problem Solving & GATE CS/DA Arena
@@ -68,7 +68,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **Android + iOS Adaptive UI**: Native Material 3 Jetpack Compose APK for Android phones/tablets plus an iOS-friendly frosted bottom-tab Web Edition (works via Safari *Add to Home Screen* on iPhone/iPad and desktop browsers).
 
 ### 3. AI Sathi Companion
-- 24/7 multi-turn streaming **AI Sathi** chatbot accessible via a floating action button from any screen for DSA doubts, GATE derivations, career guidance, and daily motivation.
+- Multi-turn streaming **AI Sathi** chatbot (online AI jab uplabdh ho, imaandaar offline jawab warna) accessible via a floating action button from any screen for DSA doubts, GATE derivations, career guidance, and daily motivation.
 
 ### 4. Career Hub, Dual Interview Lab & Social Legends
 - **Candidate & Recruiter AI Interview Evaluator**: Practice industrial sector interviews or conduct candidate evaluations as a recruiter—AI scores Technical, Problem Solving, and Communication skills and saves a `CAPABLE` / `DEVELOPING` / `NEEDS_PRACTICE` scorecard.
