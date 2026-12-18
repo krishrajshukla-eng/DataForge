@@ -9,6 +9,7 @@ All notable changes to **DataForge** are documented in this file.
 - **AI/ML Hub bhara hua**: AI/ML hamara main perspective hai, isliye Learn me poora hub — 6 career raaste (ML Engineer, Data Scientist, GenAI/LLM, Computer Vision, MLOps, AI Product Builder), 6 project ideas, aur official/legal/free resources guide-video-practice roop me. Web + app.
 - **News trending asal me dikhega**: website par khabar khaali aa rahi thi (deploy snapshot me khabar ghusi hi nahi thi). Ab browser seedha official RSS sroto se taaza khabar laata hai, saare feed ek saath, sabse taaza upar 🔥 Trending nishan ke saath, category filter kaam karta hai. App me bhi saare feed parallel aur taaza pehle. Headline, srot, tareekh aur official link hi — khabar copy nahi.
 - **Wanda tez**: pehle model ek ke baad ek 18-18 second lete the. Ab do model ek saath daudte hain, jo pehle jawab de wahi (9 second seema), Horde 25 second se zyada nahi, baat-cheet ka bojh kam. App me primary seema 25 se 12 second, fallback 35 se 18 second, jawab chhota aur streaming pehle jaisa.
+- **App download madad**: download link jaancha gaya, seedha official APK khulta hai; website par saaf madad card — Chrome me kholo, purana app hata kar naya lagao, release page ka fallback link.
 - **Career khali jagah bhari**: Career section ke neeche college/job/business drawing sajawat, pakke sources (LinkedIn Jobs, Unstop, National Career Service, GitHub, Kaggle, Devpost) aur apne shabdo ke motivational thoughts. Web + app.
 - **Greeting me boss**: sir/ma'am hata kar boss, naam ho to naam. Web + app.
 
