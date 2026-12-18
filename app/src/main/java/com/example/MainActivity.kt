@@ -1444,12 +1444,10 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             if (legends.isNotEmpty()) index = (index + 1) % legends.size
         }
     }
-    val colors = listOf(
-        MaterialTheme.colorScheme.primary,
-        MaterialTheme.colorScheme.secondary,
-        MaterialTheme.colorScheme.tertiary,
-        MaterialTheme.colorScheme.secondary
-    )
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val colors = listOf(primaryColor, secondaryColor, tertiaryColor, secondaryColor)
     val legend = legends.getOrNull(index)
 
     @Composable
