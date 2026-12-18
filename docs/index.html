@@ -5442,9 +5442,29 @@
         };
       }
 
+      /* Sawal ki bhasha pehchano: Devanagari = Hindi, Roman Hindi shabd = Hinglish. */
+      function wandaDetectLang(text) {
+        var q = String(text || "");
+        if (/[\u0900-\u097F]/.test(q)) return "hindi";
+        var t = q.toLowerCase();
+        if (/\b(kaise|kya|karo|karu|karna|hai|hain|mujhe|mera|meri|batao|seekhna|seekho|taiyaari|shuru|chahiye|nahi|aur|bhi|ke liye|mein|hoon|aap|tum|kyun|kab|kahan|kitna|accha|theek)\b/.test(t)) return "hinglish";
+        return "english";
+      }
+
       function wandaLocalAnswer(raw) {
         var q = raw.trim();
         var t = q.toLowerCase().replace(/\s+/g, " ");
+        var dl = wandaDetectLang(q);
+
+        if (/\bgate\b|गेट/.test(t)) {
+          if (dl === "hindi") return { html: "<p><strong>GATE की तैयारी</strong> ऐसे शुरू करो, boss:</p><ul><li>पहले अपना पेपर और सिलेबस तय करो — आधिकारिक जानकारी <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>GATE की आधिकारिक वेबसाइट</a> से ही लो।</li><li>रोज़ 2 विषय पढ़ो: एक मज़बूत, एक कमज़ोर; साथ में पिछले साल के सवाल (PYQ) लगाओ।</li><li>हर हफ़्ते एक मॉक टेस्ट दो और गलती की वजह लिखो — यही सबसे तेज़ सुधार है।</li><li>DataForge ऐप में GATE CS/DA के अभ्यास सवाल मिलते हैं; वेबसाइट के Practice हिस्से से भी अभ्यास शुरू कर सकते हो।</li></ul>", suggestions: ["GATE ke liye study plan banao", "Show DSA problems on arrays", "What can you do?"] };
+          if (dl === "hinglish") return { html: "<p><strong>GATE ki taiyaari</strong> aise shuru karo, boss:</p><ul><li>Pehle apna paper aur syllabus pakka karo — official jaankari <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>GATE ki official website</a> se hi lo.</li><li>Roz 2 subject padho: ek mazboot, ek kamzor; saath me pichhle saal ke sawal (PYQ) lagao.</li><li>Har hafte ek mock test do aur galti ki wajah likho — yahi sabse tez sudhaar hai.</li><li>DataForge app me GATE CS/DA ke abhyaas sawal milte hain; website ke Practice hisse se bhi shuru kar sakte ho.</li></ul>", suggestions: ["GATE ke liye study plan banao", "Show DSA problems on arrays", "What can you do?"] };
+          return { html: "<p>Start <strong>GATE preparation</strong> like this:</p><ul><li>Fix your paper and syllabus first — take official details only from the <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>official GATE website</a>.</li><li>Study 2 subjects daily: one strong, one weak, with previous-year questions (PYQs).</li><li>Take one mock test every week and write down why each mistake happened.</li><li>The DataForge app has GATE CS/DA drills; the website Practice section helps too.</li></ul>", suggestions: ["Plan for AI/ML at 6 hours", "Show DSA problems on arrays", "What can you do?"] };
+        }
+        if (/(पायथन|\bpython\b)/.test(t) && dl !== "english") {
+          if (dl === "hindi") return { html: "<p><strong>पायथन सीखने का पहला कदम</strong>, boss: अपने कंप्यूटर या फ़ोन पर पायथन चलाकर पहला छोटा प्रोग्राम लिखो — नाम पूछकर नमस्ते बोलने वाला। फिर इसी क्रम में आगे बढ़ो: variables, if-else, loops, functions, और रोज़ एक छोटा अभ्यास।</p><p>DataForge के <a href='#coding-lab'>Coding Library</a> हिस्से में पायथन के चुने हुए मुफ़्त संसाधन दिए हैं — वहीं से शुरुआत करो, और अटक जाओ तो मुझसे पूछो।</p>", suggestions: ["Best Python resources", "Show DSA problems on arrays", "What can you do?"] };
+          return { html: "<p><strong>Python seekhne ka pehla kadam</strong>, boss: apne computer ya phone par Python chalakar pehla chhota program likho — naam poochhkar namaste bolne wala. Phir isi kram me aage badho: variables, if-else, loops, functions, aur roz ek chhota abhyaas.</p><p>DataForge ke <a href='#coding-lab'>Coding Library</a> hisse me Python ke chune hue muft sansadhan diye hain — wahin se shuruaat karo, atko to mujhse poochho.</p>", suggestions: ["Best Python resources", "Show DSA problems on arrays", "What can you do?"] };
+        }
 
         if (/(competitor|comparison).{0,24}(table|tab)|show.{0,24}(competitor|comparison)s?|open.{0,24}(competitor|comparison)/.test(t) && !/^(who|what|list)/.test(t)) {
           wandaShowTab("compete");
@@ -5689,7 +5709,7 @@
           body: JSON.stringify({
             prompt: prompt,
             params: { max_length: 130, max_context_length: 2048, temperature: 0.7, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
-            models: ["koboldcpp/Qwen2.5-1.5B-Instruct"]
+            models: ["koboldcpp/Llama-3.2-3B-Instruct", "koboldcpp/Qwen2.5-1.5B-Instruct"]
           })
         }, 15000).then(function (data) {
           if (!data || !data.id) throw new Error("Free AI worker did not accept the request");
@@ -5714,22 +5734,21 @@
       }
 
       function wandaAskFree(text) {
-        /* Tez raasta: do model ek saath daudao, jo pehle jawab de wahi lo (9 second seema).
-           Dono fail hon to AI Horde, wo bhi 25 second se zyada nahi. */
+        /* Pollinations free seema: ek network se 45 second me 1 jawab, isliye
+           sirf ek call. Wahi call AI Horde ke saath parallel daudao — jo
+           pehle sahi jawab de, wahi lo. Dono fail hon to offline gyaan. */
         var messages = wandaChatMessages(text);
-        var ask = function (model) {
-          return wandaFetchJSON("https://text.pollinations.ai/openai?referrer=dataforge", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ model: model, messages: messages, max_tokens: 320 })
-          }, 9000).then(function (data) {
-            var c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-            if (!c) throw new Error("Empty AI reply");
-            return String(c).trim();
-          });
-        };
-        var race = Promise.any ? Promise.any([ask("openai-fast"), ask("mistral")]) : ask("openai-fast");
-        return race.catch(function () { return wandaAskHorde(text); });
+        var pollinations = wandaFetchJSON("https://text.pollinations.ai/openai?referrer=dataforge", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: "openai-fast", messages: messages, max_tokens: 320 })
+        }, 14000).then(function (data) {
+          var c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (!c || /free limit reached|get unlimited replies/i.test(String(c))) throw new Error("Free AI busy right now");
+          return String(c).trim();
+        });
+        if (Promise.any) return Promise.any([pollinations, wandaAskHorde(text)]);
+        return pollinations.catch(function () { return wandaAskHorde(text); });
       }
 
       function wandaAskGemini(cfg, text) {
@@ -5829,7 +5848,9 @@
       }
 
       function wandaSiteSearchAnswer(text) {
-        var t = text.toLowerCase();
+        var t = text.toLowerCase()
+          .replace(/पायथन/g, "python").replace(/गेट/g, "gate")
+          .replace(/कोडिंग/g, "coding").replace(/पढ़ाई|अध्ययन/g, "study");
         var stop = ["the", "what", "how", "can", "you", "tell", "about", "please", "show", "find", "dataforge", "wanda", "with", "for", "and", "are", "does", "give", "this", "that", "from", "have", "want", "need"];
         var terms = t.replace(/[^a-z0-9+#\s]/g, " ").split(/\s+/).filter(function (w) { return w.length > 2 && stop.indexOf(w) === -1; });
         var items = [];
@@ -5875,10 +5896,13 @@
           html += "</ul><p class='wanda-small'>If this isn't what you meant, try rephrasing or ask me about fields, DSA, coding resources, pathways, plans or startup validation.</p>";
           return { html: html, suggestions: wandaDefaultSuggestions() };
         }
-        return {
-          html: "<p>I'm not sure I caught a DataForge topic in that question. I'm best at fields, engineering problems, coding resources, DSA practice, study pathways, plans and startup validation tips. For general questions, keep <strong>Use online AI</strong> switched on — if the network is unavailable I'll answer from on-device knowledge.</p>",
-          suggestions: wandaDefaultSuggestions()
-        };
+        var dl = wandaDetectLang(text);
+        var noTopic = dl === "hindi"
+          ? "<p>माफ़ करना boss, इस सवाल का विषय मुझे ठीक से समझ नहीं आया। मैं engineering fields, coding resources, DSA practice, study pathway, plans और startup validation में सबसे अच्छी हूँ। सवाल थोड़ा बदलकर पूछो — जैसे \u201cपायथन कैसे सीखूँ\u201d या \u201cGATE की तैयारी कैसे करूँ\u201d।</p>"
+          : dl === "hinglish"
+          ? "<p>Maaf karna boss, is sawal ka vishay mujhe theek se samajh nahi aaya. Main engineering fields, coding resources, DSA practice, study pathway, plans aur startup validation me sabse acchi hu. Sawal thoda badalkar poochho — jaise \u201cPython kaise seekhu\u201d ya \u201cGATE ki taiyaari kaise karu\u201d.</p>"
+          : "<p>I'm not sure I caught a DataForge topic in that question. I'm best at fields, engineering problems, coding resources, DSA practice, study pathways, plans and startup validation tips. Try rephrasing — for example \u201chow do I start Python\u201d or \u201chow do I prepare for GATE\u201d.</p>";
+        return { html: noTopic, suggestions: wandaDefaultSuggestions() };
       }
 
       function wandaDelay(ms) {
