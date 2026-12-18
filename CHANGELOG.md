@@ -2,6 +2,12 @@
 
 All notable changes to **DataForge** are documented in this file.
 
+## [Unreleased]
+
+### Sliding sections, Refreshment fix
+- **Web sliding pages**: ek samay par ek section slide ki tarah dikhta hai — nav click, aage-peeche button, dots, keyboard teer, hash link. Lambi listing scroll khatam. Reveal-hide hata diya jisse lambe section (Refreshment) adrishya reh jate the.
+- **App Refreshment pager**: Legends / Mind Chill / Playlist ungli se slide hote hain, tab aur dots sync rehte hain. Bottom tab ka naam Peace se Refreshment.
+
 ## [1.4.0] - 2026-12-18
 
 ### Website Refreshment, honest sign-in, working premium, hardening
