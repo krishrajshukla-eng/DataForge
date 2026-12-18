@@ -70,6 +70,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.data.ai.SpeechText
 import com.example.data.ai.WandaLocalKnowledge
 import com.example.data.model.AiChatMessage
 import java.util.Locale
@@ -155,13 +156,40 @@ fun WandaScreen(
     }
 
     fun speak(text: String) {
-        if (!ttsReady) return
-        val hindi = Locale("hi", "IN")
-        val result = tts.setLanguage(hindi)
-        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-            tts.setLanguage(Locale("en", "IN"))
+        if (!ttsReady || !voiceOn) return
+        // Hindi awaaz pakki karo: hi-IN voice mile to wahi, warna Hindi bhasha,
+        // wo bhi na mile to Indian English. Raftaar/pitch swabhavik rakho.
+        val hindiVoice = runCatching {
+            tts.voices
+                ?.filter { it.locale.language == "hi" }
+                ?.sortedWith(
+                    compareBy(
+                        { if (it.locale.country == "IN") 0 else 1 },
+                        { if (it.isNetworkConnectionRequired) 1 else 0 }
+                    )
+                )
+                ?.firstOrNull()
+        }.getOrNull()
+        if (hindiVoice != null) {
+            tts.voice = hindiVoice
+        } else {
+            val result = tts.setLanguage(Locale("hi", "IN"))
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                tts.setLanguage(Locale("en", "IN"))
+            }
         }
-        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "wanda_utterance")
+        tts.setSpeechRate(0.95f)
+        tts.setPitch(1.05f)
+        // Saaf kiya hua text tukdo me bolo, taaki lamba jawab atke nahi.
+        val parts = SpeechText.chunks(text)
+        parts.forEachIndexed { index, part ->
+            tts.speak(
+                part,
+                if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD,
+                null,
+                "wanda_utterance_$index"
+            )
+        }
     }
 
     // First-open greeting, spoken once per session when voice is on.

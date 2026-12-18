@@ -1,0 +1,49 @@
+package com.example
+
+import com.example.data.ai.SpeechText
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class SpeechTextTest {
+
+    @Test
+    fun romanHindiBecomesDevanagari() {
+        val cleaned = SpeechText.clean("Hello, main Wanda, aapki DataForge sathi hu.")
+        assertTrue(cleaned.contains("मैं"))
+        assertTrue(cleaned.contains("आपकी"))
+        assertTrue(cleaned.contains("साथी"))
+        assertTrue(cleaned.contains("Data Forge"))
+    }
+
+    @Test
+    fun markdownEmojiAndLinksRemoved() {
+        val cleaned = SpeechText.clean("**Bold** ⭐ dekho [site](https://example.com) aur `code`")
+        assertFalse(cleaned.contains("*"))
+        assertFalse(cleaned.contains("⭐"))
+        assertFalse(cleaned.contains("https"))
+        assertTrue(cleaned.contains("site"))
+    }
+
+    @Test
+    fun techWordsPronounced() {
+        val cleaned = SpeechText.clean("AI aur DSA me Python seekho")
+        assertTrue(cleaned.contains("A I"))
+        assertTrue(cleaned.contains("D S A"))
+        assertTrue(cleaned.contains("पाइथन"))
+    }
+
+    @Test
+    fun longTextChunked() {
+        val long = (1..20).joinToString(" ") { "Ye ek lamba vaakya hai number $it." }
+        val chunks = SpeechText.chunks(long, maxChars = 80)
+        assertTrue(chunks.size > 1)
+        assertTrue(chunks.all { it.length <= 80 })
+    }
+
+    @Test
+    fun emptyTextNoChunks() {
+        assertEquals(emptyList<String>(), SpeechText.chunks("  ⭐  "))
+    }
+}
