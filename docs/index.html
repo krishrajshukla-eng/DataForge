@@ -2472,25 +2472,6 @@
       </div>
     </section>
 
-    <section class="section" id="owner" aria-labelledby="owner-title">
-      <div class="wrap">
-        <span class="pill-label">Owner</span>
-        <h2 class="section-title" id="owner-title">Owner section</h2>
-        <p class="section-lead">Ye hissa sirf owner ke liye hai. Website par Firebase login nahi hai, isliye yahan koi nakli visitor data nahi dikhta — asal owner data (kaun aaya, kab, kis section me, progress, kul visitor) Android app me owner email se sign in karne par dikhta hai, aur asal suraksha Firestore rules me hai.</p>
-        <div class="tool-grid">
-          <div>
-            <h3 class="subhead" style="margin-top:0;">Capacity (Firebase Spark free)</h3>
-            <p>Free limit: <strong>50,000 reads/day</strong> aur <strong>20,000 writes/day</strong>. Aaj ka asal istemal Firebase console aur app ke Owner section ke capacity meter me dikhta hai; 70% paar hone par dhyaan, 90% paar hone par chetaavni milti hai.</p>
-            <p><strong>Privacy seema:</strong> owner ko sirf learner ID ka aakhri hissa, samay, section aur progress ginati dikhti hai. AI sawal ka text aur private jankari owner ko bhi nahi dikhti.</p>
-            <p id="owner-local-note" class="subnote"></p>
-          </div>
-          <div>
-            <h3 class="subhead" style="margin-top:0;">Premium activation code</h3>
-            <p class="subnote">Activation code sirf Android app ke Owner section se banta hai, jahan owner ka verified login hota hai. Website par code banane ki suvidha jaan-bujh kar nahi hai, taaki koi aur premium code na bana sake. UPI bhugtan jaanchne ke baad app se code bana kar grahak ko email karo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="help-feedback" aria-labelledby="help-title">
       <div class="wrap">
@@ -4699,14 +4680,6 @@
         $("#planner-download").disabled = false;
       }
 
-      function initOwner() {
-        var note = $("#owner-local-note");
-        if (note) {
-          var solved = 0;
-          try { solved = Object.keys(dsaState.solved || {}).length; } catch (err) { solved = 0; }
-          note.textContent = "Is browser ka local sach: yahan " + solved + " DSA problem solve save hain. Ye sirf is device ki ginati hai, saare visitor ki nahi.";
-        }
-      }
       function initPremium() {
         var copyBtn = $("#copy-upi");
         if (copyBtn) copyBtn.addEventListener("click", function () {
@@ -5842,7 +5815,7 @@
       function initSectionSlides() {
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
         if (!sections.length) return;
-        var labels = { top: "Learn", "hackathon-news": "Hackathon", "field-lab": "Learn", "coding-lab": "Learn", "dsa-practice": "Practice", pathfinder: "Career", "people-perspective": "Refreshment", refreshment: "Refreshment", "startup-opportunities": "Career", plans: "Plans", "help-feedback": "Help & Feedback", "ai-helper": "AI Helper", "news-live": "News", owner: "Owner" };
+        var labels = { top: "Learn", "hackathon-news": "Hackathon", "field-lab": "Learn", "coding-lab": "Learn", "dsa-practice": "Practice", pathfinder: "Career", "people-perspective": "Refreshment", refreshment: "Refreshment", "startup-opportunities": "Career", plans: "Plans", "help-feedback": "Help & Feedback", "ai-helper": "AI Helper", "news-live": "News" };
         var current = 0;
         document.body.classList.add("pager-on");
         var dotsBox = $("#slide-dots");
@@ -5856,7 +5829,7 @@
             sec.classList.toggle("from-left", !!fromLeft && i === current);
             if (i === current) sec.removeAttribute("aria-hidden"); else sec.setAttribute("aria-hidden", "true");
           });
-          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "hackathon", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "help", "ai-helper": "ai-helper", "news-live": "news" };
+          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "hackathon", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", "help-feedback": "help", "ai-helper": "ai-helper", "news-live": "news" };
           document.querySelectorAll(".main-nav a").forEach(function (a) {
             var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
@@ -6185,7 +6158,6 @@
       initSignin();
       initRefreshment();
       initPremium();
-      initOwner();
       initWanda();
       initLiveMovement();
       var helpForm = $("#help-feedback-form");
