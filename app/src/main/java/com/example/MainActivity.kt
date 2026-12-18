@@ -84,7 +84,10 @@ import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material.icons.outlined.ZoomOut
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -193,8 +196,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            var themeMode by rememberSaveable { mutableStateOf("dark") } // dark | light | eye
-            val isDarkTheme = themeMode == "dark"
+            var themeMode by rememberSaveable { mutableStateOf("dark") } // dark | light | eye | system
+            val systemDark = isSystemInDarkTheme()
+            val isDarkTheme = themeMode == "dark" || (themeMode == "system" && systemDark)
             var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
 
             val baseDensity = LocalDensity.current
@@ -217,7 +221,9 @@ class MainActivity : ComponentActivity() {
                             onZoomIn = { zoomScale = (zoomScale + 0.1f).coerceAtMost(MAX_ZOOM) },
                             onZoomOut = { zoomScale = (zoomScale - 0.1f).coerceAtLeast(MIN_ZOOM) },
                             onResetZoom = { zoomScale = 1.0f },
-                            onToggleTheme = { themeMode = when (themeMode) { "dark" -> "light"; "light" -> "eye"; else -> "dark" } }
+                            onToggleTheme = { themeMode = when (themeMode) { "dark" -> "light"; "light" -> "eye"; "eye" -> "system"; else -> "dark" } },
+                            themeMode = themeMode,
+                            onThemeChange = { themeMode = it }
                         )
                     }
                 }
@@ -228,6 +234,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun AppNavigation(
+    themeMode: String,
+    onThemeChange: (String) -> Unit,
     isDarkTheme: Boolean,
     zoomScale: Float,
     onZoomIn: () -> Unit,
@@ -278,6 +286,8 @@ private fun AppNavigation(
                 onZoomOut = onZoomOut,
                 onResetZoom = onResetZoom,
                 onToggleTheme = onToggleTheme,
+                themeMode = themeMode,
+                onThemeChange = onThemeChange,
                 welcomeLang = welcomeLang
             )
         }
@@ -297,6 +307,8 @@ private fun DataForgeMainShell(
     onZoomOut: () -> Unit,
     onResetZoom: () -> Unit,
     onToggleTheme: () -> Unit,
+    themeMode: String = "dark",
+    onThemeChange: (String) -> Unit = {},
     welcomeLang: String = "hinglish"
 ) {
     val context = LocalContext.current
@@ -366,6 +378,8 @@ private fun DataForgeMainShell(
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showThreeDotsMenu by remember { mutableStateOf(false) }
+    var settingsSection by remember { mutableStateOf<String?>(null) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
@@ -587,17 +601,37 @@ private fun DataForgeMainShell(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Person,
-                                contentDescription = "Account, theme and zoom settings"
+                                contentDescription = "Mera profile"
                             )
                         }
-                        IconButton(
-                            onClick = { showProfileDialog = true },
-                            modifier = Modifier.testTag("account_three_dots_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.MoreVert,
-                                contentDescription = "Mera profile menu"
-                            )
+                        Box {
+                            IconButton(
+                                onClick = { showThreeDotsMenu = true },
+                                modifier = Modifier.testTag("account_three_dots_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.MoreVert,
+                                    contentDescription = "Settings menu"
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showThreeDotsMenu,
+                                onDismissRequest = { showThreeDotsMenu = false }
+                            ) {
+                                listOf(
+                                    "Settings", "General", "App History", "Specification",
+                                    "Modification", "Logo", "Theme Setting"
+                                ).forEach { item ->
+                                    DropdownMenuItem(
+                                        text = { Text(item) },
+                                        onClick = {
+                                            showThreeDotsMenu = false
+                                            settingsSection = item
+                                        },
+                                        modifier = Modifier.testTag("three_dots_" + item.lowercase().replace(" ", "_"))
+                                    )
+                                }
+                            }
                         }
                     }
                 )
@@ -814,6 +848,119 @@ private fun DataForgeMainShell(
                 }
             }
         }
+    }
+
+    val currentSettingsSection = settingsSection
+    if (currentSettingsSection != null) {
+        AlertDialog(
+            onDismissRequest = { settingsSection = null },
+            title = { Text(currentSettingsSection) },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    when (currentSettingsSection) {
+                        "Theme Setting" -> {
+                            Text("Apne hisaab se theme chuno. Pasand yaad rahegi.")
+                            listOf(
+                                "dark" to "Dark — raat / kam roshni",
+                                "light" to "Light — din / kagaz jaisa",
+                                "eye" to "Eye Comfort — aankh ke liye naram",
+                                "system" to "System — phone ke hisaab se"
+                            ).forEach { (mode, label) ->
+                                OutlinedButton(
+                                    onClick = { onThemeChange(mode) },
+                                    modifier = Modifier.fillMaxWidth().testTag("theme_option_" + mode)
+                                ) {
+                                    Text((if (themeMode == mode) "✓ " else "") + label)
+                                }
+                            }
+                        }
+                        "Specification" -> {
+                            Text("App: DataForge")
+                            Text("Version: 1.6.2 (10)")
+                            Text("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
+                            Text("Android: " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")")
+                            Text("Package: com.aistudio.dataforge.qrxmvd")
+                            Text("Sections: Learn, Practice, Career, Refreshment, Plans, AI Helper, News, Hackathon, Help & Feedback")
+                            Text("Coding challenges: " + (CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size + NotebookAndChallengeCatalog.challenges.size))
+                            Text("GATE questions: " + CareerAndWellnessCatalog.gateQuestions.size)
+                        }
+                        "App History" -> {
+                            Text("Tumhari padhai ka hisaab, isi account ka:")
+                            Text("Modules pure: " + (profile?.completedTopicIds?.size ?: 0) + "/" + CurriculumCatalog.topics.size)
+                            Text("Problems solve: " + (profile?.solvedChallengeIds?.size ?: 0))
+                            Text("Quiz koshish: " + ((quizAttemptsState as? UiState.Success)?.data?.size ?: 0))
+                            Text("XP: " + (profile?.xp ?: 0))
+                            Text(
+                                "AI sawal ka text history me nahi rakha jata.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showProgressReport = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Progress Report kholo") }
+                        }
+                        "Modification" -> {
+                            Text("Version 1.6.2 me kya badla:")
+                            Text("• Avatar sirf website par, app saaf aur halka")
+                            Text("• App ke garam, human-made rang; DF logo blink + LIVE nishan")
+                            Text("• 51 Legend desh ke saath; coding 50, GATE 31")
+                            Text("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi")
+                            Text("• Three-dots Settings menu profile se alag")
+                        }
+                        "Logo" -> {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                DfLogoMark(size = 56.dp)
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("DataForge", style = MaterialTheme.typography.titleLarge)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        LiveBadge()
+                                    }
+                                    Text("Legend Organizational Unit")
+                                    Text("Developed and Designed by Krishraj Shukla")
+                                }
+                            }
+                        }
+                        "General" -> {
+                            Text("Bhasha: Wanda me Hinglish, Hindi ya English chun sakte ho.")
+                            Text("Zoom abhi: " + zoomPercent + "%")
+                            OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
+                                Text("Zoom 100% karo")
+                            }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showHelpDialog = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Help & Feedback") }
+                        }
+                        else -> {
+                            Text("Theme, zoom aur madad — sab yahin se.")
+                            OutlinedButton(
+                                onClick = { settingsSection = "Theme Setting" },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Theme Setting") }
+                            OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
+                                Text("Zoom 100% karo (abhi " + zoomPercent + "%)")
+                            }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showHelpDialog = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Help & Feedback") }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showDeleteDataDialog = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Delete My Data") }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { settingsSection = null }) { Text("Band karo") }
+            }
+        )
     }
 
     if (showProfileDialog) {
