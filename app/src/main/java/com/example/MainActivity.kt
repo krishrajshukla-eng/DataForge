@@ -5,6 +5,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.graphics.graphicsLayer
+import com.example.ui.components.AnimatedProgressBar
+import com.example.ui.components.StreakFlame
+import com.example.ui.components.rememberBreathingScale
+import com.example.ui.components.rememberPressScale
+import com.example.ui.components.rememberReducedMotion
+import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -310,6 +320,7 @@ private fun DataForgeMainShell(
     var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
     var showAiSathi by rememberSaveable { mutableStateOf(false) }
     var showWanda by rememberSaveable { mutableStateOf(false) }
+    var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
@@ -322,6 +333,15 @@ private fun DataForgeMainShell(
     val activeTopic = activeTopicId?.let { CurriculumCatalog.findTopic(it) }
     val activeNotebook = activeNotebookId?.let { id ->
         NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == id }
+    }
+
+    if (showHackathonDemo) {
+        BackHandler { showHackathonDemo = false }
+        HackathonDemoScreen(
+            onClose = { showHackathonDemo = false },
+            onOpenWanda = { showHackathonDemo = false; showWanda = true }
+        )
+        return
     }
 
     if (showWanda) {
@@ -525,14 +545,7 @@ private fun DataForgeMainShell(
             },
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
-                    ExtendedFloatingActionButton(
-                        onClick = { showWanda = true },
-                        containerColor = WandaRed,
-                        contentColor = androidx.compose.ui.graphics.Color.White,
-                        icon = { WandaMark(modifier = Modifier.size(26.dp)) },
-                        text = { Text("Wanda") },
-                        modifier = Modifier.testTag("open_wanda_fab")
-                    )
+                    WandaFab(onClick = { showWanda = true })
                 }
             },
             bottomBar = {
@@ -583,10 +596,7 @@ private fun DataForgeMainShell(
                     }
                 }
 
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.TopCenter
-                ) {
+                TabEntranceBox(currentTab = currentTab) {
                     val contentModifier = Modifier
                         .fillMaxSize()
                         .widthIn(max = 920.dp)
@@ -758,9 +768,11 @@ private fun DataForgeMainShell(
                         )
                     }
                     Text(
-                        text = "XP: ${profile?.xp ?: 0} • Streak: ${profile?.streakDays ?: 1} day(s)",
+                        text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                    AnimatedProgressBar(progress = ((profile?.xp ?: 0) % 500) / 500f)
+                    StreakFlame(days = profile?.streakDays ?: 1)
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
                         style = MaterialTheme.typography.bodySmall,
@@ -812,6 +824,12 @@ private fun DataForgeMainShell(
                         modifier = Modifier.fillMaxWidth().testTag("open_progress_report_button")
                     ) {
                         Text("⭐ Meri Progress Report")
+                    }
+                    OutlinedButton(
+                        onClick = { showProfileDialog = false; showHackathonDemo = true },
+                        modifier = Modifier.fillMaxWidth().testTag("hackathon_demo_button")
+                    ) {
+                        Text("Hackathon Demo (2 min, offline)")
                     }
                     OutlinedButton(
                         onClick = {
@@ -906,4 +924,49 @@ private fun EqualLearnTab(
             overflow = TextOverflow.Ellipsis
         )
     }
+}
+
+@Composable
+private fun WandaFab(onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val pulse = rememberBreathingScale(enabled = true)
+    val press = rememberPressScale(interaction)
+    ExtendedFloatingActionButton(
+        onClick = onClick,
+        interactionSource = interaction,
+        containerColor = WandaRed,
+        contentColor = androidx.compose.ui.graphics.Color.White,
+        icon = { WandaMark(modifier = Modifier.size(26.dp)) },
+        text = { Text("Wanda") },
+        modifier = Modifier
+            .graphicsLayer {
+                val combined = pulse * press
+                scaleX = combined
+                scaleY = combined
+            }
+            .testTag("open_wanda_fab")
+    )
+}
+
+@Composable
+private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit) {
+    val reducedMotion = rememberReducedMotion()
+    val entrance = remember { Animatable(1f) }
+    LaunchedEffect(currentTab) {
+        if (!reducedMotion) {
+            entrance.snapTo(0f)
+            entrance.animateTo(1f, animationSpec = tween(durationMillis = 280))
+        } else {
+            entrance.snapTo(1f)
+        }
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .graphicsLayer {
+                alpha = entrance.value
+                translationX = (1f - entrance.value) * 36f
+            },
+        contentAlignment = Alignment.TopCenter
+    ) { content() }
 }
