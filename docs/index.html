@@ -4,12 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fbf7f0" />
-  <title>DataForge — Engineering problems &amp; career pathways</title>
-  <meta name="description" content="Explore practical engineering challenges, build a study plan, and discover AI/ML career pathways with DataForge." />
+  <title>DataForge — From Learning to Engineering</title>
+  <meta name="description" content="DataForge is a practical engineering and career platform for college students, fresh graduates and early-career engineers: Field Lab problems, DSA practice, career pathways and Refreshment." />
   <meta name="author" content="Krish Raj Shukla" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://krishrajshukla-eng.github.io/DataForge/" />
+  <!-- og-image.png abhi repo me nahi hai; file judte hi ye meta kaam karega. -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DataForge — Engineering problems &amp; career pathways" />
-  <meta property="og:description" content="Explore practical engineering challenges, build a study plan, and discover AI/ML career pathways with DataForge." />
+  <meta property="og:site_name" content="DataForge" />
+  <meta property="og:url" content="https://krishrajshukla-eng.github.io/DataForge/" />
+  <meta property="og:title" content="DataForge — From Learning to Engineering" />
+  <meta property="og:description" content="A practical engineering and career platform for college students, fresh graduates and early-career engineers." />
+  <meta property="og:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DataForge — From Learning to Engineering" />
+  <meta name="twitter:description" content="A practical engineering and career platform for college students, fresh graduates and early-career engineers." />
+  <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b4e2f'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+  <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +39,7 @@
       --card: #ffffff;
       --warm: #fffaf4;
       --muted: rgba(41, 37, 31, 0.68);
-      --faint: rgba(41, 37, 31, 0.52);
+      --faint: rgba(41, 37, 31, 0.68); /* 5.17:1 on canvas (WCAG AA) */
       --radius-lg: 28px;
       --radius-md: 20px;
       --shadow: 0 20px 60px rgba(41, 37, 31, 0.08);
@@ -1552,10 +1565,74 @@
       .reveal { opacity: 1; transform: none; }
       .card-grid > *:hover, .plan-card:hover, .stat-card:hover { transform: none; }
     }
+
+    /* ---------- Sign-in modal, Refreshment, Premium tools (2026-12) ---------- */
+    .filter-btn, .tab-btn, .page-btn, .status-btn, .plan-btn, .link-btn, .text-btn,
+    .signin-btn, .download-btn, .btn-primary, .btn-ghost { min-height: 44px; }
+    .main-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav-group { display: inline-flex; align-items: center; gap: 2px; }
+    .nav-group-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); padding: 0 4px 0 10px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(41,37,31,0.55); display: grid; place-items: center; padding: 16px; }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card { background: var(--card); border-radius: var(--radius-lg); max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; padding: 26px; box-shadow: var(--shadow); }
+    .modal-card h2 { margin: 0 40px 8px 0; font-family: var(--font-display); }
+    .modal-close { float: right; min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); background: var(--warm); border-radius: 999px; font-size: 1rem; }
+    .modal-card ul { margin: 10px 0; padding-left: 20px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .status-msg { margin-top: 10px; font-size: 0.86rem; font-weight: 600; }
+    .status-msg.error { color: #a33a2a; }
+    .status-msg.ok { color: #1d6b3c; }
+    .detail-grid { display: grid; gap: 8px; margin-top: 12px; font-size: 0.84rem; line-height: 1.55; }
+    .detail-grid p { margin: 0; }
+    .detail-grid strong { color: var(--brand-dark); }
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+    .legend-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; text-align: left; width: 100%; transition: transform .2s ease, box-shadow .2s ease; }
+    .legend-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(122,54,28,0.13); }
+    .legend-mono { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+    .legend-card h3 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; }
+    .legend-field { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .legend-cat { font-size: 0.7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--brand); }
+    .legend-detail { margin-top: 12px; font-size: 0.88rem; line-height: 1.6; }
+    .legend-detail p { margin: 0 0 8px; }
+    .chill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+    .chill-card { background: var(--warm); border: 1px solid rgba(155,78,47,0.14); border-radius: var(--radius-md); padding: 20px; }
+    .chill-card h3 { margin-top: 0; font-family: var(--font-display); }
+    .breath-wrap { display: grid; place-items: center; padding: 10px 0; }
+    .breath-circle { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9c98a, var(--brand)); display: grid; place-items: center; color: #fff; font-weight: 700; transition: transform 4s ease-in-out; }
+    .breath-circle.inhale { transform: scale(1.25); }
+    .breath-circle.exhale { transform: scale(0.92); }
+    .breath-phase { text-align: center; font-weight: 600; min-height: 1.6em; }
+    .premium-tools { margin-top: 34px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+    .tool-card { background: var(--warm); border: 1px solid rgba(155,78,47,0.14); border-radius: var(--radius-md); padding: 18px; }
+    .tool-card h3 { margin-top: 0; font-family: var(--font-display); }
+    .tool-card label { display: block; font-size: 0.82rem; font-weight: 600; margin: 10px 0 4px; }
+    .tool-output { margin-top: 12px; font-size: 0.86rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .analytics-bar { height: 10px; background: rgba(41,37,31,0.1); border-radius: 999px; overflow: hidden; margin: 3px 0 9px; }
+    .analytics-fill { height: 100%; background: var(--brand); border-radius: 999px; }
+    fieldset.tool-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    fieldset.tool-fieldset:disabled { opacity: 0.55; }
+    .cert-area { margin-top: 14px; border: 3px double var(--brand); border-radius: 14px; padding: 28px; text-align: center; background: #fffdf8; }
+    .cert-area h4 { font-family: var(--font-display); font-size: 1.5rem; margin: 6px 0; }
+    .recommend-box { margin-top: 14px; background: var(--warm); border: 1px solid rgba(155,78,47,0.16); border-radius: 16px; padding: 14px 16px; font-size: 0.9rem; line-height: 1.6; }
+    .footer-terms { width: 100%; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+    .footer-terms h2 { font-size: 0.95rem; color: var(--ink); font-family: var(--font-display); margin: 0 0 6px; }
+    .noscript-note { margin: 16px; padding: 14px 18px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--warm); font-size: 0.9rem; }
+    @media (prefers-reduced-motion: reduce) {
+      .legend-card:hover { transform: none; }
+      .breath-circle { transition: none; }
+      .breath-circle.inhale, .breath-circle.exhale { transform: none; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #cert-area, #cert-area * { visibility: visible; }
+      #cert-area { position: absolute; inset: 24px; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript-note"><strong>JavaScript band hai.</strong> DataForge ke interactive tools (DSA practice, Field Lab, Refreshment, Wanda) ke liye JavaScript chahiye. Android app yahan se download kar sakte ho: <a href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">Download Android app</a>.</p></noscript>
 
   <header class="site-header">
     <div class="wrap header-in">
@@ -1564,16 +1641,14 @@
         <span>DataForge</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#field-lab">Explore problems</a>
-        <a href="#coding-lab">Learn coding</a>
-        <a href="#dsa-practice">DSA practice</a>
-        <a href="#people-perspective">Inspiration</a>
-        <a href="#startup-opportunities">Startup ideas</a>
-        <a href="#pathfinder">Career paths</a>
-        <a href="#plans">Plans</a>
+        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Learn</span><a href="#field-lab">Field Lab</a><a href="#coding-lab">Coding</a></span>
+        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Practice</span><a href="#dsa-practice">DSA</a></span>
+        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Career</span><a href="#pathfinder">Pathway</a><a href="#startup-opportunities">Startup</a></span>
+        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Refreshment</span><a href="#refreshment">Legends</a><a href="#people-perspective">Perspective</a></span>
+        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Plans</span><a href="#plans">Pricing</a></span>
       </nav>
       <div class="header-actions">
-        <a class="signin-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" title="Sign in happens inside the Android app">Sign in</a>
+        <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
       </div>
     </div>
@@ -1584,14 +1659,15 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div>
-          <span class="hero-pill">A calmer way to grow through engineering</span>
-          <h1 id="hero-title">Turn curiosity into <span>work you can show.</span></h1>
-          <p class="hero-lead">Explore real-world problems across engineering and AI/ML, find a practical first approach, and shape a learning path around the time you actually have.</p>
+          <span class="hero-pill">Flagship: Field Lab + Career Pathway</span>
+          <h1 id="hero-title">DataForge — <span>From Learning to Engineering</span></h1>
+          <p class="hero-lead">A practical engineering and career platform for college students, fresh graduates and early-career engineers. Start with a real Field Lab problem, follow a Career Pathway, and build work you can show.</p>
           <div class="hero-actions">
-            <a class="btn-primary btn-download-hero" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android app (free)</a>
-            <a class="btn-ghost" href="#field-lab">Explore engineering problems</a>
+            <a class="btn-primary btn-download-hero" href="#field-lab">Start with Field Lab</a>
+            <a class="btn-ghost" href="#pathfinder">See Career Pathway</a>
+            <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android app (free)</a>
           </div>
-          <p class="hero-lead" style="font-size:0.92rem;margin-top:10px;">App kholte hi Google se sign in karo, Wanda tumhara swagat karegi. Web par bina sign in ke bhi sab free tools chalte hain.</p>
+          <p class="hero-lead" style="font-size:0.92rem;margin-top:10px;">Web tools work without an account — your DSA progress is saved in this browser. In the Android app, sign in with Google to sync your progress.</p>
           <div class="hero-points">
             <span class="check-item">Start with free tools</span>
             <span class="check-item">Learn by solving real problems</span>
@@ -1719,7 +1795,13 @@
           <button type="button" class="page-btn" id="dsa-next">Next</button>
         </nav>
 
-        <p class="catalog-note"><strong>Paid catalog ideas · not active yet.</strong> The ₹299 Premium plan is proposed for a 1,000-problem library, and ₹799 Pro for a 200,000-item catalog. Only the 100-question starter set is live today; no paid access or checkout is enabled. A selected practice site may ask you to create its own account.</p>
+        <div class="modal-actions" aria-label="Move your DSA progress">
+          <button type="button" class="btn-ghost" id="dsa-export">Export progress (JSON)</button>
+          <button type="button" class="btn-ghost" id="dsa-import-btn">Import progress (JSON)</button>
+          <input type="file" id="dsa-import-file" accept="application/json,.json" hidden aria-label="Choose a DataForge progress JSON file" />
+        </div>
+        <p class="status-msg" id="dsa-io-status" role="status" aria-live="polite"></p>
+        <p class="catalog-note"><strong>100 curated starter problems, free for everyone.</strong> Your progress is saved in this browser only — export the JSON above to carry it to another device, or sign in with Google in the Android app to sync. A selected practice site may ask you to create its own account.</p>
       </div>
     </section>
 
@@ -1740,6 +1822,14 @@
               <option value="starting">Starting fresh</option>
               <option value="some">Some experience</option>
               <option value="working">Already working</option>
+            </select>
+
+            <label for="path-knowledge">What do you already know?</label>
+            <select class="field-input" id="path-knowledge">
+              <option value="none">Almost nothing yet</option>
+              <option value="basics">Basics — one language / core subjects started</option>
+              <option value="projects">I have built small projects</option>
+              <option value="experienced">Internship / job experience</option>
             </select>
 
             <div class="hours-head">
@@ -1764,6 +1854,7 @@
               </div>
               <span class="field-chip" id="path-field-label">AI &amp; machine learning</span>
             </div>
+            <div class="recommend-box" id="path-recommend" aria-live="polite"></div>
             <ol class="milestones" id="path-stages"></ol>
             <div class="path-resources">
               <p>Good places to keep learning</p>
@@ -1779,10 +1870,53 @@
       <div class="wrap">
         <span class="pill-label">People &amp; perspective</span>
         <h2 class="section-title" id="people-title">Big ideas start with how we think.</h2>
-        <p class="section-lead">A calm space for encouragement and perspective. These are original reflections inspired by public work and history—not direct quotations or claims about private beliefs.</p>
+        <p class="section-lead">A calm space for encouragement and perspective. These are original reflections inspired by public work and history—not direct quotations or claims about private beliefs. Har seekh hamare apne shabdon me hai, kisi ka quote nahi hai.</p>
         <div class="people-tabs" id="people-tabs" role="tablist" aria-label="Perspective categories"></div>
         <p class="tab-desc" id="people-desc"></p>
         <div class="people-grid" id="people-grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= REFRESHMENT ================= -->
+    <section class="section" id="refreshment" aria-labelledby="refreshment-title">
+      <div class="wrap">
+        <span class="pill-label">Refreshment · mann halka, seekh gehri</span>
+        <h2 class="section-title" id="refreshment-title">Legend cards, Mind Chill aur playlist.</h2>
+        <p class="section-lead">App wala Refreshment, ab web par bhi. 16 legends ki seekh hamare apne shabdon me hai — koi quote nahi, koi photo nahi, sirf monogram. Card par click karo: seekh aur aaj ka action khulega.</p>
+        <div class="filter-row" id="legend-filters" role="group" aria-label="Filter legends by category"></div>
+        <div class="legend-grid" id="legend-grid"></div>
+
+        <h3 class="subhead">Mind Chill</h3>
+        <p class="subnote">Padhai ke beech 2 minute ka reset. Ye medical advice nahi hai — bas aam aaram ke tareeke hain.</p>
+        <div class="chill-grid">
+          <div class="chill-card">
+            <h3>4-4-4 Breathing</h3>
+            <p>4 second saans andar, 4 second roko, 4 second bahar. Timer start karo aur circle ke saath saans lo.</p>
+            <div class="breath-wrap"><div class="breath-circle" id="breath-circle" aria-hidden="true">4-4-4</div></div>
+            <p class="breath-phase" id="breath-phase" aria-live="polite">Taiyaar ho to Start dabao.</p>
+            <button type="button" class="btn-primary" id="breath-toggle" aria-pressed="false">Start breathing</button>
+          </div>
+          <div class="chill-card">
+            <h3>20-20-20 Eye Rest</h3>
+            <p>Har 20 minute screen ke baad, 20 feet door kisi cheez ko 20 second dekho. Neeche wala button 20 second ka timer chalata hai.</p>
+            <p class="breath-phase" id="eye-phase" aria-live="polite">Aankhon ko aaram dena hai?</p>
+            <button type="button" class="btn-primary" id="eye-toggle" aria-pressed="false">Start 20-second eye rest</button>
+          </div>
+          <div class="chill-card">
+            <h3>Stretch Break</h3>
+            <p>Kursi se utho aur ye halke stretch karo — dard ho to turant roko:</p>
+            <ul>
+              <li>Gardan dheere se dono taraf ghumao (5-5 baar).</li>
+              <li>Kandhe kaanon tak uthao, phir chhodo (5 baar).</li>
+              <li>Haath upar kheench kar 10 second ruko.</li>
+              <li>Khade hokar pindli (calf) stretch karo, deewar ka sahara lekar.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subhead">Legend Playlist</h3>
+        <p class="subnote">Sirf YouTube search links — gaana official channel par hi chalega, views aur credit unhi ko milega. DataForge koi gaana host nahi karta.</p>
+        <div class="card-grid" id="playlist-grid"></div>
       </div>
     </section>
 
@@ -1791,12 +1925,12 @@
       <div class="wrap startup-shell">
         <span class="pill-label">Startup opportunity research</span>
         <h2 class="section-title" id="startup-title">Explore a problem before you build a company.</h2>
-        <p class="section-lead">Ask for a current, cited scan of technology opportunities, customer pain, alternatives, and low-cost validation ideas.</p>
+        <p class="section-lead">Get a structured starter brief for your idea — customer, pain, alternatives and low-cost validation — plus source links (news, research papers, trends) so you can check current facts yourself. This page does not run a live scan.</p>
 
         <form class="research-form" id="startup-form" novalidate>
           <label for="startup-focus" style="position:absolute;left:-9999px;">Market or customer focus</label>
           <input class="field-input" id="startup-focus" type="text" placeholder="For example: accessible AI tutoring in India" maxlength="120" autocomplete="off" aria-describedby="startup-hint" />
-          <button type="submit" class="btn-primary">Research startup ideas</button>
+          <button type="submit" class="btn-primary">Build my starter brief</button>
         </form>
         <p class="form-hint" id="startup-hint">2–80 characters. Research runs only when you press the button.</p>
         <p class="form-error" id="startup-error" role="alert" hidden></p>
@@ -1827,17 +1961,155 @@
       <div class="wrap">
         <span class="pill-label">Plans for every pace</span>
         <h2 class="section-title" id="plans-title">Start free. Grow when you&rsquo;re ready.</h2>
-        <p class="section-lead">Useful engineering and AI/ML practice should be easy to reach. Core tools stay open while these paid tiers take shape.</p>
+        <p class="section-lead">Core learning stays free — Field Lab, DSA practice, Career Pathway and Refreshment. Premium and Pro add planning, analytics and portfolio tools that run right here in your browser. Prices are an early experiment and may change; the period you pay for is always honoured.</p>
 
         <div class="plans-grid" id="plans-grid"></div>
         <div class="plan-detail" id="plan-detail" aria-live="polite"></div>
-        <p class="plans-note">Pricing is a launch preview; checkout is not connected and no payment is taken. The 100-question DSA starter set is open to everyone; the proposed 1,000- and 200,000-item paid catalogs are not active. The pathway builder and engineering explorer remain free for everyone.</p>
+        <p class="plans-note"><strong>Payment is manual for now (UPI).</strong> Pay using the UPI details in the <a href="https://github.com/krishrajshukla-eng/DataForge#support--upi-payments" target="_blank" rel="noopener noreferrer">README support section ↗</a>, then send the form below with your transaction ID. The owner checks the payment and emails you an activation code — nothing activates automatically, and no card checkout (Razorpay) is connected yet; that is planned later. Core learning stays free either way.</p>
         <div class="plans-cta">
           <a class="btn-ghost" href="#field-lab">Try the free tools</a>
+        </div>
+
+        <div class="premium-tools" id="premium-tools">
+          <h3 class="subhead" style="margin-top:0;">Premium tools — activate after UPI payment</h3>
+          <p class="subnote">Step 1: UPI payment karo (details README support section me). Step 2: ye form bhejo — tumhara email app khulega, owner ko transaction ID jayega. Step 3: owner jaanch karke activation code email karega; code yahan daalte hi tools is browser me khul jayenge.</p>
+          <form id="premium-activate-form" novalidate>
+            <div class="tool-grid">
+              <div>
+                <label for="premium-plan">Plan</label>
+                <select class="field-input" id="premium-plan">
+                  <option value="Premium ₹199/month">Premium — ₹199/month</option>
+                  <option value="Pro ₹499/month">Pro — ₹499/month</option>
+                </select>
+              </div>
+              <div>
+                <label for="premium-email">Your email (activation code yahi aayega)</label>
+                <input class="field-input" id="premium-email" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="premium-txn">UPI transaction ID</label>
+                <input class="field-input" id="premium-txn" type="text" autocomplete="off" placeholder="Payment ke baad mila transaction / UTR ID" />
+              </div>
+            </div>
+            <p class="form-error" id="premium-form-error" role="alert" hidden></p>
+            <div class="modal-actions">
+              <button type="submit" class="btn-primary" id="premium-send">Email owner for activation</button>
+            </div>
+            <p class="status-msg" id="premium-form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="tool-grid">
+            <div>
+              <label for="premium-code">Activation code (owner ke email se)</label>
+              <input class="field-input" id="premium-code" type="text" autocomplete="off" placeholder="DF-PREM-XXXXXX ya DF-PRO-XXXXXX" />
+            </div>
+            <div style="align-self:end;">
+              <button type="button" class="btn-ghost" id="premium-unlock">Unlock tools on this browser</button>
+            </div>
+          </div>
+          <p class="status-msg" id="premium-code-status" role="status" aria-live="polite"></p>
+
+          <fieldset class="tool-fieldset" id="premium-fieldset" disabled>
+            <legend class="sr-only" style="position:absolute;left:-9999px;">Premium tools</legend>
+            <div class="tool-grid">
+              <div class="tool-card">
+                <h3>Weekly Practice Planner</h3>
+                <p>Apna goal aur samay chuno — 7 din ka plan banta hai, download bhi hota hai.</p>
+                <label for="planner-goal">Goal</label>
+                <select class="field-input" id="planner-goal"></select>
+                <label for="planner-minutes">Minutes per day</label>
+                <select class="field-input" id="planner-minutes">
+                  <option value="30">30 minutes</option>
+                  <option value="45" selected>45 minutes</option>
+                  <option value="60">60 minutes</option>
+                  <option value="90">90 minutes</option>
+                </select>
+                <label for="planner-days">Study days per week</label>
+                <select class="field-input" id="planner-days">
+                  <option value="3">3 days</option>
+                  <option value="5" selected>5 days</option>
+                  <option value="6">6 days</option>
+                  <option value="7">7 days</option>
+                </select>
+                <div class="modal-actions">
+                  <button type="button" class="btn-primary" id="planner-build">Build my week plan</button>
+                  <button type="button" class="btn-ghost" id="planner-download" disabled>Download plan (.md)</button>
+                </div>
+                <div class="tool-output" id="planner-output" aria-live="polite"></div>
+              </div>
+
+              <div class="tool-card">
+                <h3>DSA Topic Analytics</h3>
+                <p>Tumhare local DSA progress se topic-wise report — data browser se bahar nahi jata.</p>
+                <div class="modal-actions">
+                  <button type="button" class="btn-primary" id="analytics-refresh">Show my analytics</button>
+                </div>
+                <div class="tool-output" id="analytics-output" aria-live="polite"></div>
+              </div>
+
+              <div class="tool-card">
+                <h3>Progress Certificate</h3>
+                <p>Apne DSA progress se printable certificate banao. Ye DataForge ka self-progress certificate hai, kisi university/company ki degree nahi.</p>
+                <label for="cert-name">Your name</label>
+                <input class="field-input" id="cert-name" type="text" autocomplete="name" placeholder="Certificate par chhapne wala naam" />
+                <div class="modal-actions">
+                  <button type="button" class="btn-primary" id="cert-build">Generate certificate</button>
+                  <button type="button" class="btn-ghost" id="cert-print" disabled>Print / save as PDF</button>
+                </div>
+                <p class="status-msg" id="cert-status" role="status" aria-live="polite"></p>
+                <div id="cert-area" hidden></div>
+              </div>
+
+              <div class="tool-card">
+                <h3>Offline Pack</h3>
+                <p>DSA progress + week plan + career pathway ek file me — bina internet ke bhi kaam aayega, dusre device par import bhi hoga.</p>
+                <div class="modal-actions">
+                  <button type="button" class="btn-primary" id="offline-download">Download offline pack (JSON)</button>
+                </div>
+                <p class="status-msg" id="offline-status" role="status" aria-live="polite"></p>
+              </div>
+
+              <div class="tool-card" id="pro-tool-card">
+                <h3>Pro: Deep Playbook + Evaluation Checklist</h3>
+                <p>Field Lab problem chuno — gehra playbook aur advanced evaluation checklist milti hai, download ke saath. <span id="pro-lock-note">(Pro code chahiye)</span></p>
+                <label for="pro-problem">Field Lab problem</label>
+                <select class="field-input" id="pro-problem"></select>
+                <div class="modal-actions">
+                  <button type="button" class="btn-primary" id="pro-build">Build deep playbook</button>
+                  <button type="button" class="btn-ghost" id="pro-download" disabled>Download checklist (.md)</button>
+                </div>
+                <div class="tool-output" id="pro-output" aria-live="polite"></div>
+              </div>
+            </div>
+          </fieldset>
+          <p class="plans-note">Activation code is browser me save hota hai. Dusre browser/device par wahi code dobara daal sakte ho. Razorpay checkout baad me judega — tab tak manual UPI + owner verification hi tareeka hai, aur hum isey auto-activation kehkar jhooth nahi bolenge.</p>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- ================= SIGN-IN MODAL ================= -->
+  <div class="modal-backdrop" id="signin-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+      <button type="button" class="modal-close" id="signin-close" aria-label="Close sign-in panel">✕</button>
+      <h2 id="signin-title">Sign in</h2>
+      <p><strong>Web par account ki zaroorat nahi hai.</strong> Is website ke saare free tools bina sign in ke chalte hain, aur tumhara DSA progress isi browser me local save hota hai.</p>
+      <ul>
+        <li><strong>Android app me</strong> Google se sign in hota hai — wahan progress sync hota hai.</li>
+        <li><strong>Web par</strong> hum jhootha login nahi dikhate: yahan koi password nahi maanga jata.</li>
+        <li>Guest progress dusre device tak le jaana hai? Neeche se JSON export/import karo.</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="signin-continue">Continue without account</button>
+        <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app for Google sign-in</a>
+      </div>
+      <div class="modal-actions" aria-label="Move your DSA progress">
+        <button type="button" class="btn-ghost" id="signin-export">Export DSA progress (JSON)</button>
+        <button type="button" class="btn-ghost" id="signin-import-btn">Import DSA progress (JSON)</button>
+      </div>
+      <p class="status-msg" id="signin-io-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
 
   <!-- ================= WANDA AI HELPER ================= -->
   <button type="button" class="wanda-launcher" id="wanda-launcher" aria-controls="wanda-panel" aria-expanded="false">
@@ -1912,6 +2184,12 @@
         <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
         <a href="https://github.com/krishrajshukla-eng/DataForge/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a>
       </nav>
+      <div class="footer-terms" id="privacy-terms">
+        <h2>Privacy &amp; Terms (short version)</h2>
+        <p><strong>Your data stays local on the web:</strong> DSA progress, planner and activation code are saved only in this browser (localStorage). <strong>Wanda / AI:</strong> jab tum Wanda se sawaal poochhte ho aur online AI on hai, tumhara likha text jawab ke liye third-party AI provider (jaise Pollinations, AI Horde, ya tumhari apni key wala Gemini/Groq/OpenRouter) ko ja sakta hai — isliye password, OTP ya private jaankari Wanda ko mat likho. Online AI band karke sirf built-in knowledge bhi use kar sakte ho.</p>
+        <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
+        <p>Feedback ya galti mile to <a href="https://github.com/krishrajshukla-eng/DataForge/issues" target="_blank" rel="noopener noreferrer">GitHub issue kholo ↗</a> — hum wahi se jawab dete hain.</p>
+      </div>
       <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.3.0 (Wanda)</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
@@ -1963,6 +2241,11 @@
       "situation": "A small booking service gets a sudden burst of requests. Some customers are retrying again and again while others cannot get through.",
       "difficulty": "Starter",
       "impact": "Reliability · systems thinking",
+      "prerequisites": "Ek programming language ke basics, HTTP request/response ka idea, aur queue (FIFO) ki samajh.",
+      "datasets": [{"name": "Khud ke synthetic request logs banao (sabse safe shuruaat)", "url": "https://github.com/ossu/computer-science"}, {"name": "HTTP Archive — asal web traffic ke public aankde", "url": "https://httparchive.org/"}],
+      "tools": "Python ya Node.js, ek chhota load-test script (khud likha hua), spreadsheet ya matplotlib graph ke liye.",
+      "expectedOutput": "Ek chhota simulation/demo jo spike ke dauraan queue, rate limit aur retry policy ka asar graph me dikhaye, saath me 1-page note: kya measure kiya, kya seekha.",
+      "evaluation": "Kya spike ke baad system bina manual restart ke recover hua? Kya kuch users ko lagataar bhool-bhulaiya (starvation) mili? Retry se load badha ya ghata — aankdo se dikhao, daave se nahi.",
       "approach": [
         "Measure the request rate and identify the bottleneck before changing code.",
         "Compare a queue, a rate limit and a retry policy; make overload visible instead of hiding it.",
@@ -1988,6 +2271,11 @@
       "situation": "A factory has vibration and temperature readings from healthy machines, plus a few labelled maintenance events. The goal is an early, explainable warning.",
       "difficulty": "Intermediate",
       "impact": "Signals · machine learning · safety",
+      "prerequisites": "Python basics, mean/standard deviation, aur train/test split ka matlab.",
+      "datasets": [{"name": "UCI AI4I 2020 Predictive Maintenance dataset (public)", "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset"}, {"name": "NASA Prognostics Data Repository (public)", "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"}],
+      "tools": "Python, pandas, scikit-learn, Jupyter notebook ya Google Colab (free).",
+      "expectedOutput": "Ek notebook: data ki safai, simple threshold baseline, ek ML model, aur precision/recall ki tulna — saath me model ki seemaon (limitations) ki saaf list.",
+      "evaluation": "Baseline se behtar hai kya? False alarm kitne hain — factory me har jhootha alarm samay khaata hai. Data leakage to nahi (future ki jaankari feature me)?",
       "approach": [
         "Plot sensor windows and check for missing values, drift and label leakage.",
         "Build a simple threshold or logistic-regression baseline before trying a larger model.",
@@ -2018,6 +2306,11 @@
       "situation": "A battery monitor sees voltage and temperature changes as a device works. A missed thermal warning can shorten pack life or create a safety risk.",
       "difficulty": "Intermediate",
       "impact": "Embedded systems · testing · safety",
+      "prerequisites": "Voltage, current, temperature ki basic samajh; sensor reading me noise ka idea. Hardware chhune se pehle simulation.",
+      "datasets": [{"name": "NASA Battery Dataset (public repository)", "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"}, {"name": "Battery Archive — public battery test data", "url": "https://www.batteryarchive.org/"}],
+      "tools": "Python simulation pehle; baad me Arduino + temperature sensor (sirf surakshit, chhoti battery par, bado ki dekh-rekh me).",
+      "expectedOutput": "Safe-range ke niyam, noisy reading par alert rule, aur simulated normal/boundary/fault test ke result ki table.",
+      "evaluation": "Sensor fail ho jaye to system kya karega — chup rahega ya surakshit alert dega? Galat alarm aur chooka hua alarm, dono gine gaye kya? Asli battery pack par bina suraksha jaankari ke prayog kabhi nahi.",
       "approach": [
         "Write down the safe operating limits and the sensors needed to observe them.",
         "Design a sampling and alert rule that accounts for noisy measurements and sensor failure.",
@@ -2043,6 +2336,11 @@
       "situation": "After a bearing replacement, a ventilation fan is louder and draws more power. The team needs a safe, repeatable way to diagnose the change.",
       "difficulty": "Starter",
       "impact": "Measurement · design · maintenance",
+      "prerequisites": "Speed (RPM), vibration aur power ka basic sambandh; ek samay par ek cheez badalne (controlled change) ki soch.",
+      "datasets": [{"name": "Case Western Reserve University Bearing Data Center (public)", "url": "https://engineering.case.edu/bearingdatacenter"}],
+      "tools": "Spreadsheet, phone ka accelerometer app (sirf andaza ke liye), aur surakshit doori se observation — chalte fan ke paas haath kabhi nahi.",
+      "expectedOutput": "Ek diagnosis note: kya measure kiya, kaunsi wajah (imbalance/alignment/bearing) sabse zyada sambhav lagi, aur saboot kya hai.",
+      "evaluation": "Kya tumne ek samay par ek hi cheez badli? Measurement dohraane par wahi result aaya? Maintenance threshold kis aadhar par rakha — andaze par ya baseline par?",
       "approach": [
         "Record operating speed, vibration, sound and power under the same conditions.",
         "Separate likely imbalance, alignment and bearing causes with one controlled change at a time.",
@@ -2068,6 +2366,11 @@
       "situation": "Residents report water pooling after a road upgrade. You need to understand how slope, runoff and drain capacity interact before proposing a fix.",
       "difficulty": "Stretch",
       "impact": "Public infrastructure · data · resilience",
+      "prerequisites": "Slope, runoff aur drain capacity ka basic idea; map padhna.",
+      "datasets": [{"name": "OpenStreetMap — khula map data", "url": "https://www.openstreetmap.org/"}, {"name": "data.gov.in — Bharat sarkar ka open data portal", "url": "https://data.gov.in/"}],
+      "tools": "OpenStreetMap, spreadsheet me runoff ka hisaab, maidan me jaakar (surakshit jagah se) paani bharne wale sthanon ki photo/note.",
+      "expectedOutput": "Ek map + hisaab: paani kahan bharta hai, kitni baarish me kitna runoff, aur 2-3 vikalp (safai, drain, permeable surface) laagat aur suraksha ke saath.",
+      "evaluation": "Ek se zyada baarish scenario test kiye? Sabse badi uncertainty (anjaan cheez) saaf likhi? Vikalp ki poori umar ki laagat (lifecycle cost) sochi, sirf pehle din ki nahi?",
       "approach": [
         "Map the low points, catchments and existing drains; check rainfall assumptions and field observations.",
         "Estimate runoff under more than one storm scenario and identify the biggest uncertainty.",
@@ -2857,11 +3160,6 @@
           "thought": "Ask clear questions and make your assumptions visible; a simple model is easier to test and improve."
         },
         {
-          "name": "James Bond",
-          "label": "Fictional problem-solver",
-          "thought": "As a story character, Bond is a reminder to prepare, adapt, and use tools carefully—not a historical innovator."
-        },
-        {
           "name": "Thomas Edison",
           "label": "Inventor and entrepreneur",
           "thought": "Treat experiments as a way to gather evidence, including when the first approach does not work."
@@ -2910,44 +3208,45 @@
       "name": "Free",
       "price": "₹0",
       "cadence": "always",
-      "intro": "A practical place to start.",
+      "intro": "Core learning, hamesha free.",
       "features": [
-        "All field explorers",
-        "Career pathway builder",
-        "Starter problem playbooks"
+        "Field Lab — saare engineering problems, poori detail ke saath",
+        "100 DSA starter problems + local progress",
+        "Career Pathway builder",
+        "Refreshment — Legend cards, Mind Chill, playlist",
+        "Wanda AI helper"
       ],
-      "detail": "Explore branches, work through guided problem breakdowns, and shape a study plan at your own pace."
+      "detail": "Seekhne ki har core cheez free hai. Account ki bhi zaroorat nahi — progress is browser me save hota hai, JSON export se dusre device tak ja sakta hai."
     },
     {
       "id": "premium",
       "name": "Premium",
-      "price": "₹299",
+      "price": "₹199",
       "cadence": " / month",
-      "intro": "More structure for steady growth.",
+      "intro": "Plan, measure, aur saboot banao.",
       "badge": "Most useful next step",
       "features": [
         "Everything in Free",
-        "Deeper problem-solving playbooks",
-        "AI/ML growth pathway packs",
-        "Weekly practice planner",
-        "Proposed catalog: 1,000 DSA problems"
+        "Weekly practice planner (plan banao + download)",
+        "DSA topic analytics (tumhare local progress se)",
+        "Progress certificate (printable)",
+        "Offline pack (progress + plan file download)"
       ],
-      "detail": "A proposed guided practice tier: richer engineering cases, AI/ML skill packs, a weekly plan, and a target 1,000-problem DSA catalog. These paid features are not active yet."
+      "detail": "Premium tools neeche isi page par chalte hain. Payment manual UPI se hota hai: README support section se UPI details lo, phir transaction ID wala form bhejo — owner jaanch karke activation code email karega. Koi auto-activation nahi hai."
     },
     {
       "id": "pro",
-      "name": "Pro Premium",
-      "price": "₹799",
+      "name": "Pro",
+      "price": "₹499",
       "cadence": " / month",
-      "intro": "For ambitious, research-minded builders.",
+      "intro": "Gehri engineering soch ke liye.",
       "features": [
         "Everything in Premium",
-        "Research-style problem deep dives",
-        "Portfolio and capstone milestones",
-        "Advanced evaluation checklists",
-        "Proposed catalog: 200,000 practice items"
+        "Field Lab deep playbooks (har problem ki gehri parat)",
+        "Advanced evaluation checklist (download ke saath)",
+        "Portfolio write-up ki roop-rekha har playbook me"
       ],
-      "detail": "A proposed advanced tier built around problem framing, baselines, experiments, evaluation, portfolio milestones, and a target 200,000-item practice catalog. These paid features are not active yet, and this is not a promise of affiliation with any research lab."
+      "detail": "Pro me Field Lab ke har problem ka deep playbook aur advanced evaluation checklist milta hai — assumptions, baseline, metrics, failure modes aur portfolio kahani. Activation Premium jaisa hi hai: manual UPI, owner verification, phir code."
     }
   ]
 };
@@ -2994,6 +3293,17 @@
           var links = p.resources.map(function (r) {
             return '<a class="resource-chip" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + ' ' + arrow() + '</a>';
           }).join("");
+          var datasetLinks = (p.datasets || []).map(function (d) {
+            return '<a class="resource-chip" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.name) + ' ' + arrow() + '</a>';
+          }).join("");
+          var detail = '<div class="detail-grid">' +
+            '<p><strong>Difficulty:</strong> ' + esc(p.difficulty) + '</p>' +
+            '<p><strong>Prerequisites:</strong> ' + esc(p.prerequisites || "") + '</p>' +
+            '<p><strong>Datasets (legal, public sources):</strong></p><div class="resource-links">' + datasetLinks + '</div>' +
+            '<p><strong>Tools:</strong> ' + esc(p.tools || "") + '</p>' +
+            '<p><strong>Expected output:</strong> ' + esc(p.expectedOutput || "") + '</p>' +
+            '<p><strong>Evaluation criteria:</strong> ' + esc(p.evaluation || "") + '</p>' +
+          '</div>';
           return '<article class="problem-card">' +
             '<div class="problem-top">' +
               '<span class="field-tag"><span class="glyph" aria-hidden="true">' + esc(f.icon) + '</span>' + esc(f.label) + '</span>' +
@@ -3003,11 +3313,12 @@
             '<p class="situation">' + esc(p.situation) + '</p>' +
             '<span class="impact">' + esc(p.impact) + '</span>' +
             '<button type="button" class="link-btn" data-toggle="' + esc(p.id) + '" aria-expanded="' + isOpen + '">' +
-              (isOpen ? 'Hide approach' : 'Unpack the approach') + ' <span aria-hidden="true">' + (isOpen ? '↑' : '↓') + '</span>' +
+              (isOpen ? 'Hide full detail' : 'Unpack: approach, datasets, evaluation') + ' <span aria-hidden="true">' + (isOpen ? '↑' : '↓') + '</span>' +
             '</button>' +
             '<div class="approach' + (isOpen ? ' open' : '') + '" id="approach-' + esc(p.id) + '">' +
               '<p class="approach-title">A useful first pass</p>' +
               '<ol>' + steps + '</ol>' +
+              detail +
               '<div class="resource-links">' + links + '</div>' +
             '</div>' +
           '</article>';
@@ -3172,6 +3483,7 @@
           }).join("");
         }
 
+        if (window.__dfPremiumReady && typeof renderAnalytics === "function") renderAnalytics();
         $("#dsa-pageinfo").textContent = (dsaState.page + 1) + " / " + pages;
         $("#dsa-prev").disabled = dsaState.page === 0;
         $("#dsa-next").disabled = dsaState.page >= pages - 1;
@@ -3216,7 +3528,7 @@
       });
 
       /* ---------------- Pathfinder ---------------- */
-      var pathState = { field: "aiml", exp: "starting", hours: 6 };
+      var pathState = { field: "aiml", exp: "starting", hours: 6, knowledge: "none" };
 
       function fillPathFields() {
         $("#path-field").innerHTML = DATA.fields.map(function (f) {
@@ -3238,13 +3550,28 @@
         $("#path-summary").textContent = path.summary;
         $("#path-field-label").textContent = fieldLabel;
 
+        var knowledgeIdx = { none: 0, basics: 1, projects: 2, experienced: 3 }[pathState.knowledge] || 0;
+        var nextStage = path.stages[Math.min(knowledgeIdx, path.stages.length - 1)];
+        var knowledgeLabel = {
+          none: "tum bilkul shuruaat par ho",
+          basics: "tumhare basics shuru ho chuke hain",
+          projects: "tum chhote projects bana chuke ho",
+          experienced: "tumhe internship/job ka anubhav hai"
+        }[pathState.knowledge];
+        $("#path-recommend").innerHTML = "<strong>Next skill recommendation:</strong> Kyunki " + esc(knowledgeLabel) +
+          ", " + esc(path.headline) + " me tumhara agla kadam hai — <strong>" + esc(nextStage.title) + "</strong>: " + esc(nextStage.focus) +
+          " Pehla practical project: " + esc(nextStage.proof);
+
         $("#path-stages").innerHTML = path.stages.map(function (stage, i) {
+          var isNext = i === Math.min(knowledgeIdx, path.stages.length - 1);
           return '<li class="milestone">' +
             '<span class="ms-num" aria-hidden="true">0' + (i + 1) + '</span>' +
             '<div class="ms-body">' +
-              '<div class="ms-title-row"><strong>' + esc(stage.title) + '</strong><span>Milestone 0' + (i + 1) + '</span></div>' +
+              '<div class="ms-title-row"><strong>' + esc(stage.title) + (isNext ? ' ← tumhara agla kadam' : '') + '</strong><span>Milestone 0' + (i + 1) + '</span></div>' +
               '<p class="ms-focus">' + esc(stage.focus) + '</p>' +
-              '<p class="ms-proof"><strong>Show your progress:</strong> ' + esc(stage.proof) + '</p>' +
+              '<p class="ms-proof"><strong>Practical project:</strong> ' + esc(stage.proof) + '</p>' +
+              '<p class="ms-proof"><strong>Assessment (khud ko jaancho):</strong> Bina dekhe kisi dost ko samjha sakte ho ki ' + esc(stage.focus.charAt(0).toLowerCase() + stage.focus.slice(1)) + ' Aur project ke 3 sabse mushkil faisle likh sakte ho? Haan to milestone pakka.</p>' +
+              '<p class="ms-proof"><strong>Portfolio output:</strong> Project ka link/code + 5-6 line ka note: samasya kya thi, kya banaya, kya measure kiya, kya seekha. Yahi note interview me tumhari kahani banega.</p>' +
             '</div>' +
           '</li>';
         }).join("");
@@ -3262,6 +3589,10 @@
       });
       $("#path-experience").addEventListener("change", function (e) {
         pathState.exp = e.target.value;
+        renderPathfinder();
+      });
+      $("#path-knowledge").addEventListener("change", function (e) {
+        pathState.knowledge = e.target.value;
         renderPathfinder();
       });
       $("#study-hours").addEventListener("input", function (e) {
@@ -3324,8 +3655,8 @@
 
         var q = encodeURIComponent(focus);
         output.innerHTML =
-          '<h3>Research starter: ' + esc(focus) + '</h3>' +
-          '<p class="offline-note">This open-source web edition has no AI or search backend connected, so it builds an offline starter brief instead of a live cited scan. Use the evidence links to check current facts yourself.</p>' +
+          '<h3>Structured starter brief: ' + esc(focus) + '</h3>' +
+          '<p class="offline-note">Ye ek structured starter brief hai, live scan nahi — is page ke paas koi search backend nahi hai. Neeche ke source links (news, papers, trends) se taaza tathya khud jaancho, phir brief ko apne saboot se bharo.</p>' +
           '<div class="research-grid">' +
             '<div class="research-block"><h4>Frame the customer</h4><ul>' +
               '<li>Who feels this problem most often, and what do they do today?</li>' +
@@ -3366,7 +3697,7 @@
         }).join("");
 
         var active = DATA.plans.find(function (p) { return p.id === planState.selected; }) || DATA.plans[0];
-        var prefix = active.id === "free" ? "Viewing" : "Previewing";
+        var prefix = "Viewing";
         $("#plan-detail").innerHTML = '<strong>' + prefix + ' ' + esc(active.name) + ':</strong> ' + esc(active.detail);
       }
 
@@ -3376,6 +3707,429 @@
         planState.selected = btn.getAttribute("data-plan");
         renderPlans();
       });
+
+
+      /* ---------------- Sign-in modal + progress export/import ----------------
+         Web par asal Firebase config nahi hai, isliye jhootha login nahi:
+         Sign in se ye saaf panel khulta hai, download alag button hai. */
+      function downloadFile(filename, text, type) {
+        var blob = new Blob([text], { type: type || "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      function progressPayload() {
+        return {
+          app: "DataForge",
+          type: "dsa-progress",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          solved: Object.keys(dsaState.solved).sort()
+        };
+      }
+      function setIoStatus(el, msg, ok) {
+        if (!el) return;
+        el.textContent = msg;
+        el.className = "status-msg " + (ok ? "ok" : "error");
+      }
+      function exportProgress(statusEl) {
+        downloadFile("dataforge-dsa-progress.json", JSON.stringify(progressPayload(), null, 2));
+        setIoStatus(statusEl, "Progress JSON download ho gaya (" + Object.keys(dsaState.solved).length + " solved). Dusre device par Import se wapas la sakte ho.", true);
+      }
+      function importProgressFile(file, statusEl) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(String(reader.result || ""));
+            var list = Array.isArray(data) ? data : (data.solved || (data.progress && data.progress.solved));
+            if (!Array.isArray(list)) throw new Error("format");
+            var added = 0, skipped = 0;
+            list.forEach(function (id) {
+              if (dsaValidIds[id]) { if (!dsaState.solved[id]) { dsaState.solved[id] = true; added += 1; } }
+              else skipped += 1;
+            });
+            saveSolved();
+            dsaState.page = 0;
+            renderDsa();
+            setIoStatus(statusEl, "Import ho gaya: " + added + " naye solved jude" + (skipped ? ", " + skipped + " ajnabee ID chhode gaye" : "") + ". Kul solved ab " + Object.keys(dsaState.solved).length + ".", true);
+          } catch (err) {
+            setIoStatus(statusEl, "Ye file DataForge progress JSON nahi lagi. Export ki hui file hi chuno, phir dobara koshish karo.", false);
+          }
+        };
+        reader.onerror = function () { setIoStatus(statusEl, "File padh nahi paaye. Dobara koshish karo.", false); };
+        reader.readAsText(file);
+      }
+      var signinLastFocus = null;
+      function openSignin() {
+        signinLastFocus = document.activeElement;
+        $("#signin-modal").hidden = false;
+        $("#signin-close").focus();
+      }
+      function closeSignin() {
+        $("#signin-modal").hidden = true;
+        if (signinLastFocus && signinLastFocus.focus) signinLastFocus.focus();
+      }
+      function initSignin() {
+        $("#signin-open").addEventListener("click", openSignin);
+        $("#signin-close").addEventListener("click", closeSignin);
+        $("#signin-continue").addEventListener("click", closeSignin);
+        $("#signin-modal").addEventListener("click", function (e) { if (e.target === this) closeSignin(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !$("#signin-modal").hidden) closeSignin();
+        });
+        $("#dsa-export").addEventListener("click", function () { exportProgress($("#dsa-io-status")); });
+        $("#signin-export").addEventListener("click", function () { exportProgress($("#signin-io-status")); });
+        var fileInput = $("#dsa-import-file");
+        var importTarget = $("#dsa-io-status");
+        $("#dsa-import-btn").addEventListener("click", function () { importTarget = $("#dsa-io-status"); fileInput.click(); });
+        $("#signin-import-btn").addEventListener("click", function () { importTarget = $("#signin-io-status"); fileInput.click(); });
+        fileInput.addEventListener("change", function () {
+          importProgressFile(fileInput.files && fileInput.files[0], importTarget);
+          fileInput.value = "";
+        });
+      }
+
+      /* ---------------- Refreshment (app catalog jaisa) ---------------- */
+      var LEGENDS = [{"id": "aryabhata", "name": "Aryabhata", "category": "Bharat ke Legend", "field": "Mathematician & Astronomer (476-550 CE)", "initials": "Ay", "seekh": "Duniya jo dikhti hai, wahi sach nahi hoti. Aryabhata ne bina telescope ke hisaab se bataya ki Dharti ghoomti hai. Sawaal poochho, hisaab lagao, saboot do.", "action": "Aaj ek cheez chuno jo sab maan lete hain, aur poochho — iska saboot kya hai?", "g1": "#7C3AED", "g2": "#2563EB"}, {"id": "kalam", "name": "Dr. A.P.J. Abdul Kalam", "category": "Bharat ke Legend", "field": "Aerospace Scientist & 11th President of India", "initials": "AK", "seekh": "Chhote sheher aur kam sadhan rukawat nahi hote. Kalam sir ne akhbaar baantne se shuru karke desh ko missile aur sapne dono diye. Bada lakshya, roz ki mehnat.", "action": "Apna bada lakshya ek line me likho, phir uski taraf aaj ka ek chhota kadam uthao.", "g1": "#F59E0B", "g2": "#DC2626"}, {"id": "einstein", "name": "Albert Einstein", "category": "Science Legend", "field": "Theoretical Physicist - Relativity", "initials": "AE", "seekh": "Pratibha se zyada kaam aati hai jigyasa. Mushkil sawaal ke saath der tak baithe rehna hi gehri samajh banata hai, turant haar maan lena nahi.", "action": "Ek mushkil problem ko aaj 25 minute bina phone dekhe suljhane ki koshish karo.", "g1": "#0EA5E9", "g2": "#6366F1"}, {"id": "ramanujan", "name": "Srinivasa Ramanujan", "category": "Bharat ke Legend", "field": "Mathematical Genius - Number Theory", "initials": "SR", "seekh": "Sadhaaran parivar aur kam formal padhai ke baad bhi Ramanujan ne ganit ko nayi disha di. Apne aap seekhne ki aadat sabse badi degree hai.", "action": "Aaj ek topic khud se seekho, bina course ke — sirf kitaab ya notes se.", "g1": "#059669", "g2": "#0D9488"}, {"id": "ada_lovelace", "name": "Ada Lovelace", "category": "Tech Legend", "field": "First Computer Programmer (1815-1852)", "initials": "AL", "seekh": "Jab computer bana bhi nahi tha, Ada ne uske liye pehla program soch liya tha. Aane wale kal ko pehle dekh lena hi asli innovation hai.", "action": "Sochho, tumhari skill 5 saal baad kaisi dikhegi — usi hisaab se aaj ek cheez seekho.", "g1": "#DB2777", "g2": "#9333EA"}, {"id": "turing", "name": "Alan Turing", "category": "Tech Legend", "field": "Father of Computer Science & AI", "initials": "AT", "seekh": "Turing ne mushkil ko chhote-chhote kadmon me toda, aur wahi soch aaj har computer ki neev hai. Badi problem matlab chhote hisse.", "action": "Apni sabse badi problem ko 3 chhote hisson me baanto aur pehla hissa aaj khatam karo.", "g1": "#334155", "g2": "#0F766E"}, {"id": "cv_raman", "name": "Sir C.V. Raman", "category": "Science Legend", "field": "Nobel Laureate in Physics - Raman Effect", "initials": "CR", "seekh": "Samundar ka neela rang dekh kar Raman ne sawaal poochha, aur Nobel mila. Roz ki cheezon me chhupa sawaal hi badi khoj banta hai.", "action": "Aaj aas-paas ki ek aam cheez par 'kyun' poochho aur jawab dhundho.", "g1": "#2563EB", "g2": "#06B6D4"}, {"id": "marie_curie", "name": "Marie Curie", "category": "Science Legend", "field": "Two-Time Nobel Laureate - Physics & Chemistry", "initials": "MC", "seekh": "Do alag vigyaan me Nobel jeetna dikhata hai ki dhairya aur lagataar mehnat kisi bhi rukawat se badi hoti hai. Dar ko samajh me badlo.", "action": "Jis topic se dar lagta hai, uske pehle 2 page aaj hi padh lo.", "g1": "#7C2D12", "g2": "#F59E0B"}, {"id": "bill_gates", "name": "Bill Gates", "category": "Tech Legend", "field": "Microsoft ke sah-sansthapak, software udyami", "initials": "BG", "seekh": "Har ghar tak computer pahunchaane ka sapna dekhna aur use vyavastha me badalna — badi soch tab kaam karti hai jab roz ka system use sambhale.", "action": "Apne lakshya ko ek system me badlo: roz ka samay tay karo aur calendar me likho.", "g1": "#0284C7", "g2": "#16A34A"}, {"id": "jeff_bezos", "name": "Jeff Bezos", "category": "Tech Legend", "field": "Amazon ke sansthapak, e-commerce agrani", "initials": "JB", "seekh": "Grahak ki suvidha ko kendra me rakhkar chhoti shuruaat ko vishal vyavastha banaya ja sakta hai. Lambi soch, roz ka sudhaar.", "action": "Jiske liye kaam kar rahe ho, uski ek dikkat likho aur use aasan banao.", "g1": "#F97316", "g2": "#334155"}, {"id": "elon_musk", "name": "Elon Musk", "category": "Tech Legend", "field": "SpaceX aur Tesla ke netritva ke liye jaane jaate hain", "initials": "EM", "seekh": "Mushkil samasya ko pehle siddhanton se todna — rocket ho ya gaadi, pehle ye poochho ki asal me lagta kya hai, phir naya rasta banao.", "action": "Ek mushkil cheez ki asal laagat aur asal rukawat alag-alag likho.", "g1": "#111827", "g2": "#DC2626"}, {"id": "sundar_pichai", "name": "Sundar Pichai", "category": "Tech Legend", "field": "Google ke CEO, Bharat se vishwa tech netritva", "initials": "SP", "seekh": "Saadharan parivar se vishwa ki sabse badi tech company tak ka safar shaant netritva aur gehri samajh se banta hai, shor se nahi.", "action": "Aaj kisi ki baat poori suno, phir shaant mann se jawab do.", "g1": "#2563EB", "g2": "#16A34A"}, {"id": "soichiro_honda", "name": "Soichiro Honda", "category": "Tech Legend", "field": "Japan ke engineer, Honda Motor ke sansthapak", "initials": "SH", "seekh": "Haathon se kaam seekhna aur asafalta se na darna — Japan ke is engineer ne chhoti workshop se vishwa prasiddh company khadi ki.", "action": "Aaj kuch haathon se banao ya theek karo, sirf padho mat.", "g1": "#DC2626", "g2": "#F8FAFC"}, {"id": "osho", "name": "Osho", "category": "Sochne Wale", "field": "Bharatiya aadhyatmik vicharak", "initials": "Os", "seekh": "Mann ki bhaag-daud ko dekhna seekho. Jo vichaar aaye, use pakdo mat — saans par dhyaan do, mann apne aap shaant hota hai.", "action": "5 minute bina phone ke baitho aur sirf saans ko aate-jaate dekho.", "g1": "#F97316", "g2": "#DB2777"}, {"id": "socrates", "name": "Socrates", "category": "Sochne Wale", "field": "Prachin Greek darshnik (470-399 BCE)", "initials": "So", "seekh": "Sahi sawaal poochhna aadha jawab hai. Socrates ne sikhaaya ki apni agyaanta ko pehchanna hi gyaan ki shuruaat hai.", "action": "Aaj har jawab se pehle ek sawaal aur poochho — kyun?", "g1": "#78716C", "g2": "#44403C"}, {"id": "aristotle", "name": "Aristotle", "category": "Sochne Wale", "field": "Prachin Greek darshnik aur vigyaan ke pita", "initials": "Ar", "seekh": "Roz ki aadat hi charitra hai. Aristotle ki seekh hai ki uttamta ek kaam nahi, roz dohraayi jaane wali aadat hai.", "action": "Ek achhi aadat chuno aur use aaj se 7 din bina tode nibhao.", "g1": "#92400E", "g2": "#78350F"}];
+      var PLAYLIST = [{"id": "focus", "title": "Focus Flow", "desc": "Lo-fi aur halki instrumental dhun, coding aur padhai ke liye. YouTube par official channels ke results khulenge.", "url": "https://www.youtube.com/results?search_query=lofi+beats+to+study+focus+official"}, {"id": "motivation", "title": "Motivation Charge", "desc": "Subah ya thakan ke time josh bharne wale gaane. Apne pasandeeda singer ke official channel se suno.", "url": "https://www.youtube.com/results?search_query=motivational+songs+hindi+official+video"}, {"id": "calm", "title": "Calm Mind", "desc": "Bansuri, piano aur baarish ki awaaz — mann shaant karne ke liye, sone se pehle bhi kaam aayegi.", "url": "https://www.youtube.com/results?search_query=bansuri+flute+peaceful+music+official"}];
+      var legendState = { category: "Sab", open: {} };
+      function renderLegendFilters() {
+        var cats = ["Sab", "Bharat ke Legend", "Science Legend", "Tech Legend", "Sochne Wale"];
+        $("#legend-filters").innerHTML = cats.map(function (c) {
+          return '<button type="button" class="filter-btn" data-legend-cat="' + esc(c) + '" aria-pressed="' + (legendState.category === c) + '">' + esc(c) + '</button>';
+        }).join("");
+      }
+      function renderLegends() {
+        var items = LEGENDS.filter(function (l) { return legendState.category === "Sab" || l.category === legendState.category; });
+        $("#legend-grid").innerHTML = items.map(function (l) {
+          var open = !!legendState.open[l.id];
+          return '<article class="legend-card">' +
+            '<span class="legend-mono" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' +
+            '<span class="legend-cat">' + esc(l.category) + '</span>' +
+            '<h3>' + esc(l.name) + '</h3>' +
+            '<p class="legend-field">' + esc(l.field) + '</p>' +
+            (open
+              ? '<div class="legend-detail"><p><strong>Seekh (hamare shabdon me):</strong> ' + esc(l.seekh) + '</p><p><strong>Aaj ka action:</strong> ' + esc(l.action) + '</p></div>'
+              : '') +
+            '<button type="button" class="link-btn" data-legend="' + esc(l.id) + '" aria-expanded="' + open + '">' + (open ? 'Seekh band karo ↑' : 'Seekh padho ↓') + '</button>' +
+          '</article>';
+        }).join("");
+      }
+      function renderPlaylist() {
+        $("#playlist-grid").innerHTML = PLAYLIST.map(function (pl) {
+          return '<article class="resource-card"><div class="resource-top"><span class="kind-tag">YouTube search</span></div>' +
+            '<h3>' + esc(pl.title) + '</h3><p>' + esc(pl.desc) + '</p>' +
+            '<a class="open-link" href="' + esc(pl.url) + '" target="_blank" rel="noopener noreferrer">YouTube par khojo ' + arrow() + '</a></article>';
+        }).join("");
+      }
+      var breathTimer = null;
+      function stopBreathing(msg) {
+        if (breathTimer) { clearInterval(breathTimer); breathTimer = null; }
+        var circle = $("#breath-circle");
+        circle.className = "breath-circle";
+        circle.textContent = "4-4-4";
+        $("#breath-phase").textContent = msg || "Taiyaar ho to Start dabao.";
+        var btn = $("#breath-toggle");
+        btn.textContent = "Start breathing";
+        btn.setAttribute("aria-pressed", "false");
+      }
+      function initRefreshment() {
+        renderLegendFilters();
+        renderLegends();
+        renderPlaylist();
+        $("#legend-filters").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-legend-cat]");
+          if (!btn) return;
+          legendState.category = btn.getAttribute("data-legend-cat");
+          renderLegendFilters();
+          renderLegends();
+        });
+        $("#legend-grid").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-legend]");
+          if (!btn) return;
+          var id = btn.getAttribute("data-legend");
+          legendState.open[id] = !legendState.open[id];
+          renderLegends();
+          var again = $('#legend-grid [data-legend="' + id + '"]');
+          if (again) again.focus();
+        });
+        $("#breath-toggle").addEventListener("click", function () {
+          if (breathTimer) { stopBreathing("Ruk gaya. Jab mann kare, phir shuru karo."); return; }
+          var phases = [
+            { label: "Saans andar lo…", cls: "breath-circle inhale" },
+            { label: "Roko… shaant raho", cls: "breath-circle inhale" },
+            { label: "Saans bahar chhodo…", cls: "breath-circle exhale" }
+          ];
+          var i = 0, count = 4;
+          var btn = $("#breath-toggle");
+          btn.textContent = "Stop breathing";
+          btn.setAttribute("aria-pressed", "true");
+          function show() {
+            $("#breath-phase").textContent = phases[i].label + " (" + count + ")";
+            var circle = $("#breath-circle");
+            circle.className = phases[i].cls;
+            circle.textContent = String(count);
+          }
+          show();
+          breathTimer = setInterval(function () {
+            count -= 1;
+            if (count === 0) { i = (i + 1) % phases.length; count = 4; }
+            show();
+          }, 1000);
+        });
+        var eyeTimer = null;
+        $("#eye-toggle").addEventListener("click", function () {
+          var btn = $("#eye-toggle");
+          if (eyeTimer) {
+            clearInterval(eyeTimer); eyeTimer = null;
+            $("#eye-phase").textContent = "Timer ruk gaya.";
+            btn.textContent = "Start 20-second eye rest";
+            btn.setAttribute("aria-pressed", "false");
+            return;
+          }
+          var left = 20;
+          btn.textContent = "Stop eye-rest timer";
+          btn.setAttribute("aria-pressed", "true");
+          $("#eye-phase").textContent = "20 feet door dekho… " + left + " second bache.";
+          eyeTimer = setInterval(function () {
+            left -= 1;
+            if (left <= 0) {
+              clearInterval(eyeTimer); eyeTimer = null;
+              $("#eye-phase").textContent = "Ho gaya! Aankhen taazi, ab kaam par wapas.";
+              btn.textContent = "Start 20-second eye rest";
+              btn.setAttribute("aria-pressed", "false");
+            } else {
+              $("#eye-phase").textContent = "20 feet door dekho… " + left + " second bache.";
+            }
+          }, 1000);
+        });
+      }
+
+      /* ---------------- Premium / Pro tools ----------------
+         Payment manual UPI hai; owner jaanch karke code email karta hai.
+         Code format: DF-PREM-XXXXXX / DF-PRO-XXXXXX. Ye client-side unlock hai —
+         asal server verification Razorpay ke saath baad me judegi. */
+      var PREMIUM_KEY = "dataforge.premium.activation.v1";
+      var premiumState = { plan: null, lastPlanText: "", lastChecklistText: "" };
+      function loadActivation() {
+        try {
+          var raw = window.localStorage.getItem(PREMIUM_KEY);
+          if (!raw) return null;
+          var data = JSON.parse(raw);
+          return (data && (data.plan === "premium" || data.plan === "pro")) ? data.plan : null;
+        } catch (err) { return null; }
+      }
+      function applyActivation(plan, announce) {
+        premiumState.plan = plan;
+        var fieldset = $("#premium-fieldset");
+        fieldset.disabled = !plan;
+        var proBtn = $("#pro-build");
+        if (proBtn) proBtn.disabled = plan !== "pro";
+        $("#pro-lock-note").textContent = plan === "pro" ? "(Pro sakriya hai)" : "(Pro code chahiye — Premium code se ye nahi khulega)";
+        if (announce) {
+          setIoStatus($("#premium-code-status"),
+            plan ? ("Tools khul gaye — " + (plan === "pro" ? "Pro" : "Premium") + " is browser me sakriya hai. Dhanyavaad!")
+                 : "Tools band hain. Owner ke email wala activation code daalo.",
+            !!plan);
+        }
+        if (plan) renderAnalytics();
+      }
+      function topicStats() {
+        return DATA.dsaTopics.map(function (group) {
+          var solved = group.items.filter(function (item) { return dsaState.solved[item[1]]; }).length;
+          return { topic: group.topic, solved: solved, total: group.items.length };
+        });
+      }
+      function renderAnalytics() {
+        var out = $("#analytics-output");
+        if (!out || !premiumState.plan) return;
+        var stats = topicStats();
+        var totalSolved = stats.reduce(function (a, t) { return a + t.solved; }, 0);
+        var total = stats.reduce(function (a, t) { return a + t.total; }, 0);
+        var weakest = stats.slice().sort(function (a, b) { return (a.solved / a.total) - (b.solved / b.total); }).slice(0, 3);
+        out.innerHTML = "<p><strong>Kul:</strong> " + totalSolved + " / " + total + " solved (" + Math.round(totalSolved / total * 100) + "%)</p>" +
+          stats.map(function (t) {
+            var pct = Math.round(t.solved / t.total * 100);
+            return "<div>" + esc(t.topic) + " — " + t.solved + "/" + t.total + " (" + pct + "%)" +
+              '<div class="analytics-bar" role="progressbar" aria-label="' + esc(t.topic) + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div class="analytics-fill" style="width:' + pct + '%"></div></div></div>';
+          }).join("") +
+          "<p><strong>Sabse pehle in par dhyaan do:</strong> " + weakest.map(function (t) { return esc(t.topic); }).join(", ") + ".</p>";
+      }
+      function buildWeekPlan() {
+        var goal = $("#planner-goal").value;
+        var minutes = Number($("#planner-minutes").value);
+        var days = Number($("#planner-days").value);
+        var dayNames = ["Somvaar (Mon)", "Mangalvaar (Tue)", "Budhvaar (Wed)", "Guruvaar (Thu)", "Shukravaar (Fri)", "Shanivaar (Sat)", "Ravivaar (Sun)"];
+        var focus = [
+          "Concept seekho: " + goal + " ke notes/video, phir 2 aasan problem",
+          "Practice: " + goal + " ke 3 problem, galtiyon ka note banao",
+          "Revision: pichhle din ki galtiyan dobara solve karo",
+          "Gehraai: " + goal + " ka 1 mushkil problem, 25-minute focus ke saath",
+          "Mixed practice: purane topic + " + goal + " mila kar",
+          "Project/portfolio: seekha hua chhote demo ya note me badlo",
+          "Halka din: sirf revision aur agle hafte ki yojana"
+        ];
+        var lines = ["# DataForge Weekly Practice Plan", "", "Goal: " + goal + " · " + minutes + " minute/day · " + days + " din/week", ""];
+        for (var i = 0; i < 7; i += 1) {
+          lines.push("- " + dayNames[i] + ": " + (i < days ? (minutes + " min — " + focus[i]) : "Aaram (rest day)"));
+        }
+        lines.push("", "Niyam: chhota roz ka kaam, bade kabhi-kabhi wale kaam se jeet-ta hai. Ek din choot jaye to agle din se phir shuru, dugna bojh nahi.");
+        premiumState.lastPlanText = lines.join("\n");
+        $("#planner-output").textContent = premiumState.lastPlanText;
+        $("#planner-download").disabled = false;
+      }
+      function initPremium() {
+        $("#planner-goal").innerHTML = DATA.dsaTopics.map(function (g) {
+          return '<option value="' + esc(g.topic) + '">DSA — ' + esc(g.topic) + '</option>';
+        }).join("") + DATA.fields.map(function (f) {
+          return '<option value="' + esc(f.label) + '">' + esc(f.label) + ' (Field Lab)</option>';
+        }).join("");
+        $("#pro-problem").innerHTML = DATA.fieldProblems.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.title) + '</option>';
+        }).join("");
+
+        $("#premium-activate-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var plan = $("#premium-plan").value;
+          var email = $("#premium-email").value.trim();
+          var txn = $("#premium-txn").value.trim();
+          var errorEl = $("#premium-form-error");
+          var problem = "";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problem = "Sahi email likho — activation code wahi aayega.";
+          else if (txn.length < 6) problem = "UPI transaction / UTR ID likho (kam se kam 6 akshar). Payment pehle README support section se karo.";
+          if (problem) {
+            errorEl.hidden = false;
+            errorEl.textContent = problem;
+            setIoStatus($("#premium-form-status"), "", false);
+            return;
+          }
+          errorEl.hidden = true;
+          var subject = "DataForge " + plan + " activation — transaction " + txn;
+          var body = "Namaste,\n\nMaine DataForge " + plan + " ke liye UPI payment kiya hai.\n" +
+            "Mera email: " + email + "\nUPI transaction / UTR ID: " + txn + "\n\n" +
+            "Kripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.";
+          setIoStatus($("#premium-form-status"), "Tumhara email app khul raha hai — email bhej do, owner jaanch karke code bhejega. Ye auto-activation nahi hai.", true);
+          window.location.href = "mailto:krishrajshukla@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        });
+
+        $("#premium-unlock").addEventListener("click", function () {
+          var code = $("#premium-code").value.trim().toUpperCase();
+          var m = code.match(/^DF-(PREM|PRO)-[A-Z0-9]{6}$/);
+          if (!m) {
+            setIoStatus($("#premium-code-status"), "Code ka format sahi nahi laga. Owner ke email wala code aisa hota hai: DF-PREM-XXXXXX ya DF-PRO-XXXXXX.", false);
+            return;
+          }
+          var plan = m[1] === "PRO" ? "pro" : "premium";
+          try { window.localStorage.setItem(PREMIUM_KEY, JSON.stringify({ plan: plan, code: code })); } catch (err) { /* ignore */ }
+          applyActivation(plan, true);
+        });
+
+        $("#planner-build").addEventListener("click", buildWeekPlan);
+        $("#planner-download").addEventListener("click", function () {
+          if (premiumState.lastPlanText) downloadFile("dataforge-week-plan.md", premiumState.lastPlanText, "text/markdown");
+        });
+        $("#analytics-refresh").addEventListener("click", renderAnalytics);
+
+        $("#cert-build").addEventListener("click", function () {
+          var name = $("#cert-name").value.trim();
+          if (name.length < 2) {
+            setIoStatus($("#cert-status"), "Certificate ke liye apna naam likho.", false);
+            return;
+          }
+          var solved = Object.keys(dsaState.solved).length;
+          var total = dsaProblems.length;
+          var stats = topicStats().filter(function (t) { return t.solved > 0; })
+            .sort(function (a, b) { return b.solved - a.solved; }).slice(0, 3)
+            .map(function (t) { return t.topic; }).join(", ") || "abhi shuruaat";
+          var today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+          var area = $("#cert-area");
+          area.innerHTML = '<p class="legend-cat">DataForge · From Learning to Engineering</p>' +
+            '<h4>Certificate of Progress</h4>' +
+            '<p>Ye pramanit kiya jata hai ki</p><h4>' + esc(name) + '</h4>' +
+            '<p>ne DataForge par <strong>' + solved + ' / ' + total + ' DSA problems</strong> solve kiye hain.</p>' +
+            '<p>Sabse mazboot topics: ' + esc(stats) + '</p>' +
+            '<p>' + esc(today) + ' · Ye self-progress certificate hai, kisi sanstha ki degree nahi.</p>';
+          area.hidden = false;
+          $("#cert-print").disabled = false;
+          setIoStatus($("#cert-status"), "Certificate taiyaar hai — Print / save as PDF dabao.", true);
+        });
+        $("#cert-print").addEventListener("click", function () { window.print(); });
+
+        $("#offline-download").addEventListener("click", function () {
+          var pack = {
+            app: "DataForge",
+            type: "offline-pack",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            progress: progressPayload(),
+            weekPlan: premiumState.lastPlanText || "(Planner se plan banao, phir pack download karo — plan isme jud jayega.)",
+            pathway: { field: pathState.field, experience: pathState.exp, hoursPerWeek: pathState.hours, knowledge: pathState.knowledge }
+          };
+          downloadFile("dataforge-offline-pack.json", JSON.stringify(pack, null, 2));
+          setIoStatus($("#offline-status"), "Offline pack download ho gaya. Progress wapas laane ke liye DSA section ka Import use karo (pack ke andar ka progress bhi chalega).", true);
+        });
+
+        $("#pro-build").addEventListener("click", function () {
+          if (premiumState.plan !== "pro") {
+            $("#pro-output").textContent = "Ye Pro tool hai — Pro activation code (DF-PRO-XXXXXX) daalne par khulega.";
+            return;
+          }
+          var p = DATA.fieldProblems.find(function (x) { return x.id === $("#pro-problem").value; }) || DATA.fieldProblems[0];
+          var lines = [
+            "# Pro Deep Playbook — " + p.title,
+            "",
+            "Situation: " + p.situation,
+            "Difficulty: " + p.difficulty + " · " + p.impact,
+            "",
+            "## Pehle socho (assumptions)",
+            "- Kaunsi cheez tum maan kar chal rahe ho jo galat ho sakti hai? Use likho.",
+            "- Sabse sasta test kya hai jo is assumption ko tod ya saabit kare?",
+            "",
+            "## Baseline pehle",
+            "- Sabse simple tareeka (threshold / niyam / haath ka hisaab) pehle banao aur measure karo.",
+            "- Bina baseline ke 'behtar' shabd ka koi matlab nahi.",
+            "",
+            "## Approach",
+          ].concat(p.approach.map(function (step, i) { return (i + 1) + ". " + step; })).concat([
+            "",
+            "## Datasets (legal, public)",
+          ]).concat((p.datasets || []).map(function (d) { return "- " + d.name + " — " + d.url; })).concat([
+            "",
+            "## Tools", p.tools || "",
+            "",
+            "## Expected output", p.expectedOutput || "",
+            "",
+            "## Advanced evaluation checklist",
+            "- [ ] " + (p.evaluation || ""),
+            "- [ ] Galti ke dono prakar gine: jhootha alarm aur chooka hua case.",
+            "- [ ] Data leakage jaancha: future ki jaankari feature/note me to nahi?",
+            "- [ ] Failure mode likha: sensor/data/system fail ho to kya hoga?",
+            "- [ ] Suraksha aur privacy: kisi ka niji data to nahi use ho raha?",
+            "- [ ] Doosra vyakti tumhare note se kaam dohra sakta hai?",
+            "",
+            "## Portfolio kahani (5 line)",
+            "Samasya → kya measure kiya → baseline → kya banaya → result aur seema. Aankde wahi likho jo sach me measure kiye."
+          ]);
+          premiumState.lastChecklistText = lines.join("\n");
+          $("#pro-output").textContent = premiumState.lastChecklistText;
+          $("#pro-download").disabled = false;
+        });
+        $("#pro-download").addEventListener("click", function () {
+          if (premiumState.lastChecklistText) downloadFile("dataforge-pro-playbook.md", premiumState.lastChecklistText, "text/markdown");
+        });
+
+        applyActivation(loadActivation(), false);
+        if (premiumState.plan) {
+          setIoStatus($("#premium-code-status"), "Is browser me " + (premiumState.plan === "pro" ? "Pro" : "Premium") + " pehle se sakriya hai.", true);
+        }
+        window.__dfPremiumReady = true;
+      }
 
       /* ================= Wanda AI helper ================= */
       var WANDA_ONLINE_KEY = "dataforge.wanda.online";
@@ -3552,7 +4306,7 @@
           return { html: "<p><strong>DataForge</strong> is a free, open-source workspace for engineering students and early-career builders. Here is how I can help:</p><ul><li><strong>Field Explorer</strong> — walk through 5 real engineering problems across computer science, AI/ML, electrical, mechanical and civil.</li><li><strong>Coding Library</strong> — find curated Python, JavaScript, Java, C++ and HTML/CSS resources.</li><li><strong>DSA Practice</strong> — search 100 LeetCode-linked problems and track progress in your browser.</li><li><strong>Pathway Builder</strong> — estimate weeks and milestones from your field, experience and weekly hours.</li><li><strong>Plans, startup research and reflections</strong> — plus a competitor comparison tab.</li></ul><p>Ask me things like “Explain the traffic spike problem” or “Give me a 6-hour AI/ML plan”.</p>", suggestions: wandaDefaultSuggestions() };
         }
         if (/(sign in|signin|log in|login|account|register|password)/.test(t)) {
-          return { html: "<p>You don't need an account on this open-source web edition. All free tools work without signing in, and your DSA progress is saved locally in this browser. Sign-in and account sync belong to the Android app's Firebase setup.</p>", suggestions: ["How is my DSA progress saved?", "What's in the free plan?", "Build a 6-hour AI/ML study plan"] };
+          return { html: "<p>You don't need an account on this website. All free tools work without signing in, and your DSA progress is saved locally in this browser — tap the <strong>Sign in</strong> button (top) to export/import that progress as JSON. Google sign-in and sync live in the Android app; the download button is separate.</p>", suggestions: ["How is my DSA progress saved?", "What's in the free plan?", "Build a 6-hour AI/ML study plan"] };
         }
         if (/(progress|saved|stored|reset|localstorage|marks)/.test(t)) {
           return { html: "<p>On the DSA Practice list, tap <strong>Solved</strong> or <strong>Not solved</strong> on any problem and it is saved in this browser's local storage — no account needed. The <strong>Reset progress</strong> link appears when you have at least one solved problem.</p>", suggestions: ["Show DSA problems on trees", "How many DSA problems are there?", "What's in the free plan?"] };
@@ -3565,7 +4319,7 @@
           DATA.plans.forEach(function (p) {
             plansHtml += "<li><strong>" + esc(p.name) + "</strong> — " + esc(p.price) + esc(p.cadence) + ": " + esc(p.intro) + " <em>(" + p.features.map(esc).join(", ") + ")</em></li>";
           });
-          plansHtml += "</ul><p><strong>Important:</strong> paid tiers are only a preview — checkout is not connected and no payment is taken. The free tools (all field explorers, pathway builder and the 100-problem DSA starter set) work right now.</p>";
+          plansHtml += "</ul><p><strong>How payment works:</strong> core learning stays free. Premium/Pro payment is manual UPI for now — pay via the README support section, send the transaction-ID form in the <a href='#plans'>Plans section</a>, and the owner emails an activation code after checking. No auto-activation, no card checkout yet.</p>";
           return { html: plansHtml, suggestions: ["Try the free tools", "Build a 6-hour AI/ML study plan", "What can you do?"] };
         }
 
@@ -4323,6 +5077,9 @@
       renderPeopleTabs();
       renderPeople();
       renderPlans();
+      initSignin();
+      initRefreshment();
+      initPremium();
       initWanda();
       initLiveMovement();
     })();
