@@ -26,3 +26,7 @@ debug.keystore
 my-upload-key.jks
 release.keystore
 app/google-services.json
+
+# Prerender build output and script dependencies
+dist/
+node_modules/

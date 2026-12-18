@@ -13,7 +13,38 @@ const html = fs.readFileSync(path.join(src, "index.html"), "utf8");
 const errors = [];
 const vc = new VirtualConsole();
 vc.on("jsdomError", (e) => errors.push(String(e.message || e)));
-const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://krishrajshukla-eng.github.io/DataForge/", virtualConsole: vc });
+const dom = new JSDOM(html, {
+  runScripts: "dangerously",
+  pretendToBeVisual: true,
+  url: "https://krishrajshukla-eng.github.io/DataForge/",
+  virtualConsole: vc,
+  beforeParse(window) {
+    // JSDOM lacks some browser APIs the page uses at startup; stub them so
+    // prerendering does not fail. These only affect the build-time snapshot.
+    window.matchMedia = (query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener() {},
+      removeListener() {},
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent: () => false,
+    });
+    window.IntersectionObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() { return []; }
+    };
+    window.ResizeObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    window.scrollTo = () => {};
+  },
+});
 await new Promise((r) => setTimeout(r, 800));
 const doc = dom.window.document;
 
