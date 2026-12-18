@@ -4,6 +4,9 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### History section
+- Profile/three dots me Meri History: section gaya, quiz diya, khabar bheji — samay ke saath, sirf khud ko. AI sawal text history me nahi. Web par is browser ki activity.
+
 ### User khabar, jaanch, owner user list
 - **Khabar bhejo**: user headline, shreni, official source link aur varnan bhej sakta hai. Khabar seedha site par nahi jati, jaanch kataar me rehti hai; bina source approve nahi; ek user ki pending seema 5.
 - **Owner jaanch**: Owner section me kataar, approve par Verified, asweekar par kaaran. Profile me apni khabar Verified/Unverified nishan ke saath, sirf khud ko aur owner ko.

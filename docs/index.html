@@ -2285,6 +2285,9 @@
       <label for="prof-goal">Career lakshya</label><input class="field-input" id="prof-goal" type="text" placeholder="jaise Data Engineer banna hai" />
       <label for="prof-project">Project</label><input class="field-input" id="prof-project" type="text" placeholder="Apna sabse achha project" />
       <div class="tool-card" id="prof-card" style="margin-top:14px;"></div>
+      <h3>Meri History</h3>
+      <p class="subnote">Is browser ki activity — DSA progress, plan aur profile. AI sawal ka text history me nahi rakha jata. App me poori history samay ke saath milti hai.</p>
+      <div class="tool-card" id="prof-history"></div>
       <div class="modal-actions">
         <button type="button" class="btn-primary" id="prof-share">Profile share karo</button>
         <button type="button" class="btn-ghost" id="prof-copy">Copy karo</button>
@@ -5487,6 +5490,9 @@
           if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { $("#prof-status").textContent = "Profile copy ho gaya."; });
         });
         renderProfile();
+        var d = profileData();
+        $("#prof-history").innerHTML = "<p>DSA solve: " + d.solved + "/100 · Stars: " + d.stars + " · Plan: " + esc(d.plan) + "</p>" +
+          "<p>" + (d.skills ? "Skills: " + esc(d.skills) : "Skills abhi nahi bhare") + "</p>";
       }
       /* ---------------- Boot ---------------- */
       renderFieldFilters();

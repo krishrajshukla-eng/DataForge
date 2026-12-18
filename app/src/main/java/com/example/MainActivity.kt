@@ -48,6 +48,8 @@ import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.MoreVert
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
@@ -866,7 +868,7 @@ private fun DataForgeMainShell(
                                     .let { task ->
                                         kotlinx.coroutines.suspendCancellableCoroutine { cont ->
                                             task.addOnSuccessListener { cont.resume(it) {} }
-                                                .addOnFailureListener { cont.resumeWith(Result.failure(it)) }
+                                                .addOnFailureListener { cont.resumeWithException(it) }
                                         }
                                     }.documents
                                 if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. Career > AI Helper & News se bhejo."
@@ -883,6 +885,53 @@ private fun DataForgeMainShell(
                     }
                     Text("Meri bheji khabar", style = MaterialTheme.typography.titleSmall)
                     Text(myNewsText, style = MaterialTheme.typography.bodySmall)
+                    var historyText by rememberSaveable { mutableStateOf("History load ho rahi hai…") }
+                    androidx.compose.runtime.LaunchedEffect(Unit) {
+                        val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+                        historyText = if (uid == null) {
+                            "Sign in karne par tumhari activity history yahan dikhegi."
+                        } else {
+                            runCatching {
+                                val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                suspend fun fetch(task: com.google.android.gms.tasks.Task<com.google.firebase.firestore.QuerySnapshot>) =
+                                    kotlinx.coroutines.suspendCancellableCoroutine<com.google.firebase.firestore.QuerySnapshot> { cont ->
+                                        task.addOnSuccessListener { cont.resume(it) {} }
+                                            .addOnFailureListener { cont.resumeWithException(it) }
+                                    }
+                                val lines = mutableListOf<Pair<Long, String>>()
+                                fetch(db.collection("user_activities").whereEqualTo("userId", uid).limit(30).get())
+                                    .documents.forEach { d ->
+                                        val t = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                                        lines.add(t to "Section gaya: " + d.getString("section").orEmpty())
+                                    }
+                                fetch(db.collection("users").document(uid).collection("quiz_attempts").limit(20).get())
+                                    .documents.forEach { d ->
+                                        val t = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                                        lines.add(t to "Quiz diya: " + d.getString("topicTitle").orEmpty() +
+                                            " (" + (d.getLong("correctCount") ?: 0) + "/" + (d.getLong("totalQuestions") ?: 0) + ")")
+                                    }
+                                fetch(db.collection("news_submissions").whereEqualTo("userId", uid).limit(20).get())
+                                    .documents.forEach { d ->
+                                        val t = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                                        lines.add(t to "Khabar bheji: " + d.getString("headline").orEmpty() +
+                                            " (" + d.getString("status").orEmpty() + ")")
+                                    }
+                                val fmt = java.text.SimpleDateFormat("dd MMM, hh:mm a", java.util.Locale.ENGLISH)
+                                if (lines.isEmpty()) "Abhi koi activity save nahi hai. Kuch seekho, quiz do, history yahi banegi."
+                                else lines.sortedByDescending { it.first }.take(30)
+                                    .joinToString("\n") { (t, text) ->
+                                        (if (t > 0) fmt.format(java.util.Date(t)) + " — " else "") + text
+                                    }
+                            }.getOrElse { "History nahi khuli — internet ya rules publish jaancho." }
+                        }
+                    }
+                    Text("Meri History", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Jo tumne app me kiya, samay ke saath. AI sawal ka text history me nahi rakha jata.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(historyText, style = MaterialTheme.typography.bodySmall)
                     Text(
                         "Share me email, password ya AI sawal kabhi nahi jata. Bina tumhare dabaye kuch share nahi hota.",
                         style = MaterialTheme.typography.bodySmall,
