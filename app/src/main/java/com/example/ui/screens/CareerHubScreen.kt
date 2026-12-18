@@ -513,8 +513,52 @@ fun CareerHubScreen(
                 }
             }
         }
+
+        // Career ke neeche khali jagah nahi — drawing, sources aur hausla
+        item {
+            SectionHeader(
+                title = "🎓💼 Career dost — drawing, sources aur hausla",
+                subtitle = "College se job tak ka safar, pakke sources, apne shabdo ke thoughts, boss"
+            )
+        }
+        items(CAREER_FILL_CARDS, key = { it.first }) { (title, body) ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        items(CAREER_SOURCES, key = { it.first }) { (title, url) ->
+            OutlinedButton(onClick = { openUrl(url) }, modifier = Modifier.fillMaxWidth()) {
+                Text("$title — official source kholo ↗")
+            }
+        }
     }
 }
+
+private val CAREER_FILL_CARDS = listOf(
+    "🎓📚💻☕ College se shuruaat" to "Class ki padhai ke saath ek chhota project har semester. Degree kagaz hai, project saboot hai.",
+    "💼📄🤝🏢 Pehli job ki taiyaari" to "Resume ek page, GitHub par chalta hua kaam, interview ki roz thodi practice.",
+    "📈🧾🏪🚀 Business soch" to "Naukri ho ya apna kaam, graahak ki dikkat samajhna hi asal kala hai.",
+    "🔥 Hausla, boss" to "Rukna nahi hai, aapko bahut aage jaana hai. Aaj ka ek chhota kadam kal ki badi jeet hai.",
+    "🌱 Roz thoda, pakka" to "Bade log bhi roz thoda-thoda karke bane the. Gati se zyada disha kaam aati hai.",
+    "🛠️ Galti matlab seekh" to "Galti ho gayi to ghabraiye mat. Galti hi batati hai ki seekhna kahan hai."
+)
+
+private val CAREER_SOURCES = listOf(
+    "LinkedIn Jobs" to "https://www.linkedin.com/jobs/",
+    "Unstop — hackathon/internship" to "https://unstop.com/",
+    "National Career Service (sarkari)" to "https://www.ncs.gov.in/",
+    "GitHub — kaam dikhao" to "https://github.com/",
+    "Kaggle — data practice" to "https://www.kaggle.com/",
+    "Devpost — hackathon" to "https://devpost.com/"
+)
 
 @Composable
 private fun EvaluationResultCard(result: InterviewEvaluationResult) {
