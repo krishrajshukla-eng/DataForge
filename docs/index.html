@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,6 +43,16 @@
       --radius-lg: 28px;
       --radius-md: 20px;
       --shadow: 0 20px 60px rgba(41, 37, 31, 0.08);
+      --header-bg: rgba(251, 247, 240, 0.94);
+      --nav-active-bg: #29251f;
+      --nav-active-text: #ffffff;
+      --chip-bg: #ffffff;
+      --chip-text: #4a4238;
+      --input-bg: #ffffff;
+      --input-text: #29251f;
+      --on-brand: #ffffff;
+      --link: #7f3d24;
+      color-scheme: light;
       --font-display: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
@@ -1668,8 +1678,8 @@
       #cert-area { position: absolute; inset: 24px; }
     }
 
-    body[data-theme="dark"] { --canvas:#070b14; --ink:#f3f6fb; --card:#111827; --warm:#0d1526; --muted:rgba(226,232,240,.78); --faint:rgba(226,232,240,.72); --line:rgba(192,199,209,.22); --line-strong:rgba(192,199,209,.35); --brand:#22c55e; --brand-dark:#16a34a; }
-    body[data-theme="eye"] { --canvas:#f5ecd7; --ink:#3a3428; --card:#fbf3df; --warm:#efe3c8; --muted:rgba(58,52,40,.78); --faint:rgba(58,52,40,.72); --brand:#2f6b4f; --brand-dark:#24563f; }
+    body[data-theme="dark"] { --canvas:#070b14; --ink:#f3f6fb; --card:#111827; --warm:#0d1526; --muted:rgba(226,232,240,.86); --faint:rgba(226,232,240,.8); --line:rgba(192,199,209,.3); --line-strong:rgba(192,199,209,.48); --brand:#4ade80; --brand-dark:#14532d; --accent:#fbbf24; --header-bg:rgba(7,11,20,.96); --nav-active-bg:#14532d; --nav-active-text:#ffffff; --chip-bg:#111827; --chip-text:#e2e8f0; --input-bg:#0d1526; --input-text:#f3f6fb; --on-brand:#052e16; --link:#93c5fd; --shadow:0 20px 60px rgba(0,0,0,.45); color-scheme:dark; }
+    body[data-theme="eye"] { --canvas:#f5ecd7; --ink:#332d21; --card:#fbf3df; --warm:#efe3c8; --muted:rgba(58,52,40,.86); --faint:rgba(58,52,40,.8); --line:rgba(58,52,40,.22); --line-strong:rgba(58,52,40,.4); --brand:#2f6b4f; --brand-dark:#1f4d38; --accent:#8a5a12; --header-bg:rgba(245,236,215,.96); --nav-active-bg:#24382b; --nav-active-text:#fff8e7; --chip-bg:#fbf3df; --chip-text:#453d2d; --input-bg:#fffaf0; --input-text:#332d21; --on-brand:#ffffff; --link:#24563f; --shadow:0 20px 60px rgba(58,52,40,.14); color-scheme:light; }
     .brand-mark { border-radius:9px; }
     .welcome-overlay { position:fixed; inset:0; z-index:90; background:#070b14; color:#fff; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; }
     .welcome-overlay[hidden] { display:none; }
@@ -1685,17 +1695,106 @@
       .legend-card:nth-child(odd) { transform: rotate(-0.4deg); }
     .legend-card:nth-child(even) { transform: rotate(0.4deg); }
     .human-note { background: #fff7ed; border: 1px dashed #f97316; border-radius: 16px; padding: 16px; }
+
+    /* ===== Contrast + 9-section nav + avatar pair (2026-12-18) ===== */
+    .site-header { background: var(--header-bg); color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+    .brand, .brand span { color: var(--ink); }
+    .main-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; padding: 2px; }
+    .main-nav a { color: var(--chip-text); white-space: nowrap; border: 1px solid transparent; }
+    .main-nav a:hover { background: var(--warm); color: var(--ink); border-color: var(--line-strong); }
+    .main-nav a.nav-active { background: var(--nav-active-bg); color: var(--nav-active-text); border-color: var(--nav-active-bg); font-weight: 800; }
+    .signin-btn { color: var(--ink); border-color: var(--line-strong); background: var(--chip-bg); }
+    .signin-btn:hover { background: var(--nav-active-bg); color: var(--nav-active-text); border-color: var(--nav-active-bg); }
+    .download-btn, .btn-primary, .coach-btn { background: var(--brand-dark); color: #fff; }
+    body[data-theme="dark"] .download-btn, body[data-theme="dark"] .btn-primary, body[data-theme="dark"] .coach-btn { background: #14532d; color: #fff; }
+    .download-btn:hover, .btn-primary:hover, .coach-btn:hover { background: var(--nav-active-bg); color: var(--nav-active-text); }
+    .btn-ghost { background: var(--chip-bg); color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { background: var(--warm); color: var(--ink); }
+    a { color: var(--link); }
+    .main-nav a, .brand, .download-btn, .btn-primary, .btn-ghost, .open-link, .link-btn { }
+    .open-link, .link-btn, .text-btn { color: var(--link); font-weight: 700; }
+    .pill-label, .hero-pill, .kind-tag, .loop-note { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
+    .filter-btn, .filter-chip, .tab-btn, .page-btn, .status-btn, .plan-btn, .slide-btn, .wanda-chip, .wanda-icon-btn {
+      background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--line-strong);
+    }
+    .filter-btn[aria-pressed="true"], .filter-chip[aria-pressed="true"], .tab-btn[aria-selected="true"],
+    .plan-btn[aria-pressed="true"], .wanda-tab[aria-selected="true"] {
+      background: var(--nav-active-bg); color: var(--nav-active-text); border-color: var(--nav-active-bg); font-weight: 800;
+    }
+    .filter-btn:hover, .filter-chip:hover, .tab-btn:hover, .page-btn:hover, .status-btn:hover, .plan-btn:hover, .slide-btn:hover {
+      background: var(--warm); color: var(--ink);
+    }
+    .status-btn[aria-pressed="true"].solved-btn { background: #14532d; border-color: #14532d; color: #fff; }
+    .dsa-item.solved { background: var(--warm); }
+    .field-input, input.field-input, select.field-input, textarea.field-input {
+      background: var(--input-bg); color: var(--input-text); border: 1.5px solid var(--line-strong);
+    }
+    .field-input::placeholder { color: var(--muted); opacity: 1; }
+    select.field-input option { background: var(--input-bg); color: var(--input-text); }
+    .field-input:focus, button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+    }
+    /* Welcome hamesha dark hai: language select bhi dark + safed text, teeno theme me saaf */
+    #lang-select { background: #111827; color: #ffffff; border: 2px solid #4ade80; font-weight: 700; }
+    #lang-select option { background: #111827; color: #ffffff; }
+    .welcome-overlay .subnote { color: #dbeafe; }
+    .card, .tool-card, .legend-card, .chill-card, .resource-card, .problem-card, .plan-card, .hero-card,
+    .stat-card, .modal-card, .wanda-panel, .catalog-note, .caveat, .human-note, .estimate-box {
+      background: var(--card); color: var(--ink); border-color: var(--line-strong);
+    }
+    .human-note { border: 1px dashed var(--accent); }
+    .approach li, .person-thought, .research-block ul, .plan-features li, .plan-detail,
+    .wanda-msg.bot, .wanda-peer p, .field-chip, .ms-proof, .section-lead, .subnote, .plans-note,
+    .legend-field, .hero-lead, .form-hint, .status-msg { color: var(--muted); }
+    .plan-detail strong, .card h3, .tool-card h3, .legend-card h3 { color: var(--ink); }
+    .hero-dark-bar { background: #111827; color: #fff; }
+    .hero-dark-bar small { color: #dbeafe; }
+    .hero-dark-bar a { background: #fbbf24; color: #111827; font-weight: 800; }
+    .skip-link { background: #111827; color: #fff; }
+    .site-footer { background: var(--warm); color: var(--ink); border-top: 1px solid var(--line-strong); }
+    .wanda-msg.bot { background: var(--warm); border: 1px solid var(--line-strong); }
+    .wanda-msg.user { background: #14532d; color: #fff; }
+    .cert-area { background: #fffdf8; color: #29251f; }
+    .cert-area .legend-cat { color: #7f3d24; }
+    .legend-photo { width: 84px; height: 84px; object-fit: cover; border-radius: 50%; border: 3px solid var(--line-strong); background: var(--warm); }
+    .legend-credit { font-size: .72rem; line-height: 1.45; color: var(--muted); margin: 6px 0 0; }
+    .legend-credit a { color: var(--link); font-weight: 700; }
+    .welcome-legend-photo { width: 112px; height: 112px; object-fit: cover; border-radius: 50%; border: 3px solid #4ade80; background: #0d1526; }
+    .welcome-legend-credit { font-size: .72rem; color: #dbeafe; margin: 6px 0 0; }
+    .welcome-legend-credit a { color: #93c5fd; font-weight: 700; }
+    .welcome-layout { display: flex; align-items: center; justify-content: center; gap: 28px; width: min(1120px, 100%); max-height: 100%; overflow-y: auto; padding: 8px; }
+    .welcome-main { max-width: 620px; }
+    .avatar-pair-card { flex: 0 0 300px; background: rgba(17,24,39,.92); border: 1px solid #334155; border-radius: 24px; padding: 16px; color: #fff; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+    .avatar-pair-card.light { background: var(--card); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow); }
+    .avatar-pair-svg { width: 100%; height: auto; display: block; }
+    .avatar-speech { background: #fff; color: #111827; border-radius: 16px; padding: 10px 12px; font-weight: 700; line-height: 1.45; margin: 10px 0; }
+    .avatar-pair-card.light .avatar-speech { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
+    .avatar-close { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .hero-avatar-pair { margin-top: 16px; }
+    @media (max-width: 900px) {
+      .welcome-layout { flex-direction: column; gap: 14px; }
+      .avatar-pair-card { flex-basis: auto; width: min(320px, 92vw); padding: 10px; }
+      .avatar-pair-svg { max-height: 150px; }
+      .welcome-legend-photo { width: 84px; height: 84px; }
+    }
+    @media (max-width: 640px) {
+      #theme-toggle { display: inline-flex; }
+      .header-actions { gap: 5px; }
+      .signin-btn, .download-btn { padding: 7px 8px; font-size: .74rem; }
+      .brand span { font-size: .95rem; }
+    }
+
   </style>
 </head>
 <body>
   
   <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-label="Welcome to DataForge">
-    <div>
+    <div class="welcome-layout">
+    <div class="welcome-main">
       <img class="welcome-logo" src="logo.svg" alt="DataForge logo" />
       <div id="welcome-stage-1">
         <h1>Welcome to DataForge</h1>
         <p>Engineer ne engineer ke liye banaya hai</p>
-        <div style="font-size:4rem;" aria-hidden="true">🤖</div>
         <p id="avatar-greeting" style="font-size:1.15rem;">Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪</p>
         <label for="lang-select">Bhasha / Language</label>
         <select class="field-input" id="lang-select" style="max-width:220px;margin:8px auto;">
@@ -1704,9 +1803,11 @@
           <option value="english">English</option>
         </select>
         <div class="welcome-legend" id="welcome-legend">
-          <div class="welcome-mono" id="welcome-mono">AK</div>
+          <img class="welcome-legend-photo" id="welcome-legend-photo" alt="Dr. A.P.J. Abdul Kalam" width="112" height="112" />
+          <div class="welcome-mono" id="welcome-mono" hidden>AK</div>
           <h2 id="welcome-legend-name">Dr. A.P.J. Abdul Kalam</h2>
           <p id="welcome-legend-line">Sapne, mehnat aur rocket vigyaan</p>
+          <p class="welcome-legend-credit" id="welcome-legend-credit"></p>
         </div>
         <button type="button" class="btn-primary" id="welcome-explore">Explore DataForge</button>
         <p class="subnote">Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.</p>
@@ -1717,6 +1818,47 @@
         <button type="button" class="btn-primary" id="welcome-start">Explore Now</button>
       </div>
       <p style="margin-top:34px;color:#c0c7d1;">Developed and Designed by Krishraj Shukla</p>
+    </div>
+    <aside class="avatar-pair-card" id="welcome-avatar-pair" aria-label="DataForge avatar dost">
+      <svg class="avatar-pair-svg" viewBox="0 0 320 220" role="img" aria-label="DataForge ke original ladka-ladki tech avatar dost">
+            <circle cx="160" cy="105" r="88" fill="#0ea5e9" opacity="0.14"/>
+            <circle cx="70" cy="42" r="5" fill="#fbbf24"/><circle cx="252" cy="38" r="6" fill="#4ade80"/><circle cx="282" cy="92" r="4" fill="#f97316"/>
+            <!-- ladka: teal hoodie, laptop -->
+            <g>
+              <circle cx="112" cy="72" r="30" fill="#f2c29b"/>
+              <path d="M82 68c2-24 16-36 31-36s28 12 30 34c-9-12-18-17-30-17s-22 6-31 19z" fill="#1f2937"/>
+              <circle cx="101" cy="73" r="3.5" fill="#111827"/><circle cx="123" cy="73" r="3.5" fill="#111827"/>
+              <path d="M101 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M76 196v-52c0-22 16-36 36-36s36 14 36 36v52z" fill="#0f766e"/>
+              <path d="M96 112h32l-16 22z" fill="#ccfbf1"/>
+              <rect x="82" y="150" width="60" height="38" rx="6" fill="#111827"/>
+              <rect x="88" y="156" width="48" height="26" rx="3" fill="#22d3ee"/>
+              <path d="M96 169l10-6v12zM118 157l12 12-12 12" stroke="#083344" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M76 132q-24 8-30-18" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M148 132q22 4 28-16" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- ladki: orange jacket, headset, tablet -->
+            <g>
+              <path d="M184 62c0-24 14-38 30-38s30 14 30 38v54c0 10-8 16-16 14V78h-28v52c-8 2-16-4-16-14z" fill="#3b2314"/>
+              <circle cx="214" cy="72" r="29" fill="#c68642"/>
+              <path d="M186 66c4-20 15-30 28-30s24 10 28 30c-8-10-17-15-28-15s-20 5-28 15z" fill="#111827"/>
+              <circle cx="203" cy="73" r="3.5" fill="#111827"/><circle cx="225" cy="73" r="3.5" fill="#111827"/>
+              <path d="M203 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M184 72a30 30 0 0 1 60 0" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <rect x="178" y="68" width="12" height="22" rx="5" fill="#f97316"/><rect x="238" y="68" width="12" height="22" rx="5" fill="#f97316"/>
+              <path d="M244 90q2 14-14 16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M180 196v-50c0-22 15-36 34-36s34 14 34 36v50z" fill="#ea580c"/>
+              <path d="M198 112h32l-16 24z" fill="#fff7ed"/>
+              <rect x="188" y="148" width="52" height="40" rx="7" fill="#111827" transform="rotate(-5 214 168)"/>
+              <rect x="194" y="154" width="40" height="28" rx="3" fill="#4ade80" transform="rotate(-5 214 168)"/>
+              <path d="M202 172l9-9 7 6 12-13" stroke="#052e16" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M248 130q24-2 30-24" stroke="#c68642" stroke-width="11" fill="none" stroke-linecap="round"/>
+            </g>
+            <rect x="132" y="196" width="56" height="10" rx="5" fill="#334155"/>
+          </svg>
+      <p class="avatar-speech" id="avatar-pair-message">Welcome dost! Hum tumhaare saath hain — thakna mat, bahut aage jana hai.</p>
+      <button type="button" class="avatar-close" id="avatar-pair-close">Avatar band karo</button>
+    </aside>
     </div>
   </div>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1734,6 +1876,10 @@
         <a href="#pathfinder" data-nav-group="career">Career</a>
         <a href="#refreshment" data-nav-group="refreshment">Refreshment</a>
         <a href="#plans" data-nav-group="plans">Plans</a>
+        <a href="#ai-helper" data-nav-group="ai-helper">AI Helper</a>
+        <a href="#news-live" data-nav-group="news">News</a>
+        <a href="#hackathon-news" data-nav-group="hackathon">Hackathon</a>
+        <a href="#help-feedback" data-nav-group="help">Help &amp; Feedback</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
@@ -1802,6 +1948,46 @@
               <div><strong>Show</strong><p>Share the result, trade-offs, and what you would test next.</p></div>
             </li>
           </ol>
+          <div class="avatar-pair-card light hero-avatar-pair" id="hero-avatar-pair" aria-label="DataForge avatar dost">
+            <svg class="avatar-pair-svg" viewBox="0 0 320 220" role="img" aria-label="DataForge ke original ladka-ladki tech avatar dost">
+            <circle cx="160" cy="105" r="88" fill="#0ea5e9" opacity="0.14"/>
+            <circle cx="70" cy="42" r="5" fill="#fbbf24"/><circle cx="252" cy="38" r="6" fill="#4ade80"/><circle cx="282" cy="92" r="4" fill="#f97316"/>
+            <!-- ladka: teal hoodie, laptop -->
+            <g>
+              <circle cx="112" cy="72" r="30" fill="#f2c29b"/>
+              <path d="M82 68c2-24 16-36 31-36s28 12 30 34c-9-12-18-17-30-17s-22 6-31 19z" fill="#1f2937"/>
+              <circle cx="101" cy="73" r="3.5" fill="#111827"/><circle cx="123" cy="73" r="3.5" fill="#111827"/>
+              <path d="M101 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M76 196v-52c0-22 16-36 36-36s36 14 36 36v52z" fill="#0f766e"/>
+              <path d="M96 112h32l-16 22z" fill="#ccfbf1"/>
+              <rect x="82" y="150" width="60" height="38" rx="6" fill="#111827"/>
+              <rect x="88" y="156" width="48" height="26" rx="3" fill="#22d3ee"/>
+              <path d="M96 169l10-6v12zM118 157l12 12-12 12" stroke="#083344" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M76 132q-24 8-30-18" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M148 132q22 4 28-16" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- ladki: orange jacket, headset, tablet -->
+            <g>
+              <path d="M184 62c0-24 14-38 30-38s30 14 30 38v54c0 10-8 16-16 14V78h-28v52c-8 2-16-4-16-14z" fill="#3b2314"/>
+              <circle cx="214" cy="72" r="29" fill="#c68642"/>
+              <path d="M186 66c4-20 15-30 28-30s24 10 28 30c-8-10-17-15-28-15s-20 5-28 15z" fill="#111827"/>
+              <circle cx="203" cy="73" r="3.5" fill="#111827"/><circle cx="225" cy="73" r="3.5" fill="#111827"/>
+              <path d="M203 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M184 72a30 30 0 0 1 60 0" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <rect x="178" y="68" width="12" height="22" rx="5" fill="#f97316"/><rect x="238" y="68" width="12" height="22" rx="5" fill="#f97316"/>
+              <path d="M244 90q2 14-14 16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M180 196v-50c0-22 15-36 34-36s34 14 34 36v50z" fill="#ea580c"/>
+              <path d="M198 112h32l-16 24z" fill="#fff7ed"/>
+              <rect x="188" y="148" width="52" height="40" rx="7" fill="#111827" transform="rotate(-5 214 168)"/>
+              <rect x="194" y="154" width="40" height="28" rx="3" fill="#4ade80" transform="rotate(-5 214 168)"/>
+              <path d="M202 172l9-9 7 6 12-13" stroke="#052e16" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M248 130q24-2 30-24" stroke="#c68642" stroke-width="11" fill="none" stroke-linecap="round"/>
+            </g>
+            <rect x="132" y="196" width="56" height="10" rx="5" fill="#334155"/>
+          </svg>
+            <p class="avatar-speech" id="hero-avatar-message">Welcome dost! Aaj ka ek chhota kadam, kal ki badi jeet.</p>
+            <button type="button" class="avatar-close" id="hero-avatar-close">Avatar band karo</button>
+          </div>
           <div class="hero-dark-bar">
             <div>
               <small>A good first project starts small</small>
@@ -1980,7 +2166,7 @@
       <div class="wrap">
         <span class="pill-label">Refreshment · mann halka, seekh gehri</span>
         <h2 class="section-title" id="refreshment-title">Legend cards, Mind Chill aur playlist.</h2>
-        <p class="section-lead">App wala Refreshment, ab web par bhi. 16 legends ki seekh hamare apne shabdon me hai — koi quote nahi, koi photo nahi, sirf monogram. Card par click karo: seekh aur aaj ka action khulega.</p>
+        <p class="section-lead">App wala Refreshment, ab web par bhi. 16 legends ki seekh hamare apne shabdon me hai — koi nakli quote nahi. Jahan legal photo mili wahan credit/license ke saath photo hai; jahan pakki legal photo nahi mili wahan imaandari se monogram hai. Card par click karo: seekh aur aaj ka action khulega.</p>
         <div class="filter-row" id="legend-filters" role="group" aria-label="Filter legends by category"></div>
         <div class="legend-grid" id="legend-grid"></div>
 
@@ -2227,7 +2413,8 @@
 
               <div class="tool-card">
                 <h3>Progress Certificate</h3>
-                <p>Apne DSA progress se printable certificate banao. Ye DataForge ka self-progress certificate hai, kisi university/company ki degree nahi.</p>
+                <p><strong>Certificate ke liye pehle apna profile share karo</strong> — upar ⋮ Mera Profile me naam/progress bhar kar share karo, wahi naam aur progress certificate par aayega. Ye suvidha Premium/Pro Plans ke saath hai. Ye DataForge ka self-progress certificate hai, kisi university/company ki degree nahi — nakli certificate hum nahi banate.</p>
+                <div class="modal-actions"><button type="button" class="btn-ghost" id="cert-open-profile">Mera Profile kholo</button></div>
                 <label for="cert-name">Your name</label>
                 <input class="field-input" id="cert-name" type="text" autocomplete="name" placeholder="Certificate par chhapne wala naam" />
                 <div class="modal-actions">
@@ -2360,6 +2547,7 @@
       <button type="button" class="modal-close" id="account-close" aria-label="Close profile">✕</button>
       <h2 id="account-title">Mera Profile</h2>
       <p class="subnote">Naukri/LinkedIn jaisa professional card. Jo bharoge wahi share hoga — email, password ya AI sawal kabhi share me nahi jata. Bina tumhare dabaye kuch share nahi hota.</p>
+      <p class="subnote"><strong>Certificate ke liye profile share karein:</strong> Plans me Premium/Pro lene ke baad certificate par yahi naam aur tumhari progress aayegi. Certificate self-progress ka saboot hai, degree nahi.</p>
       <label for="prof-name">Naam</label><input class="field-input" id="prof-name" type="text" placeholder="Tumhara naam" />
       <label for="prof-headline">Headline</label><input class="field-input" id="prof-headline" type="text" placeholder="jaise Data Science Student" />
       <label for="prof-skills">Skills (comma se alag)</label><input class="field-input" id="prof-skills" type="text" placeholder="Python, SQL, DSA" />
@@ -2455,7 +2643,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.5.0</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -3495,7 +3683,7 @@
         "Everything in Free",
         "Weekly practice planner (plan banao + download)",
         "DSA topic analytics (tumhare local progress se)",
-        "Progress certificate (printable)",
+        "Progress certificate (printable) — pehle profile share karo, naam/progress certificate par aayega",
         "Offline pack (progress + plan file download)"
       ],
       "detail": "Premium tools neeche isi page par chalte hain. Payment manual UPI se hota hai: Plans section ke UPI button se bhugtan karo, phir transaction ID wala form bhejo — owner jaanch karke activation code email karega. Koi auto-activation nahi hai."
@@ -4062,7 +4250,7 @@
       }
 
       /* ---------------- Refreshment (app catalog jaisa) ---------------- */
-      var LEGENDS = [{"id": "aryabhata", "name": "Aryabhata", "category": "Bharat ke Legend", "field": "Mathematician & Astronomer (476-550 CE)", "initials": "Ay", "seekh": "Duniya jo dikhti hai, wahi sach nahi hoti. Aryabhata ne bina telescope ke hisaab se bataya ki Dharti ghoomti hai. Sawaal poochho, hisaab lagao, saboot do.", "action": "Aaj ek cheez chuno jo sab maan lete hain, aur poochho — iska saboot kya hai?", "g1": "#7C3AED", "g2": "#2563EB"}, {"id": "kalam", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam_(cropped).jpg?width=400", "credit": "Photo: Government of India, GODL-India license, Wikimedia Commons", "name": "Dr. A.P.J. Abdul Kalam", "category": "Bharat ke Legend", "field": "Aerospace Scientist & 11th President of India", "initials": "AK", "seekh": "Chhote sheher aur kam sadhan rukawat nahi hote. Kalam sir ne akhbaar baantne se shuru karke desh ko missile aur sapne dono diye. Bada lakshya, roz ki mehnat.", "action": "Apna bada lakshya ek line me likho, phir uski taraf aaj ka ek chhota kadam uthao.", "g1": "#F59E0B", "g2": "#DC2626"}, {"id": "einstein", "name": "Albert Einstein", "category": "Science Legend", "field": "Theoretical Physicist - Relativity", "initials": "AE", "seekh": "Pratibha se zyada kaam aati hai jigyasa. Mushkil sawaal ke saath der tak baithe rehna hi gehri samajh banata hai, turant haar maan lena nahi.", "action": "Ek mushkil problem ko aaj 25 minute bina phone dekhe suljhane ki koshish karo.", "g1": "#0EA5E9", "g2": "#6366F1"}, {"id": "ramanujan", "name": "Srinivasa Ramanujan", "category": "Bharat ke Legend", "field": "Mathematical Genius - Number Theory", "initials": "SR", "seekh": "Sadhaaran parivar aur kam formal padhai ke baad bhi Ramanujan ne ganit ko nayi disha di. Apne aap seekhne ki aadat sabse badi degree hai.", "action": "Aaj ek topic khud se seekho, bina course ke — sirf kitaab ya notes se.", "g1": "#059669", "g2": "#0D9488"}, {"id": "ada_lovelace", "name": "Ada Lovelace", "category": "Tech Legend", "field": "First Computer Programmer (1815-1852)", "initials": "AL", "seekh": "Jab computer bana bhi nahi tha, Ada ne uske liye pehla program soch liya tha. Aane wale kal ko pehle dekh lena hi asli innovation hai.", "action": "Sochho, tumhari skill 5 saal baad kaisi dikhegi — usi hisaab se aaj ek cheez seekho.", "g1": "#DB2777", "g2": "#9333EA"}, {"id": "turing", "name": "Alan Turing", "category": "Tech Legend", "field": "Father of Computer Science & AI", "initials": "AT", "seekh": "Turing ne mushkil ko chhote-chhote kadmon me toda, aur wahi soch aaj har computer ki neev hai. Badi problem matlab chhote hisse.", "action": "Apni sabse badi problem ko 3 chhote hisson me baanto aur pehla hissa aaj khatam karo.", "g1": "#334155", "g2": "#0F766E"}, {"id": "cv_raman", "name": "Sir C.V. Raman", "category": "Science Legend", "field": "Nobel Laureate in Physics - Raman Effect", "initials": "CR", "seekh": "Samundar ka neela rang dekh kar Raman ne sawaal poochha, aur Nobel mila. Roz ki cheezon me chhupa sawaal hi badi khoj banta hai.", "action": "Aaj aas-paas ki ek aam cheez par 'kyun' poochho aur jawab dhundho.", "g1": "#2563EB", "g2": "#06B6D4"}, {"id": "marie_curie", "name": "Marie Curie", "category": "Science Legend", "field": "Two-Time Nobel Laureate - Physics & Chemistry", "initials": "MC", "seekh": "Do alag vigyaan me Nobel jeetna dikhata hai ki dhairya aur lagataar mehnat kisi bhi rukawat se badi hoti hai. Dar ko samajh me badlo.", "action": "Jis topic se dar lagta hai, uske pehle 2 page aaj hi padh lo.", "g1": "#7C2D12", "g2": "#F59E0B"}, {"id": "bill_gates", "name": "Bill Gates", "category": "Tech Legend", "field": "Microsoft ke sah-sansthapak, software udyami", "initials": "BG", "seekh": "Har ghar tak computer pahunchaane ka sapna dekhna aur use vyavastha me badalna — badi soch tab kaam karti hai jab roz ka system use sambhale.", "action": "Apne lakshya ko ek system me badlo: roz ka samay tay karo aur calendar me likho.", "g1": "#0284C7", "g2": "#16A34A"}, {"id": "jeff_bezos", "name": "Jeff Bezos", "category": "Tech Legend", "field": "Amazon ke sansthapak, e-commerce agrani", "initials": "JB", "seekh": "Grahak ki suvidha ko kendra me rakhkar chhoti shuruaat ko vishal vyavastha banaya ja sakta hai. Lambi soch, roz ka sudhaar.", "action": "Jiske liye kaam kar rahe ho, uski ek dikkat likho aur use aasan banao.", "g1": "#F97316", "g2": "#334155"}, {"id": "elon_musk", "name": "Elon Musk", "category": "Tech Legend", "field": "SpaceX aur Tesla ke netritva ke liye jaane jaate hain", "initials": "EM", "seekh": "Mushkil samasya ko pehle siddhanton se todna — rocket ho ya gaadi, pehle ye poochho ki asal me lagta kya hai, phir naya rasta banao.", "action": "Ek mushkil cheez ki asal laagat aur asal rukawat alag-alag likho.", "g1": "#111827", "g2": "#DC2626"}, {"id": "sundar_pichai", "name": "Sundar Pichai", "category": "Tech Legend", "field": "Google ke CEO, Bharat se vishwa tech netritva", "initials": "SP", "seekh": "Saadharan parivar se vishwa ki sabse badi tech company tak ka safar shaant netritva aur gehri samajh se banta hai, shor se nahi.", "action": "Aaj kisi ki baat poori suno, phir shaant mann se jawab do.", "g1": "#2563EB", "g2": "#16A34A"}, {"id": "soichiro_honda", "name": "Soichiro Honda", "category": "Tech Legend", "field": "Japan ke engineer, Honda Motor ke sansthapak", "initials": "SH", "seekh": "Haathon se kaam seekhna aur asafalta se na darna — Japan ke is engineer ne chhoti workshop se vishwa prasiddh company khadi ki.", "action": "Aaj kuch haathon se banao ya theek karo, sirf padho mat.", "g1": "#DC2626", "g2": "#F8FAFC"}, {"id": "osho", "name": "Osho", "category": "Sochne Wale", "field": "Bharatiya aadhyatmik vicharak", "initials": "Os", "seekh": "Mann ki bhaag-daud ko dekhna seekho. Jo vichaar aaye, use pakdo mat — saans par dhyaan do, mann apne aap shaant hota hai.", "action": "5 minute bina phone ke baitho aur sirf saans ko aate-jaate dekho.", "g1": "#F97316", "g2": "#DB2777"}, {"id": "socrates", "name": "Socrates", "category": "Sochne Wale", "field": "Prachin Greek darshnik (470-399 BCE)", "initials": "So", "seekh": "Sahi sawaal poochhna aadha jawab hai. Socrates ne sikhaaya ki apni agyaanta ko pehchanna hi gyaan ki shuruaat hai.", "action": "Aaj har jawab se pehle ek sawaal aur poochho — kyun?", "g1": "#78716C", "g2": "#44403C"}, {"id": "aristotle", "name": "Aristotle", "category": "Sochne Wale", "field": "Prachin Greek darshnik aur vigyaan ke pita", "initials": "Ar", "seekh": "Roz ki aadat hi charitra hai. Aristotle ki seekh hai ki uttamta ek kaam nahi, roz dohraayi jaane wali aadat hai.", "action": "Ek achhi aadat chuno aur use aaj se 7 din bina tode nibhao.", "g1": "#92400E", "g2": "#78350F"}];
+      var LEGENDS = [{"id": "aryabhata", "name": "Aryabhata", "category": "Bharat ke Legend", "field": "Mathematician & Astronomer (476-550 CE)", "initials": "Ay", "seekh": "Duniya jo dikhti hai, wahi sach nahi hoti. Aryabhata ne bina telescope ke hisaab se bataya ki Dharti ghoomti hai. Sawaal poochho, hisaab lagao, saboot do.", "action": "Aaj ek cheez chuno jo sab maan lete hain, aur poochho — iska saboot kya hai?", "g1": "#7C3AED", "g2": "#2563EB", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2064_aryabhata-crp.jpg?width=400", "credit": "Mukerjee, IUCAA Pune statue", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg", "photoNote": "Murti ki photo hai — Aryabhata ke asal chehre ka koi aitihasik record nahi."}, {"id": "kalam", "name": "Dr. A.P.J. Abdul Kalam", "category": "Bharat ke Legend", "field": "Aerospace Scientist & 11th President of India", "initials": "AK", "seekh": "Chhote sheher aur kam sadhan rukawat nahi hote. Kalam sir ne akhbaar baantne se shuru karke desh ko missile aur sapne dono diye. Bada lakshya, roz ki mehnat.", "action": "Apna bada lakshya ek line me likho, phir uski taraf aaj ka ek chhota kadam uthao.", "g1": "#F59E0B", "g2": "#DC2626", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam_%28cropped%29.jpg?width=400", "credit": "Government of India", "license": "GODL-India", "source": "https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam_%28cropped%29.jpg"}, {"id": "einstein", "name": "Albert Einstein", "category": "Science Legend", "field": "Theoretical Physicist - Relativity", "initials": "AE", "seekh": "Pratibha se zyada kaam aati hai jigyasa. Mushkil sawaal ke saath der tak baithe rehna hi gehri samajh banata hai, turant haar maan lena nahi.", "action": "Ek mushkil problem ko aaj 25 minute bina phone dekhe suljhane ki koshish karo.", "g1": "#0EA5E9", "g2": "#6366F1", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Einstein_1921_by_F_Schmutzer_-_restoration.jpg?width=400", "credit": "Ferdinand Schmutzer, restored by Adam Cuerden", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg"}, {"id": "ramanujan", "name": "Srinivasa Ramanujan", "category": "Bharat ke Legend", "field": "Mathematical Genius - Number Theory", "initials": "SR", "seekh": "Sadhaaran parivar aur kam formal padhai ke baad bhi Ramanujan ne ganit ko nayi disha di. Apne aap seekhne ki aadat sabse badi degree hai.", "action": "Aaj ek topic khud se seekho, bina course ke — sirf kitaab ya notes se.", "g1": "#059669", "g2": "#0D9488", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Srinivasa_Ramanujan-Add._MS_a94_version2_%28cropped%29.jpg?width=400", "credit": "Unknown author / Trinity College Cambridge, Add. MS a94, cropped", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Srinivasa_Ramanujan-Add._MS_a94_version2_%28cropped%29.jpg"}, {"id": "ada_lovelace", "name": "Ada Lovelace", "category": "Tech Legend", "field": "First Computer Programmer (1815-1852)", "initials": "AL", "seekh": "Jab computer bana bhi nahi tha, Ada ne uske liye pehla program soch liya tha. Aane wale kal ko pehle dekh lena hi asli innovation hai.", "action": "Sochho, tumhari skill 5 saal baad kaisi dikhegi — usi hisaab se aaj ek cheez seekho.", "g1": "#DB2777", "g2": "#9333EA", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_1838.jpg?width=400", "credit": "William Henry Mote", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_1838.jpg"}, {"id": "turing", "name": "Alan Turing", "category": "Tech Legend", "field": "Father of Computer Science & AI", "initials": "AT", "seekh": "Turing ne mushkil ko chhote-chhote kadmon me toda, aur wahi soch aaj har computer ki neev hai. Badi problem matlab chhote hisse.", "action": "Apni sabse badi problem ko 3 chhote hisson me baanto aur pehla hissa aaj khatam karo.", "g1": "#334155", "g2": "#0F766E", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_%281951%29_%28crop%29.jpg?width=400", "credit": "Elliott & Fry", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Alan_Turing_%281951%29_%28crop%29.jpg"}, {"id": "cv_raman", "name": "Sir C.V. Raman", "category": "Science Legend", "field": "Nobel Laureate in Physics - Raman Effect", "initials": "CR", "seekh": "Samundar ka neela rang dekh kar Raman ne sawaal poochha, aur Nobel mila. Roz ki cheezon me chhupa sawaal hi badi khoj banta hai.", "action": "Aaj aas-paas ki ek aam cheez par 'kyun' poochho aur jawab dhundho.", "g1": "#2563EB", "g2": "#06B6D4", "photoNote": "Legal photo pakki nahi mili: Commons par India public-domain hai par US tag missing hai, isliye monogram rakha hai."}, {"id": "marie_curie", "name": "Marie Curie", "category": "Science Legend", "field": "Two-Time Nobel Laureate - Physics & Chemistry", "initials": "MC", "seekh": "Do alag vigyaan me Nobel jeetna dikhata hai ki dhairya aur lagataar mehnat kisi bhi rukawat se badi hoti hai. Dar ko samajh me badlo.", "action": "Jis topic se dar lagta hai, uske pehle 2 page aaj hi padh lo.", "g1": "#7C2D12", "g2": "#F59E0B", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_1903.jpg?width=400", "credit": "Nobel Foundation", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg"}, {"id": "bill_gates", "name": "Bill Gates", "category": "Tech Legend", "field": "Microsoft ke sah-sansthapak, software udyami", "initials": "BG", "seekh": "Har ghar tak computer pahunchaane ka sapna dekhna aur use vyavastha me badalna — badi soch tab kaam karti hai jab roz ka system use sambhale.", "action": "Apne lakshya ko ek system me badlo: roz ka samay tay karo aur calendar me likho.", "g1": "#0284C7", "g2": "#16A34A", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bill_Gates_July_2014.jpg?width=400", "credit": "Simon Davis/DFID", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_July_2014.jpg"}, {"id": "jeff_bezos", "name": "Jeff Bezos", "category": "Tech Legend", "field": "Amazon ke sansthapak, e-commerce agrani", "initials": "JB", "seekh": "Grahak ki suvidha ko kendra me rakhkar chhoti shuruaat ko vishal vyavastha banaya ja sakta hai. Lambi soch, roz ka sudhaar.", "action": "Jiske liye kaam kar rahe ho, uski ek dikkat likho aur use aasan banao.", "g1": "#F97316", "g2": "#334155", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeff_Bezos_at_Amazon_Spheres_Grand_Opening_in_Seattle_-_2018_%2839074799225%29_%28cropped%29.jpg?width=400", "credit": "Seattle City Council", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos_at_Amazon_Spheres_Grand_Opening_in_Seattle_-_2018_%2839074799225%29_%28cropped%29.jpg"}, {"id": "elon_musk", "name": "Elon Musk", "category": "Tech Legend", "field": "SpaceX aur Tesla ke netritva ke liye jaane jaate hain", "initials": "EM", "seekh": "Mushkil samasya ko pehle siddhanton se todna — rocket ho ya gaadi, pehle ye poochho ki asal me lagta kya hai, phir naya rasta banao.", "action": "Ek mushkil cheez ki asal laagat aur asal rukawat alag-alag likho.", "g1": "#111827", "g2": "#DC2626", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Royal_Society_%28crop2%29.jpg?width=400", "credit": "Debbie Rowe / The Royal Society", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_%28crop2%29.jpg"}, {"id": "sundar_pichai", "name": "Sundar Pichai", "category": "Tech Legend", "field": "Google ke CEO, Bharat se vishwa tech netritva", "initials": "SP", "seekh": "Saadharan parivar se vishwa ki sabse badi tech company tak ka safar shaant netritva aur gehri samajh se banta hai, shor se nahi.", "action": "Aaj kisi ki baat poori suno, phir shaant mann se jawab do.", "g1": "#2563EB", "g2": "#16A34A", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sundar_Pichai_2015_%28cropped%29.jpg?width=400", "credit": "Ministry of Finance (GODL-India)", "license": "GODL-India", "source": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_2015_%28cropped%29.jpg"}, {"id": "soichiro_honda", "name": "Soichiro Honda", "category": "Tech Legend", "field": "Japan ke engineer, Honda Motor ke sansthapak", "initials": "SH", "seekh": "Haathon se kaam seekhna aur asafalta se na darna — Japan ke is engineer ne chhoti workshop se vishwa prasiddh company khadi ki.", "action": "Aaj kuch haathon se banao ya theek karo, sirf padho mat.", "g1": "#DC2626", "g2": "#334155", "photoNote": "Legal photo pakki nahi mili: mili photo sirf Japan me public domain hai, duniya bhar ke liye pakki nahi, isliye monogram rakha hai."}, {"id": "osho", "name": "Osho", "category": "Sochne Wale", "field": "Bharatiya aadhyatmik vicharak", "initials": "Os", "seekh": "Mann ki bhaag-daud ko dekhna seekho. Jo vichaar aaye, use pakdo mat — saans par dhyaan do, mann apne aap shaant hota hai.", "action": "5 minute bina phone ke baitho aur sirf saans ko aate-jaate dekho.", "g1": "#F97316", "g2": "#DB2777", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhagwan_beweging_gekwetst_door_reclame-affiche_van_het_NRC_met_de_tekst_profeet%2C_Bestanddeelnr_933-0734-cropped.jpg?width=400", "credit": "Sjakkelien Vollebregt / Anefo, Nationaal Archief", "license": "CC0 1.0", "source": "https://commons.wikimedia.org/wiki/File:Bhagwan_beweging_gekwetst_door_reclame-affiche_van_het_NRC_met_de_tekst_profeet%2C_Bestanddeelnr_933-0734-cropped.jpg"}, {"id": "socrates", "name": "Socrates", "category": "Sochne Wale", "field": "Prachin Greek darshnik (470-399 BCE)", "initials": "So", "seekh": "Sahi sawaal poochhna aadha jawab hai. Socrates ne sikhaaya ki apni agyaanta ko pehchanna hi gyaan ki shuruaat hai.", "action": "Aaj har jawab se pehle ek sawaal aur poochho — kyun?", "g1": "#78716C", "g2": "#44403C", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Socrates_Louvre.jpg?width=400", "credit": "Eric Gaba (Sting), Louvre bust", "license": "CC BY-SA 2.5", "source": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg", "photoNote": "Murti/bust ki photo hai."}, {"id": "aristotle", "name": "Aristotle", "category": "Sochne Wale", "field": "Prachin Greek darshnik aur vigyaan ke pita", "initials": "Ar", "seekh": "Roz ki aadat hi charitra hai. Aristotle ki seekh hai ki uttamta ek kaam nahi, roz dohraayi jaane wali aadat hai.", "action": "Ek achhi aadat chuno aur use aaj se 7 din bina tode nibhao.", "g1": "#92400E", "g2": "#78350F", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=400", "credit": "Jastrow, Palazzo Altemps bust", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg", "photoNote": "Murti/bust ki photo hai."}];
       var PLAYLIST = [{"id": "focus", "title": "Focus Flow", "desc": "Lo-fi aur halki instrumental dhun, coding aur padhai ke liye. YouTube par official channels ke results khulenge.", "url": "https://www.youtube.com/results?search_query=lofi+beats+to+study+focus+official"}, {"id": "motivation", "title": "Motivation Charge", "desc": "Subah ya thakan ke time josh bharne wale gaane. Apne pasandeeda singer ke official channel se suno.", "url": "https://www.youtube.com/results?search_query=motivational+songs+hindi+official+video"}, {"id": "calm", "title": "Calm Mind", "desc": "Bansuri, piano aur baarish ki awaaz — mann shaant karne ke liye, sone se pehle bhi kaam aayegi.", "url": "https://www.youtube.com/results?search_query=bansuri+flute+peaceful+music+official"}];
       var legendState = { category: "Sab", open: {} };
       function renderLegendFilters() {
@@ -4071,14 +4259,22 @@
           return '<button type="button" class="filter-btn" data-legend-cat="' + esc(c) + '" aria-pressed="' + (legendState.category === c) + '">' + esc(c) + '</button>';
         }).join("");
       }
+      function legendCreditHtml(l) {
+        if (l.photo) {
+          return '<p class="legend-credit">Photo: ' + esc(l.credit || "") + ' · ' + esc(l.license || "") +
+            (l.source ? ' · <a href="' + esc(l.source) + '" target="_blank" rel="noopener noreferrer">Source</a>' : '') +
+            (l.photoNote ? '<br>' + esc(l.photoNote) : '') + '</p>';
+        }
+        return l.photoNote ? '<p class="legend-credit">' + esc(l.photoNote) + '</p>' : '';
+      }
       function renderLegends() {
         var items = LEGENDS.filter(function (l) { return legendState.category === "Sab" || l.category === legendState.category; });
         $("#legend-grid").innerHTML = items.map(function (l) {
           var open = !!legendState.open[l.id];
           return '<article class="legend-card">' +
             (l.photo
-              ? '<img src="' + esc(l.photo) + '" alt="' + esc(l.name) + '" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:50%;" /><p class="subnote">' + esc(l.credit || "") + '</p>'
-              : '<span class="legend-mono" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>') +
+              ? '<img class="legend-photo" src="' + esc(l.photo) + '" alt="' + esc(l.name) + '" loading="lazy" width="84" height="84" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" /><span class="legend-mono" aria-hidden="true" hidden style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' + legendCreditHtml(l)
+              : '<span class="legend-mono" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' + legendCreditHtml(l)) +
             '<span class="legend-cat">' + esc(l.category) + '</span>' +
             '<h3>' + esc(l.name) + '</h3>' +
             '<p class="legend-field">' + esc(l.field) + '</p>' +
@@ -4315,8 +4511,9 @@
 
         $("#cert-build").addEventListener("click", function () {
           var name = $("#cert-name").value.trim();
+          if (name.length < 2) { try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").trim(); } catch (e) {} }
           if (name.length < 2) {
-            setIoStatus($("#cert-status"), "Certificate ke liye apna naam likho.", false);
+            setIoStatus($("#cert-status"), "Certificate ke liye pehle Mera Profile bhar kar share karo, ya yahan naam likho — wahi naam certificate par aayega.", false);
             return;
           }
           var solved = Object.keys(dsaState.solved).length;
@@ -5388,7 +5585,7 @@
       function initSectionSlides() {
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
         if (!sections.length) return;
-        var labels = { top: "Home", "hackathon-news": "Hackathon & News", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans", "help-feedback": "Help & Feedback", "ai-helper": "AI Helper", "news-live": "News", owner: "Owner" };
+        var labels = { top: "Learn", "hackathon-news": "Hackathon", "field-lab": "Learn", "coding-lab": "Learn", "dsa-practice": "Practice", pathfinder: "Career", "people-perspective": "Refreshment", refreshment: "Refreshment", "startup-opportunities": "Career", plans: "Plans", "help-feedback": "Help & Feedback", "ai-helper": "AI Helper", "news-live": "News", owner: "Owner" };
         var current = 0;
         document.body.classList.add("pager-on");
         var dotsBox = $("#slide-dots");
@@ -5402,11 +5599,11 @@
             sec.classList.toggle("from-left", !!fromLeft && i === current);
             if (i === current) sec.removeAttribute("aria-hidden"); else sec.setAttribute("aria-hidden", "true");
           });
-          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "career", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "", "ai-helper": "learn", "news-live": "career" };
+          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "hackathon", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "help", "ai-helper": "ai-helper", "news-live": "news" };
           document.querySelectorAll(".main-nav a").forEach(function (a) {
             var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
-            if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+            if (active) { a.setAttribute("aria-current", "page"); if (a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
           });
           dotsBox.querySelectorAll(".slide-dot").forEach(function (d, i) {
             d.setAttribute("aria-current", i === current ? "true" : "false");
@@ -5524,6 +5721,7 @@
         if (d.skills) lines.push("Skills: " + d.skills);
         if (d.project) lines.push("Project: " + d.project);
         if (d.goal) lines.push("Lakshya: " + d.goal);
+        lines.push("Certificate ke liye ye profile share kiya hai — naam/progress certificate par aayega (Premium/Pro Plans).");
         lines.push("DataForge par seekh raha hu — From Learning to Engineering");
         return lines.join("\n");
       }
@@ -5533,7 +5731,8 @@
           "⭐".repeat(d.stars) + " · DSA " + d.solved + "/100 · Plan: " + esc(d.plan) + "</p>" +
           (d.skills ? "<p>Skills: " + esc(d.skills) + "</p>" : "") +
           (d.project ? "<p>Project: " + esc(d.project) + "</p>" : "") +
-          (d.goal ? "<p>Lakshya: " + esc(d.goal) + "</p>" : "");
+          (d.goal ? "<p>Lakshya: " + esc(d.goal) + "</p>" : "") +
+          "<p><strong>Certificate:</strong> profile share karne par naam/progress certificate par aayega (Premium/Pro Plans, self-progress certificate).</p>";
         try { localStorage.setItem("df-profile", JSON.stringify({ name: $("#prof-name").value, headline: $("#prof-headline").value, skills: $("#prof-skills").value, goal: $("#prof-goal").value, project: $("#prof-project").value })); } catch (e) {}
       }
 
@@ -5566,22 +5765,34 @@
           this.textContent = next === "eye" ? "Eye Comfort" : next === "dark" ? "Dark" : "Light";
         });
         $("#theme-toggle").textContent = saved === "eye" ? "Eye Comfort" : saved === "dark" ? "Dark" : "Light";
-        var legends = [
-          ["AK", "Dr. A.P.J. Abdul Kalam", "Sapne, mehnat aur rocket vigyaan"],
-          ["AR", "Aryabhata", "Ganit aur khagol ki neev"],
-          ["AL", "Ada Lovelace", "Pehli programmer ki soch"],
-          ["AT", "Alan Turing", "Computer ki neev"],
-          ["MC", "Marie Curie", "Shodh me lagan"],
-          ["SR", "Srinivasa Ramanujan", "Ganit ki pratibha"]
-        ];
+        var welcomeIds = ["kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan"];
+        var welcomeLines = { kalam: "Sapne, mehnat aur rocket vigyaan", aryabhata: "Ganit aur khagol ki neev", ada_lovelace: "Pehli programmer ki soch", turing: "Computer ki neev", marie_curie: "Shodh me lagan", ramanujan: "Ganit ki pratibha" };
+        var legends = welcomeIds.map(function (id) { return LEGENDS.find(function (l) { return l.id === id; }); }).filter(Boolean);
         var i = 0;
+        function showWelcomeLegend() {
+          var l = legends[i]; if (!l) return;
+          var img = $("#welcome-legend-photo"), mono = $("#welcome-mono");
+          $("#welcome-mono").textContent = l.initials;
+          $("#welcome-legend-name").textContent = l.name;
+          $("#welcome-legend-line").textContent = welcomeLines[l.id] || l.field;
+          if (l.photo) {
+            img.hidden = false; mono.hidden = true;
+            img.onerror = function () { img.hidden = true; mono.hidden = false; };
+            img.src = l.photo; img.alt = l.name;
+            $("#welcome-legend-credit").innerHTML = "Photo: " + esc(l.credit || "") + " · " + esc(l.license || "") +
+              (l.source ? ' · <a href="' + esc(l.source) + '" target="_blank" rel="noopener noreferrer">Source</a>' : "") +
+              (l.photoNote ? "<br>" + esc(l.photoNote) : "");
+          } else {
+            img.hidden = true; mono.hidden = false;
+            $("#welcome-legend-credit").textContent = l.photoNote || "";
+          }
+        }
+        showWelcomeLegend();
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduced) {
           setInterval(function () {
             i = (i + 1) % legends.length;
-            $("#welcome-mono").textContent = legends[i][0];
-            $("#welcome-legend-name").textContent = legends[i][1];
-            $("#welcome-legend-line").textContent = legends[i][2];
+            showWelcomeLegend();
           }, 2200);
         }
         try {
@@ -5610,26 +5821,66 @@
           $("#avatar-greeting").textContent = greetings[sel.value] || greetings.hinglish;
           try { localStorage.setItem("df-lang", sel.value); } catch (e) {}
         }
-        sel.addEventListener("change", apply);
+        sel.addEventListener("change", function () { apply(); if (window.__dfAvatarRender) window.__dfAvatarRender(); });
         apply();
       }
 
+      function avatarMessage(mins, lang, who) {
+        var interesting = {
+          hinglish: [
+            "RUKNA NHI H, " + who + " — AAPKO BHOT AAGE JANA H!",
+            "Ek chhota kadam aaj, kal bada result. Lage raho " + who + "!",
+            "Galti matlab data mila — usse seekho, daro mat " + who + ".",
+            "Focus ek cheez par, phone side me. Tum kar sakte ho " + who + "!",
+            "Legend bhi roz thoda-thoda karke bane the. Aaj tumhari baari hai " + who + "."
+          ],
+          hindi: [
+            "रुकना नहीं है, " + who + " — आपको बहुत आगे जाना है!",
+            "आज का एक छोटा कदम, कल का बड़ा परिणाम। लगे रहो " + who + "!",
+            "गलती मतलब जानकारी मिली — उससे सीखो, डरो मत " + who + "।",
+            "ध्यान एक चीज़ पर, फ़ोन किनारे। तुम कर सकते हो " + who + "!",
+            "महान लोग भी रोज़ थोड़ा-थोड़ा करके बने थे। आज तुम्हारी बारी है " + who + "।"
+          ],
+          english: [
+            "RUKNA NHI H, " + who + " — AAPKO BHOT AAGE JANA H! (Do not stop, you have far to go.)",
+            "One small step today, a big result tomorrow. Keep going " + who + "!",
+            "A mistake is data — learn from it, do not fear it " + who + ".",
+            "Focus on one thing, phone aside. You can do it " + who + "!",
+            "Legends were built a little every day. Today is your turn " + who + "."
+          ]
+        };
+        if (mins >= 120) return lang === "english" ? "🔥 2 hours, " + who + "! Aaj mood me ho boss, aag laga doge — aise hi kaam karte raho, development zaroori hogi!" : lang === "hindi" ? "🔥 2 घंटे, " + who + "! आज मूड में हो boss, आग लगा दोगे — ऐसे ही काम करते रहो, development ज़रूरी होगी!" : "🔥 2 ghante, " + who + "! Aaj mood me ho boss, aag laga doge — aise hi kaam karte raho, development zaroori hogi!";
+        if (mins >= 60) return lang === "english" ? "💪 1 hour done, " + who + " — RUKNA NHI H, AAPKO BHOT AAGE JANA H!" : lang === "hindi" ? "💪 1 घंटा हो गया, " + who + " — रुकना नहीं है, आपको बहुत आगे जाना है!" : "💪 1 ghanta ho gaya, " + who + " — RUKNA NHI H, AAPKO BHOT AAGE JANA H!";
+        if (mins >= 45) return lang === "english" ? "☕ " + who + ", 45 minutes done — chai pi lo, then back to it." : lang === "hindi" ? "☕ " + who + ", 45 मिनट हो गए — चाय पी लो, फिर लग जाओ।" : "☕ " + who + ", 45 minute ho gaye — chai pi lo, phir lag jao.";
+        if (mins >= 10) {
+          var list = interesting[lang] || interesting.hinglish;
+          return list[Math.floor(mins / 10) % list.length];
+        }
+        return lang === "english" ? "Welcome, " + who + "! Keep working — do not tire, you have far to go. 💪" : lang === "hindi" ? "आइए " + who + "! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪" : "Aaiye " + who + "! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪";
+      }
       function initTimeGreeting() {
-        var el = $("#time-greeting"); if (!el) return;
         var start = Date.now();
-        var name = "";
-        try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").split(" ")[0]; } catch (e) {}
+        try { if (localStorage.getItem("df-avatar-off") === "1") { var w = $("#welcome-avatar-pair"); if (w) w.hidden = true; var h = $("#hero-avatar-pair"); if (h) h.hidden = true; } } catch (e) {}
+        ["avatar-pair-close", "hero-avatar-close"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) b.addEventListener("click", function () {
+            try { localStorage.setItem("df-avatar-off", "1"); } catch (e) {}
+            var w = $("#welcome-avatar-pair"); if (w) w.hidden = true;
+            var h = $("#hero-avatar-pair"); if (h) h.hidden = true;
+          });
+        });
         function render() {
           var mins = Math.floor((Date.now() - start) / 60000);
-          var lang = "hinglish";
+          var lang = "hinglish", name = "";
           try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
-          var who = name || "boss";
-          var msg;
-          if (mins >= 120) msg = lang === "english" ? "🔥 2 hours, " + who + "! You are on fire today!" : lang === "hindi" ? "🔥 2 घंटे, " + who + "! आज तो मूड में हो!" : "🔥 2 ghante, " + who + "! Aaj to mood me hai boss!";
-          else if (mins >= 45) msg = lang === "english" ? "☕ " + who + ", take a chai break, then back to it." : lang === "hindi" ? "☕ " + who + ", चाय पी लो, फिर लग जाओ।" : "☕ " + who + ", chai pi lo, phir lag jao.";
-          else msg = lang === "english" ? "🤖 Welcome, " + who + "! Keep going, do not tire." : lang === "hindi" ? "🤖 आइए " + who + "! थकना मत, बहुत आगे जाना है।" : "🤖 Aaiye " + who + "! Thakna mat, bahut aage jana hai.";
-          el.textContent = msg;
+          try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").split(" ")[0]; } catch (e) {}
+          var msg = avatarMessage(mins, lang, name || "boss");
+          ["#time-greeting", "#avatar-pair-message", "#hero-avatar-message"].forEach(function (sel) {
+            var el = $(sel); if (el) el.textContent = msg;
+          });
+          var greet = $("#avatar-greeting"); if (greet) greet.textContent = msg;
         }
+        window.__dfAvatarRender = render;
         render();
         setInterval(render, 60000);
       }
@@ -5642,6 +5893,8 @@
           document.getElementById(id).addEventListener("input", renderProfile);
         });
         $("#account-dots").addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
+        var certProfileBtn = $("#cert-open-profile");
+        if (certProfileBtn) certProfileBtn.addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
         $("#account-close").addEventListener("click", function () { $("#account-modal").hidden = true; });
         $("#account-modal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
         $("#prof-share").addEventListener("click", function () {

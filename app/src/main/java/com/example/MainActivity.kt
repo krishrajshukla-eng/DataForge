@@ -13,8 +13,16 @@ import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.rememberBreathingScale
 import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
+import com.example.ui.components.AvatarPairCard
+import com.example.ui.components.LegendCreditText
+import com.example.ui.components.LegendPhoto
+import com.example.ui.components.avatarPairMessage
 import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
@@ -46,6 +54,11 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.Newspaper
+import androidx.compose.material.icons.filled.SmartToy
+import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.MoreVert
 import kotlinx.coroutines.tasks.await
@@ -57,19 +70,21 @@ import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.WorkOutline
+import androidx.compose.material.icons.outlined.EmojiEvents
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Newspaper
+import androidx.compose.material.icons.outlined.SmartToy
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material.icons.outlined.ZoomOut
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -87,6 +102,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -110,6 +126,7 @@ import com.example.data.ai.DataForgeAiService
 import com.example.data.catalog.CareerAndWellnessCatalog
 import com.example.data.catalog.CurriculumCatalog
 import com.example.data.catalog.NotebookAndChallengeCatalog
+import com.example.data.catalog.RefreshmentCatalog
 import com.example.data.firebase.DataForgeRepository
 import com.example.data.firebase.dataForgeFirestore
 import com.example.data.firebase.configureAppCheck
@@ -132,7 +149,6 @@ import com.example.ui.screens.WandaRed
 import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DataForgeTheme
-import com.example.ui.theme.TrackDeAccent
 import com.example.viewmodel.DataForgeViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
@@ -150,11 +166,15 @@ private enum class MainTab(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    LEARN("learn", "Home", "LEARN", Icons.Filled.School, Icons.Outlined.School),
-    PRACTICE("practice", "Coding", "DRILLS", Icons.Filled.Code, Icons.Outlined.Code),
+    LEARN("learn", "Learn", "LEARN", Icons.Filled.School, Icons.Outlined.School),
+    PRACTICE("practice", "Practice", "DRILLS", Icons.Filled.Code, Icons.Outlined.Code),
     CAREER("career", "Career", "CAREER", Icons.Filled.Work, Icons.Outlined.WorkOutline),
-    RESEARCH("research", "Explore", "RESEARCH", Icons.Filled.Public, Icons.Outlined.Public),
-    WELLNESS("wellness", "Refreshment", "REFRESH", Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement)
+    WELLNESS("wellness", "Refreshment", "REFRESH", Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement),
+    PLANS("plans", "Plans", "PLANS", Icons.Filled.WorkspacePremium, Icons.Outlined.WorkspacePremium),
+    AI_HELPER("ai-helper", "AI Helper", "AI_HELPER", Icons.Filled.SmartToy, Icons.Outlined.SmartToy),
+    NEWS("news", "News", "NEWS", Icons.Filled.Newspaper, Icons.Outlined.Newspaper),
+    HACKATHON("hackathon", "Hackathon", "HACKATHON", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents),
+    HELP("help", "Help & Feedback", "HELP", Icons.Filled.Help, Icons.Outlined.HelpOutline)
 }
 
 class MainActivity : ComponentActivity() {
@@ -251,7 +271,8 @@ private fun AppNavigation(
                 onZoomIn = onZoomIn,
                 onZoomOut = onZoomOut,
                 onResetZoom = onResetZoom,
-                onToggleTheme = onToggleTheme
+                onToggleTheme = onToggleTheme,
+                welcomeLang = welcomeLang
             )
         }
     }
@@ -269,7 +290,8 @@ private fun DataForgeMainShell(
     onZoomIn: () -> Unit,
     onZoomOut: () -> Unit,
     onResetZoom: () -> Unit,
-    onToggleTheme: () -> Unit
+    onToggleTheme: () -> Unit,
+    welcomeLang: String = "hinglish"
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -341,6 +363,15 @@ private fun DataForgeMainShell(
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
+    var avatarDismissed by rememberSaveable { mutableStateOf(false) }
+    var avatarMinutes by rememberSaveable { mutableLongStateOf(0L) }
+    LaunchedEffect(Unit) {
+        val startedAt = System.currentTimeMillis()
+        while (true) {
+            avatarMinutes = (System.currentTimeMillis() - startedAt) / 60000L
+            kotlinx.coroutines.delay(60000L)
+        }
+    }
 
     val profile = (profileState as? UiState.Success)?.data
     val zoomPercent = (zoomScale * 100f).roundToInt()
@@ -509,7 +540,7 @@ private fun DataForgeMainShell(
                                 text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
                                 else "${currentTab.label} Studio • $zoomPercent%",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (effectiveOwnerMode) TrackDeAccent else MaterialTheme.colorScheme.primary
+                                color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                             )
                         }
                     },
@@ -543,7 +574,7 @@ private fun DataForgeMainShell(
                                 Icon(
                                     imageVector = Icons.Outlined.AdminPanelSettings,
                                     contentDescription = if (effectiveOwnerMode) "Switch to User Mode" else "Switch to Owner Mode",
-                                    tint = if (effectiveOwnerMode) TrackDeAccent else MaterialTheme.colorScheme.onSurface
+                                    tint = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -573,54 +604,19 @@ private fun DataForgeMainShell(
                     WandaFab(onClick = { showWanda = true })
                 }
             },
-            bottomBar = {
-                if (!useNavRail && !effectiveOwnerMode) {
-                    NavigationBar(windowInsets = WindowInsets.navigationBars) {
-                        MainTab.entries.forEach { tab ->
-                            val selected = currentTab == tab
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { currentTab = tab },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = tab.label
-                                    )
-                                },
-                                label = { Text(tab.label) },
-                                modifier = Modifier.testTag("nav_tab_${tab.route}")
-                            )
-                        }
-                    }
-                }
-            }
         ) { innerPadding ->
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                if (useNavRail && !effectiveOwnerMode) {
-                    NavigationRail {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        MainTab.entries.forEach { tab ->
-                            val selected = currentTab == tab
-                            NavigationRailItem(
-                                selected = selected,
-                                onClick = { currentTab = tab },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = tab.label
-                                    )
-                                },
-                                label = { Text(tab.label) },
-                                modifier = Modifier.testTag("rail_tab_${tab.route}")
-                            )
-                        }
-                    }
+                if (!effectiveOwnerMode) {
+                    SectionNavRow(
+                        currentTab = currentTab,
+                        onSelect = { currentTab = it }
+                    )
                 }
-
+                Box(modifier = Modifier.weight(1f)) {
                 TabEntranceBox(currentTab = currentTab) {
                     val contentModifier = Modifier
                         .fillMaxSize()
@@ -657,19 +653,28 @@ private fun DataForgeMainShell(
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         EqualLearnTab(
-                                            label = "Curriculum & Notebooks",
+                                            label = "Curriculum",
                                             selected = learnSubTab == 0,
                                             onClick = { learnSubTab = 0 },
                                             modifier = Modifier.weight(1f).testTag("learn_subtab_curriculum")
                                         )
                                         EqualLearnTab(
-                                            label = "Roadmap & Tracker",
+                                            label = "Roadmap",
                                             selected = learnSubTab == 1,
                                             onClick = {
                                                 learnSubTab = 1
                                                 viewModel.logUserActivity("ROADMAP")
                                             },
                                             modifier = Modifier.weight(1f).testTag("learn_subtab_roadmap")
+                                        )
+                                        EqualLearnTab(
+                                            label = "Explore",
+                                            selected = learnSubTab == 2,
+                                            onClick = {
+                                                learnSubTab = 2
+                                                viewModel.logUserActivity("RESEARCH")
+                                            },
+                                            modifier = Modifier.weight(1f).testTag("learn_subtab_explore")
                                         )
                                     }
                                     if (learnSubTab == 0) {
@@ -694,7 +699,7 @@ private fun DataForgeMainShell(
                                             },
                                             modifier = Modifier.weight(1f)
                                         )
-                                    } else {
+                                    } else if (learnSubTab == 1) {
                                         RoadmapScreen(
                                             profile = profile,
                                             roadmapState = roadmapState,
@@ -709,6 +714,24 @@ private fun DataForgeMainShell(
                                             },
                                             onToggleCompleted = { id, done -> viewModel.toggleRoadmapCompleted(id, done) },
                                             onDeleteItem = { id -> viewModel.deleteRoadmapItem(id) },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    } else {
+                                        ResearchFeedScreen(
+                                            profile = profile,
+                                            postsState = researchPostsState,
+                                            observeComments = { postId -> viewModel.observeCommentsForPost(postId) },
+                                            onCreatePost = { title, summary, domain, status, url ->
+                                                viewModel.logUserActivity("RESEARCH")
+                                                viewModel.createResearchPost(title, summary, domain, status, url)
+                                            },
+                                            onToggleUpvote = { postId, upvoted ->
+                                                viewModel.toggleResearchUpvote(postId, upvoted)
+                                            },
+                                            onPostComment = { postId, body, onSuccess ->
+                                                viewModel.logUserActivity("RESEARCH")
+                                                viewModel.postComment(postId, body, onSuccess)
+                                            },
                                             modifier = Modifier.weight(1f)
                                         )
                                     }
@@ -744,31 +767,63 @@ private fun DataForgeMainShell(
                                     viewModel.logUserActivity("CAREER")
                                     showPortfoliosLibrary = true
                                 },
-                                modifier = contentModifier
-                            )
-                            MainTab.RESEARCH -> ResearchFeedScreen(
-                                profile = profile,
-                                postsState = researchPostsState,
-                                observeComments = { postId -> viewModel.observeCommentsForPost(postId) },
-                                onCreatePost = { title, summary, domain, status, url ->
-                                    viewModel.logUserActivity("RESEARCH")
-                                    viewModel.createResearchPost(title, summary, domain, status, url)
-                                },
-                                onToggleUpvote = { postId, upvoted ->
-                                    viewModel.toggleResearchUpvote(postId, upvoted)
-                                },
-                                onPostComment = { postId, body, onSuccess ->
-                                    viewModel.logUserActivity("RESEARCH")
-                                    viewModel.postComment(postId, body, onSuccess)
-                                },
-                                modifier = contentModifier
+                                modifier = contentModifier,
+                                initialTab = 0
                             )
                             MainTab.WELLNESS -> WellnessMotivationScreen(
+                                modifier = contentModifier
+                            )
+                            MainTab.PLANS -> PlansSection(
+                                onOpenProfile = { showProfileDialog = true },
+                                onOpenHelp = { currentTab = MainTab.HELP },
+                                modifier = contentModifier
+                            )
+                            MainTab.AI_HELPER, MainTab.NEWS, MainTab.HACKATHON -> {
+                                key(currentTab) {
+                                    CareerHubScreen(
+                                        interviewEvalState = interviewEvalState,
+                                        interviewReportsState = interviewReportsState,
+                                        onEvaluateInterview = { mode, name, sector, role, q, ans ->
+                                            viewModel.logUserActivity("INTERVIEW")
+                                            viewModel.evaluateAndSaveInterview(mode, name, sector, role, q, ans)
+                                        },
+                                        onResetInterviewEval = { viewModel.resetInterviewEval() },
+                                        onOpenPortfoliosHub = {
+                                            viewModel.logUserActivity("CAREER")
+                                            showPortfoliosLibrary = true
+                                        },
+                                        modifier = contentModifier,
+                                        initialTab = when (currentTab) {
+                                            MainTab.AI_HELPER -> 5
+                                            MainTab.NEWS -> 6
+                                            else -> 4
+                                        }
+                                    )
+                                }
+                            }
+                            MainTab.HELP -> HelpSection(
+                                onOpenPlans = { currentTab = MainTab.PLANS },
                                 modifier = contentModifier
                             )
                         }
                     }
                 }
+                }
+            }
+            if (!effectiveOwnerMode && !avatarDismissed) {
+                AvatarPairCard(
+                    message = avatarPairMessage(
+                        minutes = avatarMinutes,
+                        lang = welcomeLang,
+                        name = (profile?.displayName ?: userDisplayName).substringBefore(" ")
+                    ),
+                    onClose = { avatarDismissed = true },
+                    compact = true,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = 12.dp, bottom = 12.dp)
+                        .widthIn(max = 270.dp)
+                )
             }
         }
     }
@@ -819,6 +874,11 @@ private fun DataForgeMainShell(
                     var profGoal by rememberSaveable { mutableStateOf(profPrefs.getString("goal", "") ?: "") }
                     var profProject by rememberSaveable { mutableStateOf(profPrefs.getString("project", "") ?: "") }
                     Text("Mera Profile Card", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Certificate ke liye profile share karein — Plans me Premium/Pro lene ke baad certificate par yahi naam aur tumhari progress aayegi. Certificate self-progress ka saboot hai, degree nahi.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     OutlinedTextField(
                         value = profHeadline,
                         onValueChange = { profHeadline = it; profPrefs.edit().putString("headline", it).apply() },
@@ -852,6 +912,7 @@ private fun DataForgeMainShell(
                                 if (profSkills.isNotBlank()) appendLine("Skills: $profSkills")
                                 if (profProject.isNotBlank()) appendLine("Project: $profProject")
                                 if (profGoal.isNotBlank()) appendLine("Lakshya: $profGoal")
+                                appendLine("Certificate ke liye ye profile share kiya hai — naam/progress certificate par aayega (Premium/Pro Plans).")
                                 append("DataForge par seekh raha hu — From Learning to Engineering")
                             }
                             val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
@@ -877,7 +938,7 @@ private fun DataForgeMainShell(
                                 val docs = dataForgeFirestore(profContext)
                                     .collection("news_submissions")
                                     .whereEqualTo("userId", uid).limit(20).get().await().documents
-                                if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. Career > AI Helper & News se bhejo."
+                                if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. News section se bhejo."
                                 else docs.joinToString("\n") { d ->
                                     val badge = when (d.getString("status")) {
                                         "approved" -> "✅ Verified — site par gayi"
@@ -992,6 +1053,12 @@ private fun DataForgeMainShell(
                         Text("Hackathon Demo (2 min, offline)")
                     }
                     OutlinedButton(
+                        onClick = { showProfileDialog = false; currentTab = MainTab.PLANS },
+                        modifier = Modifier.fillMaxWidth().testTag("open_plans_button")
+                    ) {
+                        Text("Plans aur Certificate dekho")
+                    }
+                    OutlinedButton(
                         onClick = { showProfileDialog = false; showHelpDialog = true },
                         modifier = Modifier.fillMaxWidth().testTag("help_feedback_button")
                     ) {
@@ -1096,6 +1163,143 @@ private fun DataForgeMainShell(
     }
 }
 
+
+@Composable
+private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        MainTab.entries.forEach { tab ->
+            val selected = currentTab == tab
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(
+                        if (selected) androidx.compose.ui.graphics.Color(0xFF14532D)
+                        else MaterialTheme.colorScheme.surfaceContainerLow
+                    )
+                    .selectable(selected = selected, role = Role.Tab) { onSelect(tab) }
+                    .padding(horizontal = 14.dp, vertical = 9.dp)
+                    .testTag("nav_tab_${tab.route}"),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                        contentDescription = tab.label,
+                        modifier = Modifier.size(17.dp),
+                        tint = if (selected) androidx.compose.ui.graphics.Color.White
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = tab.label,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        ),
+                        color = if (selected) androidx.compose.ui.graphics.Color.White
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text("Plans", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(
+            "Core learning hamesha free hai. Premium/Pro me planner, analytics, offline pack aur certificate jaise saboot wale tools milte hain.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        listOf(
+            Triple("Free ₹0", "Learn, Practice, Career, Refreshment, AI Helper, News, Hackathon aur Help — core learning free.", "Hamesha free"),
+            Triple("Premium ₹199", "Weekly planner, DSA analytics, offline pack aur Progress Certificate.", "Certificate ke liye profile share karo"),
+            Triple("Pro ₹499", "Premium sab kuch + Field Lab deep playbooks aur evaluation checklist.", "Gehri engineering soch ke liye")
+        ).forEach { (title, body, note) ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(body, style = MaterialTheme.typography.bodyMedium)
+                    Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Certificate kaise milega?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    "1) Mera Profile bhar kar share karo. 2) Premium/Pro Plans lo — payment manual UPI se hota hai, owner jaanch karke activation deta hai, auto-activation ka jhooth nahi. 3) Certificate par tumhara naam aur progress aayegi. Ye self-progress certificate hai, kisi university/company ki degree nahi — nakli certificate hum nahi banate.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Button(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) { Text("Mera Profile kholo") }
+                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth()) { Text("Payment me madad chahiye? Help & Feedback") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text("Help & Feedback", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(
+            "Koi galti mile ya sujhaav ho to hume email karo, hum wahi dekh kar sudhaar karte hain. GitHub kholne ki zaroorat nahi.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text("Contact Us: live79584@gmail.com", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+        Text(
+            "Aam sawaal: Premium Plans section se manual UPI ke baad activate hota hai, core learning free hai. Certificate ke liye pehle profile share karo — naam/progress certificate par aayega. Wanda internet ho to online chat karti hai, na ho to offline gyaan se jawab deti hai.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Button(
+            onClick = {
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_SENDTO,
+                            android.net.Uri.parse("mailto:live79584@gmail.com?subject=DataForge%20Feedback")
+                        )
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth().testTag("help_section_email_button")
+        ) { Text("Email bhejo") }
+        OutlinedButton(onClick = onOpenPlans, modifier = Modifier.fillMaxWidth()) { Text("Plans dekho") }
+    }
+}
+
 @Composable
 private fun EqualLearnTab(
     label: String,
@@ -1178,118 +1382,176 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
 
 @Composable
 private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Unit, onExplore: () -> Unit, onStart: () -> Unit) {
-    val legends = listOf(
-        "Aryabhata" to "Ganit aur khagol ki neev",
-        "Dr. A.P.J. Abdul Kalam" to "Sapne, mehnat aur rocket vigyaan",
-        "Ada Lovelace" to "Pehli programmer ki soch",
-        "Alan Turing" to "Computer ki neev",
-        "Marie Curie" to "Shodh me lagan",
-        "Srinivasa Ramanujan" to "Ganit ki pratibha"
+    val welcomeIds = listOf("kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan")
+    val welcomeLines = mapOf(
+        "kalam" to "Sapne, mehnat aur rocket vigyaan",
+        "aryabhata" to "Ganit aur khagol ki neev",
+        "ada_lovelace" to "Pehli programmer ki soch",
+        "turing" to "Computer ki neev",
+        "marie_curie" to "Shodh me lagan",
+        "ramanujan" to "Ganit ki pratibha"
     )
+    val legends = welcomeIds.mapNotNull { id -> RefreshmentCatalog.legends.firstOrNull { it.id == id } }
     var index by rememberSaveable { mutableIntStateOf(0) }
+    var avatarDismissed by rememberSaveable { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) {
             kotlinx.coroutines.delay(2200)
-            index = (index + 1) % legends.size
+            if (legends.isNotEmpty()) index = (index + 1) % legends.size
         }
     }
     val colors = listOf(
-        androidx.compose.ui.graphics.Color(0xFF22C55E),
-        androidx.compose.ui.graphics.Color(0xFF0EA5E9),
-        androidx.compose.ui.graphics.Color(0xFFC0C7D1),
-        androidx.compose.ui.graphics.Color(0xFFF97316)
+        androidx.compose.ui.graphics.Color(0xFF4ADE80),
+        androidx.compose.ui.graphics.Color(0xFF38BDF8),
+        androidx.compose.ui.graphics.Color(0xFFE2E8F0),
+        androidx.compose.ui.graphics.Color(0xFFFB923C)
     )
-    Surface(modifier = Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFF070B14)) {
+    val legend = legends.getOrNull(index)
+
+    @Composable
+    fun WelcomeContent(modifier: Modifier = Modifier, scrollable: Boolean = true) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
+            modifier = (if (scrollable) modifier.verticalScroll(rememberScrollState()) else modifier).padding(24.dp),
             verticalArrangement = Arrangement.Center,
-            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
                 "DF",
                 style = MaterialTheme.typography.displayLarge,
                 color = colors[index % colors.size],
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+                fontWeight = FontWeight.Black
             )
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {
                 Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
-                Text("🤖", style = MaterialTheme.typography.displayLarge)
                 Text(
-                    when (lang) {
-                        "hindi" -> "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪"
-                        "english" -> "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
-                        else -> "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪"
-                    },
+                    avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = androidx.compose.ui.graphics.Color(0xFFF97316)
+                    color = androidx.compose.ui.graphics.Color(0xFFFB923C),
+                    textAlign = TextAlign.Center
                 )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text("Bhasha / Language", style = MaterialTheme.typography.labelLarge, color = androidx.compose.ui.graphics.Color.White)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
-                        OutlinedButton(onClick = { onLangChange(code) }) { Text(label) }
+                        val selected = lang == code
+                        OutlinedButton(
+                            onClick = { onLangChange(code) },
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (selected) androidx.compose.ui.graphics.Color(0xFF14532D)
+                                    else androidx.compose.ui.graphics.Color(0xFF111827),
+                                contentColor = androidx.compose.ui.graphics.Color.White
+                            ),
+                            border = BorderStroke(
+                                2.dp,
+                                if (selected) androidx.compose.ui.graphics.Color(0xFF4ADE80)
+                                else androidx.compose.ui.graphics.Color(0xFFCBD5E1)
+                            )
+                        ) { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
                     }
                 }
                 Text(
                     "Engineer ne engineer ke liye banaya hai",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
+                    color = androidx.compose.ui.graphics.Color(0xFFE2E8F0)
                 )
-                Spacer(modifier = Modifier.height(28.dp))
-                val (name, line) = legends[index]
-                Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    color = androidx.compose.ui.graphics.Color(0xFF111827),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, colors[index % colors.size])
-                ) {
-                    Column(
-                        modifier = Modifier.padding(24.dp),
-                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                Spacer(modifier = Modifier.height(20.dp))
+                if (legend != null) {
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = androidx.compose.ui.graphics.Color(0xFF111827),
+                        border = BorderStroke(1.dp, colors[index % colors.size])
                     ) {
-                        Text(
-                            name.split(" ").mapNotNull { it.firstOrNull() }.take(2).joinToString(""),
-                            style = MaterialTheme.typography.displaySmall,
-                            color = colors[index % colors.size],
-                            fontWeight = androidx.compose.ui.text.font.FontWeight.Black
-                        )
-                        Text(name, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White)
-                        Text(line, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFFC0C7D1))
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            LegendPhoto(legend = legend, sizeDp = 104)
+                            Text(legend.name, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White, textAlign = TextAlign.Center)
+                            Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), textAlign = TextAlign.Center)
+                            LegendCreditText(
+                                legend = legend,
+                                color = androidx.compose.ui.graphics.Color(0xFFBFDBFE)
+                            )
+                        }
                     }
                 }
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(20.dp))
                 Button(onClick = onExplore, modifier = Modifier.fillMaxWidth().testTag("welcome_explore_button")) {
                     Text("Explore DataForge")
                 }
                 Text(
                     "Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = androidx.compose.ui.graphics.Color(0xFF9AA3B2)
+                    color = androidx.compose.ui.graphics.Color(0xFFCBD5E1),
+                    textAlign = TextAlign.Center
                 )
             } else {
                 Text(
                     "Welcome to Legend Organizational Unit",
                     style = MaterialTheme.typography.headlineMedium,
                     color = colors[0],
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+                    fontWeight = FontWeight.Black,
+                    textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     "The Web Platform Designed for Engineers",
                     style = MaterialTheme.typography.headlineSmall,
                     color = colors[3],
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(28.dp))
                 Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_start_button")) {
                     Text("Explore Now")
                 }
             }
-            Spacer(modifier = Modifier.height(36.dp))
+            Spacer(modifier = Modifier.height(28.dp))
             Text(
                 "Developed and Designed by Krishraj Shukla — ek student engineer, tumhaare jaise doston ke liye ☕",
                 style = MaterialTheme.typography.bodySmall,
-                color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
+                color = androidx.compose.ui.graphics.Color(0xFFE2E8F0),
+                textAlign = TextAlign.Center
             )
+        }
+    }
+
+    Surface(modifier = Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFF070B14)) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            if (maxWidth >= 760.dp) {
+                Row(
+                    modifier = Modifier.fillMaxSize().padding(20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    WelcomeContent(modifier = Modifier.weight(1.25f))
+                    if (!avatarDismissed) {
+                        AvatarPairCard(
+                            message = avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
+                            onClose = { avatarDismissed = true },
+                            modifier = Modifier.widthIn(min = 280.dp, max = 330.dp)
+                        )
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    WelcomeContent(modifier = Modifier.fillMaxWidth(), scrollable = false)
+                    if (!avatarDismissed) {
+                        AvatarPairCard(
+                            message = avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
+                            onClose = { avatarDismissed = true },
+                            compact = true,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)
+                        )
+                    }
+                }
+            }
         }
     }
 }

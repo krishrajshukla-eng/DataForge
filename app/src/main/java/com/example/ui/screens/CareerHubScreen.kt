@@ -85,8 +85,9 @@ private val CAREER_TABS = listOf(
     "Jobs & Companies",
     "Skills & Job/Biz",
     "Social Legends",
-    "Hackathon & News",
-    "AI Helper & News"
+    "Hackathon",
+    "AI Helper",
+    "News"
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -104,10 +105,11 @@ fun CareerHubScreen(
     ) -> Unit,
     onResetInterviewEval: () -> Unit,
     onOpenPortfoliosHub: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    initialTab: Int = 0
 ) {
     val context = LocalContext.current
-    var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedTab by remember(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, CAREER_TABS.lastIndex)) }
 
     // Interview / Recruiter Lab State
     var isRecruiterMode by remember { mutableStateOf(false) }
@@ -482,9 +484,12 @@ fun CareerHubScreen(
                     )
                 }
                 item { AiHelperSection(openUrl = openUrl) }
+            }
+
+            6 -> {
                 item {
                     SectionHeader(
-                        title = "Top khabar — pakke srot se",
+                        title = "News — top khabar pakke srot se",
                         subtitle = "Headline, srot, tareekh aur official link. Khabar copy nahi hoti."
                     )
                 }
