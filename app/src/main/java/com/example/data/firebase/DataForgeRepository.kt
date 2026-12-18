@@ -28,15 +28,17 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
+/** Named Firestore database har jagah — default database galti se istemal na ho. */
+fun dataForgeFirestore(context: Context): FirebaseFirestore =
+    FirebaseFirestore.getInstance(
+        context.applicationContext.getString(R.string.firestore_database_id)
+    )
+
 class DataForgeRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
 ) {
-    constructor(context: Context) : this(
-        FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        )
-    )
+    constructor(context: Context) : this(dataForgeFirestore(context))
 
     private fun requireUserId(): String {
         return auth.currentUser?.uid
@@ -211,6 +213,7 @@ class DataForgeRepository(
         val path = "users/$userId/quiz_attempts"
         emitAll(
             db.collection("users").document(userId).collection("quiz_attempts")
+                .limit(50)
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -284,6 +287,7 @@ class DataForgeRepository(
         val path = "users/$userId/roadmap_items"
         emitAll(
             db.collection("users").document(userId).collection("roadmap_items")
+                .limit(50)
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -444,6 +448,7 @@ class DataForgeRepository(
         emitAll(
             db.collection("research_posts")
                 .whereEqualTo("visibility", "public")
+                .limit(50)
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -567,6 +572,7 @@ class DataForgeRepository(
         emitAll(
             db.collection("research_posts").document(postId).collection("comments")
                 .whereEqualTo("visibility", "public")
+                .limit(50)
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -715,11 +721,11 @@ class DataForgeRepository(
         }
     }
 
-    fun observeOwnerVisits(userId: String, pageSize: Long = 100L): Flow<List<com.example.data.model.AppVisit>> = flow {
+    fun observeOwnerVisits(userId: String, pageSize: Long = 50L): Flow<List<com.example.data.model.AppVisit>> = flow {
         val path = "app_visits"
         emitAll(
             db.collection("app_visits")
-                .limit(pageSize.coerceIn(20L, 500L))
+                .limit(pageSize.coerceIn(1L, 50L))
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -767,12 +773,12 @@ class DataForgeRepository(
 
     fun observeOwnerActivities(
         userId: String,
-        pageSize: Long = 150L
+        pageSize: Long = 50L
     ): Flow<List<com.example.data.model.UserActivity>> = flow {
         val path = "user_activities"
         emitAll(
             db.collection("user_activities")
-                .limit(pageSize.coerceIn(20L, 500L))
+                .limit(pageSize.coerceIn(1L, 50L))
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -827,7 +833,7 @@ class DataForgeRepository(
                 mapOf(
                     "maxConcurrentUsersTarget" to maxConcurrentUsersTarget.coerceIn(1000L, 100000L),
                     "autoRefreshMinutes" to autoRefreshMinutes.coerceIn(1L, 60L),
-                    "queryPageSize" to queryPageSize.coerceIn(20L, 500L),
+                    "queryPageSize" to queryPageSize.coerceIn(1L, 50L),
                     "botProtectionEnabled" to botProtectionEnabled,
                     "offlineCacheEnabled" to offlineCacheEnabled,
                     "updatedBy" to uid,
@@ -885,6 +891,7 @@ class DataForgeRepository(
         val path = "users/$userId/interview_reports"
         emitAll(
             db.collection("users").document(userId).collection("interview_reports")
+                .limit(50)
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(

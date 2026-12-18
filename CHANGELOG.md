@@ -2,7 +2,13 @@
 
 All notable changes to **DataForge** are documented in this file.
 
-## [Unreleased]
+## [1.6.0] - 2026-12-18
+
+### Sudhaar: named database, quota, news, welcome
+- Named Firestore database har jagah (khabar bhejo, profile, history, owner) — default database wala galat istemal band, isiliye avatar/feature data dikh nahi raha tha.
+- Har listener par limit(50) seema, owner page 50 — Firebase free quota bachega.
+- Website News: news-data main script se pehle, khabar dikhegi.
+- Welcome bhasha stage badalne par reset nahi hogi.
 
 ### Welcome, logo, theme
 - Energetic green/silver/blue/orange DF logo app icon, website favicon/header aur README me ek jaisa.

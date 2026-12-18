@@ -111,6 +111,7 @@ import com.example.data.catalog.CareerAndWellnessCatalog
 import com.example.data.catalog.CurriculumCatalog
 import com.example.data.catalog.NotebookAndChallengeCatalog
 import com.example.data.firebase.DataForgeRepository
+import com.example.data.firebase.dataForgeFirestore
 import com.example.data.firebase.configureAppCheck
 import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
@@ -136,7 +137,6 @@ import com.example.viewmodel.DataForgeViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FirebaseFirestore
 import kotlin.math.roundToInt
 
 private const val OWNER_EMAIL = "krishrajshukla@gmail.com"
@@ -221,9 +221,12 @@ private fun AppNavigation(
 
     var welcomeDone by rememberSaveable { mutableStateOf(false) }
     var welcomeStage by rememberSaveable { mutableIntStateOf(0) }
+    var welcomeLang by rememberSaveable { mutableStateOf("hinglish") }
     if (!welcomeDone) {
         WelcomeScreen(
             stage = welcomeStage,
+            lang = welcomeLang,
+            onLangChange = { welcomeLang = it },
             onExplore = { welcomeStage = 1 },
             onStart = { welcomeDone = true }
         )
@@ -279,8 +282,7 @@ private fun DataForgeMainShell(
                 val app = checkNotNull(this[APPLICATION_KEY]) {
                     "APPLICATION_KEY missing from CreationExtras"
                 }
-                val databaseId = app.getString(R.string.firestore_database_id)
-                val db = FirebaseFirestore.getInstance(databaseId)
+                val db = dataForgeFirestore(app)
                 DataForgeViewModel(
                     repository = DataForgeRepository(db),
                     aiService = DataForgeAiService(),
@@ -872,7 +874,7 @@ private fun DataForgeMainShell(
                             "Sign in karne par tumhari bheji khabar yahan Verified / Jaanch me nishan ke saath dikhegi."
                         } else {
                             runCatching {
-                                val docs = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                val docs = dataForgeFirestore(profContext)
                                     .collection("news_submissions")
                                     .whereEqualTo("userId", uid).limit(20).get().await().documents
                                 if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. Career > AI Helper & News se bhejo."
@@ -896,7 +898,7 @@ private fun DataForgeMainShell(
                             "Sign in karne par tumhari activity history yahan dikhegi."
                         } else {
                             runCatching {
-                                val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                val db = dataForgeFirestore(profContext)
                                 val lines = mutableListOf<Pair<Long, String>>()
                                 db.collection("user_activities").whereEqualTo("userId", uid).limit(30).get().await()
                                     .documents.forEach { d ->
@@ -1175,7 +1177,7 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
 
 
 @Composable
-private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit) {
+private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Unit, onExplore: () -> Unit, onStart: () -> Unit) {
     val legends = listOf(
         "Aryabhata" to "Ganit aur khagol ki neev",
         "Dr. A.P.J. Abdul Kalam" to "Sapne, mehnat aur rocket vigyaan",
@@ -1213,7 +1215,6 @@ private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit
             if (stage == 0) {
                 Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
                 Text("🤖", style = MaterialTheme.typography.displayLarge)
-                var lang by rememberSaveable { mutableStateOf("hinglish") }
                 Text(
                     when (lang) {
                         "hindi" -> "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪"
@@ -1225,7 +1226,7 @@ private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
-                        OutlinedButton(onClick = { lang = code }) { Text(label) }
+                        OutlinedButton(onClick = { onLangChange(code) }) { Text(label) }
                     }
                 }
                 Text(

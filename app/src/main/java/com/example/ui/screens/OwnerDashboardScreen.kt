@@ -58,11 +58,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.firebase.dataForgeFirestore
 import com.example.data.model.AppVisit
 import com.example.data.model.EcosystemHealthReport
 import com.example.data.model.LearningTrack
@@ -823,14 +825,15 @@ private data class NewsSubmissionUi(
 
 @Composable
 private fun OwnerNewsQueue() {
+    val context = LocalContext.current
     var items by remember { mutableStateOf<List<NewsSubmissionUi>?>(null) }
     var message by remember { mutableStateOf("") }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     fun load() {
         scope.launch {
             items = runCatching {
-                com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                    .collection("news_submissions").limit(100).get().await()
+                dataForgeFirestore(context)
+                    .collection("news_submissions").limit(50).get().await()
                     .documents.map { d ->
                         NewsSubmissionUi(
                             id = d.id,
@@ -880,7 +883,7 @@ private fun OwnerNewsQueue() {
                                 Button(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                            dataForgeFirestore(context)
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "approved", "reviewNote" to "Source jaanch ke baad approve")).await()
                                         }.onSuccess { message = "Approve ho gayi — ab Verified hai."; load() }
@@ -890,7 +893,7 @@ private fun OwnerNewsQueue() {
                                 OutlinedButton(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                            dataForgeFirestore(context)
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "rejected", "reviewNote" to "Source pakka nahi laga")).await()
                                         }.onSuccess { message = "Asweekar kar di."; load() }
@@ -912,6 +915,7 @@ private fun OwnerUserList(
     visits: List<com.example.data.model.AppVisit>,
     activities: List<com.example.data.model.UserActivity>
 ) {
+    val context = LocalContext.current
     var sectionFilter by remember { mutableStateOf("Sab") }
     var selectedUser by remember { mutableStateOf<String?>(null) }
     var progressText by remember { mutableStateOf("") }
@@ -954,7 +958,7 @@ private fun OwnerUserList(
                     )
                     if (selectedUser == uid) {
                         LaunchedEffect(uid) {
-                            val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                            val db = dataForgeFirestore(context)
                             progressText = runCatching {
                                 val d = db.collection("users").document(uid).get().await()
                                 if (d.exists()) {
