@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -43,19 +44,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,6 +74,7 @@ import com.example.ui.components.AccentPill
 import com.example.ui.components.rememberReducedMotion
 import com.example.ui.components.MonospaceCodeBlock
 import com.example.ui.components.SectionHeader
+import com.example.ui.components.SlidingSectionPager
 import com.example.ui.components.trackAccentColor
 import com.example.ui.theme.CodeSurfaceBg
 import com.example.ui.theme.CodeTextPrimary
@@ -86,6 +85,7 @@ import com.example.ui.theme.TrackDsAccent
 import com.example.ui.theme.TrackResearchAccent
 import com.example.viewmodel.AiTextState
 import java.util.Calendar
+import kotlinx.coroutines.launch
 
 private enum class StatusFilter(val label: String) {
     ALL("All"),
@@ -114,7 +114,9 @@ fun PracticeScreen(
     onResetAiReview: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var activeSection by remember { mutableIntStateOf(0) } // 0 = Coding (LC/HR/DF), 1 = GATE CS & DA
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 }) // 0 = Coding, 1 = GATE
+    val scope = rememberCoroutineScope()
+    val reducedMotion = rememberReducedMotion()
 
     val allChallenges = remember {
         CareerAndWellnessCatalog.leetCodeAndHackerRankProblems + NotebookAndChallengeCatalog.challenges
@@ -175,20 +177,16 @@ fun PracticeScreen(
     val accent = trackAccentColor(selectedChallenge.track)
     val isSolved = selectedChallenge.id in solvedIds
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        item {
+    Column(modifier = modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
             SectionHeader(
                 title = "All-Sources Coding & GATE Arena",
                 subtitle = "LeetCode • HackerRank • GeeksforGeeks • Codeforces • CodeChef • InterviewBit • Kaggle ML + GATE"
             )
-        }
-
-        // Gamified Mastery Progress & Daily Pick Spotlight Card
-        item {
+            // Gamified Mastery Progress & Daily Pick Spotlight Card
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -232,7 +230,10 @@ fun PracticeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                activeSection = 0
+                                scope.launch {
+                                    if (reducedMotion) pagerState.scrollToPage(0)
+                                    else pagerState.animateScrollToPage(0)
+                                }
                                 platformFilter = null
                                 statusFilter = StatusFilter.ALL
                                 searchQuery = ""
@@ -277,29 +278,18 @@ fun PracticeScreen(
                 }
             }
         }
-
-        item {
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(
-                    selected = activeSection == 0,
-                    onClick = { activeSection = 0 },
-                    shape = SegmentedButtonDefaults.itemShape(0, 2),
-                    modifier = Modifier.testTag("practice_tab_coding")
-                ) {
-                    Text("Coding (${allChallenges.size})")
-                }
-                SegmentedButton(
-                    selected = activeSection == 1,
-                    onClick = { activeSection = 1 },
-                    shape = SegmentedButtonDefaults.itemShape(1, 2),
-                    modifier = Modifier.testTag("practice_tab_gate")
-                ) {
-                    Text("GATE CS & DA (${CareerAndWellnessCatalog.gateQuestions.size})")
-                }
-            }
-        }
-
-        if (activeSection == 0) {
+        SlidingSectionPager(
+            tabs = listOf("Coding (${allChallenges.size})", "GATE CS & DA (${CareerAndWellnessCatalog.gateQuestions.size})"),
+            tabTestTags = listOf("practice_tab_coding", "practice_tab_gate"),
+            pagerState = pagerState,
+            modifier = Modifier.weight(1f)
+        ) { page ->
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                if (page == 0) {
             // Search + Multi-Platform + Solved/Unsolved Filter Block
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -826,8 +816,7 @@ fun PracticeScreen(
                     )
                 }
             }
-        } else {
-            // GATE CS & Data Science / AI Offline Exam Practice
+                } else {
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -908,6 +897,8 @@ fun PracticeScreen(
                     ) {
                         Text("Grade GATE Answers (${gateSelections.size}/${CareerAndWellnessCatalog.gateQuestions.size})")
                     }
+                }
+            }
                 }
             }
         }
