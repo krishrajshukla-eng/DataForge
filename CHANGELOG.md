@@ -4,6 +4,10 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.8] - 2026-12-18
+
+- **Welcome ek hi parda**: app aur website khulte hi do interface aa rahe the — pehle Welcome/Legend/bot jaanch, phir alag "Legend Organizational Unit" parda. Ab dono milakar ek hi sundar parda hai: Welcome to DataForge, Legend Organizational Unit ki line, samay ke hisaab se swagat, bhasha chunav, badalta Legend card, "I am not a robot" tick + sum bot checker seedha usi parde par, aur Explore Now dabate hi seedha andar — koi dusra parda nahi. Neeche "Developed and Designed by Krishraj Shukla" saaf dikhta hai. Web + app.
+
 ## [1.6.7] - 2026-12-18
 
 - **Firebase web config taiyaar, ek jagah**: website ka Firebase config ab alag chhoti file `docs/firebase-config.js` me hai — authDomain/projectId pehle se bhare, sirf `apiKey` aur `appId` bharna baki hai, bharte hi web login/register/Google sign-in chalega. Config adhoora ho to saaf sandesh batata hai kaunsi value baki hai; unauthorized-domain, band login tareeka, galat apiKey jaise galtiyon ke Hindi sandesh jode. Console ke step-by-step nirdesh `FIREBASE-SETUP.md` me: Web app jodna, Email/Password + Google chalu karna, authorized domain, rules publish, App Check savdhani. Firestore rules pehle se taiyaar hain (unique username, profile, activity).

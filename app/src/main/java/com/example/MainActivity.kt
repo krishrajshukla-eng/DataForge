@@ -262,14 +262,12 @@ private fun AppNavigation(
     }
 
     var welcomeDone by rememberSaveable { mutableStateOf(false) }
-    var welcomeStage by rememberSaveable { mutableIntStateOf(0) }
     var welcomeLang by rememberSaveable { mutableStateOf("hinglish") }
     if (!welcomeDone) {
+        // Ek hi Welcome parda: swagat, Legend, bot jaanch aur Explore sab ek saath.
         WelcomeScreen(
-            stage = welcomeStage,
             lang = welcomeLang,
             onLangChange = { welcomeLang = it },
-            onExplore = { welcomeStage = 1 },
             onStart = { welcomeDone = true }
         )
         return
@@ -1627,7 +1625,7 @@ private fun TopicDecorStrip(currentTab: MainTab) {
 }
 
 @Composable
-private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Unit, onExplore: () -> Unit, onStart: () -> Unit) {
+private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart: () -> Unit) {
     val welcomeIds = listOf("kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan")
     val welcomeLines = mapOf(
         "kalam" to "Sapne, mehnat aur rocket vigyaan",
@@ -1650,7 +1648,6 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val colors = listOf(primaryColor, secondaryColor, tertiaryColor, secondaryColor)
     val legend = legends.getOrNull(index)
-    var botGateOpen by rememberSaveable { mutableStateOf(false) }
     var botTick by rememberSaveable { mutableStateOf(false) }
     var botInput by rememberSaveable { mutableStateOf("") }
     var botMsg by rememberSaveable { mutableStateOf<String?>(null) }
@@ -1689,9 +1686,23 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                 fontWeight = FontWeight.Black,
                 modifier = Modifier.graphicsLayer { alpha = logoAlpha }
             )
-            Spacer(modifier = Modifier.height(12.dp))
-            if (stage == 0) {
-                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
+            Spacer(modifier = Modifier.height(8.dp))
+                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
+                Text(
+                    "Welcome to Legend Organizational Unit",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = colors[0],
+                    fontWeight = FontWeight.Black,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    "The Web Platform Designed for Engineers",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors[3],
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(6.dp))
                 val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
                 val greeting = when (lang) {
                     "english" -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
@@ -1744,7 +1755,7 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            LegendPhoto(legend = legend, sizeDp = 104)
+                            LegendPhoto(legend = legend, sizeDp = 84)
                             Text(legend.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
                             Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                             LegendCreditText(
@@ -1754,21 +1765,15 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(20.dp))
-                if (!botGateOpen) {
-                    Button(
-                        onClick = { botGateOpen = true; botIssuedAt = System.currentTimeMillis() },
-                        modifier = Modifier.fillMaxWidth().testTag("welcome_explore_button")
-                    ) {
-                        Text("Explore DataForge")
-                    }
-                    Text(
-                        "Explore dabane par bot jaanch hogi — \u201cI am not a robot\u201d tick aur chhota sa sum. Seedha andar nahi, pehle jaanch.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                } else {
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(
+                    "Tick aur chhota sa sum karke Explore Now dabao — seedha andar, koi dusra parda nahi.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                run {
                     // Bot checker: tick + jod-ghata sum + samay jaanch + galat koshish par rukawat.
                     Surface(
                         shape = RoundedCornerShape(18.dp),
@@ -1816,7 +1821,7 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                                                 if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
                                             }
-                                            botInput.trim().toIntOrNull() == botAnswer -> onExplore()
+                                            botInput.trim().toIntOrNull() == botAnswer -> onStart()
                                             else -> {
                                                 botFails++
                                                 botMsg = "Sum ka jawab galat hai. Naya sum diya hai. ($botFails/3)"
@@ -1826,8 +1831,8 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                                         }
                                     },
                                     enabled = botLockLeft == 0,
-                                    modifier = Modifier.height(52.dp).testTag("welcome_bot_verify_button")
-                                ) { Text("Verify karo") }
+                                    modifier = Modifier.height(52.dp).testTag("welcome_start_button")
+                                ) { Text("Explore Now") }
                             }
                             if (botLockLeft > 0) {
                                 Spacer(modifier = Modifier.height(6.dp))
@@ -1850,28 +1855,7 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                         }
                     }
                 }
-            } else {
-                Text(
-                    "Welcome to Legend Organizational Unit",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = colors[0],
-                    fontWeight = FontWeight.Black,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    "The Web Platform Designed for Engineers",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = colors[3],
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(28.dp))
-                Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_start_button")) {
-                    Text("Explore Now")
-                }
-            }
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(18.dp))
             Text(
                 "Developed and Designed by Krishraj Shukla — ek student engineer, tumhaare jaise doston ke liye ☕",
                 style = MaterialTheme.typography.bodySmall,
