@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.AiHelperCatalog
+import com.example.data.firebase.dataForgeFirestore
 import com.example.data.catalog.CareerAndWellnessCatalog
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
@@ -973,6 +974,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
 
 @Composable
 private fun NewsSubmitSection() {
+    val context = LocalContext.current
     var headline by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("AI Launch") }
     var sourceUrl by remember { mutableStateOf("") }
@@ -1018,11 +1020,12 @@ private fun NewsSubmitSection() {
                         status = "Bhej rahe hain…"
                         scope.launch {
                             val result = runCatching {
-                                val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                val db = dataForgeFirestore(context)
                                 // Spam seema: ek user ki pending khabar 5 se zyada nahi
                                 val pending = db.collection("news_submissions")
                                     .whereEqualTo("userId", uid)
                                     .whereEqualTo("status", "pending")
+                                    .limit(5)
                                     .get().await()
                                 check(pending.size() < 5) { "Tumhari 5 khabar pehle se jaanch me hain, pehle unka faisla ho jaye." }
                                 db.collection("news_submissions").add(

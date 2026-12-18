@@ -183,7 +183,7 @@ build as a CI artifact, and a signed release will be published manually:
    - `DEFAULT_WEB_CLIENT_ID` — Google Sign-In web client ID
 3. Run the **DataForge Android CI** workflow manually
    (Actions tab > Run workflow), enter the release tag (for example
-   `v1.5.0`), and it builds the signed release APK and publishes it to that
+   `v1.6.0`), and it builds the signed release APK and publishes it to that
    GitHub Release as `DataForge-Android.apk`.
 
 Note: users who installed an older debug-signed APK must uninstall it once
