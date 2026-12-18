@@ -1,9 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.keyframes
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -60,7 +56,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -73,7 +68,6 @@ import com.example.data.model.GateQuestion
 import com.example.data.model.ProblemPlatform
 import com.example.data.model.UserProfile
 import com.example.ui.components.AccentPill
-import com.example.ui.components.rememberReducedMotion
 import com.example.ui.components.MonospaceCodeBlock
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.trackAccentColor
@@ -921,7 +915,6 @@ private fun GateQuestionCard(
     submitted: Boolean,
     onSelectOption: (Int) -> Unit
 ) {
-    val reducedMotion = rememberReducedMotion()
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -959,68 +952,21 @@ private fun GateQuestionCard(
                     isSelected -> TrackDsAccent.copy(alpha = 0.12f)
                     else -> MaterialTheme.colorScheme.surface
                 }
-                val optionScale by animateFloatAsState(
-                    targetValue = if (submitted && isCorrect && !reducedMotion) 1.03f else 1f,
-                    animationSpec = tween(durationMillis = 350),
-                    label = "quizCorrectScale"
-                )
-                val shake = remember(question.id, idx) { Animatable(0f) }
-                LaunchedEffect(submitted, isSelected, isCorrect) {
-                    if (submitted && isSelected && !isCorrect && !reducedMotion) {
-                        shake.animateTo(
-                            targetValue = 0f,
-                            animationSpec = keyframes {
-                                durationMillis = 320
-                                0f at 0
-                                (-8f) at 60
-                                8f at 130
-                                (-5f) at 200
-                                5f at 260
-                                0f at 320
-                            }
-                        )
-                    }
-                }
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
-                        .graphicsLayer {
-                            scaleX = optionScale
-                            scaleY = optionScale
-                            translationX = shake.value
-                        }
                         .clickable(enabled = !submitted) { onSelectOption(idx) },
                     shape = RoundedCornerShape(12.dp),
                     color = bgColor,
                     border = BorderStroke(1.dp, borderColor)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "${('A' + idx)}. $opt",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (submitted && isCorrect) {
-                            Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = "Sahi jawab",
-                                tint = TrackDaAccent,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        } else if (submitted && isSelected) {
-                            Icon(
-                                imageVector = Icons.Rounded.Cancel,
-                                contentDescription = "Galat jawab",
-                                tint = TrackResearchAccent,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
+                    Text(
+                        text = "${('A' + idx)}. $opt",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(12.dp)
+                    )
                 }
             }
             if (submitted) {
