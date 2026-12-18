@@ -154,7 +154,7 @@ class DataForgeRepository(
             require(topicId.isNotBlank())
             val ref = db.collection("users").document(uid)
             docPath = ref.path
-            db.runTransaction { tx ->
+            db.runTransaction<Void?> { tx ->
                 val snap = tx.get(ref)
                 @Suppress("UNCHECKED_CAST")
                 val done = (snap.get("completedTopicIds") as? List<String>).orEmpty()
@@ -183,7 +183,7 @@ class DataForgeRepository(
             require(challengeId.isNotBlank())
             val ref = db.collection("users").document(uid)
             docPath = ref.path
-            db.runTransaction { tx ->
+            db.runTransaction<Void?> { tx ->
                 val snap = tx.get(ref)
                 @Suppress("UNCHECKED_CAST")
                 val done = (snap.get("solvedChallengeIds") as? List<String>).orEmpty()
@@ -422,7 +422,7 @@ class DataForgeRepository(
                 .collection("roadmap_items").document(itemId)
             docPath = itemRef.path
             val userRef = db.collection("users").document(uid)
-            db.runTransaction { tx ->
+            db.runTransaction<Void?> { tx ->
                 val wasCompleted = tx.get(itemRef).getBoolean("completed") == true
                 tx.update(
                     itemRef,
@@ -670,7 +670,7 @@ class DataForgeRepository(
             require(challengeId.isNotBlank())
             val ref = db.collection("users").document(uid)
             docPath = ref.path
-            db.runTransaction { tx ->
+            db.runTransaction<Void?> { tx ->
                 val snap = tx.get(ref)
                 @Suppress("UNCHECKED_CAST")
                 val done = (snap.get("solvedChallengeIds") as? List<String>).orEmpty()
