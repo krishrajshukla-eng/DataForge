@@ -4,6 +4,12 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Poora review fix
+- **Suraksha**: website se premium activation code banane ki suvidha hata di — koi bhi owner email likh kar code bana sakta tha. Code ab sirf app ke verified Owner section se banta hai.
+- **Plans UPI**: bhugtan ke UPI button Plans page par hi hain, user ko GitHub README nahi kholna padta.
+- **Profile XP animation**: profile me animated progress bar joda (modules + problems ki asal pragati). Nakli streak ginati hata di — streak asal me ginna abhi banta nahi tha, uski jagah Modules ginati hai.
+- Footer ka purana web build number sudhara.
+
 ## [1.5.0] - 2026-12-18
 
 ### Hackathon Guide & News

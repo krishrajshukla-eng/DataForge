@@ -10,7 +10,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.graphicsLayer
 import com.example.ui.components.AnimatedProgressBar
-import com.example.ui.components.StreakFlame
 import com.example.ui.components.rememberBreathingScale
 import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
@@ -771,6 +770,14 @@ private fun DataForgeMainShell(
                     Text(
                         text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
+                    )
+                    AnimatedProgressBar(
+                        progress = run {
+                            val done = (profile?.completedTopicIds?.size ?: 0) +
+                                (profile?.solvedChallengeIds?.size ?: 0)
+                            val total = CurriculumCatalog.topics.size + totalProblems
+                            if (total > 0) done.toFloat() / total.toFloat() else 0f
+                        }
                     )
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",

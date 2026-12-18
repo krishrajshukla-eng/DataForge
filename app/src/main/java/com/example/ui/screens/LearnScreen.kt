@@ -134,8 +134,8 @@ fun LearnScreen(
                     modifier = Modifier.weight(1f)
                 )
                 MetricBadgeTile(
-                    value = "${profile?.streakDays ?: 1}d",
-                    label = "Streak",
+                    value = "${profile?.completedTopicIds?.size ?: 0}/$totalTopics",
+                    label = "Modules",
                     icon = Icons.Rounded.LocalFireDepartment,
                     tint = TrackDeAccent,
                     modifier = Modifier.weight(1f)
