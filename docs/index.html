@@ -1793,6 +1793,11 @@
     .avatar-pair-card.light .avatar-speech { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
     .avatar-close { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
     .hero-avatar-pair { margin: 0 0 18px; }
+    /* DF logo halki chamak */
+    .brand-mark, .welcome-logo { animation: df-logo-blink 1.8s ease-in-out infinite; }
+    @keyframes df-logo-blink { 0%,100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(184,92,56,0)); } 50% { opacity: .68; filter: drop-shadow(0 0 7px rgba(184,92,56,.55)); } }
+    @media (prefers-reduced-motion: reduce) { .brand-mark, .welcome-logo { animation: none; } }
+
     @media (max-width: 900px) {
       .welcome-layout { flex-direction: column; gap: 14px; }
       .avatar-pair-card { flex-basis: auto; width: min(320px, 92vw); padding: 10px; }

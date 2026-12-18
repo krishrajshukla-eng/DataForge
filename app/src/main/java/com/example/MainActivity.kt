@@ -21,7 +21,9 @@ import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
 import com.example.ui.components.LegendCreditText
 import com.example.ui.components.LegendPhoto
+import com.example.ui.components.DfLogoMark
 import com.example.ui.components.LiveBadge
+import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
@@ -528,6 +530,8 @@ private fun DataForgeMainShell(
                     title = {
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
+                                DfLogoMark()
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = "DataForge",
                                     style = MaterialTheme.typography.titleLarge
@@ -1455,11 +1459,13 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            val logoAlpha = rememberLogoBlinkAlpha()
             Text(
                 "DF",
                 style = MaterialTheme.typography.displayLarge,
                 color = colors[index % colors.size],
-                fontWeight = FontWeight.Black
+                fontWeight = FontWeight.Black,
+                modifier = Modifier.graphicsLayer { alpha = logoAlpha }
             )
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {

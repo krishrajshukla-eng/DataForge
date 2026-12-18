@@ -8,7 +8,7 @@ All notable changes to **DataForge** are documented in this file.
 
 - **Avatar sirf website par**: ladka-ladki avatar jodi Android app se hata di. Website ke upar wale hisse me original student ladka-ladki, laptop ke saath dost jaise, robot nahi; kisi tasveer/cartoon/brand ki copy nahi. App saaf aur halka.
 - **App ke rang human-made jaise**: neon cyan/baijani chamak hata kar garam kagaz, gehara teal, terracotta aur olive rang; Dark, Light aur Eye Comfort teeno me saaf contrast, santulit professional roop.
-- DataForge naam ke paas news-channel jaisa LIVE nishan: halka blink, reduced-motion par sthir. Web header aur app top bar dono me.
+- DataForge naam ke paas news-channel jaisa LIVE nishan aur DF logo ki halki chamak/blink: reduced-motion par sthir. Web header/welcome aur app top bar/welcome dono me.
 
 ## [1.6.1] - 2026-12-18
 
