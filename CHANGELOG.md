@@ -4,8 +4,16 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Website Refreshment, honest sign-in, working premium, hardening
+- **Sign in fix**: web Sign in ab app download nahi karta; saaf sign-in modal, DSA progress local + export/import sync.
+- **Refreshment web par**: 16 Legend cards (seekh apne shabdo me, photo/quote nahi), Mind Chill timers, YouTube search playlist. James Bond People section se hata.
+- **Premium sach me chalta hai**: Free ₹0 / Premium ₹199 / Pro ₹499 experiment; planner, DSA analytics, certificate, offline pack, playbooks. UPI transaction ID owner jaanch se activation; nakli catalog vaade hate. Core learning free.
+- **SEO/security**: canonical, og/twitter meta, favicon, robots, CSP, noscript, contrast sudhaar, startup imaandar bhasha.
+- **Android hardening**: ProGuard Firestore keep rules, allowBackup false, dead quote data hata, Hindi strings shuruaat, voice privacy note.
+- **Docs**: TERMS.md, 5 startup documents + 13-din roadmap, prerender script, Wanda Worker code (deploy owner account se).
+
 ### Interactive animations + hackathon demo
-- **Live movement (Android)**: Wanda button gently breathes (stops when her chat is open or system animations are off), main sections slide/fade between tabs, XP progress bar animates on change with a flickering streak flame in the profile, and GATE quiz answers give instant feedback — correct option grows with a green tick, wrong pick shakes once. All animation uses built-in Jetpack Compose, no new dependencies or assets, so APK size impact is negligible.
+- **Live movement (Android)**: Wanda button gently breathes (stops when her chat is open or system animations are off), main sections slide/fade between tabs, GATE quiz answers give instant feedback — correct option grows with a green tick, wrong pick shakes once. All animation uses built-in Jetpack Compose, no new dependencies or assets, so APK size impact is negligible.
 - **Hackathon demo mode**: profile menu opens a 2-minute offline guided demo (5 steps, next/back, progress bar and dots, judge lines in simple Hindi/English) ending with a direct jump to Wanda. No network, no tracking.
 - **Equal Learn tabs**: "Curriculum & Notebooks" and "Roadmap & Tracker" are now exactly equal width/height with clean centered text, clear selected state and consistent radius/padding (user screenshot feedback).
 - **Web portal**: sections reveal gently on scroll (IntersectionObserver), hero counters animate (100 DSA problems, 5 fields, 15 coding resources), and cards lift on hover. `prefers-reduced-motion` disables all of it; sign-in/download prominence and section scroll-snap unchanged.
