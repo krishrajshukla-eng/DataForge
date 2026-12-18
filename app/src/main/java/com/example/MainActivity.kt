@@ -596,7 +596,10 @@ private fun DataForgeMainShell(
                     }
                 }
 
-                TabEntranceBox(currentTab = currentTab) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.TopCenter
+                ) {
                     val contentModifier = Modifier
                         .fillMaxSize()
                         .widthIn(max = 920.dp)
