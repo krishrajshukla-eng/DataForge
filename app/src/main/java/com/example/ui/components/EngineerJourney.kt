@@ -38,7 +38,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.LocalDate
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -122,16 +124,16 @@ fun EngineerJourneyCard(modifier: Modifier = Modifier) {
                 // Pahadiyaan
                 val hills = Path().apply {
                     moveTo(0f, h * 0.78f)
-                    quadraticTo(w * 0.22f, h * 0.52f, w * 0.45f, h * 0.76f)
-                    quadraticTo(w * 0.68f, h * 0.55f, w, h * 0.78f)
+                    quadraticBezierTo(w * 0.22f, h * 0.52f, w * 0.45f, h * 0.76f)
+                    quadraticBezierTo(w * 0.68f, h * 0.55f, w, h * 0.78f)
                     lineTo(w, h); lineTo(0f, h); close()
                 }
                 drawPath(hills, Color(0xFFB7CBA8))
                 // Safar ka raasta — chalti bindiyaan
                 val road = Path().apply {
                     moveTo(w * 0.06f, h * 0.86f)
-                    quadraticTo(w * 0.30f, h * 0.62f, w * 0.52f, h * 0.82f)
-                    quadraticTo(w * 0.74f, h * 0.60f, w * 0.95f, h * 0.78f)
+                    quadraticBezierTo(w * 0.30f, h * 0.62f, w * 0.52f, h * 0.82f)
+                    quadraticBezierTo(w * 0.74f, h * 0.60f, w * 0.95f, h * 0.78f)
                 }
                 drawPath(
                     road,
@@ -243,10 +245,15 @@ fun DailyChallengeCard(modifier: Modifier = Modifier) {
     val prefs = remember {
         context.getSharedPreferences("dataforge_daily", Context.MODE_PRIVATE)
     }
-    val today = remember { LocalDate.now() }
+    val todayCal = remember { Calendar.getInstance() }
+    val dateFmt = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US) }
+    val todayKey = remember { dateFmt.format(todayCal.time) }
+    val yesterdayKey = remember {
+        dateFmt.format((todayCal.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }.time)
+    }
     var doneDate by remember { mutableStateOf(prefs.getString("done_date", null)) }
     var streak by remember { mutableStateOf(prefs.getInt("streak", 0)) }
-    val doneToday = doneDate == today.toString()
+    val doneToday = doneDate == todayKey
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -256,7 +263,7 @@ fun DailyChallengeCard(modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text("🎯 Aaj ka lakshya", fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text(
-                DailyChallenge.forDay(today.dayOfYear),
+                DailyChallenge.forDay(todayCal.get(Calendar.DAY_OF_YEAR)),
                 fontSize = 13.sp,
                 modifier = Modifier.padding(top = 4.dp)
             )
@@ -272,13 +279,12 @@ fun DailyChallengeCard(modifier: Modifier = Modifier) {
                 Button(
                     enabled = !doneToday,
                     onClick = {
-                        val yesterday = today.minusDays(1).toString()
-                        val newStreak = if (doneDate == yesterday) streak + 1 else 1
+                        val newStreak = if (doneDate == yesterdayKey) streak + 1 else 1
                         prefs.edit()
-                            .putString("done_date", today.toString())
+                            .putString("done_date", todayKey)
                             .putInt("streak", newStreak)
                             .apply()
-                        doneDate = today.toString()
+                        doneDate = todayKey
                         streak = newStreak
                     }
                 ) {
