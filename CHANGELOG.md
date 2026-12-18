@@ -4,6 +4,8 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-18
+
 ### Wanda online chat, Hindi awaaz, website nav saaf
 - **Wanda online-first**: internet ho to app (Firebase AI) aur website (free provider cascade) dono par normal baatcheet online AI se, itihaas ke saath; internet na ho ya online busy ho to offline gyaan imaandar note ke saath. Sawaal ka text log nahi hota.
 - **Wanda Hindi awaaz**: app me hi-IN voice chunav, raftaar 0.95 pitch 1.05, Roman Hindi Devanagari me badal kar, markdown/emoji saaf, lambe jawab tukdo me. Website par speechSynthesis Hindi awaaz toggle ke saath.
