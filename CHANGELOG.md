@@ -2,7 +2,7 @@
 
 All notable changes to **DataForge** are documented in this file.
 
-## [Unreleased]
+## [1.4.0] - 2026-12-18
 
 ### Website Refreshment, honest sign-in, working premium, hardening
 - **Sign in fix**: web Sign in ab app download nahi karta; saaf sign-in modal, DSA progress local + export/import sync.
