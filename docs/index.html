@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.allorigins.win https://blog.google; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2126,7 +2126,7 @@
         <h3 class="subhead">Upcoming branches — aage ki development aur broader hogi 🚀</h3>
         <p class="subnote">Ye kshetra abhi taiyaari me hain, imaandari se "coming soon" hai — jhootha daava nahi. Jo branch pehle chahiye, Help &amp; Feedback me batao, wahi pehle banegi.</p>
         <div class="card-grid" id="upcoming-grid">
-          <article class="card"><span class="pill-label">Coming soon</span><h3>🤖 AI &amp; Generative AI</h3><p>LLM, agents, RAG aur AI product banana — guide, video, practice ke saath.</p></article>
+          <article class="card"><span class="pill-label">Chalu hai</span><h3>🤖 AI &amp; Generative AI</h3><p>AI/ML Hub Learn section me chalu hai — career, project ideas, resources. Advanced GenAI taiyaari me hai.</p></article>
           <article class="card"><span class="pill-label">Coming soon</span><h3>📊 Data Science Advanced</h3><p>Gehri statistics, experimentation aur bade data par kaam.</p></article>
           <article class="card"><span class="pill-label">Coming soon</span><h3>💹 Finance &amp; FinTech</h3><p>Trading ke peeche ka data, risk, aur paisa samajhne ki kala.</p></article>
           <article class="card"><span class="pill-label">Coming soon</span><h3>🛡️ Cybersecurity</h3><p>Surakshit system banana, hamle samajhna, raksha karna.</p></article>
@@ -2147,6 +2147,35 @@
         <p class="section-lead">Vibe Coding matlab AI ke saath tez code karna, par andha bharosa nahi: sahi prompt likho, code jaancho, test chalao, galti sudharo, phir advanced bano. Har topic ka ek jaisa roop hai: Official Guide, Video, Practice — SQL, ML, Data Science, DSA, Rust, Go, Kotlin, TypeScript sab isi roop me. Start with trusted documentation, then practice in small steps. These are curated starting points, not endorsements. Follow a creator only if you want their coding lessons in your own feed; DataForge does not read, post to, or send updates through social accounts.</p>
         <div class="filter-row" id="coding-filters" role="group" aria-label="Filter coding resources by topic"></div>
         <div class="card-grid" id="coding-grid"></div>
+        <h3 class="subhead">🤖 AI/ML Hub — hamara main perspective, box bhara hua</h3>
+        <p class="subnote">AI/ML DataForge ka dil hai. Neeche career raaste, project ideas aur pakke resources — sab ek jagah, guide, video aur practice ke saath. Chhota shuru karo, asal kaam dikhao, phir aage badho, boss.</p>
+        <div class="card-grid" id="aiml-careers">
+          <article class="card"><span class="pill-label">Career</span><h3>🧠 ML Engineer</h3><p>Model banana, train karna, deploy karna. Python, scikit-learn, PyTorch aur API ki samajh chahiye.</p><p><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Official Guide ↗</a> · <a href="https://www.youtube.com/results?search_query=machine+learning+course+freeCodeCamp" target="_blank" rel="noopener noreferrer">Video ↗</a> · <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Practice ↗</a></p></article>
+          <article class="card"><span class="pill-label">Career</span><h3>📊 Data Scientist</h3><p>Data se sawaal ka jawab: statistics, experiment, chart aur kahani. Business samajh sabse badi taakat hai.</p><p><a href="https://pandas.pydata.org/docs/user_guide/index.html" target="_blank" rel="noopener noreferrer">Official Guide ↗</a> · <a href="https://www.youtube.com/results?search_query=data+science+python+pandas+course+freeCodeCamp" target="_blank" rel="noopener noreferrer">Video ↗</a> · <a href="https://www.kaggle.com/learn/pandas" target="_blank" rel="noopener noreferrer">Practice ↗</a></p></article>
+          <article class="card"><span class="pill-label">Career</span><h3>💬 GenAI / LLM Engineer</h3><p>Prompt, RAG, agent aur AI product banana. Wanda jaisi cheez isi raaste se banti hai.</p><p><a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">Official Guide ↗</a> · <a href="https://www.youtube.com/results?search_query=LLM+RAG+agents+course" target="_blank" rel="noopener noreferrer">Video ↗</a> · <a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Practice ↗</a></p></article>
+          <article class="card"><span class="pill-label">Career</span><h3>👁️ Computer Vision</h3><p>Photo/video se samajh: detection, OCR, quality check. Factory aur hospital me badi maang hai.</p><p><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener noreferrer">Official Guide ↗</a> · <a href="https://www.youtube.com/results?search_query=computer+vision+pytorch+course" target="_blank" rel="noopener noreferrer">Video ↗</a> · <a href="https://www.kaggle.com/competitions" target="_blank" rel="noopener noreferrer">Practice ↗</a></p></article>
+          <article class="card"><span class="pill-label">Career</span><h3>⚙️ MLOps Engineer</h3><p>Model ko asal duniya me chalana: pipeline, monitoring, kharcha aur bharosa.</p><p><a href="https://www.tensorflow.org/tfx" target="_blank" rel="noopener noreferrer">Official Guide ↗</a> · <a href="https://www.youtube.com/results?search_query=MLOps+course+beginner" target="_blank" rel="noopener noreferrer">Video ↗</a> · <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Practice ↗</a></p></article>
+          <article class="card"><span class="pill-label">Career</span><h3>🚀 AI Product Builder</h3><p>Chhota AI product bana kar asal user tak le jana — hackathon aur startup ka raasta yahi hai.</p><p><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Official Guide ↗</a> · <a href="https://www.youtube.com/results?search_query=build+AI+app+gemini+api+tutorial" target="_blank" rel="noopener noreferrer">Video ↗</a> · <a href="#hackathon-news">Hackathon dekho ↗</a></p></article>
+        </div>
+        <h3 class="subhead">💡 AI/ML project ideas — aaj se shuru karo</h3>
+        <div class="card-grid" id="aiml-projects">
+          <article class="card"><h3>📚 Notes se sawaal-jawab (RAG)</h3><p>Apne class notes daalo, AI unhi se jawab de. Seekh: embedding, search, imaandaar jawab.</p></article>
+          <article class="card"><h3>🏭 Machine kharab hone se pehle chetaavni</h3><p>Vibration/temperature data se fault pehle pakdo — Field Lab wala asal problem.</p></article>
+          <article class="card"><h3>📰 Khabar ka saral saar</h3><p>Official RSS headline ko saral Hindi me samjhao, source link ke saath. Copy nahi, saar apne shabdo me.</p></article>
+          <article class="card"><h3>🧾 Dukaan ka hisaab dost</h3><p>Chhoti dukaan ki bikri ka andaza aur stock salah — data chhota, fayda asal.</p></article>
+          <article class="card"><h3>🎓 Padhai plan banane wala agent</h3><p>Samay aur lakshya do, roz ka plan bane. Wanda se baat karke shuru karo.</p></article>
+          <article class="card"><h3>🌦️ Kisaan mausam dost</h3><p>Mausam data ko saral bhasha me: kab boyein, kab paani dein. Gaon ke liye asal kaam.</p></article>
+        </div>
+        <h3 class="subhead">📖 Pakke resources — official, legal, free</h3>
+        <div class="card-grid" id="aiml-resources">
+          <article class="card"><h3>Google ML Crash Course</h3><p>ML ki neev saral shabdo me, practice ke saath.</p><p><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><h3>Kaggle Learn</h3><p>Chhote course, asal data par haath saaf karo.</p><p><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><h3>Hugging Face Learn</h3><p>NLP, LLM aur model istemal karna seekho.</p><p><a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><h3>PyTorch Tutorials</h3><p>Deep learning ka official raasta, code ke saath.</p><p><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><h3>scikit-learn Guide</h3><p>Classic ML ke har model ki official samajh.</p><p><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><h3>fast.ai Course</h3><p>Upar se neeche, pehle bana kar seekho.</p><p><a href="https://course.fast.ai/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+        </div>
+
 
         <h3 class="subhead">Follow coding-focused channels by choice.</h3>
         <p class="subnote">No feed or notifications are connected. Links open the creator&rsquo;s public YouTube profile. You choose whether to follow them there.</p>
@@ -2274,6 +2303,22 @@
               <div class="resource-links" id="path-resource-links"></div>
             </div>
           </div>
+        </div>
+        <h3 class="subhead">🎓💼 Career dost — drawing, sources aur hausla</h3>
+        <p class="subnote">Neeche khali jagah nahi, kaam ki cheezein hain boss: college se job tak ka safar, pakke sources aur apne shabdo ke motivational thoughts.</p>
+        <div class="card-grid" id="career-fill">
+          <article class="card"><h3>🎓 College se shuruaat</h3><p>Class ki padhai ke saath ek chhota project har semester. Degree kagaz hai, project saboot hai.</p><div class="card-decor" aria-hidden="true"><span>🎓</span><span>📚</span><span>💻</span><span>☕</span></div></article>
+          <article class="card"><h3>💼 Pehli job ki taiyaari</h3><p>Resume ek page, GitHub par chalta hua kaam, aur interview ki roz thodi practice.</p><div class="card-decor" aria-hidden="true"><span>💼</span><span>📄</span><span>🤝</span><span>🏢</span></div></article>
+          <article class="card"><h3>📈 Business soch</h3><p>Naukri ho ya apna kaam, graahak ki dikkat samajhna hi asal kala hai.</p><div class="card-decor" aria-hidden="true"><span>📈</span><span>🧾</span><span>🏪</span><span>🚀</span></div></article>
+          <article class="card"><span class="pill-label">Source</span><h3>LinkedIn Jobs</h3><p>Asal naukri aur requirement company ke page par jaancho.</p><p><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><span class="pill-label">Source</span><h3>Unstop</h3><p>Hackathon, internship aur campus mauke ek jagah.</p><p><a href="https://unstop.com/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><span class="pill-label">Source</span><h3>National Career Service</h3><p>Bharat sarkar ka official career portal — naukri aur margdarshan.</p><p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><span class="pill-label">Source</span><h3>GitHub</h3><p>Apna kaam dikhane ki sabse pakki jagah. Roz chhota commit, bada saboot.</p><p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><span class="pill-label">Source</span><h3>Kaggle</h3><p>Data/ML practice aur competition se portfolio banao.</p><p><a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><span class="pill-label">Source</span><h3>Devpost</h3><p>Duniya bhar ke hackathon aur unke project dekho, seekho.</p><p><a href="https://devpost.com/" target="_blank" rel="noopener noreferrer">Kholo ↗</a></p></article>
+          <article class="card"><h3>🔥 Hausla, boss</h3><p>Rukna nahi hai, aapko bahut aage jaana hai. Aaj ka ek chhota kadam kal ki badi jeet hai.</p></article>
+          <article class="card"><h3>🌱 Roz thoda, pakka</h3><p>Bade log bhi roz thoda-thoda karke bane the. Gati se zyada disha kaam aati hai.</p></article>
+          <article class="card"><h3>🛠️ Galti matlab seekh</h3><p>Galti ho gayi to ghabraiye mat. Galti hi batati hai ki seekhna kahan hai.</p></article>
         </div>
       </div>
     </section>
@@ -2789,7 +2834,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.3</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.5</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5372,7 +5417,7 @@
       }
       function wandaChatMessages(text) {
         var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT + wandaLangInstruction() }];
-        wandaHistory.slice(-6).forEach(function (m) { messages.push({ role: m.role, content: m.content }); });
+        wandaHistory.slice(-4).forEach(function (m) { messages.push({ role: m.role, content: m.content }); });
         messages.push({ role: "user", content: text });
         return messages;
       }
@@ -5380,14 +5425,14 @@
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
         var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable." + wandaLangInstruction();
-        var hist = wandaHistory.slice(-6).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
+        var hist = wandaHistory.slice(-4).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
         var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
           method: "POST",
           headers: { "Content-Type": "application/json", "apikey": "0000000000", "Client-Agent": "DataForge:1.2:github" },
           body: JSON.stringify({
             prompt: prompt,
-            params: { max_length: 170, max_context_length: 2048, temperature: 0.7, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
+            params: { max_length: 130, max_context_length: 2048, temperature: 0.7, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
             models: ["koboldcpp/Qwen2.5-1.5B-Instruct"]
           })
         }, 15000).then(function (data) {
@@ -5395,8 +5440,8 @@
           var id = data.id;
           var started = Date.now();
           var poll = function () {
-            if (Date.now() - started > 55000) throw new Error("Free AI workers are busy right now");
-            return wandaDelay(2200).then(function () {
+            if (Date.now() - started > 25000) throw new Error("Free AI workers are busy right now");
+            return wandaDelay(1200).then(function () {
               return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/status/" + encodeURIComponent(id), {}, 12000);
             }).then(function (st) {
               if (st && st.finished) {
@@ -5413,26 +5458,22 @@
       }
 
       function wandaAskFree(text) {
-        /* Keyless open-source cascade: Pollinations (retry once when busy), then AI Horde community workers. */
+        /* Tez raasta: do model ek saath daudao, jo pehle jawab de wahi lo (9 second seema).
+           Dono fail hon to AI Horde, wo bhi 25 second se zyada nahi. */
         var messages = wandaChatMessages(text);
-        var models = ["openai-fast", "openai", "mistral"];
-        var attempt = function (n) {
+        var ask = function (model) {
           return wandaFetchJSON("https://text.pollinations.ai/openai?referrer=dataforge", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ model: models[n], messages: messages })
-          }, 18000).then(function (data) {
+            body: JSON.stringify({ model: model, messages: messages, max_tokens: 320 })
+          }, 9000).then(function (data) {
             var c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
             if (!c) throw new Error("Empty AI reply");
             return String(c).trim();
-          }).catch(function (err) {
-            if (n + 1 < models.length) return wandaDelay(1200).then(function () { return attempt(n + 1); });
-            throw err;
           });
         };
-        return attempt(0).catch(function () {
-          return wandaAskHorde(text);
-        });
+        var race = Promise.any ? Promise.any([ask("openai-fast"), ask("mistral")]) : ask("openai-fast");
+        return race.catch(function () { return wandaAskHorde(text); });
       }
 
       function wandaAskGemini(cfg, text) {
@@ -5459,7 +5500,7 @@
         };
         return pickModel().then(function (model) {
           var contents = [];
-          wandaHistory.slice(-6).forEach(function (m) {
+          wandaHistory.slice(-4).forEach(function (m) {
             contents.push({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] });
           });
           contents.push({ role: "user", parts: [{ text: text }] });
@@ -6081,10 +6122,73 @@
       }
       var NEWS_CATS = ["Sab", "AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance"];
       var newsCat = "Sab", newsPage = 0;
+      var NEWS_FEEDS = [
+        ["AI Launch", "Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest"],
+        ["AI Launch", "Google AI Blog", "https://blog.google/technology/ai/rss/"],
+        ["Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"],
+        ["Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"],
+        ["Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"],
+        ["Business", "India Today", "https://www.indiatoday.in/rss/home"],
+        ["Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"],
+        ["Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"],
+        ["Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"],
+        ["Engineering", "PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"],
+        ["Finance", "Economic Times Economy", "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"],
+        ["Finance", "BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"]
+      ];
+      var liveNews = null, newsFetching = false;
       function newsItems() {
+        if (liveNews && liveNews.length) return liveNews;
         var el = document.getElementById("news-data");
         if (!el) return [];
         try { return JSON.parse(el.textContent || "[]"); } catch (e) { return []; }
+      }
+      function parseRss(xml, cat, source) {
+        var out = [];
+        try {
+          var doc = new DOMParser().parseFromString(xml, "text/xml");
+          var items = doc.querySelectorAll("item, entry");
+          for (var i = 0; i < Math.min(items.length, 15); i++) {
+            var it = items[i];
+            var title = (it.querySelector("title") || {}).textContent || "";
+            var linkEl = it.querySelector("link");
+            var link = linkEl ? (linkEl.textContent.trim() || linkEl.getAttribute("href") || "") : "";
+            var date = ((it.querySelector("pubDate, published, updated") || {}).textContent || "").trim().slice(0, 25);
+            title = title.trim();
+            if (title && /^https?:\/\//.test(link)) out.push({ cat: cat, source: source, title: title, url: link, date: date, ts: Date.parse(date) || 0 });
+          }
+        } catch (e) {}
+        return out;
+      }
+      function fetchLiveNews() {
+        if (newsFetching) return;
+        try {
+          var cached = JSON.parse(sessionStorage.getItem("df-news") || "null");
+          if (cached && cached.at && Date.now() - cached.at < 900000 && cached.items && cached.items.length) {
+            liveNews = cached.items; renderNews(); return;
+          }
+        } catch (e) {}
+        newsFetching = true;
+        var jobs = NEWS_FEEDS.map(function (f) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+          var url = f[2].indexOf("blog.google") >= 0 ? f[2] : "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]);
+          return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r.ok ? r.text() : "";
+          }).then(function (xml) { return xml ? parseRss(xml, f[0], f[1]) : []; }).catch(function () { return []; });
+        });
+        Promise.all(jobs).then(function (lists) {
+          newsFetching = false;
+          var seen = {}, all = [];
+          lists.forEach(function (l) { l.forEach(function (n) { if (!seen[n.title]) { seen[n.title] = 1; all.push(n); } }); });
+          all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+          if (all.length) {
+            liveNews = all.slice(0, 100);
+            try { sessionStorage.setItem("df-news", JSON.stringify({ at: Date.now(), items: liveNews })); } catch (e) {}
+          }
+          renderNews();
+        });
       }
       function renderNews() {
         var all = newsItems();
@@ -6092,9 +6196,9 @@
         var per = 10, pages = Math.max(1, Math.ceil(list.length / per));
         newsPage = Math.max(0, Math.min(newsPage, pages - 1));
         $("#news-grid").innerHTML = list.slice(newsPage * per, newsPage * per + per).map(function (n) {
-          return '<article class="card"><span class="pill-label">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.source) + (n.date ? " · " + esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
+          return '<article class="card"><span class="pill-label">' + (newsCat === "Sab" && newsPage === 0 ? "🔥 Trending · " : "") + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.source) + (n.date ? " · " + esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
         }).join("");
-        $("#news-status").textContent = all.length ? (list.length + " khabar · srot ka naam har card par hai") : "Khabar abhi load nahi hui — app me taaza khabar milti hai, ya kuch der baad phir dekho.";
+        $("#news-status").textContent = all.length ? ("🔥 Trending taaza khabar · " + list.length + " khabar · srot ka naam har card par hai") : "Taaza khabar official sroto se aa rahi hai…";
         $("#news-pageinfo").textContent = (newsPage + 1) + " / " + pages;
         $("#news-prev").disabled = newsPage === 0; $("#news-next").disabled = newsPage >= pages - 1;
       }
@@ -6111,6 +6215,7 @@
         $("#news-prev").addEventListener("click", function () { newsPage -= 1; renderNews(); });
         $("#news-next").addEventListener("click", function () { newsPage += 1; renderNews(); });
         renderNews();
+        fetchLiveNews();
       }
       function profileData() {
         var solved = 0; try { solved = Object.keys(dsaState.solved || {}).length; } catch (e) {}
@@ -6325,7 +6430,7 @@
         return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening") + ", " + who + ". Aapka swagat hai DataForge me — jahan roz ki chhoti mehnat career me dhalti hai. Aaiye, aaj ka pehla kadam lete hain.";
       }
       function avatarMessage(mins, lang, name) {
-        var who = name ? name : (lang === "hindi" ? "सर/मैम" : "sir/ma'am");
+        var who = name ? name : (lang === "hindi" ? "बॉस" : "boss");
         var interesting = {
           hinglish: [
             who + ", rukna nahi hai — aapko bahut aage jaana hai. Bas aaj ka kaam imaandari se poora kijiye.",
