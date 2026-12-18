@@ -825,12 +825,6 @@ private fun DataForgeMainShell(
                         Text("⭐ Meri Progress Report")
                     }
                     OutlinedButton(
-                        onClick = { showProfileDialog = false; showHackathonDemo = true },
-                        modifier = Modifier.fillMaxWidth().testTag("hackathon_demo_button")
-                    ) {
-                        Text("Hackathon Demo (2 min, offline)")
-                    }
-                    OutlinedButton(
                         onClick = {
                             showProfileDialog = false
                             showDeleteDataDialog = true
