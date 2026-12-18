@@ -299,6 +299,15 @@ fun LearnScreen(
                     items(NEW_LANGUAGES, key = { it.name }) { lang ->
                         LanguageCard(lang = lang)
                     }
+                    item {
+                        SectionHeader(
+                            title = "Upcoming branches — aage aur broader 🚀",
+                            subtitle = "Taiyaari me hain, imaandari se coming soon — jhootha daava nahi"
+                        )
+                    }
+                    items(UPCOMING_BRANCHES, key = { it.first }) { (title, body) ->
+                        VibeInfoCard(title = title, body = body)
+                    }
                 }
             }
         }
@@ -612,6 +621,18 @@ private data class LanguageGuide(
     val guideUrl: String,
     val videoUrl: String,
     val practiceUrl: String
+)
+
+private val UPCOMING_BRANCHES = listOf(
+    "🤖 AI & Generative AI — Coming soon" to "LLM, agents, RAG aur AI product banana.",
+    "📊 Data Science Advanced — Coming soon" to "Gehri statistics, experimentation aur bade data par kaam.",
+    "💹 Finance & FinTech — Coming soon" to "Trading ke peeche ka data, risk aur paisa samajhna.",
+    "🛡️ Cybersecurity — Coming soon" to "Surakshit system banana aur raksha karna.",
+    "☁️ Cloud & DevOps — Coming soon" to "App ko duniya bhar me chalana aur scale karna.",
+    "🦾 Robotics & IoT — Coming soon" to "Sensor, machine aur asal duniya ki takneek.",
+    "⛓️ Blockchain & Web3 — Coming soon" to "Smart contract aur vikendrit system.",
+    "🧬 HealthTech & Bioinformatics — Coming soon" to "Data se ilaaj aur jeevan vigyaan me madad.",
+    "🚀 SpaceTech — Coming soon" to "Satellite data aur antariksh ke bade sapne."
 )
 
 private val VIBE_CODING_STEPS = listOf(
