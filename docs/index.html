@@ -1664,13 +1664,11 @@
         <span>DataForge</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#field-lab">Field Lab</a>
-        <a href="#coding-lab">Coding</a>
-        <a href="#dsa-practice">DSA</a>
-        <a href="#pathfinder">Pathway</a>
-        <a href="#startup-opportunities">Startup</a>
-        <a href="#refreshment">Refreshment</a>
-        <a href="#plans">Plans</a>
+        <a href="#field-lab" data-nav-group="learn">Learn</a>
+        <a href="#dsa-practice" data-nav-group="practice">Practice</a>
+        <a href="#pathfinder" data-nav-group="career">Career</a>
+        <a href="#refreshment" data-nav-group="refreshment">Refreshment</a>
+        <a href="#plans" data-nav-group="plans">Plans</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
@@ -2111,6 +2109,38 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="help-feedback" aria-labelledby="help-title">
+      <div class="wrap">
+        <span class="pill-label">Help &amp; Feedback</span>
+        <h2 class="section-title" id="help-title">Madad chahiye? Hum yahin hain.</h2>
+        <p class="section-lead">Koi galti mile, kuch samajh na aaye, ya sujhaav ho — neeche likho, seedha hamare email par jayega. GitHub kholne ki koi zaroorat nahi.</p>
+        <div class="tool-grid">
+          <div>
+            <h3 class="subhead" style="margin-top:0;">Aam sawaal</h3>
+            <p><strong>Sign in kaise karu?</strong> Website bina account chalta hai, progress isi browser me save hota hai. App me Google sign-in se sync hota hai.</p>
+            <p><strong>Premium kaise milega?</strong> Plans section me UPI payment ke baad form bhejo, jaanch ke baad activation code email par milega. Core learning hamesha free hai.</p>
+            <p><strong>Wanda jawab nahi de rahi?</strong> Internet check karo. Internet na ho to Wanda offline gyaan se jawab deti hai; online AI busy ho to thodi der baad phir poochho.</p>
+            <p><strong>Contact Us:</strong> <a href="mailto:live79584@gmail.com">live79584@gmail.com</a></p>
+          </div>
+          <form id="help-feedback-form">
+            <label for="help-type">Kis baare me hai?</label>
+            <select class="field-input" id="help-type">
+              <option>Feedback / sujhaav</option>
+              <option>Complain / galti</option>
+              <option>Madad chahiye</option>
+              <option>Premium / payment</option>
+            </select>
+            <label for="help-name">Tumhara naam (chaaho to)</label>
+            <input class="field-input" id="help-name" type="text" autocomplete="name" placeholder="Naam" />
+            <label for="help-message">Apni baat likho</label>
+            <textarea class="field-input" id="help-message" rows="5" required placeholder="Kya hua, kahan hua — saral shabdon me likho"></textarea>
+            <button type="submit" class="btn-primary" style="margin-top:12px;">Email se bhejo</button>
+            <p class="status-msg" id="help-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
     <nav class="slide-nav" aria-label="Section slides">
       <button type="button" class="slide-btn" id="slide-prev">← Peeche</button>
       <div><div class="slide-dots" id="slide-dots"></div><div class="slide-label" id="slide-label" aria-live="polite"></div></div>
@@ -2213,13 +2243,13 @@
         <a href="https://github.com/krishrajshukla-eng/DataForge" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
         <a href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" target="_blank" rel="noopener noreferrer">Android app (APK) ↗</a>
         <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
-        <a href="https://github.com/krishrajshukla-eng/DataForge/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a>
+        <a href="#help-feedback">Help &amp; Feedback</a>
       </nav>
       <div class="footer-terms" id="privacy-terms">
         <h2>Privacy &amp; Terms (short version)</h2>
         <p><strong>Your data stays local on the web:</strong> DSA progress, planner and activation code are saved only in this browser (localStorage). <strong>Wanda / AI:</strong> jab tum Wanda se sawaal poochhte ho aur online AI on hai, tumhara likha text jawab ke liye third-party AI provider (jaise Pollinations, AI Horde, ya tumhari apni key wala Gemini/Groq/OpenRouter) ko ja sakta hai — isliye password, OTP ya private jaankari Wanda ko mat likho. Online AI band karke sirf built-in knowledge bhi use kar sakte ho.</p>
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
-        <p>Feedback ya galti mile to <a href="https://github.com/krishrajshukla-eng/DataForge/issues" target="_blank" rel="noopener noreferrer">GitHub issue kholo ↗</a> — hum wahi se jawab dete hain.</p>
+        <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
       <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.3.0 (Wanda)</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
@@ -5142,7 +5172,7 @@
       function initSectionSlides() {
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
         if (!sections.length) return;
-        var labels = { top: "Home", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans" };
+        var labels = { top: "Home", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans", "help-feedback": "Help & Feedback" };
         var current = 0;
         document.body.classList.add("pager-on");
         var dotsBox = $("#slide-dots");
@@ -5156,8 +5186,9 @@
             sec.classList.toggle("from-left", !!fromLeft && i === current);
             if (i === current) sec.removeAttribute("aria-hidden"); else sec.setAttribute("aria-hidden", "true");
           });
+          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", "help-feedback": "" };
           document.querySelectorAll(".main-nav a").forEach(function (a) {
-            var active = a.getAttribute("href") === "#" + sections[current].id;
+            var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
             if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
           });
@@ -5216,6 +5247,20 @@
       initPremium();
       initWanda();
       initLiveMovement();
+      var helpForm = $("#help-feedback-form");
+      if (helpForm) {
+        helpForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var type = $("#help-type").value;
+          var name = $("#help-name").value.trim();
+          var msg = $("#help-message").value.trim();
+          if (!msg) { $("#help-form-status").textContent = "Pehle apni baat likho."; return; }
+          var subject = encodeURIComponent("DataForge " + type);
+          var body = encodeURIComponent((name ? "Naam: " + name + "\n\n" : "") + msg);
+          window.location.href = "mailto:live79584@gmail.com?subject=" + subject + "&body=" + body;
+          $("#help-form-status").textContent = "Tumhara email app khul raha hai — wahan se bhej do, hum padh kar sudhaar karenge.";
+        });
+      }
       initSectionSlides();
     })();
   </script>

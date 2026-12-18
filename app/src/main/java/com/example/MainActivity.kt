@@ -323,6 +323,7 @@ private fun DataForgeMainShell(
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
 
@@ -830,6 +831,12 @@ private fun DataForgeMainShell(
                         Text("Hackathon Demo (2 min, offline)")
                     }
                     OutlinedButton(
+                        onClick = { showProfileDialog = false; showHelpDialog = true },
+                        modifier = Modifier.fillMaxWidth().testTag("help_feedback_button")
+                    ) {
+                        Text("Help & Feedback")
+                    }
+                    OutlinedButton(
                         onClick = {
                             showProfileDialog = false
                             showDeleteDataDialog = true
@@ -857,6 +864,43 @@ private fun DataForgeMainShell(
                 TextButton(onClick = { showProfileDialog = false }) {
                     Text("Close")
                 }
+            }
+        )
+    }
+
+    if (showHelpDialog) {
+        val helpContext = androidx.compose.ui.platform.LocalContext.current
+        AlertDialog(
+            onDismissRequest = { showHelpDialog = false },
+            title = { Text("Help & Feedback") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Koi galti mile ya sujhaav ho to hume email karo, hum wahi dekh kar sudhaar karte hain. GitHub kholne ki zaroorat nahi.")
+                    Text("Contact Us: live79584@gmail.com", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "Aam sawaal: Premium Plans section se UPI ke baad activate hota hai, core learning free hai. Wanda internet ho to online chat karti hai, na ho to offline gyaan se jawab deti hai.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        runCatching {
+                            helpContext.startActivity(
+                                android.content.Intent(
+                                    android.content.Intent.ACTION_SENDTO,
+                                    android.net.Uri.parse("mailto:live79584@gmail.com?subject=DataForge%20Feedback")
+                                )
+                            )
+                        }
+                    },
+                    modifier = Modifier.testTag("help_email_button")
+                ) { Text("Email bhejo") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showHelpDialog = false }) { Text("Close") }
             }
         )
     }
