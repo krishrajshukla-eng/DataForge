@@ -420,13 +420,13 @@ fun WandaScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(messages, key = { it.id }) { msg ->
-                    WandaBubble(isUser = msg.isUser, text = msg.text)
+                    WandaBubble(isUser = msg.isUser, text = msg.text, themeMode = themeMode)
                 }
 
                 if (isLoading) {
                     item(key = "wanda_streaming") {
                         if (!streamingText.isNullOrBlank()) {
-                            WandaBubble(isUser = false, text = streamingText)
+                            WandaBubble(isUser = false, text = streamingText, themeMode = themeMode)
                         } else {
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
@@ -533,7 +533,9 @@ fun WandaScreen(
 }
 
 @Composable
-private fun WandaBubble(isUser: Boolean, text: String) {
+private fun WandaBubble(isUser: Boolean, text: String, themeMode: String = "light") {
+    val wandaColor = wandaColorFor(themeMode)
+    val wandaSoft = if (themeMode == "dark" || themeMode == "eye") Color(0xFFDCF2E3) else Color(0xFFE3ECFD)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
