@@ -4,6 +4,9 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Hackathon Guide & News
+- **Web + app**: Career samooh ke andar Hackathon Guide (team, problem, 24-48 ghante plan, ideas, demo, galtiyaan) apne shabdo me; News ke liye official source link (SIH, Unstop, Devpost, GATE, NTA, PIB, ISRO, NSE, BSE) credit ke saath. Khabar copy nahi, live feed ka nakli daava nahi.
+
 ### Owner section web + app
 - **App Owner section**: sirf verified owner email login par; learner ID ka aakhri hissa, samay, section, progress ginati, kul visitor, Firebase Spark capacity meter (50,000 reads/day, 20,000 writes/day) 70%/90% chetaavni ke saath, UPI jaanch ke baad premium activation code banana. AI sawal ka text owner ko bhi nahi dikhta.
 - **Web Owner section**: Firebase login na hone par nakli data nahi; asal owner data app se, capacity/privacy saaf, owner email par activation code suvidha.

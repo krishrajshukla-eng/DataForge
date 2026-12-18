@@ -75,7 +75,8 @@ private val CAREER_TABS = listOf(
     "Interview & Recruiter",
     "Jobs & Companies",
     "Skills & Job/Biz",
-    "Social Legends"
+    "Social Legends",
+    "Hackathon & News"
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -441,6 +442,28 @@ fun CareerHubScreen(
                 }
             }
 
+            4 -> {
+                // HACKATHON GUIDE & NEWS (official source links, no copied news)
+                item {
+                    SectionHeader(
+                        title = "Hackathon Guide & News",
+                        subtitle = "Taiyaari, team, problem, demo — aur khabar official source se"
+                    )
+                }
+                items(HACKATHON_GUIDE, key = { it.first }) { (title, body) ->
+                    GuideCard(title = title, body = body)
+                }
+                item {
+                    SectionHeader(
+                        title = "Khabar aur mauke",
+                        subtitle = "Live khabar ka daava nahi — taaza tareekh official link par jaancho"
+                    )
+                }
+                items(NEWS_SOURCES, key = { it.first }) { (title, body, url) ->
+                    NewsSourceCard(title = title, body = body, onOpen = { openUrl(url) })
+                }
+            }
+
             3 -> {
                 // LINKEDIN LEGENDS, INSTAGRAM & YOUTUBE MENTORS
                 item {
@@ -704,6 +727,61 @@ private fun SocialMentorCard(mentor: SocialMentor, onOpenProfile: () -> Unit) {
                 Spacer(modifier = Modifier.width(6.dp))
                 Text("Follow Profile", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
             }
+        }
+    }
+}
+
+private val HACKATHON_GUIDE = listOf(
+    "1. Team banao" to "3-4 log kaafi hain: ek frontend, ek backend/data, ek presentation aur research. Alag-alag taakat jodo, pehle din tay karo aakhri faisla kaun lega.",
+    "2. Problem statement chuno" to "Wahi problem lo jiska 24-48 ghante me chhota lekin chalta hua demo ban sake. Badi samasya ka chhota hissa suljhao; judge ko saaf dikhe: kiske liye, kya dard, hal kya.",
+    "3. 24-48 ghante ka plan" to "Pehle 2 ghante problem aur demo ki kahani pakki. Sabse mushkil hissa pehle. Har 4-6 ghante chalta version save karo. Aakhri 3 ghante sirf demo, slide aur rehearsal.",
+    "4. Project ideas" to "Aas-paas ki asal dikkat lo: hostel khana barbaadi, bus ki bheed, kisaan ko mausam ki saral khabar, chhoti dukaan ka hisaab. Chhota data, saaf demo, asal user ki ek baat.",
+    "5. Presentation aur demo" to "2 minute ki kahani: dikkat, hal, live demo, aage ka plan. Backup video rakho, internet na ho to bhi demo chale. Slide kam, demo zyada.",
+    "6. Aam galtiyaan" to "Aakhri ghante tak feature jodna, neend chhodna, ek hi laptop par sab kaam, rehearsal na karna. Baari-baari aaram bhi plan ka hissa hai."
+)
+
+private val NEWS_SOURCES = listOf(
+    Triple("Hackathon — Smart India Hackathon", "Official problem statement aur tareekh yahi jaancho.", "https://www.sih.gov.in/"),
+    Triple("Hackathon — Unstop", "Aane wale hackathon aur competition ki list.", "https://unstop.com/hackathons"),
+    Triple("Hackathon — Devpost", "Duniya bhar ke online hackathon.", "https://devpost.com/hackathons"),
+    Triple("Exam — GATE official", "GATE ki tareekh sirf official site se pakki karo.", "https://gate2026.iitg.ac.in/"),
+    Triple("Exam — NTA official", "NTA exam ki ghoshna official jagah se.", "https://www.nta.ac.in/"),
+    Triple("Naukri — Unstop Jobs", "Requirement company ke career page par bhi jaanchna.", "https://unstop.com/jobs"),
+    Triple("Innovation — PIB official", "Bharat sarkar ki ghoshna, credit PIB ka.", "https://pib.gov.in/"),
+    Triple("Innovation — ISRO official", "ISRO launch ki khabar official site se.", "https://www.isro.gov.in/"),
+    Triple("Trade — NSE official", "Bazaar ki ghoshna exchange se, afwaah par paisa nahi.", "https://www.nseindia.com/"),
+    Triple("Trade — BSE official", "BSE ki official ghoshna yahan dekho.", "https://www.bseindia.com/")
+)
+
+@Composable
+private fun GuideCard(title: String, body: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun NewsSourceCard(title: String, body: String, onOpen: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().clickable { onOpen() },
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Official source kholo", modifier = Modifier.size(18.dp))
         }
     }
 }
