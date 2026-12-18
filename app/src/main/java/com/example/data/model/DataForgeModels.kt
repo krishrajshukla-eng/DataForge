@@ -76,6 +76,7 @@ data class UserProfile(
     @DocumentId val id: String = "",
     val userId: String = "",
     val displayName: String = "Data Learner",
+    val email: String = "",
     val track: String = LearningTrack.DATA_SCIENTIST.name,
     val skillLevel: String = SkillLevel.BEGINNER.name,
     val dailyMinutes: Long = 30L,

@@ -81,13 +81,11 @@ val WandaGreen = Color(0xFF15803D)
 fun wandaColorFor(themeMode: String): Color =
     if (themeMode == "dark" || themeMode == "eye") WandaGreen else WandaBlue
 
-private val WANDA_QUICK_PROMPTS = listOf(
-    "Mera roadmap banao",
-    "GATE ki taiyaari kaise karu?",
-    "DSA kahan se shuru karu?",
-    "Job ke liye kya karu?",
-    "Thak gaya hu, motivation do"
-)
+private fun wandaQuickPrompts(lang: String): List<String> = when (lang) {
+    "english" -> listOf("How are you?", "Make my roadmap", "How do I prepare for GATE?", "Where do I start DSA?", "What should I do for a job?")
+    "hindi" -> listOf("आप कैसे हैं?", "मेरा roadmap बनाओ", "GATE की तैयारी कैसे करूँ?", "DSA कहाँ से शुरू करूँ?", "नौकरी के लिए क्या करूँ?")
+    else -> listOf("Tum kaise ho?", "Mera roadmap banao", "GATE ki taiyaari kaise karu?", "DSA kahan se shuru karu?", "Job ke liye kya karu?")
+}
 
 /**
  * Wanda's original mark: a red circle with a white "W" spark drawn in code.
@@ -162,13 +160,13 @@ fun WandaScreen(
         }
     }
 
-    fun speak(text: String) {
+    fun speak(text: String, lang: String = wandaLang) {
         if (!ttsReady || !voiceOn) return
         // Hindi awaaz pakki karo: hi-IN voice mile to wahi, warna Hindi bhasha,
         // wo bhi na mile to Indian English. Raftaar/pitch swabhavik rakho.
         val hindiVoice = runCatching {
             tts.voices
-                ?.filter { it.locale.language == if (wandaLang == "english") "en" else "hi" }
+                ?.filter { it.locale.language == if (lang == "english") "en" else "hi" }
                 ?.sortedWith(
                     compareBy(
                         { if (it.locale.country == "IN") 0 else 1 },
@@ -180,7 +178,7 @@ fun WandaScreen(
         if (hindiVoice != null) {
             tts.voice = hindiVoice
         } else {
-            val result = tts.setLanguage(Locale(if (wandaLang == "english") "en" else "hi", "IN"))
+            val result = tts.setLanguage(Locale(if (lang == "english") "en" else "hi", "IN"))
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                 tts.setLanguage(Locale("en", "IN"))
             }
@@ -188,7 +186,7 @@ fun WandaScreen(
         tts.setSpeechRate(0.95f)
         tts.setPitch(1.05f)
         // Saaf kiya hua text tukdo me bolo, taaki lamba jawab atke nahi.
-        val parts = SpeechText.chunks(text)
+        val parts = SpeechText.chunks(text, lang = lang)
         parts.forEachIndexed { index, part ->
             tts.speak(
                 part,
@@ -203,7 +201,7 @@ fun WandaScreen(
     LaunchedEffect(ttsReady, voiceOn) {
         if (ttsReady && voiceOn && !greeted) {
             greeted = true
-            speak(WandaLocalKnowledge.GREETING)
+            speak(WandaLocalKnowledge.greeting(wandaLang))
         }
     }
 
@@ -272,8 +270,8 @@ fun WandaScreen(
                 RecognizerIntent.EXTRA_LANGUAGE_MODEL,
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
             )
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN")
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "Wanda se bolo…")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (wandaLang == "english") "en-IN" else "hi-IN")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, if (wandaLang == "english") "Speak to Wanda…" else "Wanda se bolo…")
         }
         recognizer.startListening(intent)
     }
@@ -394,7 +392,18 @@ fun WandaScreen(
                 Text("Bhasha:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                 listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
                     AssistChip(
-                        onClick = { wandaLang = code },
+                        onClick = {
+                            wandaLang = code
+                            greeted = true
+                            speak(
+                                when (code) {
+                                    "english" -> "Done, now I'll reply in English. How are you?"
+                                    "hindi" -> "हो गया, अब मैं हिंदी में जवाब दूँगी। आप कैसे हैं?"
+                                    else -> "Ho gaya, ab main Hinglish me jawab dungi. Tum kaise ho?"
+                                },
+                                lang = code
+                            )
+                        },
                         label = { Text(if (wandaLang == code) "✓ $label" else label) }
                     )
                 }
@@ -403,7 +412,7 @@ fun WandaScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(WANDA_QUICK_PROMPTS) { prompt ->
+                items(wandaQuickPrompts(wandaLang)) { prompt ->
                     AssistChip(
                         onClick = { if (!isLoading) onSendMessage("[lang:$wandaLang] " + prompt) },
                         label = { Text(prompt, style = MaterialTheme.typography.labelSmall) }

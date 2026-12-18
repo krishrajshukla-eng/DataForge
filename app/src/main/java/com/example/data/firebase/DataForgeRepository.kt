@@ -76,6 +76,7 @@ class DataForgeRepository(
                 val payload = mapOf(
                     "userId" to uid,
                     "displayName" to currentDisplayName(),
+                    "email" to (auth.currentUser?.email ?: "").take(120),
                     "track" to LearningTrack.DATA_SCIENTIST.name,
                     "skillLevel" to SkillLevel.BEGINNER.name,
                     "dailyMinutes" to 45L,
@@ -89,6 +90,12 @@ class DataForgeRepository(
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
                 ref.set(payload).await()
+            } else {
+                // Purane user ki email bhi owner mode ke liye taaza rakho.
+                val email = (auth.currentUser?.email ?: "").take(120)
+                if (email.isNotBlank() && snap.getString("email") != email) {
+                    ref.update(mapOf("email" to email, "updatedAt" to FieldValue.serverTimestamp())).await()
+                }
             }
             Result.success(Unit)
         } catch (e: CancellationException) {

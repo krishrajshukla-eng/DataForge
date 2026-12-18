@@ -328,7 +328,7 @@ fun OwnerDashboardScreen(
                                 Text("Is code ko grahak ke email par bhejo. Har grahak ke liye naya code banao.", style = MaterialTheme.typography.bodySmall)
                             }
                             HorizontalDivider()
-                            Text("Privacy seema: yahan sirf learner ID ka aakhri hissa, samay, section aur progress ginati dikhti hai. AI sawal ka text aur private jankari owner ko bhi nahi dikhti.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Privacy seema: yahan user ki email, samay, section aur progress sirf verified owner ko dikhta hai. Password aur AI sawal ka text owner ko bhi kabhi nahi dikhta.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -920,18 +920,36 @@ private fun OwnerUserList(
     var selectedUser by remember { mutableStateOf<String?>(null) }
     var progressText by remember { mutableStateOf("") }
     var newsText by remember { mutableStateOf("") }
+    // Owner mode: har user ki email + naam (sirf verified owner login par
+    // khulta hai; Firestore rules me users list sirf owner admin ko hai).
+    var profileByUid by remember { mutableStateOf<Map<String, Pair<String, String>>>(emptyMap()) }
+    var profileNote by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        profileByUid = runCatching {
+            dataForgeFirestore(context).collection("users").limit(100).get().await()
+                .documents.associate { d ->
+                    d.id to ((d.getString("displayName") ?: "") to (d.getString("email") ?: ""))
+                }
+        }.getOrElse {
+            profileNote = "Email list nahi khuli — nayi Firestore rules publish hui hain ya nahi jaancho."
+            emptyMap()
+        }
+    }
     val sections = listOf("Sab") + activities.map { it.section }.distinct().sorted()
     val userIds = (visits.map { it.userId } + activities.map { it.userId }).distinct()
         .filter { uid -> sectionFilter == "Sab" || activities.any { it.userId == uid && it.section == sectionFilter } }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionHeader(
             title = "User list — section wise",
-            subtitle = "1st, 2nd user par click karo, usi ki detail khulegi. AI sawal aur private jankari nahi dikhti."
+            subtitle = "Har user ki email, kab aaya, kis section me gaya aur progress — sirf verified owner ko. Password aur AI sawal kabhi nahi dikhta."
         )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(sections) { sec ->
                 FilterChip(selected = sectionFilter == sec, onClick = { sectionFilter = sec }, label = { Text(sec) })
             }
+        }
+        if (profileNote.isNotBlank()) {
+            Text(profileNote, style = MaterialTheme.typography.bodySmall, color = TrackDeAccent)
         }
         if (userIds.isEmpty()) {
             Text("Is section me abhi koi user nahi aaya.", style = MaterialTheme.typography.bodySmall)
@@ -948,12 +966,22 @@ private fun OwnerUserList(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    val prof = profileByUid[uid]
+                    val lastSeen = (userVisits.mapNotNull { it.visitedAt?.toDate()?.time } +
+                        userActs.mapNotNull { it.createdAt?.toDate()?.time }).maxOrNull()
+                    val lastSeenText = lastSeen?.let {
+                        SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(Date(it))
+                    } ?: "—"
                     Text(
-                        "${index + 1}. Learner ${uid.takeLast(4)}",
+                        "${index + 1}. ${prof?.first?.ifBlank { null } ?: "Learner ${uid.takeLast(4)}"}",
                         style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold
                     )
                     Text(
-                        "${userVisits.size} visit · ${userActs.size} activity · section: ${userActs.map { it.section }.distinct().joinToString(", ").ifBlank { "—" }}",
+                        "Email: ${prof?.second?.ifBlank { null } ?: "abhi save nahi (user ke agle login par aa jayegi)"}",
+                        style = MaterialTheme.typography.bodySmall, color = TrackDsAccent
+                    )
+                    Text(
+                        "Aakhri baar aaya: $lastSeenText · ${userVisits.size} visit · ${userActs.size} activity · section: ${userActs.map { it.section }.distinct().joinToString(", ").ifBlank { "—" }}",
                         style = MaterialTheme.typography.bodySmall
                     )
                     if (selectedUser == uid) {
@@ -984,8 +1012,17 @@ private fun OwnerUserList(
                         }
                         val latest = userActs.maxByOrNull { it.createdAt?.toDate()?.time ?: 0L }
                         Text("Aakhri activity: ${latest?.section ?: "—"}", style = MaterialTheme.typography.bodySmall)
-                        userActs.take(10).forEach { act ->
-                            Text("• ${act.section}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        userActs.sortedByDescending { it.createdAt?.toDate()?.time ?: 0L }.take(10).forEach { act ->
+                            val t = act.createdAt?.toDate()?.let {
+                                SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(it)
+                            } ?: "—"
+                            Text("• $t — ${act.section} section me gaya", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        userVisits.sortedByDescending { it.visitedAt?.toDate()?.time ?: 0L }.take(5).forEach { v ->
+                            val t = v.visitedAt?.toDate()?.let {
+                                SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(it)
+                            } ?: "—"
+                            Text("• $t — app khola (${v.track})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (progressText.isNotBlank()) Text(progressText, style = MaterialTheme.typography.bodySmall)
                         if (newsText.isNotBlank()) Text(newsText, style = MaterialTheme.typography.bodySmall)
