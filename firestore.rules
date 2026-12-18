@@ -232,6 +232,23 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // --- PREMIUM ACTIVATIONS (owner only) ---
+    // Manual UPI flow: owner verifies payment outside Firestore, then records
+    // the activation here. Only the verified owner admin can read or write;
+    // learners never see this collection. No payment credentials stored.
+    match /premium_activations/{activationId} {
+      allow get, list: if isOwnerAdmin();
+      allow create, update: if isOwnerAdmin() &&
+                       isValidId(activationId) &&
+                       incoming().keys().hasOnly(['plan', 'code', 'learnerEmail', 'transactionId', 'createdAt']) &&
+                       incoming().plan in ['PREMIUM', 'PRO'] &&
+                       incoming().code is string && incoming().code.size() >= 8 && incoming().code.size() <= 32 &&
+                       incoming().learnerEmail is string && incoming().learnerEmail.size() <= 120 &&
+                       incoming().transactionId is string && incoming().transactionId.size() <= 80 &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+      allow delete: if isOwnerAdmin();
+    }
+
     // --- USER PROFILE & PRIVATE SUBCOLLECTIONS ---
     match /users/{userId} {
       allow get: if isOwner(userId) && isValidId(userId);

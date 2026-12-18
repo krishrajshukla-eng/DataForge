@@ -2110,6 +2110,35 @@
       </div>
     </section>
 
+    <section class="section" id="owner" aria-labelledby="owner-title">
+      <div class="wrap">
+        <span class="pill-label">Owner</span>
+        <h2 class="section-title" id="owner-title">Owner section</h2>
+        <p class="section-lead">Ye hissa sirf owner ke liye hai. Website par Firebase login nahi hai, isliye yahan koi nakli visitor data nahi dikhta — asal owner data (kaun aaya, kab, kis section me, progress, kul visitor) Android app me owner email se sign in karne par dikhta hai, aur asal suraksha Firestore rules me hai.</p>
+        <div class="tool-grid">
+          <div>
+            <h3 class="subhead" style="margin-top:0;">Capacity (Firebase Spark free)</h3>
+            <p>Free limit: <strong>50,000 reads/day</strong> aur <strong>20,000 writes/day</strong>. Aaj ka asal istemal Firebase console aur app ke Owner section ke capacity meter me dikhta hai; 70% paar hone par dhyaan, 90% paar hone par chetaavni milti hai.</p>
+            <p><strong>Privacy seema:</strong> owner ko sirf learner ID ka aakhri hissa, samay, section aur progress ginati dikhti hai. AI sawal ka text aur private jankari owner ko bhi nahi dikhti.</p>
+            <p id="owner-local-note" class="subnote"></p>
+          </div>
+          <div>
+            <h3 class="subhead" style="margin-top:0;">Premium activation code</h3>
+            <p class="subnote">UPI bhugtan apne bank/UPI app me jaanchne ke baad hi code banao aur grahak ko email karo. Ye sirf code banane ki suvidha hai, suraksha nahi — asal jaanch tumhari hai.</p>
+            <label for="owner-email-check">Owner email likho</label>
+            <input class="field-input" id="owner-email-check" type="email" autocomplete="off" placeholder="Owner email" />
+            <label for="owner-plan">Plan</label>
+            <select class="field-input" id="owner-plan">
+              <option value="PREM">Premium — ₹199/month</option>
+              <option value="PRO">Pro — ₹499/month</option>
+            </select>
+            <button type="button" class="btn-primary" id="owner-generate-code" style="margin-top:12px;">Activation code banao</button>
+            <p class="status-msg" id="owner-code-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="help-feedback" aria-labelledby="help-title">
       <div class="wrap">
         <span class="pill-label">Help &amp; Feedback</span>
@@ -4045,6 +4074,29 @@
         $("#planner-output").textContent = premiumState.lastPlanText;
         $("#planner-download").disabled = false;
       }
+
+      function initOwner() {
+        var note = $("#owner-local-note");
+        if (note) {
+          var solved = 0;
+          try { solved = Object.keys(dsaState.solved || {}).length; } catch (err) { solved = 0; }
+          note.textContent = "Is browser ka local sach: yahan " + solved + " DSA problem solve save hain. Ye sirf is device ki ginati hai, saare visitor ki nahi.";
+        }
+        var btn = $("#owner-generate-code");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var email = $("#owner-email-check").value.trim().toLowerCase();
+          var status = $("#owner-code-status");
+          if (email !== "krishrajshukla@gmail.com") {
+            setIoStatus(status, "Ye suvidha sirf owner email ke liye hai.", false);
+            return;
+          }
+          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+          var code = "DF-" + $("#owner-plan").value + "-";
+          for (var i = 0; i < 6; i += 1) code += chars.charAt(Math.floor(Math.random() * chars.length));
+          setIoStatus(status, "Code: " + code + " — UPI jaanch ke baad grahak ko email karo. Har grahak ke liye naya code banao.", true);
+        });
+      }
       function initPremium() {
         $("#planner-goal").innerHTML = DATA.dsaTopics.map(function (g) {
           return '<option value="' + esc(g.topic) + '">DSA — ' + esc(g.topic) + '</option>';
@@ -5245,6 +5297,7 @@
       initSignin();
       initRefreshment();
       initPremium();
+      initOwner();
       initWanda();
       initLiveMovement();
       var helpForm = $("#help-feedback-form");

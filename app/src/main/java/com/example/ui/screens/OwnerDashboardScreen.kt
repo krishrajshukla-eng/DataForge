@@ -37,6 +37,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
@@ -267,6 +268,64 @@ fun OwnerDashboardScreen(
                         OwnerKpiCard("Unique Users", "$uniqueVisitors", TrackDaAccent, Modifier.weight(1f))
                         OwnerKpiCard("Total Visits", "${visits.size}", TrackDsAccent, Modifier.weight(1f))
                         OwnerKpiCard("Activity Nodes", "${activities.size}", TrackDeAccent, Modifier.weight(1f))
+                    }
+                }
+
+                // CAPACITY METER + PREMIUM ACTIVATION + PRIVACY
+                item {
+                    val dayStart = remember {
+                        java.util.Calendar.getInstance().apply {
+                            set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+                            set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+                        }.timeInMillis
+                    }
+                    val writesToday = visits.count { (it.visitedAt?.toDate()?.time ?: 0L) >= dayStart } +
+                        activities.count { (it.createdAt?.toDate()?.time ?: 0L) >= dayStart }
+                    // Estimate: each visit/activity shown cost roughly one read.
+                    val readsToday = writesToday
+                    val writePct = (writesToday * 100 / 20000).coerceIn(0, 100)
+                    val readPct = (readsToday * 100 / 50000).coerceIn(0, 100)
+                    var premiumPlan by remember { mutableStateOf("PREM") }
+                    var activationCode by remember { mutableStateOf("") }
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().testTag("owner_capacity_premium_card"),
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("Capacity Meter (Firebase Spark free)", style = MaterialTheme.typography.titleMedium)
+                            Text("Aaj ke analytics writes (andaaz): $writesToday / 20,000 ($writePct%)", style = MaterialTheme.typography.bodySmall)
+                            LinearProgressIndicator(progress = { writePct / 100f }, modifier = Modifier.fillMaxWidth())
+                            Text("Aaj ke reads (andaaz): $readsToday / 50,000 ($readPct%)", style = MaterialTheme.typography.bodySmall)
+                            LinearProgressIndicator(progress = { readPct / 100f }, modifier = Modifier.fillMaxWidth())
+                            if (writePct >= 90 || readPct >= 90) {
+                                Text("Chetaavni: free limit paas hai — naya bojh rokna ya plan badalna pad sakta hai.", color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
+                            } else if (writePct >= 70 || readPct >= 70) {
+                                Text("Dhyaan do: free limit ka 70% paar ho gaya hai.", color = TrackDeAccent, style = MaterialTheme.typography.bodySmall)
+                            } else {
+                                Text("Bojh abhi free limit ke andar hai. Ye andaaz sirf analytics se hai, asal ginati Firebase console me dikhti hai.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            HorizontalDivider()
+                            Text("Premium Activation (UPI jaanch ke baad)", style = MaterialTheme.typography.titleMedium)
+                            Text("Pehle UPI bhugtan apne bank/UPI app me jaancho, phir code bana kar grahak ko email karo. Code website ke Plans section me chalega.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(selected = premiumPlan == "PREM", onClick = { premiumPlan = "PREM" }, label = { Text("Premium ₹199") })
+                                FilterChip(selected = premiumPlan == "PRO", onClick = { premiumPlan = "PRO" }, label = { Text("Pro ₹499") })
+                            }
+                            Button(onClick = {
+                                val chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+                                activationCode = "DF-" + premiumPlan + "-" + (1..6).map { chars.random() }.joinToString("")
+                            }, modifier = Modifier.fillMaxWidth().testTag("owner_generate_activation_code")) {
+                                Text("Activation code banao")
+                            }
+                            if (activationCode.isNotEmpty()) {
+                                Text(activationCode, style = MaterialTheme.typography.titleLarge.copy(fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.Bold), color = TrackDsAccent)
+                                Text("Is code ko grahak ke email par bhejo. Har grahak ke liye naya code banao.", style = MaterialTheme.typography.bodySmall)
+                            }
+                            HorizontalDivider()
+                            Text("Privacy seema: yahan sirf learner ID ka aakhri hissa, samay, section aur progress ginati dikhti hai. AI sawal ka text aur private jankari owner ko bhi nahi dikhti.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
 
