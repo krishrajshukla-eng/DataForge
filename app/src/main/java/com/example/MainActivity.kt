@@ -196,7 +196,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            var themeMode by rememberSaveable { mutableStateOf("dark") } // dark | light | eye | system
+            val themePrefs = remember { getSharedPreferences("df_settings", Context.MODE_PRIVATE) }
+            var themeMode by rememberSaveable {
+                mutableStateOf(themePrefs.getString("theme_mode", "dark") ?: "dark")
+            } // dark | light | eye | system — pasand yaad rehti hai
+            val setThemeMode: (String) -> Unit = { mode ->
+                themeMode = mode
+                themePrefs.edit().putString("theme_mode", mode).apply()
+            }
             val systemDark = isSystemInDarkTheme()
             val isDarkTheme = themeMode == "dark" || (themeMode == "system" && systemDark)
             var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
@@ -221,9 +228,9 @@ class MainActivity : ComponentActivity() {
                             onZoomIn = { zoomScale = (zoomScale + 0.1f).coerceAtMost(MAX_ZOOM) },
                             onZoomOut = { zoomScale = (zoomScale - 0.1f).coerceAtLeast(MIN_ZOOM) },
                             onResetZoom = { zoomScale = 1.0f },
-                            onToggleTheme = { themeMode = when (themeMode) { "dark" -> "light"; "light" -> "eye"; "eye" -> "system"; else -> "dark" } },
+                            onToggleTheme = { setThemeMode(when (themeMode) { "dark" -> "light"; "light" -> "eye"; "eye" -> "system"; else -> "dark" }) },
                             themeMode = themeMode,
-                            onThemeChange = { themeMode = it }
+                            onThemeChange = setThemeMode
                         )
                     }
                 }

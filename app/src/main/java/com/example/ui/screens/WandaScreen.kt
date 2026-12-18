@@ -76,8 +76,9 @@ import com.example.data.model.AiChatMessage
 import java.util.Locale
 
 /** Wanda's own red identity colour (original mark, no borrowed imagery). */
-val WandaRed = Color(0xFFC62828)
-private val WandaRedSoft = Color(0xFFFFEBEE)
+// Wanda ka rang neela (user ki pasand) — naam purana, rang naya
+val WandaRed = Color(0xFF1D4ED8)
+private val WandaRedSoft = Color(0xFFE3ECFD)
 
 private val WANDA_QUICK_PROMPTS = listOf(
     "Mera roadmap banao",

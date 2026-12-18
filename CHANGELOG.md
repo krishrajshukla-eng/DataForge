@@ -6,6 +6,7 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [1.6.2] - 2026-12-18
 
+- **Wanda neeli, theme pasand yaad**: Wanda button laal se neela web + app dono me. App me Light, Dark, Eye Comfort (aur System) Theme Setting se badlein, pasand phone me save rehti hai, app band karke kholne par bhi wahi theme.
 - **Three-dots menu profile se alag**: aadmi (profile) icon par sirf profile khulta hai; three-dots par Settings, General, App History, Specification (version/device), Modification (kya badla), Logo aur Theme Setting (Dark/Light/Eye Comfort/System) khulta hai.
 - **Coding aur GATE asal me badhe**: app me coding challenges 22 se badh kar 50 (28 naye DataForge original, apne shabdo me, hint + reference solution + test rules ke saath) aur GATE questions 5 se badh kar 31 (26 naye original drill, CS + DA subjects, explanation ke saath). Jitna daava utna asal — Practice tab par ginti apne aap asal sankhya dikhati hai.
 - **Avatar sirf website par**: ladka-ladki avatar jodi Android app se hata di. Website ke upar wale hisse me original student ladka-ladki, laptop ke saath dost jaise, robot nahi; kisi tasveer/cartoon/brand ki copy nahi. App saaf aur halka.
