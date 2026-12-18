@@ -28,6 +28,6 @@ class WandaLocalKnowledgeTest {
 
     @Test
     fun sqlQuestion_getsSqlAnswer() {
-        assertTrue(WandaLocalKnowledge.answer("SQL kaise seekhu").contains("SQL"))
+        assertTrue(WandaLocalKnowledge.answer("SQL database samjhao").contains("SQL"))
     }
 }
