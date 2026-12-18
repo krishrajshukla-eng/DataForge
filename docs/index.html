@@ -189,9 +189,14 @@
     .header-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       white-space: nowrap;
+      margin-left: auto;
+      flex-shrink: 0;
     }
+    .download-btn { min-height: 40px; align-items: center; }
+    img { max-width: 100%; height: auto; }
+    .legend-card img { aspect-ratio: 1; }
     .signin-btn {
       display: inline-flex;
       align-items: center;
@@ -1519,7 +1524,10 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1080px) {
-      .header-in { flex-wrap: wrap; }
+      .header-in { flex-wrap: wrap; row-gap: 6px; }
+      .brand { flex: 0 1 auto; }
+      .header-actions { margin-left: auto; }
+      .signin-btn, .download-btn { padding: 8px 12px; font-size: 0.8rem; }
       .main-nav {
         order: 3;
         flex: 1 0 100%;
@@ -1533,6 +1541,14 @@
       .coach-btn { margin-left: auto; }
     }
 
+    @media (max-width: 640px) {
+      .header-in { gap: 8px; min-height: 54px; }
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 30px; height: 30px; }
+      .header-actions { gap: 6px; }
+      #theme-toggle { display: none; }
+      .signin-btn, .download-btn { padding: 7px 10px; font-size: 0.76rem; }
+    }
     @media (max-width: 920px) {
       .hero { padding: 44px 0 40px; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
