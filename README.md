@@ -166,6 +166,11 @@ disabled until the values below are provided.
    firebase deploy --only firestore:rules
    ```
 
+5. Website login: fill `apiKey`/`appId` in `docs/firebase-config.js`
+   (the only two empty values; web config is public, security is in the
+   Firestore rules). Console steps are in
+   [FIREBASE-SETUP.md](FIREBASE-SETUP.md).
+
 ### Release Signing & Publishing
 Once the updated workflow is in place, debug APKs will **not** be published
 anymore: pushes and pull requests will only run tests, lint, and a debug
