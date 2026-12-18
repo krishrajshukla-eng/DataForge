@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Owner section web + app
+- **App Owner section**: sirf verified owner email login par; learner ID ka aakhri hissa, samay, section, progress ginati, kul visitor, Firebase Spark capacity meter (50,000 reads/day, 20,000 writes/day) 70%/90% chetaavni ke saath, UPI jaanch ke baad premium activation code banana. AI sawal ka text owner ko bhi nahi dikhta.
+- **Web Owner section**: Firebase login na hone par nakli data nahi; asal owner data app se, capacity/privacy saaf, owner email par activation code suvidha.
+- **Firestore rules**: premium_activations collection sirf verified owner admin ke liye. Rules console me publish karna owner ka kaam hai.
+
 ## [1.4.1] - 2026-12-18
 
 ### Wanda online chat, Hindi awaaz, website nav saaf
