@@ -390,7 +390,7 @@ class DataForgeViewModel(
                         if (attempt == 0) kotlinx.coroutines.delay(1200)
                     }
                 }
-                if (reply.isEmpty() && lastError != null) throw lastError
+                if (reply.isEmpty() && lastError != null) throw lastError!!
                 val finalReply = reply.ifEmpty { WandaLocalKnowledge.answer(trimmed) }
                 _wandaMessages.value = _wandaMessages.value +
                     AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = finalReply)
