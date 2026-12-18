@@ -886,7 +886,7 @@ private fun DataForgeMainShell(
                         }
                         "Specification" -> {
                             Text("App: DataForge")
-                            Text("Version: 1.6.2 (10)")
+                            Text("Version: 1.6.3 (11)")
                             Text("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
                             Text("Android: " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")")
                             Text("Package: com.aistudio.dataforge.qrxmvd")
@@ -910,7 +910,7 @@ private fun DataForgeMainShell(
                             ) { Text("Progress Report kholo") }
                         }
                         "Modification" -> {
-                            Text("Version 1.6.2 me kya badla:")
+                            Text("Version 1.6.3 me kya badla:")
                             Text("• Avatar sirf website par, app saaf aur halka")
                             Text("• App ke garam, human-made rang; DF logo blink + LIVE nishan")
                             Text("• 51 Legend desh ke saath; coding 50, GATE 50, quiz 24 — kul 124 sawal")
