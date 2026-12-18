@@ -913,7 +913,7 @@ private fun DataForgeMainShell(
                             Text("Version 1.6.2 me kya badla:")
                             Text("• Avatar sirf website par, app saaf aur halka")
                             Text("• App ke garam, human-made rang; DF logo blink + LIVE nishan")
-                            Text("• 51 Legend desh ke saath; coding 50, GATE 31")
+                            Text("• 51 Legend desh ke saath; coding 50, GATE 50, quiz 24 — kul 124 sawal")
                             Text("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi")
                             Text("• Three-dots Settings menu profile se alag")
                         }

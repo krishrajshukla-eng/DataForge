@@ -1788,7 +1788,10 @@
     .welcome-main { max-width: 620px; }
     .avatar-pair-card { flex: 0 0 320px; background: #fff8ec; border: 1px solid #d8c3a5; border-radius: 24px; padding: 16px; color: #2b2118; box-shadow: 0 18px 50px rgba(59,42,25,.22); }
     .avatar-pair-card.light { background: var(--card); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow); }
-    .avatar-pair-svg { width: 100%; height: auto; display: block; }
+    .avatar-pair-svg { width: 100%; height: auto; display: block; animation: avatar-breathe 4.5s ease-in-out infinite; transform-origin: 50% 92%; }
+    @keyframes avatar-breathe { 0%,100% { transform: translateY(0) rotate(-.25deg); } 50% { transform: translateY(-3px) rotate(.25deg); } }
+    .avatar-names { font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .92rem; margin: 8px 2px 0; opacity: .92; transform: rotate(-.6deg); }
+    @media (prefers-reduced-motion: reduce) { .avatar-pair-svg { animation: none; } }
     .avatar-speech { background: #fff; color: #111827; border-radius: 16px; padding: 10px 12px; font-weight: 700; line-height: 1.45; margin: 10px 0; }
     .avatar-pair-card.light .avatar-speech { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
     .avatar-close { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
@@ -1911,7 +1914,8 @@
             <g><rect x="48" y="214" width="42" height="10" rx="3" fill="#7a9b76"/><rect x="52" y="204" width="36" height="10" rx="3" fill="#e9c46a"/></g>
             <g><path d="M292 218h34l-4 22h-26z" fill="#315c5b"/><path d="M309 218v-18M309 204c-12 2-18-6-18-16 12-1 18 6 18 16zm0-4c10-8 20-6 26 2-8 9-18 9-26-2z" fill="#7a9b76"/></g>
           </svg>
-      <p class="avatar-speech" id="avatar-pair-message">Welcome dost! Hum tumhaare saath hain — thakna mat, bahut aage jana hai.</p>
+      <p class="avatar-speech" id="avatar-pair-message">Namaste dost! Main Meera, ye Aarav — hum bhi student hain, tumhaare saath padh rahe hain. Chai rakho, thakna mat, bahut aage jana hai.</p>
+      <p class="avatar-names">— Meera &amp; Aarav, tumhaare padhai dost ☕</p>
       <button type="button" class="avatar-close" id="avatar-pair-close">Avatar band karo</button>
     </aside>
     </div>
@@ -2046,7 +2050,8 @@
             <g><rect x="48" y="214" width="42" height="10" rx="3" fill="#7a9b76"/><rect x="52" y="204" width="36" height="10" rx="3" fill="#e9c46a"/></g>
             <g><path d="M292 218h34l-4 22h-26z" fill="#315c5b"/><path d="M309 218v-18M309 204c-12 2-18-6-18-16 12-1 18 6 18 16zm0-4c10-8 20-6 26 2-8 9-18 9-26-2z" fill="#7a9b76"/></g>
           </svg>
-            <p class="avatar-speech" id="hero-avatar-message">Welcome dost! Aaj ka ek chhota kadam, kal ki badi jeet.</p>
+            <p class="avatar-speech" id="hero-avatar-message">Aaiye dost! Meera aur Aarav yahin hain — aaj ka ek chhota kadam, kal ki badi jeet. Galti ho to koi baat nahi, hum sab seekh rahe hain.</p>
+            <p class="avatar-names">— Meera &amp; Aarav, tumhaare padhai dost ☕</p>
             <button type="button" class="avatar-close" id="hero-avatar-close">Avatar band karo</button>
           </div>
           <ol class="loop-list">
@@ -2731,7 +2736,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.3</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
