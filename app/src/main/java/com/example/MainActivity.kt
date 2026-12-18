@@ -771,6 +771,7 @@ private fun DataForgeMainShell(
                         text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                    ProfileXp(xp = profile?.xp ?: 0, streakDays = profile?.streakDays ?: 1)
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
                         style = MaterialTheme.typography.bodySmall,
@@ -822,6 +823,12 @@ private fun DataForgeMainShell(
                         modifier = Modifier.fillMaxWidth().testTag("open_progress_report_button")
                     ) {
                         Text("⭐ Meri Progress Report")
+                    }
+                    OutlinedButton(
+                        onClick = { showProfileDialog = false; showHackathonDemo = true },
+                        modifier = Modifier.fillMaxWidth().testTag("hackathon_demo_button")
+                    ) {
+                        Text("Hackathon Demo (2 min, offline)")
                     }
                     OutlinedButton(
                         onClick = {
@@ -961,4 +968,10 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
             },
         contentAlignment = Alignment.TopCenter
     ) { content() }
+}
+
+@Composable
+private fun ProfileXp(xp: Int, streakDays: Int) {
+    AnimatedProgressBar(progress = (xp % 500) / 500f)
+    StreakFlame(days = streakDays)
 }
