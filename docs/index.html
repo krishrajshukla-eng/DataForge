@@ -2307,7 +2307,14 @@
   <div class="modal-backdrop" id="signin-modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
       <button type="button" class="modal-close" id="signin-close" aria-label="Close sign-in panel">✕</button>
-      <h2 id="signin-title">Sign in</h2>
+      <h2 id="signin-title">Sign in / Registration</h2>
+      <p><strong>Registration:</strong> naam aur email yahan bhar sakte ho, lekin asal account Android app me banta hai (Google ya email-password, Firebase Auth). Web par hum password nahi maangte — suraksha ke liye.</p>
+      <label for="reg-name">Naam</label>
+      <input class="field-input" id="reg-name" type="text" autocomplete="name" />
+      <label for="reg-email">Email</label>
+      <input class="field-input" id="reg-email" type="email" autocomplete="email" />
+      <p class="subnote" id="reg-msg">Terms aur Privacy footer me hain. Bot protection: app me quick math check + Firebase App Check.</p>
+      <a class="btn-primary" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">App me registration karo</a>
       <p><strong>Web par account ki zaroorat nahi hai.</strong> Is website ke saare free tools bina sign in ke chalte hain, aur tumhara DSA progress isi browser me local save hota hai.</p>
       <ul>
         <li><strong>Android app me</strong> Google se sign in hota hai — wahan progress sync hota hai.</li>
