@@ -432,10 +432,9 @@ fun OwnerDashboardScreen(
                         }
                     }
                 }
-            }
-
                 item { OwnerNewsQueue() }
                 item { OwnerUserList(visits = visits, activities = activities) }
+            }
 
             1 -> {
                 // LIVE HEALTH MONITOR + 5-MINUTE AUTO-REFRESH

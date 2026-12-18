@@ -874,8 +874,7 @@ private fun DataForgeMainShell(
                             runCatching {
                                 val docs = com.google.firebase.firestore.FirebaseFirestore.getInstance()
                                     .collection("news_submissions")
-                                    .whereEqualTo("userId", uid).limit(20).get()
-                                    .get().await().documents
+                                    .whereEqualTo("userId", uid).limit(20).get().await().documents
                                 if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. Career > AI Helper & News se bhejo."
                                 else docs.joinToString("\n") { d ->
                                     val badge = when (d.getString("status")) {
