@@ -43,8 +43,9 @@ class RefreshmentCatalogTest {
             assertTrue(legend.seekh.isNotBlank())
             assertTrue(legend.aajKaAction.isNotBlank())
             assertTrue(legend.initials.isNotBlank())
+            assertTrue(legend.country.isNotBlank())
         }
-        val required = setOf("aryabhata", "kalam", "einstein")
+        val required = setOf("aryabhata", "kalam", "einstein", "geoffrey_hinton", "yukihiro_matsumoto", "grace_hopper", "tim_berners_lee")
         assertTrue(RefreshmentCatalog.legends.map { it.id }.containsAll(required))
     }
 
