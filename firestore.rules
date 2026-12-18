@@ -275,6 +275,22 @@ service cloud.firestore {
     }
 
     // --- USER PROFILE & PRIVATE SUBCOLLECTIONS ---
+    // --- UNIQUE USERNAMES (Insta ki tarah, sabka alag) ---
+    // Doc id hi username hai. Get sabke liye khula hai taaki registration
+    // se pehle jaanch ho sake; isme sirf uid + samay hai, private data nahi.
+    // Create sirf apne uid ke liye, aur doc pehle se ho to create fail —
+    // isiliye do log ek username nahi le sakte. Update/delete band.
+    match /usernames/{username} {
+      allow get: if username.matches('^[a-z0-9_]{3,20}$');
+      allow list: if false;
+      allow create: if isSignedIn() &&
+                       username.matches('^[a-z0-9_]{3,20}$') &&
+                       incoming().keys().hasOnly(['uid', 'createdAt']) &&
+                       incoming().uid == request.auth.uid &&
+                       incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
     match /users/{userId} {
       allow get: if (isOwner(userId) || isOwnerAdmin()) && isValidId(userId);
       allow list: if isOwnerAdmin();

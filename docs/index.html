@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2481,7 +2481,7 @@
         <div class="tool-grid">
           <div>
             <h3 class="subhead" style="margin-top:0;">Aam sawaal</h3>
-            <p><strong>Sign in kaise karu?</strong> Website bina account chalta hai, progress isi browser me save hota hai. App me Google sign-in se sync hota hai.</p>
+            <p><strong>Sign in kaise karu?</strong> Website par upar Sign in se naya account banao ya purane ID-password/Google se login karo. Bina account bhi free tools chalte hain.</p>
             <p><strong>Premium kaise milega?</strong> Plans section me UPI payment ke baad form bhejo, jaanch ke baad activation code email par milega. Core learning hamesha free hai.</p>
             <p><strong>Wanda jawab nahi de rahi?</strong> Internet check karo. Internet na ho to Wanda offline gyaan se jawab deti hai; online AI busy ho to thodi der baad phir poochho.</p>
             <p><strong>Contact Us:</strong> <a href="mailto:live79584@gmail.com">live79584@gmail.com</a></p>
@@ -2516,22 +2516,38 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
       <button type="button" class="modal-close" id="signin-close" aria-label="Close sign-in panel">✕</button>
       <h2 id="signin-title">Sign in / Registration</h2>
-      <p><strong>Registration:</strong> naam aur email yahan bhar sakte ho, lekin asal account Android app me banta hai (Google ya email-password, Firebase Auth). Web par hum password nahi maangte — suraksha ke liye.</p>
-      <label for="reg-name">Naam</label>
-      <input class="field-input" id="reg-name" type="text" autocomplete="name" />
-      <label for="reg-email">Email</label>
-      <input class="field-input" id="reg-email" type="email" autocomplete="email" />
-      <p class="subnote" id="reg-msg">Terms aur Privacy footer me hain. Bot protection: app me quick math check + Firebase App Check.</p>
-      <a class="btn-primary" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">App me registration karo</a>
-      <p><strong>Web par account ki zaroorat nahi hai.</strong> Is website ke saare free tools bina sign in ke chalte hain, aur tumhara DSA progress isi browser me local save hota hai.</p>
-      <ul>
-        <li><strong>Android app me</strong> Google se sign in hota hai — wahan progress sync hota hai.</li>
-        <li><strong>Web par</strong> hum jhootha login nahi dikhate: yahan koi password nahi maanga jata.</li>
-        <li>Guest progress dusre device tak le jaana hai? Neeche se JSON export/import karo.</li>
-      </ul>
+      <p id="auth-state"><strong>Naya account banao ya purane ID-password se login karo.</strong> Account website aur app dono me chalega, progress account se judega. Password kabhi log nahi hota.</p>
+      <div class="modal-actions" role="tablist" aria-label="Login ya register">
+        <button type="button" class="btn-primary" id="auth-tab-login">Login</button>
+        <button type="button" class="btn-ghost" id="auth-tab-register">Register (naya account)</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <div id="auth-name-wrap" hidden>
+          <label for="auth-name">Naam</label>
+          <input class="field-input" id="auth-name" type="text" autocomplete="name" placeholder="Tumhara naam" />
+          <label for="auth-username">Unique username (Insta ki tarah, sabka alag)</label>
+          <input class="field-input" id="auth-username" type="text" autocomplete="username" placeholder="jaise rahul_learns" />
+          <p class="subnote" id="username-msg">3-20 akshar: chhote English akshar, number, underscore. Liya hua username doosra nahi le sakta.</p>
+        </div>
+        <label for="auth-email">Email</label>
+        <input class="field-input" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
+        <label for="auth-password">Password</label>
+        <input class="field-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Kam se kam 6 akshar" />
+        <div id="auth-math-wrap" hidden>
+          <label for="auth-math" id="auth-math-label">Bot jaanch: 3 + 4 = ?</label>
+          <input class="field-input" id="auth-math" type="number" inputmode="numeric" autocomplete="off" />
+        </div>
+        <p class="form-error" id="auth-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary" id="auth-submit">Login karo</button>
+          <button type="button" class="btn-ghost" id="auth-google">Google se sign in</button>
+          <button type="button" class="btn-ghost" id="auth-logout" hidden>Logout</button>
+        </div>
+      </form>
+      <p class="subnote">Bot protection: register par quick math jaanch + Firebase ki suraksha. Terms aur Privacy footer me hain. Bina account bhi free tools chalte hain.</p>
       <div class="modal-actions">
-        <button type="button" class="btn-primary" id="signin-continue">Continue without account</button>
-        <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app for Google sign-in</a>
+        <button type="button" class="btn-ghost" id="signin-continue">Continue without account</button>
+        <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
       </div>
       <div class="modal-actions" aria-label="Move your DSA progress">
         <button type="button" class="btn-ghost" id="signin-export">Export DSA progress (JSON)</button>
@@ -6183,6 +6199,166 @@
       initProfile();
       initSectionSlides();
     })();
+  </script>
+
+  <!-- Firebase Auth: web config public hoti hai, asal suraksha Firestore rules se.
+       apiKey/appId Firebase console > Project settings > Your apps > Web app se bharna hai. -->
+  <script type="module">
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "gen-lang-client-0484541423.firebaseapp.com",
+      projectId: "gen-lang-client-0484541423",
+      appId: ""
+    };
+    const FIRESTORE_DATABASE_ID = "ai-studio-android-dataforg-bb6143fe-b7d8-42a9-b45e-ed01754a1b2a";
+    const $id = (id) => document.getElementById(id);
+    let mode = "login";
+    let mathA = 3, mathB = 4;
+    function newMath() {
+      mathA = 2 + Math.floor(Math.random() * 7);
+      mathB = 2 + Math.floor(Math.random() * 7);
+      $id("auth-math-label").textContent = "Bot jaanch: " + mathA + " + " + mathB + " = ?";
+    }
+    function setMode(m) {
+      mode = m;
+      $id("auth-name-wrap").hidden = m !== "register";
+      $id("auth-math-wrap").hidden = m !== "register";
+      $id("auth-submit").textContent = m === "register" ? "Account banao" : "Login karo";
+      $id("auth-tab-login").className = m === "login" ? "btn-primary" : "btn-ghost";
+      $id("auth-tab-register").className = m === "register" ? "btn-primary" : "btn-ghost";
+      if (m === "register") newMath();
+    }
+    $id("auth-tab-login").addEventListener("click", () => setMode("login"));
+    $id("auth-tab-register").addEventListener("click", () => setMode("register"));
+    function showError(msg) {
+      const e = $id("auth-error");
+      e.hidden = !msg; e.textContent = msg || "";
+    }
+    function hindiError(err) {
+      const c = (err && err.code) || "";
+      if (c.includes("email-already-in-use")) return "Ye email pehle se registered hai. Login karo, ya doosra email use karo.";
+      if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "Email ya password galat hai. Jaanch karke phir koshish karo.";
+      if (c.includes("weak-password")) return "Password kamzor hai — kam se kam 6 akshar rakho.";
+      if (c.includes("invalid-email")) return "Email sahi nahi laga.";
+      if (c.includes("too-many-requests")) return "Bahut koshish ho gayi. Thodi der ruk kar phir aao.";
+      if (c.includes("popup-closed")) return "Google window band ho gayi. Phir koshish karo.";
+      if (c.includes("network")) return "Internet ki dikkat hai. Connection jaanch karo.";
+      if (c.includes("permission-denied")) return "Data save nahi hua — suraksha niyam ne roka. Owner ko batao, niyam publish karne honge.";
+      return "Kuch gadbad hui. Phir koshish karo. (" + c + ")";
+    }
+    const usernameOk = (u) => /^[a-z0-9_]{3,20}$/.test(u);
+    if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.appId) {
+      const msg = "Web login ka Firebase config abhi jodna baki hai (owner: Firebase console me Web app jod kar apiKey/appId yahan bharna hai). Tab tak app se login karo — account wahi chalega.";
+      $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); showError(msg); });
+      $id("auth-google").addEventListener("click", () => showError(msg));
+    } else {
+      const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+      ]);
+      const app = initializeApp(FIREBASE_CONFIG);
+      const auth = authMod.getAuth(app);
+      const db = fsMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+      async function usernameTaken(u) {
+        const snap = await fsMod.getDoc(fsMod.doc(db, "usernames", u));
+        return snap.exists();
+      }
+      $id("auth-username").addEventListener("blur", async () => {
+        const u = $id("auth-username").value.trim().toLowerCase();
+        const m = $id("username-msg");
+        if (!u) return;
+        if (!usernameOk(u)) { m.textContent = "Username 3-20 akshar: sirf chhote English akshar, number, underscore."; return; }
+        try {
+          m.textContent = await usernameTaken(u)
+            ? "Ye username liya hua hai. Sujhaav: " + u + Math.floor(10 + Math.random() * 89) + " ya " + u + "_df"
+            : "Ye username khali hai — tum le sakte ho.";
+        } catch (e) { m.textContent = "Username jaanch abhi nahi ho payi, account banate samay pakki jaanch hogi."; }
+      });
+      async function ensureProfile(user, name, username) {
+        const ref = fsMod.doc(db, "users", user.uid);
+        const snap = await fsMod.getDoc(ref);
+        let solved = [];
+        try { solved = JSON.parse(localStorage.getItem("dataforge.dsa.progress.v1") || "[]"); } catch (e) {}
+        if (!Array.isArray(solved)) solved = [];
+        const displayName = (name || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
+        if (!snap.exists()) {
+          await fsMod.setDoc(ref, {
+            userId: user.uid, displayName: displayName, track: "DATA_SCIENTIST",
+            skillLevel: "BEGINNER", dailyMinutes: 45, xp: 0, streakDays: 0,
+            completedTopicIds: [], solvedChallengeIds: solved.slice(0, 200),
+            bookmarkedResourceIds: [], upvotedPostIds: [],
+            createdAt: fsMod.serverTimestamp(), updatedAt: fsMod.serverTimestamp()
+          });
+        } else {
+          const merged = Array.from(new Set([].concat(snap.data().solvedChallengeIds || [], solved))).slice(0, 200);
+          await fsMod.updateDoc(ref, { displayName: displayName, solvedChallengeIds: merged, updatedAt: fsMod.serverTimestamp() });
+        }
+        try {
+          const prof = JSON.parse(localStorage.getItem("df-profile") || "{}");
+          prof.name = displayName; if (username) prof.username = username;
+          localStorage.setItem("df-profile", JSON.stringify(prof));
+        } catch (e) {}
+        await fsMod.addDoc(fsMod.collection(db, "user_activities"), {
+          userId: user.uid, section: "LEARN", createdAt: fsMod.serverTimestamp()
+        }).catch(() => {});
+      }
+      authMod.onAuthStateChanged(auth, (user) => {
+        const btn = $id("signin-open");
+        $id("auth-logout").hidden = !user;
+        if (user) {
+          btn.textContent = "👤 " + (user.displayName || (user.email || "Account").split("@")[0]);
+          $id("auth-state").innerHTML = "<strong>Login ho gaya:</strong> " + (user.email || "") + " — progress ab account se juda hai, app me bhi yahi account chalega.";
+        } else {
+          btn.textContent = "Sign in";
+        }
+      });
+      $id("auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault(); showError("");
+        const email = $id("auth-email").value.trim();
+        const password = $id("auth-password").value;
+        try {
+          if (mode === "register") {
+            const name = $id("auth-name").value.trim();
+            const username = $id("auth-username").value.trim().toLowerCase();
+            if (name.length < 2) return showError("Apna naam likho.");
+            if (!usernameOk(username)) return showError("Username 3-20 akshar: sirf chhote English akshar, number, underscore.");
+            if (Number($id("auth-math").value) !== mathA + mathB) { newMath(); return showError("Bot jaanch ka jawab galat hai. Naya sawal diya hai."); }
+            if (await usernameTaken(username)) return showError("Ye username liya hua hai. Sujhaav: " + username + Math.floor(10 + Math.random() * 89) + " ya " + username + "_df");
+            const cred = await authMod.createUserWithEmailAndPassword(auth, email, password);
+            try {
+              await fsMod.runTransaction(db, async (tx) => {
+                const uref = fsMod.doc(db, "usernames", username);
+                const usnap = await tx.get(uref);
+                if (usnap.exists()) throw new Error("username-taken");
+                tx.set(uref, { uid: cred.user.uid, createdAt: fsMod.serverTimestamp() });
+              });
+            } catch (err) {
+              await authMod.deleteUser(cred.user).catch(() => {});
+              return showError("Ye username abhi-abhi kisi aur ne le liya. Doosra username chuno.");
+            }
+            await authMod.updateProfile(cred.user, { displayName: name }).catch(() => {});
+            await ensureProfile(cred.user, name, username);
+          } else {
+            const cred = await authMod.signInWithEmailAndPassword(auth, email, password);
+            await ensureProfile(cred.user, "", "");
+          }
+          $id("signin-modal").hidden = true;
+        } catch (err) { showError(hindiError(err)); }
+      });
+      $id("auth-google").addEventListener("click", async () => {
+        showError("");
+        try {
+          const cred = await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider());
+          await ensureProfile(cred.user, "", "");
+          $id("signin-modal").hidden = true;
+        } catch (err) { showError(hindiError(err)); }
+      });
+      $id("auth-logout").addEventListener("click", async () => {
+        await authMod.signOut(auth).catch(() => {});
+        $id("auth-state").innerHTML = "<strong>Logout ho gaya.</strong> Phir login karne ke liye email-password ya Google use karo.";
+      });
+    }
   </script>
 </body>
 </html>
