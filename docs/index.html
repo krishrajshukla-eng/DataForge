@@ -1834,7 +1834,7 @@
       <div id="welcome-stage-1">
         <h1>Welcome to DataForge</h1>
         <p>Engineer ne engineer ke liye banaya hai</p>
-        <p id="avatar-greeting" style="font-size:1.15rem;">Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪</p>
+        <p id="avatar-greeting" style="font-size:1.15rem;">DataForge me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.</p>
         <label for="lang-select">Bhasha / Language</label>
         <select class="field-input" id="lang-select" style="max-width:220px;margin:8px auto;">
           <option value="hinglish">Hinglish</option>
@@ -6158,9 +6158,9 @@
 
       function initAvatarGreeting() {
         var greetings = {
-          hinglish: "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪",
-          hindi: "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪",
-          english: "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
+          hinglish: "DataForge me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.",
+          hindi: "DataForge में आपका स्वागत है। आइए, आपके career की growth की शुरुआत करते हैं।",
+          english: "Welcome to DataForge. Let us begin your career growth, one honest step at a time."
         };
         var sel = $("#lang-select");
         if (!sel) return;
@@ -6173,38 +6173,46 @@
         apply();
       }
 
-      function avatarMessage(mins, lang, who) {
+      function timeGreeting(lang, who) {
+        var h = new Date().getHours();
+        var part = h < 5 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
+        if (lang === "english") return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : part === "evening" ? "Good evening" : "Good evening") + ", " + who + ". Welcome to DataForge — let us begin your career growth, one honest step at a time.";
+        if (lang === "hindi") return (part === "morning" ? "सुप्रभात" : part === "afternoon" ? "नमस्कार" : "शुभ संध्या") + ", " + who + "। DataForge में आपका स्वागत है — आइए, आपके career की growth की शुरुआत करते हैं, एक-एक सच्चे कदम के साथ।";
+        return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening") + ", " + who + ". DataForge me aapka swagat hai — aaiye, aapke career growth ki shuruaat karte hain, ek-ek sacche kadam ke saath.";
+      }
+      function avatarMessage(mins, lang, name) {
+        var who = name ? name : (lang === "hindi" ? "सर/मैम" : "sir/ma'am");
         var interesting = {
           hinglish: [
-            "RUKNA NHI H, " + who + " — AAPKO BHOT AAGE JANA H!",
-            "Ek chhota kadam aaj, kal bada result. Lage raho " + who + "!",
-            "Galti matlab data mila — usse seekho, daro mat " + who + ".",
-            "Focus ek cheez par, phone side me. Tum kar sakte ho " + who + "!",
-            "Legend bhi roz thoda-thoda karke bane the. Aaj tumhari baari hai " + who + "."
+            who + ", rukna nahi hai — aapko bahut aage jaana hai. Bas aaj ka kaam imaandari se poora kijiye.",
+            "Ek chhota kadam aaj, kal bada result, " + who + ". Lage rahiye, hum saath hain.",
+            "Galti ho gayi to ghabraiye mat, " + who + ". Galti hi batati hai ki seekhna kahan hai.",
+            "Phone thodi der side me rakhiye, " + who + ", aur ek hi cheez par dhyaan dijiye. Aap kar sakte hain.",
+            "Bade log bhi roz thoda-thoda karke bane the, " + who + ". Aaj aapki baari hai."
           ],
           hindi: [
-            "रुकना नहीं है, " + who + " — आपको बहुत आगे जाना है!",
-            "आज का एक छोटा कदम, कल का बड़ा परिणाम। लगे रहो " + who + "!",
-            "गलती मतलब जानकारी मिली — उससे सीखो, डरो मत " + who + "।",
-            "ध्यान एक चीज़ पर, फ़ोन किनारे। तुम कर सकते हो " + who + "!",
-            "महान लोग भी रोज़ थोड़ा-थोड़ा करके बने थे। आज तुम्हारी बारी है " + who + "।"
+            who + ", रुकना नहीं है — आपको बहुत आगे जाना है। बस आज का काम ईमानदारी से पूरा कीजिए।",
+            "आज का एक छोटा कदम, कल का बड़ा परिणाम, " + who + "। लगे रहिए, हम साथ हैं।",
+            "गलती हो गई तो घबराइए मत, " + who + "। गलती ही बताती है कि सीखना कहाँ है।",
+            "फ़ोन थोड़ी देर किनारे रखिए, " + who + ", और एक ही चीज़ पर ध्यान दीजिए। आप कर सकते हैं।",
+            "महान लोग भी रोज़ थोड़ा-थोड़ा करके बने थे, " + who + "। आज आपकी बारी है।"
           ],
           english: [
-            "RUKNA NHI H, " + who + " — AAPKO BHOT AAGE JANA H! (Do not stop, you have far to go.)",
-            "One small step today, a big result tomorrow. Keep going " + who + "!",
-            "A mistake is data — learn from it, do not fear it " + who + ".",
-            "Focus on one thing, phone aside. You can do it " + who + "!",
-            "Legends were built a little every day. Today is your turn " + who + "."
+            who + ", please do not stop — you have a long way to go. Just finish today's work honestly.",
+            "One small step today, a big result tomorrow, " + who + ". Keep going, we are with you.",
+            "If you made a mistake, do not worry, " + who + ". A mistake shows you exactly what to learn next.",
+            "Please keep the phone aside for a while, " + who + ", and focus on one thing. You can do it.",
+            "Great people were built a little every day, " + who + ". Today is your turn."
           ]
         };
-        if (mins >= 120) return lang === "english" ? "🔥 2 hours, " + who + "! Aaj mood me ho boss, aag laga doge — aise hi kaam karte raho, development zaroori hogi!" : lang === "hindi" ? "🔥 2 घंटे, " + who + "! आज मूड में हो boss, आग लगा दोगे — ऐसे ही काम करते रहो, development ज़रूरी होगी!" : "🔥 2 ghante, " + who + "! Aaj mood me ho boss, aag laga doge — aise hi kaam karte raho, development zaroori hogi!";
-        if (mins >= 60) return lang === "english" ? "💪 1 hour done, " + who + " — RUKNA NHI H, AAPKO BHOT AAGE JANA H!" : lang === "hindi" ? "💪 1 घंटा हो गया, " + who + " — रुकना नहीं है, आपको बहुत आगे जाना है!" : "💪 1 ghanta ho gaya, " + who + " — RUKNA NHI H, AAPKO BHOT AAGE JANA H!";
-        if (mins >= 45) return lang === "english" ? "☕ " + who + ", 45 minutes done — chai pi lo, then back to it." : lang === "hindi" ? "☕ " + who + ", 45 मिनट हो गए — चाय पी लो, फिर लग जाओ।" : "☕ " + who + ", 45 minute ho gaye — chai pi lo, phir lag jao.";
+        if (mins >= 120) return lang === "english" ? "🔥 Two hours of honest work, " + who + ". You are in full flow today — keep going like this, your development will surely grow." : lang === "hindi" ? "🔥 दो घंटे की ईमानदार मेहनत, " + who + "। आज आप पूरी लगन में हैं — ऐसे ही काम करते रहिए, आपकी तरक्की ज़रूर होगी।" : "🔥 Do ghante ki imaandaar mehnat, " + who + ". Aaj aap poori lagan me hain — aise hi kaam karte rahiye, aapki tarakki zaroor hogi.";
+        if (mins >= 60) return lang === "english" ? "💪 One hour done, " + who + ". Please do not stop now — you have a long way to go, and you are on the right path." : lang === "hindi" ? "💪 एक घंटा पूरा हुआ, " + who + "। अब रुकिए मत — आपको बहुत आगे जाना है, और आप सही रास्ते पर हैं।" : "💪 Ek ghanta poora hua, " + who + ". Ab rukiye mat — aapko bahut aage jaana hai, aur aap sahi raaste par hain.";
+        if (mins >= 45) return lang === "english" ? "☕ Forty-five minutes done, " + who + ". Please have a cup of tea, rest your eyes, and then come back fresh." : lang === "hindi" ? "☕ पैंतालीस मिनट पूरे हुए, " + who + "। कृपया एक कप चाय पीजिए, आँखों को आराम दीजिए, फिर तरोताज़ा होकर लौटिए।" : "☕ Paintaalees minute poore hue, " + who + ". Kripya ek cup chai peejiye, aankhon ko aaram deejiye, phir taaza hokar lautiye.";
         if (mins >= 10) {
           var list = interesting[lang] || interesting.hinglish;
           return list[Math.floor(mins / 10) % list.length];
         }
-        return lang === "english" ? "Welcome, " + who + "! Keep working — do not tire, you have far to go. 💪" : lang === "hindi" ? "आइए " + who + "! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪" : "Aaiye " + who + "! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪";
+        return timeGreeting(lang, who);
       }
       function initTimeGreeting() {
         var start = Date.now();
@@ -6222,7 +6230,7 @@
           var lang = "hinglish", name = "";
           try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
           try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").split(" ")[0]; } catch (e) {}
-          var msg = avatarMessage(mins, lang, name || "boss");
+          var msg = avatarMessage(mins, lang, name);
           ["#time-greeting", "#avatar-pair-message", "#hero-avatar-message"].forEach(function (sel) {
             var el = $(sel); if (el) el.textContent = msg;
           });

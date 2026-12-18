@@ -1622,10 +1622,14 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {
                 Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
+                val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
                 val greeting = when (lang) {
-                    "english" -> "Welcome, friend — learn a little every day, go far."
-                    "hindi" -> "स्वागत है दोस्त — रोज़ थोड़ा सीखो, बहुत आगे जाओ।"
-                    else -> "Aaiye dost — roz thoda seekho, rukna nahi hai, bahut aage jana hai."
+                    "english" -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
+                        ", sir/ma'am. Welcome to DataForge — let us begin your career growth."
+                    "hindi" -> (if (hour < 12) "सुप्रभात" else if (hour < 17) "नमस्कार" else "शुभ संध्या") +
+                        ", सर/मैम। DataForge में आपका स्वागत है — आइए, आपके career की growth की शुरुआत करते हैं।"
+                    else -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
+                        ", sir/ma'am. DataForge me aapka swagat hai — aaiye, aapke career growth ki shuruaat karte hain."
                 }
                 Text(
                     greeting,
