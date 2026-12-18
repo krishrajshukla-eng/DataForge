@@ -1285,7 +1285,7 @@ private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit
             }
             Spacer(modifier = Modifier.height(36.dp))
             Text(
-                "Developed and Designed by Krishraj Shukla",
+                "Developed and Designed by Krishraj Shukla — ek student engineer, tumhaare jaise doston ke liye ☕",
                 style = MaterialTheme.typography.bodySmall,
                 color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
             )
