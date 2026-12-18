@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="DataForge — From Learning to Engineering" />
   <meta name="twitter:description" content="A practical engineering and career platform for college students, fresh graduates and early-career engineers." />
   <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b4e2f'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
@@ -1651,16 +1651,54 @@
       #cert-area, #cert-area * { visibility: visible; }
       #cert-area { position: absolute; inset: 24px; }
     }
+
+    body[data-theme="dark"] { --canvas:#070b14; --ink:#f3f6fb; --card:#111827; --warm:#0d1526; --muted:rgba(226,232,240,.78); --faint:rgba(226,232,240,.72); --line:rgba(192,199,209,.22); --line-strong:rgba(192,199,209,.35); --brand:#22c55e; --brand-dark:#16a34a; }
+    body[data-theme="eye"] { --canvas:#f5ecd7; --ink:#3a3428; --card:#fbf3df; --warm:#efe3c8; --muted:rgba(58,52,40,.78); --faint:rgba(58,52,40,.72); --brand:#2f6b4f; --brand-dark:#24563f; }
+    .brand-mark { border-radius:9px; }
+    .welcome-overlay { position:fixed; inset:0; z-index:90; background:#070b14; color:#fff; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; }
+    .welcome-overlay[hidden] { display:none; }
+    .welcome-logo { width:92px; height:92px; animation:welcomePulse 2.2s ease-in-out infinite; }
+    @keyframes welcomePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    .welcome-legend { margin:22px auto; max-width:420px; border:1px solid #22c55e; border-radius:24px; padding:22px; background:#111827; transition:opacity .4s ease, transform .4s ease; }
+    .welcome-mono { font-size:3rem; font-weight:900; background:linear-gradient(90deg,#22c55e,#0ea5e9,#c0c7d1,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .welcome-energy { background:linear-gradient(90deg,#22c55e,#0ea5e9,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    @media (prefers-reduced-motion: reduce) { .welcome-logo{animation:none} .welcome-legend{transition:none} }
+    .hero-stats { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .hero-stat { border:1px solid var(--line-strong); border-radius:16px; padding:12px 16px; background:var(--card); }
+    .hero-stat strong { font-size:1.35rem; display:block; }
   </style>
 </head>
 <body>
+  
+  <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-label="Welcome to DataForge">
+    <div>
+      <img class="welcome-logo" src="logo.svg" alt="DataForge logo" />
+      <div id="welcome-stage-1">
+        <h1>Welcome to DataForge</h1>
+        <p>Engineer ne engineer ke liye banaya hai</p>
+        <div class="welcome-legend" id="welcome-legend">
+          <div class="welcome-mono" id="welcome-mono">AK</div>
+          <h2 id="welcome-legend-name">Dr. A.P.J. Abdul Kalam</h2>
+          <p id="welcome-legend-line">Sapne, mehnat aur rocket vigyaan</p>
+        </div>
+        <button type="button" class="btn-primary" id="welcome-explore">Explore DataForge</button>
+        <p class="subnote">Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.</p>
+      </div>
+      <div id="welcome-stage-2" hidden>
+        <h1 class="welcome-energy">Welcome to Legend Organizational Unit</h1>
+        <h2 class="welcome-energy">The Web Platform Designed for Engineers</h2>
+        <button type="button" class="btn-primary" id="welcome-start">Explore Now</button>
+      </div>
+      <p style="margin-top:34px;color:#c0c7d1;">Developed and Designed by Krishraj Shukla</p>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript><p class="noscript-note"><strong>JavaScript band hai.</strong> DataForge ke interactive tools (DSA practice, Field Lab, Refreshment, Wanda) ke liye JavaScript chahiye. Android app yahan se download kar sakte ho: <a href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">Download Android app</a>.</p></noscript>
 
   <header class="site-header">
     <div class="wrap header-in">
       <a class="brand" href="#top" aria-label="DataForge home">
-        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <img class="brand-mark" src="logo.svg" alt="" width="34" height="34" />
         <span>DataForge</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -1672,6 +1710,7 @@
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
+        <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Theme</button>
         <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
       </div>
@@ -1689,6 +1728,12 @@
           <div class="hero-actions">
             <a class="btn-primary btn-download-hero" href="#field-lab">Start with Field Lab</a>
             <a class="btn-ghost" href="#pathfinder">See Career Pathway</a>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>100</strong>DSA problem</div>
+              <div class="hero-stat"><strong>56</strong>AI agent guide</div>
+              <div class="hero-stat"><strong>16</strong>Legend card</div>
+              <div class="hero-stat"><strong>Top 100</strong>khabar official srot se</div>
+            </div>
             <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android app (free)</a>
           </div>
           <p class="hero-lead" style="font-size:0.92rem;margin-top:10px;">Web tools work without an account — your DSA progress is saved in this browser. In the Android app, sign in with Google to sync your progress.</p>
@@ -2357,7 +2402,7 @@
     <div class="wrap footer-in">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="DataForge home">
-          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <img class="brand-mark" src="logo.svg" alt="" width="34" height="34" />
           <span>DataForge</span>
         </a>
         <p>For curious builders finding their next direction. Start small. Build something real.</p>
@@ -5469,6 +5514,49 @@
           status.textContent = "Tumhara email app khul raha hai — wahan se bhejo. Khabar jaanch ke baad hi site par aayegi.";
         });
       }
+
+      function initWelcomeTheme() {
+        var saved = "light";
+        try { saved = localStorage.getItem("df-theme") || "light"; } catch (e) {}
+        document.body.setAttribute("data-theme", saved);
+        $("#theme-toggle").addEventListener("click", function () {
+          var cur = document.body.getAttribute("data-theme") || "light";
+          var next = cur === "light" ? "dark" : cur === "dark" ? "eye" : "light";
+          document.body.setAttribute("data-theme", next);
+          try { localStorage.setItem("df-theme", next); } catch (e) {}
+          this.textContent = next === "eye" ? "Eye Comfort" : next === "dark" ? "Dark" : "Light";
+        });
+        $("#theme-toggle").textContent = saved === "eye" ? "Eye Comfort" : saved === "dark" ? "Dark" : "Light";
+        var legends = [
+          ["AK", "Dr. A.P.J. Abdul Kalam", "Sapne, mehnat aur rocket vigyaan"],
+          ["AR", "Aryabhata", "Ganit aur khagol ki neev"],
+          ["AL", "Ada Lovelace", "Pehli programmer ki soch"],
+          ["AT", "Alan Turing", "Computer ki neev"],
+          ["MC", "Marie Curie", "Shodh me lagan"],
+          ["SR", "Srinivasa Ramanujan", "Ganit ki pratibha"]
+        ];
+        var i = 0;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced) {
+          setInterval(function () {
+            i = (i + 1) % legends.length;
+            $("#welcome-mono").textContent = legends[i][0];
+            $("#welcome-legend-name").textContent = legends[i][1];
+            $("#welcome-legend-line").textContent = legends[i][2];
+          }, 2200);
+        }
+        try {
+          if (sessionStorage.getItem("df-welcome-done")) $("#welcome-overlay").hidden = true;
+        } catch (e) {}
+        $("#welcome-explore").addEventListener("click", function () {
+          $("#welcome-stage-1").hidden = true;
+          $("#welcome-stage-2").hidden = false;
+        });
+        $("#welcome-start").addEventListener("click", function () {
+          $("#welcome-overlay").hidden = true;
+          try { sessionStorage.setItem("df-welcome-done", "1"); } catch (e) {}
+        });
+      }
       function initProfile() {
         try {
           var saved = JSON.parse(localStorage.getItem("df-profile") || "{}");
@@ -5528,6 +5616,7 @@
           $("#help-form-status").textContent = "Tumhara email app khul raha hai — wahan se bhej do, hum padh kar sudhaar karenge.";
         });
       }
+      initWelcomeTheme();
       initAiHelper();
       initNews();
       initNewsSubmit();

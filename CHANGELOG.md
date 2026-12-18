@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Welcome, logo, theme
+- Energetic green/silver/blue/orange DF logo app icon, website favicon/header aur README me ek jaisa.
+- Welcome interface web + app: Legend slide animation (legal photo na milne par original monogram, koi copy photo nahi), Explore DataForge, phir Legend Organizational Unit / Web Platform Designed for Engineers, Developed and Designed by Krishraj Shukla.
+- Theme teeno: Dark, Light, Eye Comfort — pasand yaad rehti hai. Website bhara aur santulit, hero aankde ke saath.
+
 ### History section
 - Profile/three dots me Meri History: section gaya, quiz diya, khabar bheji — samay ke saath, sirf khud ko. AI sawal text history me nahi. Web par is browser ki activity.
 

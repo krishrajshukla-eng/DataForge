@@ -167,7 +167,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            var isDarkTheme by rememberSaveable { mutableStateOf(true) }
+            var themeMode by rememberSaveable { mutableStateOf("dark") } // dark | light | eye
+            val isDarkTheme = themeMode == "dark"
             var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
 
             val baseDensity = LocalDensity.current
@@ -179,7 +180,7 @@ class MainActivity : ComponentActivity() {
             }
 
             CompositionLocalProvider(LocalDensity provides scaledDensity) {
-                DataForgeTheme(darkTheme = isDarkTheme) {
+                DataForgeTheme(darkTheme = isDarkTheme, eyeComfort = themeMode == "eye") {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
@@ -190,7 +191,7 @@ class MainActivity : ComponentActivity() {
                             onZoomIn = { zoomScale = (zoomScale + 0.1f).coerceAtMost(MAX_ZOOM) },
                             onZoomOut = { zoomScale = (zoomScale - 0.1f).coerceAtLeast(MIN_ZOOM) },
                             onResetZoom = { zoomScale = 1.0f },
-                            onToggleTheme = { isDarkTheme = !isDarkTheme }
+                            onToggleTheme = { themeMode = when (themeMode) { "dark" -> "light"; "light" -> "eye"; else -> "dark" } }
                         )
                     }
                 }
@@ -218,6 +219,16 @@ private fun AppNavigation(
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
+    var welcomeDone by rememberSaveable { mutableStateOf(false) }
+    var welcomeStage by rememberSaveable { mutableIntStateOf(0) }
+    if (!welcomeDone) {
+        WelcomeScreen(
+            stage = welcomeStage,
+            onExplore = { welcomeStage = 1 },
+            onStart = { welcomeDone = true }
+        )
+        return
+    }
     val user = currentUser
     if (user == null) {
         AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
@@ -941,7 +952,7 @@ private fun DataForgeMainShell(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text(if (isDarkTheme) "Light" else "Dark")
+                            Text(if (isDarkTheme) "Light / Eye Comfort" else "Dark / Eye Comfort")
                         }
                         OutlinedButton(
                             onClick = onResetZoom,
@@ -1162,3 +1173,107 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
     ) { content() }
 }
 
+
+
+@Composable
+private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit) {
+    val legends = listOf(
+        "Aryabhata" to "Ganit aur khagol ki neev",
+        "Dr. A.P.J. Abdul Kalam" to "Sapne, mehnat aur rocket vigyaan",
+        "Ada Lovelace" to "Pehli programmer ki soch",
+        "Alan Turing" to "Computer ki neev",
+        "Marie Curie" to "Shodh me lagan",
+        "Srinivasa Ramanujan" to "Ganit ki pratibha"
+    )
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(2200)
+            index = (index + 1) % legends.size
+        }
+    }
+    val colors = listOf(
+        androidx.compose.ui.graphics.Color(0xFF22C55E),
+        androidx.compose.ui.graphics.Color(0xFF0EA5E9),
+        androidx.compose.ui.graphics.Color(0xFFC0C7D1),
+        androidx.compose.ui.graphics.Color(0xFFF97316)
+    )
+    Surface(modifier = Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFF070B14)) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+        ) {
+            Text(
+                "DF",
+                style = MaterialTheme.typography.displayLarge,
+                color = colors[index % colors.size],
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            if (stage == 0) {
+                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text(
+                    "Engineer ne engineer ke liye banaya hai",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
+                )
+                Spacer(modifier = Modifier.height(28.dp))
+                val (name, line) = legends[index]
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = androidx.compose.ui.graphics.Color(0xFF111827),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, colors[index % colors.size])
+                ) {
+                    Column(
+                        modifier = Modifier.padding(24.dp),
+                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            name.split(" ").mapNotNull { it.firstOrNull() }.take(2).joinToString(""),
+                            style = MaterialTheme.typography.displaySmall,
+                            color = colors[index % colors.size],
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+                        )
+                        Text(name, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White)
+                        Text(line, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFFC0C7D1))
+                    }
+                }
+                Spacer(modifier = Modifier.height(28.dp))
+                Button(onClick = onExplore, modifier = Modifier.fillMaxWidth().testTag("welcome_explore_button")) {
+                    Text("Explore DataForge")
+                }
+                Text(
+                    "Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = androidx.compose.ui.graphics.Color(0xFF9AA3B2)
+                )
+            } else {
+                Text(
+                    "Welcome to Legend Organizational Unit",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = colors[0],
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    "The Web Platform Designed for Engineers",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = colors[3],
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(28.dp))
+                Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_start_button")) {
+                    Text("Explore Now")
+                }
+            }
+            Spacer(modifier = Modifier.height(36.dp))
+            Text(
+                "Developed and Designed by Krishraj Shukla",
+                style = MaterialTheme.typography.bodySmall,
+                color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
+            )
+        }
+    }
+}
