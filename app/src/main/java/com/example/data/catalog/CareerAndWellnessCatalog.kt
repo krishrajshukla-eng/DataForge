@@ -2007,6 +2007,196 @@ def height(node):
             options = listOf("Inadmissible", "Admissible", "Consistent only if zero", "Greedy"),
             correctIndex = 1,
             explanation = "An admissible heuristic never overestimates, guaranteeing optimal A* with tree search."
+        ),
+        GateQuestion(
+            id = "gate_extra_1",
+            subject = "Algorithms (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "What is the worst-case time to search in a balanced binary search tree with n keys?",
+            options = listOf("O(1)", "O(log n)", "O(n)", "O(n log n)"),
+            correctIndex = 1,
+            explanation = "Height of a balanced BST is O(log n), and search follows one root-to-leaf path."
+        ),
+        GateQuestion(
+            id = "gate_extra_2",
+            subject = "Data Structures (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Which structure gives amortized O(1) enqueue and dequeue?",
+            options = listOf("Stack only", "Queue using two stacks", "Sorted array", "Binary heap"),
+            correctIndex = 1,
+            explanation = "Each element moves between the two stacks at most once, so operations are amortized O(1)."
+        ),
+        GateQuestion(
+            id = "gate_extra_3",
+            subject = "Operating Systems (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A system has 3 processes each needing at most 2 units of a resource. Minimum total units that guarantee no deadlock is:",
+            options = listOf("3", "4", "5", "6"),
+            correctIndex = 1,
+            explanation = "With 4 units, by pigeonhole at least one process can get 2 units and finish; 3 units can leave each holding 1."
+        ),
+        GateQuestion(
+            id = "gate_extra_4",
+            subject = "DBMS & SQL (GATE CS/DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "In SQL, which clause filters groups after GROUP BY?",
+            options = listOf("WHERE", "HAVING", "ORDER BY", "LIMIT"),
+            correctIndex = 1,
+            explanation = "HAVING filters aggregated groups; WHERE filters rows before grouping."
+        ),
+        GateQuestion(
+            id = "gate_extra_5",
+            subject = "Computer Networks (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A link has bandwidth 20 Mbps and propagation delay 10 ms. Bandwidth-delay product is:",
+            options = listOf("20 kbit", "200 kbit", "2 Mbit", "200 Mbit"),
+            correctIndex = 1,
+            explanation = "20 x 10^6 bits/s x 0.01 s = 200,000 bits = 200 kbit."
+        ),
+        GateQuestion(
+            id = "gate_extra_6",
+            subject = "Theory of Computation (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Which language is context-free but not regular?",
+            options = listOf("a^n b^n for n>=0", "All strings over {a,b}", "Strings with even length", "Strings ending with a"),
+            correctIndex = 0,
+            explanation = "a^n b^n needs counting memory, a pushdown automaton can do it, a finite automaton cannot."
+        ),
+        GateQuestion(
+            id = "gate_extra_7",
+            subject = "Linear Algebra (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "If A is invertible, rank(A) for an n x n matrix is:",
+            options = listOf("0", "1", "n-1", "n"),
+            correctIndex = 3,
+            explanation = "An invertible n x n matrix has full rank n."
+        ),
+        GateQuestion(
+            id = "gate_extra_8",
+            subject = "Probability & Statistics (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "If X and Y are independent with Var(X)=4 and Var(Y)=9, Var(X-Y) is:",
+            options = listOf("5", "13", "1", "36"),
+            correctIndex = 1,
+            explanation = "For independent variables variances add even for difference: 4+9=13."
+        ),
+        GateQuestion(
+            id = "gate_extra_9",
+            subject = "Machine Learning (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Which metric is best when false negatives are very costly in screening?",
+            options = listOf("Precision", "Recall", "Accuracy only", "Specificity only"),
+            correctIndex = 1,
+            explanation = "Recall measures how many actual positives are caught, so high recall reduces missed cases."
+        ),
+        GateQuestion(
+            id = "gate_extra_10",
+            subject = "Machine Learning (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "L1 regularization mainly encourages:",
+            options = listOf("Dense weights", "Sparse weights", "Larger learning rate", "No bias term"),
+            correctIndex = 1,
+            explanation = "L1 penalty pushes many coefficients exactly to zero, giving sparsity."
+        ),
+        GateQuestion(
+            id = "gate_extra_11",
+            subject = "Calculus & Optimization (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Gradient descent on f(x)=x^2 from x=3 with learning rate 0.1 gives next x:",
+            options = listOf("2.4", "2.7", "3.6", "0.6"),
+            correctIndex = 0,
+            explanation = "f'(3)=6, so x=3-0.1x6=2.4."
+        ),
+        GateQuestion(
+            id = "gate_extra_12",
+            subject = "Discrete Mathematics (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Number of edges in a tree with 15 vertices is:",
+            options = listOf("14", "15", "16", "105"),
+            correctIndex = 0,
+            explanation = "A tree on n vertices has n-1 edges."
+        ),
+        GateQuestion(
+            id = "gate_extra_13",
+            subject = "Computer Organization (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A cache has hit time 1 ns, miss penalty 100 ns, miss rate 2%. Average access time is about:",
+            options = listOf("1 ns", "3 ns", "21 ns", "100 ns"),
+            correctIndex = 1,
+            explanation = "AMAT = 1 + 0.02 x 100 = 3 ns."
+        ),
+        GateQuestion(
+            id = "gate_extra_14",
+            subject = "Compiler Design (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Which grammar class is parsed by LR parsers most generally?",
+            options = listOf("Regular only", "Context-free deterministic", "Unrestricted", "Context-sensitive only"),
+            correctIndex = 1,
+            explanation = "LR parsers handle deterministic context-free grammars."
+        ),
+        GateQuestion(
+            id = "gate_extra_15",
+            subject = "Artificial Intelligence (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "In minimax, MAX node chooses:",
+            options = listOf("Minimum child value", "Maximum child value", "Average child value", "Random child"),
+            correctIndex = 1,
+            explanation = "MAX picks the move with maximum utility assuming optimal opponent."
+        ),
+        GateQuestion(
+            id = "gate_extra_16",
+            subject = "Data Structures (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "Building a binary heap bottom-up is O(n) because:",
+            options = listOf("Every node is leaf", "Most nodes are near leaves with small height", "Sorting is O(n)", "Heap height is constant"),
+            correctIndex = 1,
+            explanation = "Most nodes sit near bottom, so total heapify work sums to O(n)."
+        ),
+        GateQuestion(
+            id = "gate_extra_17",
+            subject = "Operating Systems (GATE CS)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "Thrashing mainly happens when:",
+            options = listOf("CPU is idle", "Working set exceeds available frames", "Disk is empty", "Only one process runs"),
+            correctIndex = 1,
+            explanation = "Too many page faults from insufficient frames cause thrashing."
+        ),
+        GateQuestion(
+            id = "gate_extra_18",
+            subject = "DBMS & SQL (GATE CS/DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 2,
+            prompt = "A transaction schedule that is conflict serializable is guaranteed to be:",
+            options = listOf("Recoverable always", "Equivalent to some serial schedule", "Deadlock free", "Strict"),
+            correctIndex = 1,
+            explanation = "Conflict serializability means precedence graph is acyclic and schedule equals a serial order."
+        ),
+        GateQuestion(
+            id = "gate_extra_19",
+            subject = "Probability & Statistics (GATE DA)",
+            yearTag = "DataForge Original Drill",
+            marks = 1,
+            prompt = "For a fair coin tossed twice, probability of exactly one head is:",
+            options = listOf("1/4", "1/2", "3/4", "1"),
+            correctIndex = 1,
+            explanation = "Outcomes HT and TH out of 4 give 2/4 = 1/2."
         )
     )
 

@@ -154,7 +154,6 @@ import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.ResearchFeedScreen
 import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
-import com.example.ui.screens.WandaRed
 import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DataForgeTheme
@@ -417,7 +416,8 @@ private fun DataForgeMainShell(
             isLoading = wandaLoading,
             onSendMessage = { msg -> viewModel.sendWandaMessage(msg) },
             onClearChat = { viewModel.clearWandaChat() },
-            onBack = { showWanda = false }
+            onBack = { showWanda = false },
+            themeMode = themeMode
         )
         return
     }
@@ -645,7 +645,7 @@ private fun DataForgeMainShell(
             },
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
-                    WandaFab(onClick = { showWanda = true })
+                    WandaFab(themeMode = themeMode, onClick = { showWanda = true })
                 }
             },
         ) { innerPadding ->
@@ -886,7 +886,7 @@ private fun DataForgeMainShell(
                         }
                         "Specification" -> {
                             Text("App: DataForge")
-                            Text("Version: 1.6.2 (10)")
+                            Text("Version: 1.6.3 (11)")
                             Text("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
                             Text("Android: " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")")
                             Text("Package: com.aistudio.dataforge.qrxmvd")
@@ -910,10 +910,10 @@ private fun DataForgeMainShell(
                             ) { Text("Progress Report kholo") }
                         }
                         "Modification" -> {
-                            Text("Version 1.6.2 me kya badla:")
+                            Text("Version 1.6.3 me kya badla:")
                             Text("• Avatar sirf website par, app saaf aur halka")
                             Text("• App ke garam, human-made rang; DF logo blink + LIVE nishan")
-                            Text("• 51 Legend desh ke saath; coding 50, GATE 31")
+                            Text("• 51 Legend desh ke saath; coding 50, GATE 50, quiz 24 — kul 124 sawal")
                             Text("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi")
                             Text("• Three-dots Settings menu profile se alag")
                         }
@@ -1533,14 +1533,14 @@ private fun EqualLearnTab(
 }
 
 @Composable
-private fun WandaFab(onClick: () -> Unit) {
+private fun WandaFab(themeMode: String = "light", onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val pulse = rememberBreathingScale(enabled = true)
     val press = rememberPressScale(interaction)
     ExtendedFloatingActionButton(
         onClick = onClick,
         interactionSource = interaction,
-        containerColor = WandaRed,
+        containerColor = com.example.ui.screens.wandaColorFor(themeMode),
         contentColor = androidx.compose.ui.graphics.Color.White,
         icon = { Text("🕵️‍♀️", fontSize = 22.sp) },
         text = { Text("Wanda") },
@@ -1622,10 +1622,14 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {
                 Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
+                val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
                 val greeting = when (lang) {
-                    "english" -> "Welcome, friend — learn a little every day, go far."
-                    "hindi" -> "स्वागत है दोस्त — रोज़ थोड़ा सीखो, बहुत आगे जाओ।"
-                    else -> "Aaiye dost — roz thoda seekho, rukna nahi hai, bahut aage jana hai."
+                    "english" -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
+                        ", sir/ma'am. Welcome to DataForge, where small daily effort is forged into a career. Let us take today's first step."
+                    "hindi" -> (if (hour < 12) "सुप्रभात" else if (hour < 17) "शुभ दोपहर" else "शुभ संध्या") +
+                        ", सर/मैम। DataForge में आपका स्वागत है — जहाँ रोज़ की छोटी मेहनत career में ढलती है। आइए, आज का पहला कदम लेते हैं।"
+                    else -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
+                        ", sir/ma'am. Aapka swagat hai DataForge me — jahan roz ki chhoti mehnat career me dhalti hai. Aaiye, aaj ka pehla kadam lete hain."
                 }
                 Text(
                     greeting,

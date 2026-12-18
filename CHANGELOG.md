@@ -4,6 +4,15 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-18
+
+- **100 sawal ka daava asal**: GATE questions 31 se badh kar 50 (19 naye DataForge original drill, explanation ke saath). App me coding 50 + GATE 50 + topic quiz 24 = kul 124 practice sawal. Website par 100 DSA starter problems pehle se asal hain. Test joda jo kul ginti 100 se upar pakki karta hai.
+- **Wanda theme rang**: Light theme me orange ki jagah neela, Wanda Light me neeli, Dark aur Eye Comfort me hari — web + app, humanised santulan ke saath.
+- **Upcoming branches**: AI & GenAI, Data Science Advanced, Finance & FinTech, Cybersecurity, Cloud & DevOps, Robotics & IoT, Blockchain & Web3, HealthTech, SpaceTech — imaandari se coming soon, web + app, user ki pasand pehle banegi.
+- **Best greeting, research ke hisaab se**: samay ke hisaab se Good morning/afternoon/evening, Hindi me सुप्रभात/शुभ दोपहर/शुभ संध्या, naam ho to naam warna sir/ma'am, teeno bhasha me vyakaran sahi. Unique pehchan: "Aapka swagat hai DataForge me — jahan roz ki chhoti mehnat career me dhalti hai."
+- **Avatar dost humanised**: website ke student avatar doston ko naam aur garam pehchan mili — Meera aur Aarav, chai-note jaisi baat, halki jeevant harkat, reduced-motion par sthir. App me avatar nahi, sirf web par.
+- **Sab cheez jaanch**: web ke 9 section, button, Wanda, News, Plans, theme, three-dots aur app content ki jaanch is release ke saath.
+
 ## [1.6.2] - 2026-12-18
 
 - **Wanda neeli, theme pasand yaad**: Wanda button laal se neela web + app dono me. App me Light, Dark, Eye Comfort (aur System) Theme Setting se badlein, pasand phone me save rehti hai, app band karke kholne par bhi wahi theme.

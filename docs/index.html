@@ -31,8 +31,8 @@
     :root {
       --canvas: #fbf7f0;
       --ink: #29251f;
-      --brand: #9b4e2f;
-      --brand-dark: #7f3d24;
+      --brand: #2563eb; --wanda: #1d4ed8; --wanda-hover: #1e40af;
+      --brand-dark: #1e40af;
       --accent: #d5a84c;
       --line: rgba(41, 37, 31, 0.1);
       --line-strong: rgba(41, 37, 31, 0.16);
@@ -51,7 +51,7 @@
       --input-bg: #ffffff;
       --input-text: #29251f;
       --on-brand: #ffffff;
-      --link: #7f3d24;
+      --link: #1e40af;
       color-scheme: light;
       --font-display: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -859,7 +859,7 @@
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .field-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(155, 78, 47, 0.14); }
+    .field-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
     select.field-input { appearance: auto; }
 
     .dsa-meta {
@@ -1279,17 +1279,17 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: #1d4ed8;
+      background: var(--wanda);
       color: #fff;
       border: 0;
       border-radius: 999px;
       padding: 9px 18px 9px 9px;
-      box-shadow: 0 14px 34px rgba(29, 78, 216, 0.35);
+      box-shadow: 0 14px 34px rgba(41, 37, 31, 0.28);
       font-size: 0.86rem;
       font-weight: 700;
       transition: background 0.15s ease, transform 0.15s ease;
     }
-    .wanda-launcher:hover { background: #1e40af; transform: translateY(-1px); }
+    .wanda-launcher:hover { background: var(--wanda-hover); transform: translateY(-1px); }
 
     .wanda-avatar {
       display: grid;
@@ -1700,8 +1700,8 @@
       #cert-area { position: absolute; inset: 24px; }
     }
 
-    body[data-theme="dark"] { --canvas:#070b14; --ink:#f3f6fb; --card:#111827; --warm:#0d1526; --muted:rgba(226,232,240,.86); --faint:rgba(226,232,240,.8); --line:rgba(192,199,209,.3); --line-strong:rgba(192,199,209,.48); --brand:#4ade80; --brand-dark:#14532d; --accent:#fbbf24; --header-bg:rgba(7,11,20,.96); --nav-active-bg:#14532d; --nav-active-text:#ffffff; --chip-bg:#111827; --chip-text:#e2e8f0; --input-bg:#0d1526; --input-text:#f3f6fb; --on-brand:#052e16; --link:#93c5fd; --shadow:0 20px 60px rgba(0,0,0,.45); color-scheme:dark; }
-    body[data-theme="eye"] { --canvas:#f5ecd7; --ink:#332d21; --card:#fbf3df; --warm:#efe3c8; --muted:rgba(58,52,40,.86); --faint:rgba(58,52,40,.8); --line:rgba(58,52,40,.22); --line-strong:rgba(58,52,40,.4); --brand:#2f6b4f; --brand-dark:#1f4d38; --accent:#8a5a12; --header-bg:rgba(245,236,215,.96); --nav-active-bg:#24382b; --nav-active-text:#fff8e7; --chip-bg:#fbf3df; --chip-text:#453d2d; --input-bg:#fffaf0; --input-text:#332d21; --on-brand:#ffffff; --link:#24563f; --shadow:0 20px 60px rgba(58,52,40,.14); color-scheme:light; }
+    body[data-theme="dark"] { --wanda:#15803d; --wanda-hover:#166534; --canvas:#070b14; --ink:#f3f6fb; --card:#111827; --warm:#0d1526; --muted:rgba(226,232,240,.86); --faint:rgba(226,232,240,.8); --line:rgba(192,199,209,.3); --line-strong:rgba(192,199,209,.48); --brand:#4ade80; --brand-dark:#14532d; --accent:#fbbf24; --header-bg:rgba(7,11,20,.96); --nav-active-bg:#14532d; --nav-active-text:#ffffff; --chip-bg:#111827; --chip-text:#e2e8f0; --input-bg:#0d1526; --input-text:#f3f6fb; --on-brand:#052e16; --link:#93c5fd; --shadow:0 20px 60px rgba(0,0,0,.45); color-scheme:dark; }
+    body[data-theme="eye"] { --wanda:#2f6b4f; --wanda-hover:#1f4d38; --canvas:#f5ecd7; --ink:#332d21; --card:#fbf3df; --warm:#efe3c8; --muted:rgba(58,52,40,.86); --faint:rgba(58,52,40,.8); --line:rgba(58,52,40,.22); --line-strong:rgba(58,52,40,.4); --brand:#2f6b4f; --brand-dark:#1f4d38; --accent:#8a5a12; --header-bg:rgba(245,236,215,.96); --nav-active-bg:#24382b; --nav-active-text:#fff8e7; --chip-bg:#fbf3df; --chip-text:#453d2d; --input-bg:#fffaf0; --input-text:#332d21; --on-brand:#ffffff; --link:#24563f; --shadow:0 20px 60px rgba(58,52,40,.14); color-scheme:light; }
     .brand-mark { border-radius:9px; }
     .welcome-overlay { position:fixed; inset:0; z-index:90; background:#070b14; color:#fff; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; }
     .welcome-overlay[hidden] { display:none; }
@@ -1788,7 +1788,10 @@
     .welcome-main { max-width: 620px; }
     .avatar-pair-card { flex: 0 0 320px; background: #fff8ec; border: 1px solid #d8c3a5; border-radius: 24px; padding: 16px; color: #2b2118; box-shadow: 0 18px 50px rgba(59,42,25,.22); }
     .avatar-pair-card.light { background: var(--card); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow); }
-    .avatar-pair-svg { width: 100%; height: auto; display: block; }
+    .avatar-pair-svg { width: 100%; height: auto; display: block; animation: avatar-breathe 4.5s ease-in-out infinite; transform-origin: 50% 92%; }
+    @keyframes avatar-breathe { 0%,100% { transform: translateY(0) rotate(-.25deg); } 50% { transform: translateY(-3px) rotate(.25deg); } }
+    .avatar-names { font-family: "Segoe Print", "Bradley Hand", cursive; font-size: .92rem; margin: 8px 2px 0; opacity: .92; transform: rotate(-.6deg); }
+    @media (prefers-reduced-motion: reduce) { .avatar-pair-svg { animation: none; } }
     .avatar-speech { background: #fff; color: #111827; border-radius: 16px; padding: 10px 12px; font-weight: 700; line-height: 1.45; margin: 10px 0; }
     .avatar-pair-card.light .avatar-speech { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
     .avatar-close { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
@@ -1831,7 +1834,7 @@
       <div id="welcome-stage-1">
         <h1>Welcome to DataForge</h1>
         <p>Engineer ne engineer ke liye banaya hai</p>
-        <p id="avatar-greeting" style="font-size:1.15rem;">Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪</p>
+        <p id="avatar-greeting" style="font-size:1.15rem;">DataForge me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.</p>
         <label for="lang-select">Bhasha / Language</label>
         <select class="field-input" id="lang-select" style="max-width:220px;margin:8px auto;">
           <option value="hinglish">Hinglish</option>
@@ -1911,7 +1914,8 @@
             <g><rect x="48" y="214" width="42" height="10" rx="3" fill="#7a9b76"/><rect x="52" y="204" width="36" height="10" rx="3" fill="#e9c46a"/></g>
             <g><path d="M292 218h34l-4 22h-26z" fill="#315c5b"/><path d="M309 218v-18M309 204c-12 2-18-6-18-16 12-1 18 6 18 16zm0-4c10-8 20-6 26 2-8 9-18 9-26-2z" fill="#7a9b76"/></g>
           </svg>
-      <p class="avatar-speech" id="avatar-pair-message">Welcome dost! Hum tumhaare saath hain — thakna mat, bahut aage jana hai.</p>
+      <p class="avatar-speech" id="avatar-pair-message">Namaste dost! Main Meera, ye Aarav — hum bhi student hain, tumhaare saath padh rahe hain. Chai rakho, thakna mat, bahut aage jana hai.</p>
+      <p class="avatar-names">— Meera &amp; Aarav, tumhaare padhai dost ☕</p>
       <button type="button" class="avatar-close" id="avatar-pair-close">Avatar band karo</button>
     </aside>
     </div>
@@ -2046,7 +2050,8 @@
             <g><rect x="48" y="214" width="42" height="10" rx="3" fill="#7a9b76"/><rect x="52" y="204" width="36" height="10" rx="3" fill="#e9c46a"/></g>
             <g><path d="M292 218h34l-4 22h-26z" fill="#315c5b"/><path d="M309 218v-18M309 204c-12 2-18-6-18-16 12-1 18 6 18 16zm0-4c10-8 20-6 26 2-8 9-18 9-26-2z" fill="#7a9b76"/></g>
           </svg>
-            <p class="avatar-speech" id="hero-avatar-message">Welcome dost! Aaj ka ek chhota kadam, kal ki badi jeet.</p>
+            <p class="avatar-speech" id="hero-avatar-message">Aaiye dost! Meera aur Aarav yahin hain — aaj ka ek chhota kadam, kal ki badi jeet. Galti ho to koi baat nahi, hum sab seekh rahe hain.</p>
+            <p class="avatar-names">— Meera &amp; Aarav, tumhaare padhai dost ☕</p>
             <button type="button" class="avatar-close" id="hero-avatar-close">Avatar band karo</button>
           </div>
           <ol class="loop-list">
@@ -2082,6 +2087,19 @@
         <p class="section-lead">Real engineering work begins with observation, constraints and a useful first experiment—not a perfect answer. Choose a field, unpack the thinking, then follow a course or an open-source trail.</p>
         <div class="filter-row" id="field-filters" role="group" aria-label="Filter problems by engineering field"></div>
         <div class="card-grid" id="field-grid"></div>
+        <h3 class="subhead">Upcoming branches — aage ki development aur broader hogi 🚀</h3>
+        <p class="subnote">Ye kshetra abhi taiyaari me hain, imaandari se "coming soon" hai — jhootha daava nahi. Jo branch pehle chahiye, Help &amp; Feedback me batao, wahi pehle banegi.</p>
+        <div class="card-grid" id="upcoming-grid">
+          <article class="card"><span class="pill-label">Coming soon</span><h3>🤖 AI &amp; Generative AI</h3><p>LLM, agents, RAG aur AI product banana — guide, video, practice ke saath.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>📊 Data Science Advanced</h3><p>Gehri statistics, experimentation aur bade data par kaam.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>💹 Finance &amp; FinTech</h3><p>Trading ke peeche ka data, risk, aur paisa samajhne ki kala.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>🛡️ Cybersecurity</h3><p>Surakshit system banana, hamle samajhna, raksha karna.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>☁️ Cloud &amp; DevOps</h3><p>App ko duniya bhar me chalana, scale aur bharosa.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>🦾 Robotics &amp; IoT</h3><p>Sensor, machine aur asal duniya se judti takneek.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>⛓️ Blockchain &amp; Web3</h3><p>Smart contract aur vikendrit system, imaandari ke saath.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>🧬 HealthTech &amp; Bioinformatics</h3><p>Data se ilaaj aur jeevan vigyaan me madad.</p></article>
+          <article class="card"><span class="pill-label">Coming soon</span><h3>🚀 SpaceTech</h3><p>Satellite data, antariksh aur bade sapne.</p></article>
+        </div>
       </div>
     </section>
 
@@ -2731,7 +2749,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.3</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -6153,9 +6171,9 @@
 
       function initAvatarGreeting() {
         var greetings = {
-          hinglish: "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪",
-          hindi: "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪",
-          english: "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
+          hinglish: "DataForge me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.",
+          hindi: "DataForge में आपका स्वागत है। आइए, आपके career की growth की शुरुआत करते हैं।",
+          english: "Welcome to DataForge. Let us begin your career growth, one honest step at a time."
         };
         var sel = $("#lang-select");
         if (!sel) return;
@@ -6168,38 +6186,46 @@
         apply();
       }
 
-      function avatarMessage(mins, lang, who) {
+      function timeGreeting(lang, who) {
+        var h = new Date().getHours();
+        var part = h < 5 ? "night" : h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
+        if (lang === "english") return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : part === "evening" ? "Good evening" : "Good evening") + ", " + who + ". Welcome to DataForge, where small daily effort is forged into a career. Let us take today's first step.";
+        if (lang === "hindi") return (part === "morning" ? "सुप्रभात" : part === "afternoon" ? "शुभ दोपहर" : "शुभ संध्या") + ", " + who + "। DataForge में आपका स्वागत है — जहाँ रोज़ की छोटी मेहनत career में ढलती है। आइए, आज का पहला कदम लेते हैं।";
+        return (part === "morning" ? "Good morning" : part === "afternoon" ? "Good afternoon" : "Good evening") + ", " + who + ". Aapka swagat hai DataForge me — jahan roz ki chhoti mehnat career me dhalti hai. Aaiye, aaj ka pehla kadam lete hain.";
+      }
+      function avatarMessage(mins, lang, name) {
+        var who = name ? name : (lang === "hindi" ? "सर/मैम" : "sir/ma'am");
         var interesting = {
           hinglish: [
-            "RUKNA NHI H, " + who + " — AAPKO BHOT AAGE JANA H!",
-            "Ek chhota kadam aaj, kal bada result. Lage raho " + who + "!",
-            "Galti matlab data mila — usse seekho, daro mat " + who + ".",
-            "Focus ek cheez par, phone side me. Tum kar sakte ho " + who + "!",
-            "Legend bhi roz thoda-thoda karke bane the. Aaj tumhari baari hai " + who + "."
+            who + ", rukna nahi hai — aapko bahut aage jaana hai. Bas aaj ka kaam imaandari se poora kijiye.",
+            "Ek chhota kadam aaj, kal bada result, " + who + ". Lage rahiye, hum saath hain.",
+            "Galti ho gayi to ghabraiye mat, " + who + ". Galti hi batati hai ki seekhna kahan hai.",
+            "Phone thodi der side me rakhiye, " + who + ", aur ek hi cheez par dhyaan dijiye. Aap kar sakte hain.",
+            "Bade log bhi roz thoda-thoda karke bane the, " + who + ". Aaj aapki baari hai."
           ],
           hindi: [
-            "रुकना नहीं है, " + who + " — आपको बहुत आगे जाना है!",
-            "आज का एक छोटा कदम, कल का बड़ा परिणाम। लगे रहो " + who + "!",
-            "गलती मतलब जानकारी मिली — उससे सीखो, डरो मत " + who + "।",
-            "ध्यान एक चीज़ पर, फ़ोन किनारे। तुम कर सकते हो " + who + "!",
-            "महान लोग भी रोज़ थोड़ा-थोड़ा करके बने थे। आज तुम्हारी बारी है " + who + "।"
+            who + ", रुकना नहीं है — आपको बहुत आगे जाना है। बस आज का काम ईमानदारी से पूरा कीजिए।",
+            "आज का एक छोटा कदम, कल का बड़ा परिणाम, " + who + "। लगे रहिए, हम साथ हैं।",
+            "गलती हो गई तो घबराइए मत, " + who + "। गलती ही बताती है कि सीखना कहाँ है।",
+            "फ़ोन थोड़ी देर किनारे रखिए, " + who + ", और एक ही चीज़ पर ध्यान दीजिए। आप कर सकते हैं।",
+            "महान लोग भी रोज़ थोड़ा-थोड़ा करके बने थे, " + who + "। आज आपकी बारी है।"
           ],
           english: [
-            "RUKNA NHI H, " + who + " — AAPKO BHOT AAGE JANA H! (Do not stop, you have far to go.)",
-            "One small step today, a big result tomorrow. Keep going " + who + "!",
-            "A mistake is data — learn from it, do not fear it " + who + ".",
-            "Focus on one thing, phone aside. You can do it " + who + "!",
-            "Legends were built a little every day. Today is your turn " + who + "."
+            who + ", please do not stop — you have a long way to go. Just finish today's work honestly.",
+            "One small step today, a big result tomorrow, " + who + ". Keep going, we are with you.",
+            "If you made a mistake, do not worry, " + who + ". A mistake shows you exactly what to learn next.",
+            "Please keep the phone aside for a while, " + who + ", and focus on one thing. You can do it.",
+            "Great people were built a little every day, " + who + ". Today is your turn."
           ]
         };
-        if (mins >= 120) return lang === "english" ? "🔥 2 hours, " + who + "! Aaj mood me ho boss, aag laga doge — aise hi kaam karte raho, development zaroori hogi!" : lang === "hindi" ? "🔥 2 घंटे, " + who + "! आज मूड में हो boss, आग लगा दोगे — ऐसे ही काम करते रहो, development ज़रूरी होगी!" : "🔥 2 ghante, " + who + "! Aaj mood me ho boss, aag laga doge — aise hi kaam karte raho, development zaroori hogi!";
-        if (mins >= 60) return lang === "english" ? "💪 1 hour done, " + who + " — RUKNA NHI H, AAPKO BHOT AAGE JANA H!" : lang === "hindi" ? "💪 1 घंटा हो गया, " + who + " — रुकना नहीं है, आपको बहुत आगे जाना है!" : "💪 1 ghanta ho gaya, " + who + " — RUKNA NHI H, AAPKO BHOT AAGE JANA H!";
-        if (mins >= 45) return lang === "english" ? "☕ " + who + ", 45 minutes done — chai pi lo, then back to it." : lang === "hindi" ? "☕ " + who + ", 45 मिनट हो गए — चाय पी लो, फिर लग जाओ।" : "☕ " + who + ", 45 minute ho gaye — chai pi lo, phir lag jao.";
+        if (mins >= 120) return lang === "english" ? "🔥 Two hours of honest work, " + who + ". You are in full flow today — keep going like this, your development will surely grow." : lang === "hindi" ? "🔥 दो घंटे की ईमानदार मेहनत, " + who + "। आज आप पूरी लगन में हैं — ऐसे ही काम करते रहिए, आपकी तरक्की ज़रूर होगी।" : "🔥 Do ghante ki imaandaar mehnat, " + who + ". Aaj aap poori lagan me hain — aise hi kaam karte rahiye, aapki tarakki zaroor hogi.";
+        if (mins >= 60) return lang === "english" ? "💪 One hour done, " + who + ". Please do not stop now — you have a long way to go, and you are on the right path." : lang === "hindi" ? "💪 एक घंटा पूरा हुआ, " + who + "। अब रुकिए मत — आपको बहुत आगे जाना है, और आप सही रास्ते पर हैं।" : "💪 Ek ghanta poora hua, " + who + ". Ab rukiye mat — aapko bahut aage jaana hai, aur aap sahi raaste par hain.";
+        if (mins >= 45) return lang === "english" ? "☕ Forty-five minutes done, " + who + ". Please have a cup of tea, rest your eyes, and then come back fresh." : lang === "hindi" ? "☕ पैंतालीस मिनट पूरे हुए, " + who + "। कृपया एक कप चाय पीजिए, आँखों को आराम दीजिए, फिर तरोताज़ा होकर लौटिए।" : "☕ Paintaalees minute poore hue, " + who + ". Kripya ek cup chai peejiye, aankhon ko aaram deejiye, phir taaza hokar lautiye.";
         if (mins >= 10) {
           var list = interesting[lang] || interesting.hinglish;
           return list[Math.floor(mins / 10) % list.length];
         }
-        return lang === "english" ? "Welcome, " + who + "! Keep working — do not tire, you have far to go. 💪" : lang === "hindi" ? "आइए " + who + "! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪" : "Aaiye " + who + "! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪";
+        return timeGreeting(lang, who);
       }
       function initTimeGreeting() {
         var start = Date.now();
@@ -6217,7 +6243,7 @@
           var lang = "hinglish", name = "";
           try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
           try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").split(" ")[0]; } catch (e) {}
-          var msg = avatarMessage(mins, lang, name || "boss");
+          var msg = avatarMessage(mins, lang, name);
           ["#time-greeting", "#avatar-pair-message", "#hero-avatar-message"].forEach(function (sel) {
             var el = $(sel); if (el) el.textContent = msg;
           });
