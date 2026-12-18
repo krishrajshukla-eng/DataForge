@@ -545,7 +545,14 @@ private fun DataForgeMainShell(
             },
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
-                    WandaFab(onClick = { showWanda = true })
+                    ExtendedFloatingActionButton(
+                        onClick = { showWanda = true },
+                        containerColor = WandaRed,
+                        contentColor = androidx.compose.ui.graphics.Color.White,
+                        icon = { WandaMark(modifier = Modifier.size(26.dp)) },
+                        text = { Text("Wanda") },
+                        modifier = Modifier.testTag("open_wanda_fab")
+                    )
                 }
             },
             bottomBar = {
