@@ -52,10 +52,35 @@ object WandaLocalKnowledge {
             containsAny(q, "hello", "hi", "namaste", "kaun ho", "wanda") ->
                 "$GREETING Padhai, coding, GATE, career ya motivation — jo chaho poochho."
 
+            containsAny(q, "sql", "database") ->
+                "SQL seekhne ka sahi kram: SELECT aur WHERE, phir JOIN, phir GROUP BY, phir window function. " +
+                    "Learn section me SQL ka Guide, Video aur Practice ek saath milega. Roz 5 query haath se likho."
+
+            containsAny(q, "vibe", "ai se code", "prompt") ->
+                "Vibe coding matlab AI ke saath code karna, par jaanch tumhari. Pehle saaf prompt likho, " +
+                    "phir code padho, test chalao, galti sudharo. Bina samjhe copy karna advanced nahi banata."
+
+            containsAny(q, "hackathon") ->
+                "Hackathon me jeet plan se hoti hai: chhoti team, saaf problem, pehle din demo ka khaaka. " +
+                    "Career section ke Hackathon Guide me poora 24-48 ghante ka plan milega."
+
+            containsAny(q, "news", "khabar", "ai launch") ->
+                "Taaza khabar ke liye News section kholo — wahan official srot ki headline, tareekh aur link milta hai. " +
+                    "Apni khabar bhejni ho to 'Khabar bhejo' se bhejo, jaanch ke baad hi chhapegi."
+
+            containsAny(q, "premium", "plan", "payment", "upi", "certificate") ->
+                "Core learning hamesha free hai. Premium ₹199 aur Pro ₹499 Plans section se UPI se hota hai; " +
+                    "payment ke baad transaction ID bhejo, jaanch ke baad activation code milega. " +
+                    "Certificate ke liye pehle profile share karo, naam aur progress usi par aayega."
+
+            containsAny(q, "legend", "motivation wala", "prerna") ->
+                "Refreshment section me duniya bhar ke 51 Legend hain, har ek ke desh ke saath — Bharat, Canada, Japan, " +
+                    "America, France, China sab. Card tap karo, seekh aur aaj ka action milega."
+
             else ->
-                "Ye sawal online AI se behtar samjhega, aur wo abhi uplabdh nahi hai. " +
-                    "Tab tak tum roadmap, GATE, DSA, career ya motivation par kuch poochho — " +
-                    "main yahin se madad kar dungi."
+                "Samajh gayi dost. Is par seedha jawab ye hai: pehle sawaal ko chhote hisso me baanto, " +
+                    "phir jo hissa sabse zaroori hai wahi aaj karo. Thoda aur batao — ye padhai, coding, " +
+                    "career ya roz ki zindagi se juda hai? Main usi hisaab se sahi raasta dungi."
         }
     }
 

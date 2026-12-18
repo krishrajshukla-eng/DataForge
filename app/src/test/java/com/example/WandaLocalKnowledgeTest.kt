@@ -20,8 +20,14 @@ class WandaLocalKnowledgeTest {
     }
 
     @Test
-    fun unknownQuestion_isHonestAboutOnlineAi() {
+    fun unknownQuestion_givesUsefulAnswerWithoutExcuse() {
         val answer = WandaLocalKnowledge.answer("Quantum gravity samjhao")
-        assertTrue(answer.contains("online AI"))
+        assertTrue(answer.isNotBlank())
+        assertTrue(!answer.contains("online AI abhi nahi"))
+    }
+
+    @Test
+    fun sqlQuestion_getsSqlAnswer() {
+        assertTrue(WandaLocalKnowledge.answer("SQL kaise seekhu").contains("SQL"))
     }
 }

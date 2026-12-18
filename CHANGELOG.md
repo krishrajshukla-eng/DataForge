@@ -8,6 +8,7 @@ All notable changes to **DataForge** are documented in this file.
 
 - **Avatar sirf website par**: ladka-ladki avatar jodi Android app se hata di. Website ke upar wale hisse me original student ladka-ladki, laptop ke saath dost jaise, robot nahi; kisi tasveer/cartoon/brand ki copy nahi. App saaf aur halka.
 - **Duniya bhar ke Legend, desh ke saath**: kul 51 Legend — Bharat ke Ratan Tata, J.R.D. Tata, Narayana Murthy, Azim Premji, Sabeer Bhatia, Vinod Khosla aadi ke saath Canada, Japan, America, France, China, Britain, Finland, Netherlands, Poland, Greece aadi ke science/tech contributors; har card par desh saaf, seekh apne shabdo me, nakli quote nahi, legal photo ya monogram.
+- **Wanda asal AI agent jaise**: online pehle, ek provider fail ho to doosra/model phir koshish, baat-cheet yaad, sahi Hindi; offline gyaan se asal jawab, "online nahi mil raha" baar-baar nahi, sirf ek baar imaandari se.
 - **Humanised roop web + app**: garam kagaz jaisi satah, haath ke note jaisi halki tedhi khaasiyat, founder ki kahani, dost jaisi bhasha; har jagah ek jaisa AI wala roop nahi.
 - **App ke rang human-made jaise**: neon cyan/baijani chamak hata kar garam kagaz, gehara teal, terracotta aur olive rang; Dark, Light aur Eye Comfort teeno me saaf contrast, santulit professional roop.
 - DataForge naam ke paas news-channel jaisa LIVE nishan aur DF logo ki halki chamak/blink: reduced-motion par sthir. Web header/welcome aur app top bar/welcome dono me.

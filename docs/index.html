@@ -5233,7 +5233,7 @@
       }
 
       var WANDA_AI_KEY = "dataforge.wanda.ai.v1";
-      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 140 words, warm and practical. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section.";
+      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 140 words, warm and practical. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section. Reply in the user language: Roman Hindi for Roman Hindi, Devanagari Hindi for Hindi, simple English otherwise. Remember earlier messages. Answer directly like a genuine helpful agent; never say online AI is unavailable.";
 
       function wandaLoadAiConfig() {
         try {
@@ -5297,8 +5297,9 @@
 
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
-        var hordeSystem = "You are Wanda, a warm, concise helper inside DataForge, a free open-source learning site for engineering students and early-career builders. Answer in at most 90 words, friendly and practical. Use plain text and avoid hashtags.";
-        var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
+        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable.";
+        var hist = wandaHistory.slice(-6).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
+        var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
           method: "POST",
           headers: { "Content-Type": "application/json", "apikey": "0000000000", "Client-Agent": "DataForge:1.2:github" },
@@ -5332,17 +5333,18 @@
       function wandaAskFree(text) {
         /* Keyless open-source cascade: Pollinations (retry once when busy), then AI Horde community workers. */
         var messages = wandaChatMessages(text);
+        var models = ["openai-fast", "openai", "mistral"];
         var attempt = function (n) {
           return wandaFetchJSON("https://text.pollinations.ai/openai?referrer=dataforge", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ model: "openai-fast", messages: messages })
-          }, 15000).then(function (data) {
+            body: JSON.stringify({ model: models[n], messages: messages })
+          }, 18000).then(function (data) {
             var c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
             if (!c) throw new Error("Empty AI reply");
             return String(c).trim();
           }).catch(function (err) {
-            if (n < 1) return wandaDelay(1500).then(function () { return attempt(n + 1); });
+            if (n + 1 < models.length) return wandaDelay(1200).then(function () { return attempt(n + 1); });
             throw err;
           });
         };
@@ -5728,7 +5730,7 @@
           wandaTypingOff();
           var offLocal = wandaLocalAnswer(text);
           var fb = offLocal || wandaSiteSearchAnswer(text);
-          wandaAddMessage("bot", fb.html + '<span class="wanda-small">Internet nahi hai, isliye ye jawab mere offline DataForge gyaan se hai. Internet judte hi normal online chat chalegi.</span>');
+          wandaAddMessage("bot", fb.html + (wandaFallbackNoticeShown ? '' : (wandaFallbackNoticeShown = true, '<span class="wanda-small">Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu.</span>')));
           wandaSetSuggestions(fb.suggestions);
           wandaHistory.push({ role: "user", content: text });
           wandaSetBusy(false);
@@ -5742,7 +5744,10 @@
         return "free keyless";
       }
 
+      var wandaFallbackNoticeShown = false;
       function wandaAiFallbackNotice(err) {
+        if (wandaFallbackNoticeShown) return "";
+        wandaFallbackNoticeShown = true;
         var cfg = wandaLoadAiConfig();
         var msg = String((err && err.message) || "").trim();
         if (cfg.provider !== "free" && cfg.key) {
@@ -5750,7 +5755,7 @@
             (msg ? " (" + esc(msg.slice(0, 120)) + ")" : "") +
             ", and the free keyless endpoint is busy — so this answer came from Wanda's on-device DataForge knowledge. Check the key in AI settings.";
         }
-        return "Online AI is busy right now, so this answer came from Wanda's on-device DataForge knowledge. Try again in a moment, or add your own free AI key in AI settings.";
+        return "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu.";
       }
 
       function wandaUpdateStatus() {
