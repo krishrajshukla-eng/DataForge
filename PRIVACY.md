@@ -69,6 +69,14 @@ browser storage deletes them.
 - Deleting data does not delete your Google account. Signing in again after
   deletion creates a fresh, empty profile.
 
+## Voice input (microphone)
+
+Wanda ka mic button dabane par hi app microphone permission maangta hai
+(RECORD_AUDIO). Awaaz Android ke speech recognition se text banti hai; wo
+text AI provider ko ja sakta hai jaise likha hua sawal jata hai. DataForge
+audio record karke apne server par nahi rakhta. Mic band rakhna hai to
+permission mat do — typing hamesha chalti hai.
+
 ## Bot protection, honestly
 
 The sign-in screen shows a quick math check. That only slows down casual

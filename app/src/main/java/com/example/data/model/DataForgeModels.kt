@@ -373,14 +373,6 @@ data class CareerGrowthComparison(
     val coreSkills: List<String>
 )
 
-data class LegendQuote(
-    val id: String,
-    val figureName: String,
-    val eraAndTitle: String,
-    val quote: String,
-    val takeaway: String
-)
-
 data class MindPeaceSong(
     val id: String,
     val title: String,

@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Firestore toObject() reflection se model classes padhta hai; minify me
+# inke naam/fields bache rehne chahiye warna release me progress load tootega.
+-keep class com.example.data.model.** { *; }
+-keepattributes Signature

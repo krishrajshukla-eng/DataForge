@@ -6,7 +6,6 @@ import com.example.data.model.CodingChallenge
 import com.example.data.model.CompanyOpportunity
 import com.example.data.model.GateQuestion
 import com.example.data.model.LearningTrack
-import com.example.data.model.LegendQuote
 import com.example.data.model.MindPeaceSong
 import com.example.data.model.ProblemPlatform
 import com.example.data.model.SkillDescriptor
@@ -928,65 +927,6 @@ object CareerAndWellnessCatalog {
             jobLadderPath = "GATE → M.Tech/IIT or PSU/ISRO Scientist → Lead R&D Engineer → Chief Technology Architect.",
             businessStartupPath = "Industrial IoT predictive maintenance startup, drone/GIS structural inspection service, or smart microgrid energy analytics.",
             coreSkills = listOf("GATE Fundamentals", "IoT Sensors", "Digital Twins", "Edge AI", "Domain Physics")
-        )
-    )
-
-    val legendaryQuotes: List<LegendQuote> = listOf(
-        LegendQuote(
-            id = "q_kalam",
-            figureName = "Dr. A.P.J. Abdul Kalam",
-            eraAndTitle = "Missile Man of India • Aerospace Scientist & 11th President",
-            quote = "Dream is not that which you see while sleeping; it is something that does not let you sleep.",
-            takeaway = "Pair relentless daily skill-building with a bold mission larger than yourself."
-        ),
-        LegendQuote(
-            id = "q_vivekananda",
-            figureName = "Swami Vivekananda",
-            eraAndTitle = "Philosopher & Youth Visionary",
-            quote = "Arise, awake, and stop not till the goal is reached. Take up one idea. Make that one idea your life.",
-            takeaway = "Deep focus on one skill block every day outperforms scattered effort."
-        ),
-        LegendQuote(
-            id = "q_ramanujan",
-            figureName = "Srinivasa Ramanujan",
-            eraAndTitle = "Mathematical Genius • Number Theory & Infinite Series",
-            quote = "An equation for me has no meaning unless it expresses a thought of God.",
-            takeaway = "Curiosity and self-taught mastery can break every barrier of background or resources."
-        ),
-        LegendQuote(
-            id = "q_aryabhata",
-            figureName = "Aryabhata",
-            eraAndTitle = "Ancient Mathematician & Astronomer (476–550 CE)",
-            quote = "Just as a person in a boat moving forward sees stationary objects moving backward, so the stationary stars appear to move westward as Earth rotates.",
-            takeaway = "Question assumptions with first-principles observation and mathematical proof."
-        ),
-        LegendQuote(
-            id = "q_cv_raman",
-            figureName = "Sir C.V. Raman",
-            eraAndTitle = "Nobel Laureate in Physics • Discoverer of the Raman Effect",
-            quote = "Ask the right questions, and nature will open the doors to her secrets.",
-            takeaway = "Great science begins with sharper questions, not just expensive equipment."
-        ),
-        LegendQuote(
-            id = "q_einstein",
-            figureName = "Albert Einstein",
-            eraAndTitle = "Theoretical Physicist • Relativity",
-            quote = "It is not that I'm so smart, it's just that I stay with problems longer.",
-            takeaway = "Persistence through difficult bugs, proofs, and models is the ultimate superpower."
-        ),
-        LegendQuote(
-            id = "q_curie",
-            figureName = "Marie Curie",
-            eraAndTitle = "Two-Time Nobel Laureate • Physics & Chemistry",
-            quote = "Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less.",
-            takeaway = "Turn intimidating exams, math, or interviews into structured systems you understand."
-        ),
-        LegendQuote(
-            id = "q_tesla",
-            figureName = "Nikola Tesla",
-            eraAndTitle = "Electrical Engineer & Inventor • AC Power Systems",
-            quote = "The present is theirs; the future, for which I really worked, is mine.",
-            takeaway = "Build foundational engineering capabilities that compound over decades."
         )
     )
 
