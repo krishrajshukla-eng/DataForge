@@ -5,6 +5,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,6 +25,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -53,9 +59,6 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -77,7 +80,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -99,6 +108,11 @@ import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
 import com.example.ui.screens.AiSathiScreen
 import com.example.ui.screens.AuthScreen
+import com.example.ui.components.AnimatedProgressBar
+import com.example.ui.components.StreakFlame
+import com.example.ui.components.rememberBreathingScale
+import com.example.ui.components.rememberPressScale
+import com.example.ui.components.rememberReducedMotion
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
 import com.example.ui.screens.LibraryScreen
@@ -112,6 +126,7 @@ import com.example.ui.screens.TopicDetailScreen
 import com.example.ui.screens.WandaMark
 import com.example.ui.screens.WandaRed
 import com.example.ui.screens.WandaScreen
+import com.example.ui.screens.HackathonDemoScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DataForgeTheme
 import com.example.ui.theme.TrackDeAccent
@@ -305,6 +320,7 @@ private fun DataForgeMainShell(
     var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
     var showAiSathi by rememberSaveable { mutableStateOf(false) }
     var showWanda by rememberSaveable { mutableStateOf(false) }
+    var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
@@ -317,6 +333,18 @@ private fun DataForgeMainShell(
     val activeTopic = activeTopicId?.let { CurriculumCatalog.findTopic(it) }
     val activeNotebook = activeNotebookId?.let { id ->
         NotebookAndChallengeCatalog.notebooks.firstOrNull { it.id == id }
+    }
+
+    if (showHackathonDemo) {
+        BackHandler { showHackathonDemo = false }
+        HackathonDemoScreen(
+            onClose = { showHackathonDemo = false },
+            onOpenWanda = {
+                showHackathonDemo = false
+                showWanda = true
+            }
+        )
+        return
     }
 
     if (showWanda) {
@@ -520,13 +548,23 @@ private fun DataForgeMainShell(
             },
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
+                    val wandaInteraction = remember { MutableInteractionSource() }
+                    val wandaPulse = rememberBreathingScale(enabled = !showWanda)
+                    val wandaPress = rememberPressScale(wandaInteraction)
                     ExtendedFloatingActionButton(
                         onClick = { showWanda = true },
+                        interactionSource = wandaInteraction,
                         containerColor = WandaRed,
                         contentColor = androidx.compose.ui.graphics.Color.White,
                         icon = { WandaMark(modifier = Modifier.size(26.dp)) },
                         text = { Text("Wanda") },
-                        modifier = Modifier.testTag("open_wanda_fab")
+                        modifier = Modifier
+                            .graphicsLayer {
+                                val combined = wandaPulse * wandaPress
+                                scaleX = combined
+                                scaleY = combined
+                            }
+                            .testTag("open_wanda_fab")
                     )
                 }
             },
@@ -578,8 +616,23 @@ private fun DataForgeMainShell(
                     }
                 }
 
+                val reducedMotion = rememberReducedMotion()
+                val tabEntrance = remember { Animatable(1f) }
+                LaunchedEffect(currentTab) {
+                    if (!reducedMotion) {
+                        tabEntrance.snapTo(0f)
+                        tabEntrance.animateTo(1f, animationSpec = tween(durationMillis = 280))
+                    } else {
+                        tabEntrance.snapTo(1f)
+                    }
+                }
                 Box(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            alpha = tabEntrance.value
+                            translationX = (1f - tabEntrance.value) * 36f
+                        },
                     contentAlignment = Alignment.TopCenter
                 ) {
                     val contentModifier = Modifier
@@ -606,30 +659,31 @@ private fun DataForgeMainShell(
                         when (currentTab) {
                             MainTab.LEARN -> {
                                 Column(modifier = contentModifier) {
-                                    SingleChoiceSegmentedButtonRow(
+                                    // Equal tabs: dono hamesha barabar width/height, text overlap nahi.
+                                    Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                            .padding(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        SegmentedButton(
+                                        EqualLearnTab(
+                                            label = "Curriculum & Notebooks",
                                             selected = learnSubTab == 0,
                                             onClick = { learnSubTab = 0 },
-                                            shape = SegmentedButtonDefaults.itemShape(0, 2),
-                                            modifier = Modifier.testTag("learn_subtab_curriculum")
-                                        ) {
-                                            Text("Curriculum & Notebooks")
-                                        }
-                                        SegmentedButton(
+                                            modifier = Modifier.weight(1f).testTag("learn_subtab_curriculum")
+                                        )
+                                        EqualLearnTab(
+                                            label = "Roadmap & Tracker",
                                             selected = learnSubTab == 1,
                                             onClick = {
                                                 learnSubTab = 1
                                                 viewModel.logUserActivity("ROADMAP")
                                             },
-                                            shape = SegmentedButtonDefaults.itemShape(1, 2),
-                                            modifier = Modifier.testTag("learn_subtab_roadmap")
-                                        ) {
-                                            Text("Roadmap & Tracker")
-                                        }
+                                            modifier = Modifier.weight(1f).testTag("learn_subtab_roadmap")
+                                        )
                                     }
                                     if (learnSubTab == 0) {
                                         LearnScreen(
@@ -752,9 +806,13 @@ private fun DataForgeMainShell(
                         )
                     }
                     Text(
-                        text = "XP: ${profile?.xp ?: 0} • Streak: ${profile?.streakDays ?: 1} day(s)",
+                        text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                    AnimatedProgressBar(
+                        progress = ((profile?.xp ?: 0) % 500) / 500f
+                    )
+                    StreakFlame(days = profile?.streakDays ?: 1)
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
                         style = MaterialTheme.typography.bodySmall,
@@ -806,6 +864,15 @@ private fun DataForgeMainShell(
                         modifier = Modifier.fillMaxWidth().testTag("open_progress_report_button")
                     ) {
                         Text("⭐ Meri Progress Report")
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            showProfileDialog = false
+                            showHackathonDemo = true
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("hackathon_demo_button")
+                    ) {
+                        Text("Hackathon Demo (2 min, offline)")
                     }
                     OutlinedButton(
                         onClick = {
@@ -865,6 +932,39 @@ private fun DataForgeMainShell(
             dismissButton = {
                 TextButton(onClick = { showDeleteDataDialog = false }) { Text("Cancel") }
             }
+        )
+    }
+}
+
+@Composable
+private fun EqualLearnTab(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(11.dp))
+            .background(
+                if (selected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.surfaceContainerLow
+            )
+            .selectable(selected = selected, role = Role.Tab) { onClick() }
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            ),
+            color = if (selected) MaterialTheme.colorScheme.onPrimary
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
