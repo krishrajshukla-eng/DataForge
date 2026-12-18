@@ -4,6 +4,8 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-18
+
 ### Hackathon Guide & News
 - **Web + app**: Career samooh ke andar Hackathon Guide (team, problem, 24-48 ghante plan, ideas, demo, galtiyaan) apne shabdo me; News ke liye official source link (SIH, Unstop, Devpost, GATE, NTA, PIB, ISRO, NSE, BSE) credit ke saath. Khabar copy nahi, live feed ka nakli daava nahi.
 
