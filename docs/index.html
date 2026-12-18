@@ -1786,13 +1786,13 @@
     .welcome-legend-credit a { color: #93c5fd; font-weight: 700; }
     .welcome-layout { display: flex; align-items: center; justify-content: center; gap: 28px; width: min(1120px, 100%); max-height: 100%; overflow-y: auto; padding: 8px; }
     .welcome-main { max-width: 620px; }
-    .avatar-pair-card { flex: 0 0 300px; background: rgba(17,24,39,.92); border: 1px solid #334155; border-radius: 24px; padding: 16px; color: #fff; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+    .avatar-pair-card { flex: 0 0 320px; background: #fff8ec; border: 1px solid #d8c3a5; border-radius: 24px; padding: 16px; color: #2b2118; box-shadow: 0 18px 50px rgba(59,42,25,.22); }
     .avatar-pair-card.light { background: var(--card); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow); }
     .avatar-pair-svg { width: 100%; height: auto; display: block; }
     .avatar-speech { background: #fff; color: #111827; border-radius: 16px; padding: 10px 12px; font-weight: 700; line-height: 1.45; margin: 10px 0; }
     .avatar-pair-card.light .avatar-speech { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
     .avatar-close { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
-    .hero-avatar-pair { margin-top: 16px; }
+    .hero-avatar-pair { margin: 0 0 18px; }
     @media (max-width: 900px) {
       .welcome-layout { flex-direction: column; gap: 14px; }
       .avatar-pair-card { flex-basis: auto; width: min(320px, 92vw); padding: 10px; }
@@ -1842,41 +1842,60 @@
       <p style="margin-top:34px;color:#c0c7d1;">Developed and Designed by Krishraj Shukla</p>
     </div>
     <aside class="avatar-pair-card" id="welcome-avatar-pair" aria-label="DataForge avatar dost">
-      <svg class="avatar-pair-svg" viewBox="0 0 320 220" role="img" aria-label="DataForge ke original ladka-ladki tech avatar dost">
-            <circle cx="160" cy="105" r="88" fill="#0ea5e9" opacity="0.14"/>
-            <circle cx="70" cy="42" r="5" fill="#fbbf24"/><circle cx="252" cy="38" r="6" fill="#4ade80"/><circle cx="282" cy="92" r="4" fill="#f97316"/>
-            <!-- ladka: teal hoodie, laptop -->
+      <svg class="avatar-pair-svg" viewBox="0 0 360 250" role="img" aria-label="DataForge ke original student dost, ladka aur ladki laptop ke saath padhte hue">
+            <!-- Original illustration: kisi tasveer, cartoon ya brand ki copy nahi -->
+            <path d="M42 238V118C42 58 92 18 180 18s138 40 138 100v120z" fill="#f3e5cf"/>
+            <circle cx="66" cy="62" r="18" fill="#e9c46a" opacity=".55"/>
+            <path d="M292 74c14-18 34-12 38 4-14 12-30 10-38-4zM302 88c4 18-6 30-20 30-2-16 6-28 20-30z" fill="#7a9b76"/>
+            <ellipse cx="180" cy="236" rx="132" ry="10" fill="#d8c3a5"/>
+            <!-- ladka student: ghane baal, hoodie, backpack strap -->
             <g>
-              <circle cx="112" cy="72" r="30" fill="#f2c29b"/>
-              <path d="M82 68c2-24 16-36 31-36s28 12 30 34c-9-12-18-17-30-17s-22 6-31 19z" fill="#1f2937"/>
-              <circle cx="101" cy="73" r="3.5" fill="#111827"/><circle cx="123" cy="73" r="3.5" fill="#111827"/>
-              <path d="M101 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M76 196v-52c0-22 16-36 36-36s36 14 36 36v52z" fill="#0f766e"/>
-              <path d="M96 112h32l-16 22z" fill="#ccfbf1"/>
-              <rect x="82" y="150" width="60" height="38" rx="6" fill="#111827"/>
-              <rect x="88" y="156" width="48" height="26" rx="3" fill="#22d3ee"/>
-              <path d="M96 169l10-6v12zM118 157l12 12-12 12" stroke="#083344" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M76 132q-24 8-30-18" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
-              <path d="M148 132q22 4 28-16" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M58 238c2-48 12-78 34-92l42-8c26 8 38 34 40 100z" fill="#315c5b"/>
+              <path d="M92 146l26 92M148 140l-18 98" stroke="#244746" stroke-width="7" stroke-linecap="round"/>
+              <path d="M104 136h34l-17 28z" fill="#f6ead8"/>
+              <rect x="108" y="112" width="24" height="34" rx="10" fill="#c98a5e"/>
+              <ellipse cx="120" cy="88" rx="39" ry="44" fill="#d99a68"/>
+              <circle cx="82" cy="92" r="9" fill="#d99a68"/><circle cx="158" cy="92" r="9" fill="#d99a68"/>
+              <path d="M79 82c-4-34 18-58 43-58 28 0 45 20 41 54-8-18-20-27-38-25-19 2-34 11-46 29z" fill="#2d211b"/>
+              <path d="M94 82q10-6 20-1M130 81q10-5 19 1" stroke="#2d211b" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="104" cy="94" rx="7" ry="8" fill="#fff8ee"/><ellipse cx="140" cy="94" rx="7" ry="8" fill="#fff8ee"/>
+              <circle cx="105" cy="95" r="3.4" fill="#241a14"/><circle cx="141" cy="95" r="3.4" fill="#241a14"/>
+              <path d="M122 96q5 10-2 15" stroke="#a96b42" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M106 122q15 12 31 0" stroke="#7c3f2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="91" cy="112" r="7" fill="#e58e6d" opacity=".45"/><circle cx="152" cy="112" r="7" fill="#e58e6d" opacity=".45"/>
+              <path d="M72 176c-18 8-28 24-25 42" stroke="#315c5b" stroke-width="24" fill="none" stroke-linecap="round"/>
+              <path d="M164 174c16 10 24 24 25 42" stroke="#315c5b" stroke-width="24" fill="none" stroke-linecap="round"/>
             </g>
-            <!-- ladki: orange jacket, headset, tablet -->
+            <!-- ladki student: lambe baal, choti, jacket, kitaab -->
             <g>
-              <path d="M184 62c0-24 14-38 30-38s30 14 30 38v54c0 10-8 16-16 14V78h-28v52c-8 2-16-4-16-14z" fill="#3b2314"/>
-              <circle cx="214" cy="72" r="29" fill="#c68642"/>
-              <path d="M186 66c4-20 15-30 28-30s24 10 28 30c-8-10-17-15-28-15s-20 5-28 15z" fill="#111827"/>
-              <circle cx="203" cy="73" r="3.5" fill="#111827"/><circle cx="225" cy="73" r="3.5" fill="#111827"/>
-              <path d="M203 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M184 72a30 30 0 0 1 60 0" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <rect x="178" y="68" width="12" height="22" rx="5" fill="#f97316"/><rect x="238" y="68" width="12" height="22" rx="5" fill="#f97316"/>
-              <path d="M244 90q2 14-14 16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path d="M180 196v-50c0-22 15-36 34-36s34 14 34 36v50z" fill="#ea580c"/>
-              <path d="M198 112h32l-16 24z" fill="#fff7ed"/>
-              <rect x="188" y="148" width="52" height="40" rx="7" fill="#111827" transform="rotate(-5 214 168)"/>
-              <rect x="194" y="154" width="40" height="28" rx="3" fill="#4ade80" transform="rotate(-5 214 168)"/>
-              <path d="M202 172l9-9 7 6 12-13" stroke="#052e16" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M248 130q24-2 30-24" stroke="#c68642" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M202 238c2-50 13-80 36-94l40-6c25 9 36 36 38 100z" fill="#b85c38"/>
+              <path d="M238 140h34l-17 30z" fill="#fff3df"/>
+              <path d="M206 92c-4-42 18-70 49-70s52 28 48 72c-2 34-12 54-25 62l-8-62h-30l-8 62c-14-9-24-30-26-64z" fill="#3a241a"/>
+              <rect x="243" y="112" width="24" height="34" rx="10" fill="#a96b42"/>
+              <ellipse cx="255" cy="88" rx="38" ry="44" fill="#bd7f4f"/>
+              <circle cx="218" cy="94" r="8" fill="#bd7f4f"/><circle cx="292" cy="94" r="8" fill="#bd7f4f"/>
+              <path d="M216 78c5-31 22-48 42-47 22 1 36 18 38 47-13-17-27-24-42-22-15 2-28 9-38 22z" fill="#241611"/>
+              <path d="M230 82q9-6 19-1M264 81q10-5 19 1" stroke="#241611" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="240" cy="94" rx="7" ry="8" fill="#fff8ee"/><ellipse cx="274" cy="94" rx="7" ry="8" fill="#fff8ee"/>
+              <circle cx="241" cy="95" r="3.4" fill="#241a14"/><circle cx="275" cy="95" r="3.4" fill="#241a14"/>
+              <path d="M257 96q5 10-2 15" stroke="#8a5433" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M241 122q15 12 30 0" stroke="#74351f" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="227" cy="112" r="7" fill="#d97757" opacity=".5"/><circle cx="286" cy="112" r="7" fill="#d97757" opacity=".5"/>
+              <circle cx="218" cy="108" r="3" fill="#e9c46a"/><circle cx="292" cy="108" r="3" fill="#e9c46a"/>
+              <path d="M214 176c-14 10-20 24-19 42M306 174c15 9 22 24 22 42" stroke="#b85c38" stroke-width="24" fill="none" stroke-linecap="round"/>
             </g>
-            <rect x="132" y="196" width="56" height="10" rx="5" fill="#334155"/>
+            <!-- saajha laptop aur haath -->
+            <g>
+              <rect x="126" y="176" width="108" height="58" rx="10" fill="#3d332b"/>
+              <rect x="134" y="184" width="92" height="42" rx="6" fill="#dcebe2"/>
+              <path d="M146 198h42M146 210h58" stroke="#315c5b" stroke-width="5" stroke-linecap="round"/>
+              <path d="M202 192l14 12-14 12" stroke="#b85c38" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M116 234h128l10 12H106z" fill="#5b4a3a"/>
+              <ellipse cx="126" cy="224" rx="15" ry="10" fill="#d99a68" transform="rotate(-18 126 224)"/>
+              <ellipse cx="234" cy="224" rx="15" ry="10" fill="#bd7f4f" transform="rotate(18 234 224)"/>
+            </g>
+            <g><rect x="48" y="214" width="42" height="10" rx="3" fill="#7a9b76"/><rect x="52" y="204" width="36" height="10" rx="3" fill="#e9c46a"/></g>
+            <g><path d="M292 218h34l-4 22h-26z" fill="#315c5b"/><path d="M309 218v-18M309 204c-12 2-18-6-18-16 12-1 18 6 18 16zm0-4c10-8 20-6 26 2-8 9-18 9-26-2z" fill="#7a9b76"/></g>
           </svg>
       <p class="avatar-speech" id="avatar-pair-message">Welcome dost! Hum tumhaare saath hain — thakna mat, bahut aage jana hai.</p>
       <button type="button" class="avatar-close" id="avatar-pair-close">Avatar band karo</button>
@@ -1957,6 +1976,65 @@
             </div>
             <span class="loop-note">A repeatable loop</span>
           </div>
+          <div class="avatar-pair-card light hero-avatar-pair" id="hero-avatar-pair" aria-label="DataForge avatar dost">
+            <svg class="avatar-pair-svg" viewBox="0 0 360 250" role="img" aria-label="DataForge ke original student dost, ladka aur ladki laptop ke saath padhte hue">
+            <!-- Original illustration: kisi tasveer, cartoon ya brand ki copy nahi -->
+            <path d="M42 238V118C42 58 92 18 180 18s138 40 138 100v120z" fill="#f3e5cf"/>
+            <circle cx="66" cy="62" r="18" fill="#e9c46a" opacity=".55"/>
+            <path d="M292 74c14-18 34-12 38 4-14 12-30 10-38-4zM302 88c4 18-6 30-20 30-2-16 6-28 20-30z" fill="#7a9b76"/>
+            <ellipse cx="180" cy="236" rx="132" ry="10" fill="#d8c3a5"/>
+            <!-- ladka student: ghane baal, hoodie, backpack strap -->
+            <g>
+              <path d="M58 238c2-48 12-78 34-92l42-8c26 8 38 34 40 100z" fill="#315c5b"/>
+              <path d="M92 146l26 92M148 140l-18 98" stroke="#244746" stroke-width="7" stroke-linecap="round"/>
+              <path d="M104 136h34l-17 28z" fill="#f6ead8"/>
+              <rect x="108" y="112" width="24" height="34" rx="10" fill="#c98a5e"/>
+              <ellipse cx="120" cy="88" rx="39" ry="44" fill="#d99a68"/>
+              <circle cx="82" cy="92" r="9" fill="#d99a68"/><circle cx="158" cy="92" r="9" fill="#d99a68"/>
+              <path d="M79 82c-4-34 18-58 43-58 28 0 45 20 41 54-8-18-20-27-38-25-19 2-34 11-46 29z" fill="#2d211b"/>
+              <path d="M94 82q10-6 20-1M130 81q10-5 19 1" stroke="#2d211b" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="104" cy="94" rx="7" ry="8" fill="#fff8ee"/><ellipse cx="140" cy="94" rx="7" ry="8" fill="#fff8ee"/>
+              <circle cx="105" cy="95" r="3.4" fill="#241a14"/><circle cx="141" cy="95" r="3.4" fill="#241a14"/>
+              <path d="M122 96q5 10-2 15" stroke="#a96b42" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M106 122q15 12 31 0" stroke="#7c3f2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="91" cy="112" r="7" fill="#e58e6d" opacity=".45"/><circle cx="152" cy="112" r="7" fill="#e58e6d" opacity=".45"/>
+              <path d="M72 176c-18 8-28 24-25 42" stroke="#315c5b" stroke-width="24" fill="none" stroke-linecap="round"/>
+              <path d="M164 174c16 10 24 24 25 42" stroke="#315c5b" stroke-width="24" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- ladki student: lambe baal, choti, jacket, kitaab -->
+            <g>
+              <path d="M202 238c2-50 13-80 36-94l40-6c25 9 36 36 38 100z" fill="#b85c38"/>
+              <path d="M238 140h34l-17 30z" fill="#fff3df"/>
+              <path d="M206 92c-4-42 18-70 49-70s52 28 48 72c-2 34-12 54-25 62l-8-62h-30l-8 62c-14-9-24-30-26-64z" fill="#3a241a"/>
+              <rect x="243" y="112" width="24" height="34" rx="10" fill="#a96b42"/>
+              <ellipse cx="255" cy="88" rx="38" ry="44" fill="#bd7f4f"/>
+              <circle cx="218" cy="94" r="8" fill="#bd7f4f"/><circle cx="292" cy="94" r="8" fill="#bd7f4f"/>
+              <path d="M216 78c5-31 22-48 42-47 22 1 36 18 38 47-13-17-27-24-42-22-15 2-28 9-38 22z" fill="#241611"/>
+              <path d="M230 82q9-6 19-1M264 81q10-5 19 1" stroke="#241611" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="240" cy="94" rx="7" ry="8" fill="#fff8ee"/><ellipse cx="274" cy="94" rx="7" ry="8" fill="#fff8ee"/>
+              <circle cx="241" cy="95" r="3.4" fill="#241a14"/><circle cx="275" cy="95" r="3.4" fill="#241a14"/>
+              <path d="M257 96q5 10-2 15" stroke="#8a5433" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M241 122q15 12 30 0" stroke="#74351f" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="227" cy="112" r="7" fill="#d97757" opacity=".5"/><circle cx="286" cy="112" r="7" fill="#d97757" opacity=".5"/>
+              <circle cx="218" cy="108" r="3" fill="#e9c46a"/><circle cx="292" cy="108" r="3" fill="#e9c46a"/>
+              <path d="M214 176c-14 10-20 24-19 42M306 174c15 9 22 24 22 42" stroke="#b85c38" stroke-width="24" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- saajha laptop aur haath -->
+            <g>
+              <rect x="126" y="176" width="108" height="58" rx="10" fill="#3d332b"/>
+              <rect x="134" y="184" width="92" height="42" rx="6" fill="#dcebe2"/>
+              <path d="M146 198h42M146 210h58" stroke="#315c5b" stroke-width="5" stroke-linecap="round"/>
+              <path d="M202 192l14 12-14 12" stroke="#b85c38" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M116 234h128l10 12H106z" fill="#5b4a3a"/>
+              <ellipse cx="126" cy="224" rx="15" ry="10" fill="#d99a68" transform="rotate(-18 126 224)"/>
+              <ellipse cx="234" cy="224" rx="15" ry="10" fill="#bd7f4f" transform="rotate(18 234 224)"/>
+            </g>
+            <g><rect x="48" y="214" width="42" height="10" rx="3" fill="#7a9b76"/><rect x="52" y="204" width="36" height="10" rx="3" fill="#e9c46a"/></g>
+            <g><path d="M292 218h34l-4 22h-26z" fill="#315c5b"/><path d="M309 218v-18M309 204c-12 2-18-6-18-16 12-1 18 6 18 16zm0-4c10-8 20-6 26 2-8 9-18 9-26-2z" fill="#7a9b76"/></g>
+          </svg>
+            <p class="avatar-speech" id="hero-avatar-message">Welcome dost! Aaj ka ek chhota kadam, kal ki badi jeet.</p>
+            <button type="button" class="avatar-close" id="hero-avatar-close">Avatar band karo</button>
+          </div>
           <ol class="loop-list">
             <li class="loop-step">
               <span class="loop-num">01</span>
@@ -1971,46 +2049,6 @@
               <div><strong>Show</strong><p>Share the result, trade-offs, and what you would test next.</p></div>
             </li>
           </ol>
-          <div class="avatar-pair-card light hero-avatar-pair" id="hero-avatar-pair" aria-label="DataForge avatar dost">
-            <svg class="avatar-pair-svg" viewBox="0 0 320 220" role="img" aria-label="DataForge ke original ladka-ladki tech avatar dost">
-            <circle cx="160" cy="105" r="88" fill="#0ea5e9" opacity="0.14"/>
-            <circle cx="70" cy="42" r="5" fill="#fbbf24"/><circle cx="252" cy="38" r="6" fill="#4ade80"/><circle cx="282" cy="92" r="4" fill="#f97316"/>
-            <!-- ladka: teal hoodie, laptop -->
-            <g>
-              <circle cx="112" cy="72" r="30" fill="#f2c29b"/>
-              <path d="M82 68c2-24 16-36 31-36s28 12 30 34c-9-12-18-17-30-17s-22 6-31 19z" fill="#1f2937"/>
-              <circle cx="101" cy="73" r="3.5" fill="#111827"/><circle cx="123" cy="73" r="3.5" fill="#111827"/>
-              <path d="M101 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M76 196v-52c0-22 16-36 36-36s36 14 36 36v52z" fill="#0f766e"/>
-              <path d="M96 112h32l-16 22z" fill="#ccfbf1"/>
-              <rect x="82" y="150" width="60" height="38" rx="6" fill="#111827"/>
-              <rect x="88" y="156" width="48" height="26" rx="3" fill="#22d3ee"/>
-              <path d="M96 169l10-6v12zM118 157l12 12-12 12" stroke="#083344" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M76 132q-24 8-30-18" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
-              <path d="M148 132q22 4 28-16" stroke="#f2c29b" stroke-width="11" fill="none" stroke-linecap="round"/>
-            </g>
-            <!-- ladki: orange jacket, headset, tablet -->
-            <g>
-              <path d="M184 62c0-24 14-38 30-38s30 14 30 38v54c0 10-8 16-16 14V78h-28v52c-8 2-16-4-16-14z" fill="#3b2314"/>
-              <circle cx="214" cy="72" r="29" fill="#c68642"/>
-              <path d="M186 66c4-20 15-30 28-30s24 10 28 30c-8-10-17-15-28-15s-20 5-28 15z" fill="#111827"/>
-              <circle cx="203" cy="73" r="3.5" fill="#111827"/><circle cx="225" cy="73" r="3.5" fill="#111827"/>
-              <path d="M203 86q11 9 22 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M184 72a30 30 0 0 1 60 0" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <rect x="178" y="68" width="12" height="22" rx="5" fill="#f97316"/><rect x="238" y="68" width="12" height="22" rx="5" fill="#f97316"/>
-              <path d="M244 90q2 14-14 16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path d="M180 196v-50c0-22 15-36 34-36s34 14 34 36v50z" fill="#ea580c"/>
-              <path d="M198 112h32l-16 24z" fill="#fff7ed"/>
-              <rect x="188" y="148" width="52" height="40" rx="7" fill="#111827" transform="rotate(-5 214 168)"/>
-              <rect x="194" y="154" width="40" height="28" rx="3" fill="#4ade80" transform="rotate(-5 214 168)"/>
-              <path d="M202 172l9-9 7 6 12-13" stroke="#052e16" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M248 130q24-2 30-24" stroke="#c68642" stroke-width="11" fill="none" stroke-linecap="round"/>
-            </g>
-            <rect x="132" y="196" width="56" height="10" rx="5" fill="#334155"/>
-          </svg>
-            <p class="avatar-speech" id="hero-avatar-message">Welcome dost! Aaj ka ek chhota kadam, kal ki badi jeet.</p>
-            <button type="button" class="avatar-close" id="hero-avatar-close">Avatar band karo</button>
-          </div>
           <div class="hero-dark-bar">
             <div>
               <small>A good first project starts small</small>
