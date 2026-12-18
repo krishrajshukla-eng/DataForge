@@ -4,6 +4,10 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.7] - 2026-12-18
+
+- **Firebase web config taiyaar, ek jagah**: website ka Firebase config ab alag chhoti file `docs/firebase-config.js` me hai — authDomain/projectId pehle se bhare, sirf `apiKey` aur `appId` bharna baki hai, bharte hi web login/register/Google sign-in chalega. Config adhoora ho to saaf sandesh batata hai kaunsi value baki hai; unauthorized-domain, band login tareeka, galat apiKey jaise galtiyon ke Hindi sandesh jode. Console ke step-by-step nirdesh `FIREBASE-SETUP.md` me: Web app jodna, Email/Password + Google chalu karna, authorized domain, rules publish, App Check savdhani. Firestore rules pehle se taiyaar hain (unique username, profile, activity).
+
 ## [1.6.6] - 2026-12-18
 
 - **All fields hata diya, ek ek karke khulega**: Field Lab me "All fields" wala hissa hata diya — achha nahi lag raha tha. Ab ek samay ek hi field khulta hai, slide ki tarah: upar field ke button, Peeche/Aage button, dots aur "Computer science · 1 / 5" jaisa label. App me bhi waisa hi: "All Tracks" hata diya, Curriculum me ek samay ek hi track, Peeche/Aage aur dots ke saath. Web + app.

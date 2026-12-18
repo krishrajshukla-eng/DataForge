@@ -2843,7 +2843,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.6</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.7</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -6614,16 +6614,11 @@
     })();
   </script>
 
-  <!-- Firebase Auth: web config public hoti hai, asal suraksha Firestore rules se.
-       apiKey/appId Firebase console > Project settings > Your apps > Web app se bharna hai. -->
+  <!-- Firebase Auth: config docs/firebase-config.js me hai (ek hi jagah).
+       Web config public hoti hai, asal suraksha Firestore rules se hai.
+       Sirf apiKey/appId bharna baki hai — step FIREBASE-SETUP.md me hain. -->
   <script type="module">
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "gen-lang-client-0484541423.firebaseapp.com",
-      projectId: "gen-lang-client-0484541423",
-      appId: ""
-    };
-    const FIRESTORE_DATABASE_ID = "ai-studio-android-dataforg-bb6143fe-b7d8-42a9-b45e-ed01754a1b2a";
+    import { FIREBASE_CONFIG, FIRESTORE_DATABASE_ID } from "./firebase-config.js";
     const $id = (id) => document.getElementById(id);
     let mode = "login";
     const botChecker = window.__dfMakeBotChecker
@@ -6653,14 +6648,23 @@
       if (c.includes("popup-closed")) return "Google window band ho gayi. Phir koshish karo.";
       if (c.includes("network")) return "Internet ki dikkat hai. Connection jaanch karo.";
       if (c.includes("permission-denied")) return "Data save nahi hua — suraksha niyam ne roka. Owner ko batao, niyam publish karne honge.";
+      if (c.includes("unauthorized-domain")) return "Is website ka domain Firebase me anumati wala nahi hai. Owner: Firebase console > Authentication > Settings > Authorized domains me krishrajshukla-eng.github.io jodo.";
+      if (c.includes("operation-not-allowed")) return "Ye login tareeka Firebase me band hai. Owner: Authentication > Sign-in method me Email/Password aur Google chalu karo.";
+      if (c.includes("api-key-not-valid") || c.includes("invalid-api-key")) return "Firebase apiKey sahi nahi hai. Owner: docs/firebase-config.js me apiKey jaanch karo.";
+      if (c.includes("app-not-authorized") || c.includes("unauthorized")) return "Ye web app Firebase me anumati wala nahi hai. Owner: appId aur authorized domain jaanch karo.";
+      if (c.includes("quota-exceeded")) return "Aaj ki muft seema poori ho gayi hai. Kal phir koshish karo.";
+      if (c.includes("user-disabled")) return "Ye account band hai. Help & Feedback se batao.";
+      if (c.includes("account-exists-with-different-credential")) return "Ye email kisi aur login tareeke se juda hai. Usi tareeke se login karo.";
       return "Kuch gadbad hui. Phir koshish karo. (" + c + ")";
     }
     const usernameOk = (u) => /^[a-z0-9_]{3,20}$/.test(u);
-    if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.appId) {
-      const msg = "Web login ka Firebase config abhi jodna baki hai (owner: Firebase console me Web app jod kar apiKey/appId yahan bharna hai). Tab tak app se login karo — account wahi chalega.";
+    const missingConfig = ["apiKey", "authDomain", "projectId", "appId"].filter((k) => !String(FIREBASE_CONFIG[k] || "").trim() || String(FIREBASE_CONFIG[k]).includes("YAHAN"));
+    if (missingConfig.length) {
+      const msg = "Web login ka Firebase config abhi adhoora hai — " + missingConfig.join(", ") + " bharna baki hai (owner: FIREBASE-SETUP.md ke step se Web app jod kar docs/firebase-config.js me bharo). Tab tak app se login karo — account wahi chalega.";
       $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); if (!botChecker.check()) return; showError(msg); });
       $id("auth-google").addEventListener("click", () => { if (!botChecker.check()) return; showError(msg); });
     } else {
+      (async () => { try {
       const [{ initializeApp }, authMod, fsMod] = await Promise.all([
         import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
         import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
@@ -6769,6 +6773,11 @@
         await authMod.signOut(auth).catch(() => {});
         $id("auth-state").innerHTML = "<strong>Logout ho gaya.</strong> Phir login karne ke liye email-password ya Google use karo.";
       });
+      } catch (err) {
+        const msg = "Firebase load nahi hua — internet jaanch karo, phir page refresh karo. (" + ((err && err.code) || "load-failed") + ")";
+        $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); if (!botChecker.check()) return; showError(msg); });
+        $id("auth-google").addEventListener("click", () => { if (!botChecker.check()) return; showError(msg); });
+      } })();
     }
   </script>
 </body>
