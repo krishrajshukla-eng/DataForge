@@ -1213,6 +1213,22 @@ private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {
                 Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text("🤖", style = MaterialTheme.typography.displayLarge)
+                var lang by rememberSaveable { mutableStateOf("hinglish") }
+                Text(
+                    when (lang) {
+                        "hindi" -> "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪"
+                        "english" -> "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
+                        else -> "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪"
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = androidx.compose.ui.graphics.Color(0xFFF97316)
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
+                        OutlinedButton(onClick = { lang = code }) { Text(label) }
+                    }
+                }
                 Text(
                     "Engineer ne engineer ke liye banaya hai",
                     style = MaterialTheme.typography.bodyLarge,

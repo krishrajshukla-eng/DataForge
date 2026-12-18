@@ -1676,6 +1676,14 @@
       <div id="welcome-stage-1">
         <h1>Welcome to DataForge</h1>
         <p>Engineer ne engineer ke liye banaya hai</p>
+        <div style="font-size:4rem;" aria-hidden="true">🤖</div>
+        <p id="avatar-greeting" style="font-size:1.15rem;">Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪</p>
+        <label for="lang-select">Bhasha / Language</label>
+        <select class="field-input" id="lang-select" style="max-width:220px;margin:8px auto;">
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">Hindi</option>
+          <option value="english">English</option>
+        </select>
         <div class="welcome-legend" id="welcome-legend">
           <div class="welcome-mono" id="welcome-mono">AK</div>
           <h2 id="welcome-legend-name">Dr. A.P.J. Abdul Kalam</h2>
@@ -5557,6 +5565,23 @@
           try { sessionStorage.setItem("df-welcome-done", "1"); } catch (e) {}
         });
       }
+
+      function initAvatarGreeting() {
+        var greetings = {
+          hinglish: "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪",
+          hindi: "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪",
+          english: "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
+        };
+        var sel = $("#lang-select");
+        if (!sel) return;
+        try { sel.value = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
+        function apply() {
+          $("#avatar-greeting").textContent = greetings[sel.value] || greetings.hinglish;
+          try { localStorage.setItem("df-lang", sel.value); } catch (e) {}
+        }
+        sel.addEventListener("change", apply);
+        apply();
+      }
       function initProfile() {
         try {
           var saved = JSON.parse(localStorage.getItem("df-profile") || "{}");
@@ -5617,6 +5642,7 @@
         });
       }
       initWelcomeTheme();
+      initAvatarGreeting();
       initAiHelper();
       initNews();
       initNewsSubmit();
