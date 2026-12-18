@@ -549,8 +549,15 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 18px;
-      align-items: start;
+      align-items: stretch;
     }
+    .card-grid > * { height: 100%; }
+    /* Card ke beech ki khali jagah me sambandhit drawing sajawat */
+    .card-decor { margin-top: auto; padding: 14px 6px 4px; display: flex; justify-content: space-evenly; align-items: flex-end; font-size: 2rem; line-height: 1; border-top: 1.5px dashed var(--line-strong, #cbbfa8); user-select: none; }
+    .card-decor span { display: inline-block; animation: decor-float 3.6s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(90,70,40,.18)); }
+    .card-decor span:nth-child(2) { animation-delay: .6s; font-size: 1.45em; }
+    .card-decor span:nth-child(3) { animation-delay: 1.2s; }
+    @media (prefers-reduced-motion: reduce) { .card-decor span { animation: none; } }
 
     .problem-card {
       background: var(--card);
@@ -4116,6 +4123,14 @@
             '<p><strong>Expected output:</strong> ' + esc(p.expectedOutput || "") + '</p>' +
             '<p><strong>Evaluation criteria:</strong> ' + esc(p.evaluation || "") + '</p>' +
           '</div>';
+          var fieldScenes = {
+            computer: ["💻", "🖥️", "⌨️"],
+            aiml: ["🤖", "🧠", "📊"],
+            electrical: ["⚡", "🔌", "💡"],
+            mechanical: ["⚙️", "🏭", "🔧"],
+            civil: ["🏗️", "🌉", "🧱"]
+          };
+          var scene = (fieldScenes[p.field] || ["🛠️", "🔬", "🌱"]).map(function (e) { return '<span>' + e + '</span>'; }).join("");
           return '<article class="problem-card">' +
             '<div class="problem-top">' +
               '<span class="field-tag"><span class="glyph" aria-hidden="true">' + esc(f.icon) + '</span>' + esc(f.label) + '</span>' +
@@ -4124,6 +4139,7 @@
             '<h3>' + esc(p.title) + '</h3>' +
             '<p class="situation">' + esc(p.situation) + '</p>' +
             '<span class="impact">' + esc(p.impact) + '</span>' +
+            '<div class="card-decor" aria-hidden="true">' + scene + '</div>' +
             '<button type="button" class="link-btn" data-toggle="' + esc(p.id) + '" aria-expanded="' + isOpen + '">' +
               (isOpen ? 'Hide full detail' : 'Unpack: approach, datasets, evaluation') + ' <span aria-hidden="true">' + (isOpen ? '↑' : '↓') + '</span>' +
             '</button>' +
