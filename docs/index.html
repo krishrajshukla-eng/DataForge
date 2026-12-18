@@ -6413,8 +6413,22 @@
         liveNews.concat(embedded).forEach(function (n) {
           if (n && n.title && !seen[n.title]) { seen[n.title] = 1; merged.push(n); }
         });
-        merged.sort(function (a, b) { return (Date.parse(b.date) || b.ts || 0) - (Date.parse(a.date) || a.ts || 0); });
-        return merged.slice(0, 100);
+        // Cap round-robin across categories so fresh high-volume feeds
+        // (Trading) cannot push quieter categories (Engineering) out.
+        var byCat = {};
+        merged.forEach(function (n) { (byCat[n.cat] = byCat[n.cat] || []).push(n); });
+        Object.keys(byCat).forEach(function (c) {
+          byCat[c].sort(function (a, b) { return (Date.parse(b.date) || b.ts || 0) - (Date.parse(a.date) || a.ts || 0); });
+        });
+        var picked = [], added = true;
+        while (picked.length < 100 && added) {
+          added = false;
+          Object.keys(byCat).forEach(function (c) {
+            if (byCat[c].length && picked.length < 100) { picked.push(byCat[c].shift()); added = true; }
+          });
+        }
+        picked.sort(function (a, b) { return (Date.parse(b.date) || b.ts || 0) - (Date.parse(a.date) || a.ts || 0); });
+        return picked;
       }
       function parseRss(xml, cat, source) {
         var out = [];
