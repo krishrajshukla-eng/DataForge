@@ -6,6 +6,8 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [1.6.8] - 2026-12-18
 
+- **Bot checker turant**: sahi jawab dene par bhi "bahut tez" keh kar naya sum mil jata tha, isiliye lag lagta tha. Ab samay jaanch naram hai (350ms), tez sahi jawab par sum/tick nahi badalta — ek pal ruk kar wahi jawab chalega. Tick ke saath sahi jawab likhte hi jaanch apne aap poori, alag Verify click ka intezaar nahi. Web + app.
+- **Google sign-in sahi aur professional**: web + app Google button par sahi rang wala Google "G" chinh, safed saaf gol button. Website par Google popup atakne ki ek wajah CSP me Firebase auth iframe ki anumati na hona thi — jod di. Popup band/block ho to saaf Hindi sandesh aur "Google page par jaakar sign in karo" redirect dusra raasta, redirect ke baad login poora hota hai. Bot jaanch ek baar pass ho jaye to dobara rukawat nahi banti, button load se pehle dabane par bhi saaf sandesh, dohra click band, aur profile save atakne par bhi login safal maana jata hai.
 - **Welcome ek hi parda**: app aur website khulte hi do interface aa rahe the — pehle Welcome/Legend/bot jaanch, phir alag "Legend Organizational Unit" parda. Ab dono milakar ek hi sundar parda hai: Welcome to DataForge, Legend Organizational Unit ki line, samay ke hisaab se swagat, bhasha chunav, badalta Legend card, "I am not a robot" tick + sum bot checker seedha usi parde par, aur Explore Now dabate hi seedha andar — koi dusra parda nahi. Neeche "Developed and Designed by Krishraj Shukla" saaf dikhta hai. Web + app.
 
 ## [1.6.7] - 2026-12-18

@@ -1801,7 +1801,13 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedTextField(
                                     value = botInput,
-                                    onValueChange = { botInput = it.filter { ch -> ch.isDigit() }.take(3); botMsg = null },
+                                    onValueChange = {
+                                        botInput = it.filter { ch -> ch.isDigit() }.take(3); botMsg = null
+                                        // Sahi jawab + tick = turant aage, alag click ka intezaar nahi.
+                                        if (botTick && botInput.trim().toIntOrNull() == botAnswer &&
+                                            System.currentTimeMillis() - botIssuedAt >= 350L && botLockLeft == 0
+                                        ) onStart()
+                                    },
                                     label = { Text("Sum: $botLabel = ?") },
                                     singleLine = true,
                                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
@@ -1815,12 +1821,8 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                         when {
                                             botLockLeft > 0 -> botMsg = "Ruko, $botLockLeft second baki hain."
                                             !botTick -> botMsg = "Pehle \u201cI am not a robot\u201d par tick karo."
-                                            elapsed < 900L -> {
-                                                botFails++
-                                                botMsg = "Bahut tez jawab — bot jaisi gati lagi. ($botFails/3)"
-                                                if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
-                                                botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
-                                            }
+                                            elapsed < 350L ->
+                                                botMsg = "Ek pal ruk kar phir Explore Now dabao — jawab wahi rahega."
                                             botInput.trim().toIntOrNull() == botAnswer -> onStart()
                                             else -> {
                                                 botFails++

@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.allorigins.win https://blog.google; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.allorigins.win https://blog.google; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1658,6 +1658,13 @@
     .modal-close { float: right; min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); background: var(--warm); border-radius: 999px; font-size: 1rem; }
     .modal-card ul { margin: 10px 0; padding-left: 20px; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .google-btn { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:48px; padding:10px 16px; background:#ffffff; color:#1f1f1f; border:1px solid #747775; border-radius:999px; font:inherit; font-weight:600; font-size:.98rem; cursor:pointer; box-shadow:0 1px 2px rgba(60,64,67,.18); transition:box-shadow .15s ease, background .15s ease; }
+    .google-btn:hover:not(:disabled) { background:#f8fafd; box-shadow:0 2px 6px rgba(60,64,67,.28); }
+    .google-btn:focus-visible { outline:3px solid #1a73e8; outline-offset:2px; }
+    .google-btn:disabled { opacity:.65; cursor:wait; }
+    .google-btn svg { width:22px; height:22px; flex:none; }
+    .auth-divider { display:flex; align-items:center; gap:12px; margin:16px 0 4px; color:var(--muted); font-size:.85rem; }
+    .auth-divider::before, .auth-divider::after { content:""; flex:1; border-top:1px solid var(--line-strong); }
     .status-msg { margin-top: 10px; font-size: 0.86rem; font-weight: 600; }
     .status-msg.error { color: #a33a2a; }
     .status-msg.ok { color: #1d6b3c; }
@@ -2718,8 +2725,12 @@
         <p class="form-error" id="auth-error" role="alert" hidden></p>
         <div class="modal-actions">
           <button type="submit" class="btn-primary" id="auth-submit">Login karo</button>
-          <button type="button" class="btn-ghost" id="auth-google">Google se sign in</button>
           <button type="button" class="btn-ghost" id="auth-logout" hidden>Logout</button>
+        </div>
+        <div class="auth-divider" aria-hidden="true">ya</div>
+        <div class="modal-actions" style="margin-top:8px;">
+          <button type="button" class="google-btn" id="auth-google"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span id="auth-google-label">Google se sign in</span></button>
+          <button type="button" class="btn-ghost" id="auth-google-redirect" hidden style="width:100%;">Popup band ho gaya? Google page par jaakar sign in karo →</button>
         </div>
       </form>
       <p class="subnote">Bot protection: login aur register dono par "I am not a robot" tick + sum jaanch, galat koshish par rukawat, aur Firebase App Check ki asal suraksha. Terms aur Privacy footer me hain. Bina account bhi free tools chalte hain.</p>
@@ -6346,13 +6357,19 @@
         function check() {
           if (lockSeconds() > 0) { say("Ruko, " + lockSeconds() + " second baki hain."); return false; }
           if (!tick || !tick.checked) { say("Pehle \u201cI am not a robot\u201d par tick karo."); if (tick) tick.focus(); return false; }
-          if (Date.now() - issuedAt < 900) return fail("Bahut tez jawab — bot jaisi gati lagi.");
+          if (Date.now() - issuedAt < 350) { say("Ek pal ruk kar phir dabao — jawab wahi rahega."); return false; }
           var want = minus ? a - b : a + b;
           if (!sum || Number(sum.value) !== want) return fail("Sum ka jawab galat hai.");
           fails = 0; say("Jaanch poori — swagat hai! ✅");
           return true;
         }
         if (ids.verify) { var v = $(ids.verify); if (v) v.addEventListener("click", function () { if (check() && onPass) onPass(); }); }
+        if (sum && onPass) sum.addEventListener("input", function () {
+          var want = minus ? a - b : a + b;
+          if (tick && tick.checked && Number(sum.value) === want && Date.now() - issuedAt >= 350) {
+            if (check()) onPass();
+          }
+        });
         newSum();
         return { check: check, arm: function () { newSum(); say(""); } };
       }
@@ -6624,6 +6641,33 @@
       const e = $id("auth-error");
       e.hidden = !msg; e.textContent = msg || "";
     }
+    let botPassed = false;
+    function botOk() {
+      if (botPassed) return true;
+      if (botChecker.check()) { botPassed = true; return true; }
+      showError("Pehle upar \u201cI am not a robot\u201d tick karo aur sum ka jawab likho — phir sign in hoga.");
+      const t = $id("auth-bot-tick"); if (t) t.focus();
+      return false;
+    }
+    let formAction = null, googleAction = null, redirectAction = null;
+    const loadingMsg = "Firebase load ho raha hai — 2 second ruk kar phir dabao. Internet band ho to jaanch karo.";
+    $id("auth-form").addEventListener("submit", (e) => {
+      e.preventDefault(); showError("");
+      if (!botOk()) return;
+      if (!formAction) return showError(loadingMsg);
+      formAction();
+    });
+    $id("auth-google").addEventListener("click", () => {
+      showError("");
+      if (!botOk()) return;
+      if (!googleAction) return showError(loadingMsg);
+      googleAction();
+    });
+    $id("auth-google-redirect").addEventListener("click", () => {
+      showError("");
+      if (!redirectAction) return showError(loadingMsg);
+      redirectAction();
+    });
     function hindiError(err) {
       const c = (err && err.code) || "";
       if (c.includes("email-already-in-use")) return "Ye email pehle se registered hai. Login karo, ya doosra email use karo.";
@@ -6631,7 +6675,9 @@
       if (c.includes("weak-password")) return "Password kamzor hai — kam se kam 6 akshar rakho.";
       if (c.includes("invalid-email")) return "Email sahi nahi laga.";
       if (c.includes("too-many-requests")) return "Bahut koshish ho gayi. Thodi der ruk kar phir aao.";
-      if (c.includes("popup-closed")) return "Google window band ho gayi. Phir koshish karo.";
+      if (c.includes("popup-closed")) return "Google window band ho gayi — koi baat nahi. Neeche wala \u201cGoogle page par jaakar sign in karo\u201d button dabao, ya phir se Google button dabao.";
+      if (c.includes("popup-blocked")) return "Browser ne Google popup rok diya. Neeche wala \u201cGoogle page par jaakar sign in karo\u201d button dabao — wahi dusra raasta hai.";
+      if (c.includes("cancelled-popup")) return "Google window pehle se khuli hai ya band ho gayi. Thoda ruk kar phir dabao, ya neeche wala redirect button use karo.";
       if (c.includes("network")) return "Internet ki dikkat hai. Connection jaanch karo.";
       if (c.includes("permission-denied")) return "Data save nahi hua — suraksha niyam ne roka. Owner ko batao, niyam publish karne honge.";
       if (c.includes("unauthorized-domain")) return "Is website ka domain Firebase me anumati wala nahi hai. Owner: Firebase console > Authentication > Settings > Authorized domains me krishrajshukla-eng.github.io jodo.";
@@ -6647,8 +6693,8 @@
     const missingConfig = ["apiKey", "authDomain", "projectId", "appId"].filter((k) => !String(FIREBASE_CONFIG[k] || "").trim() || String(FIREBASE_CONFIG[k]).includes("YAHAN"));
     if (missingConfig.length) {
       const msg = "Web login ka Firebase config abhi adhoora hai — " + missingConfig.join(", ") + " bharna baki hai (owner: FIREBASE-SETUP.md ke step se Web app jod kar docs/firebase-config.js me bharo). Tab tak app se login karo — account wahi chalega.";
-      $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); if (!botChecker.check()) return; showError(msg); });
-      $id("auth-google").addEventListener("click", () => { if (!botChecker.check()) return; showError(msg); });
+      formAction = () => showError(msg);
+      googleAction = () => showError(msg);
     } else {
       (async () => { try {
       const [{ initializeApp }, authMod, fsMod] = await Promise.all([
@@ -6702,6 +6748,18 @@
           userId: user.uid, section: "LEARN", createdAt: fsMod.serverTimestamp()
         }).catch(() => {});
       }
+      async function finishLogin(user) {
+        try { await ensureProfile(user, "", ""); }
+        catch (e) { $id("auth-state").innerHTML = "<strong>Login ho gaya:</strong> " + (user.email || "") + " — profile save baad me phir try hoga, account chal raha hai."; }
+        $id("signin-modal").hidden = true;
+      }
+      authMod.getRedirectResult(auth).then(async (cred) => {
+        if (cred && cred.user) await finishLogin(cred.user);
+      }).catch((err) => {
+        $id("signin-modal").hidden = false;
+        showError(hindiError(err));
+        $id("auth-google-redirect").hidden = false;
+      });
       authMod.onAuthStateChanged(auth, (user) => {
         const btn = $id("signin-open");
         $id("auth-logout").hidden = !user;
@@ -6712,9 +6770,7 @@
           btn.textContent = "Sign in";
         }
       });
-      $id("auth-form").addEventListener("submit", async (e) => {
-        e.preventDefault(); showError("");
-        if (!botChecker.check()) return;
+      formAction = async () => {
         const email = $id("auth-email").value.trim();
         const password = $id("auth-password").value;
         try {
@@ -6742,27 +6798,42 @@
             const cred = await authMod.signInWithEmailAndPassword(auth, email, password);
             await ensureProfile(cred.user, "", "");
           }
-          botChecker.arm();
-          $id("signin-modal").hidden = true;
-        } catch (err) { botChecker.arm(); showError(hindiError(err)); }
-      });
-      $id("auth-google").addEventListener("click", async () => {
-        showError("");
-        if (!botChecker.check()) return;
-        try {
-          const cred = await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider());
-          await ensureProfile(cred.user, "", "");
           $id("signin-modal").hidden = true;
         } catch (err) { showError(hindiError(err)); }
-      });
+      };
+      const googleBtn = $id("auth-google"), googleLabel = $id("auth-google-label");
+      redirectAction = async () => {
+        googleBtn.disabled = true; googleLabel.textContent = "Google page khul raha hai...";
+        try { await authMod.signInWithRedirect(auth, new authMod.GoogleAuthProvider()); }
+        catch (err) { googleBtn.disabled = false; googleLabel.textContent = "Google se sign in"; showError(hindiError(err)); }
+      };
+      googleAction = async () => {
+        if (googleBtn.disabled) return;
+        googleBtn.disabled = true; googleLabel.textContent = "Google khul raha hai...";
+        $id("auth-google-redirect").hidden = true;
+        try {
+          const provider = new authMod.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account" });
+          const cred = await authMod.signInWithPopup(auth, provider);
+          await finishLogin(cred.user);
+        } catch (err) {
+          const c = (err && err.code) || "";
+          showError(hindiError(err));
+          if (c.includes("popup-blocked") || c.includes("popup-closed") || c.includes("cancelled-popup")) {
+            $id("auth-google-redirect").hidden = false;
+          }
+        } finally {
+          googleBtn.disabled = false; googleLabel.textContent = "Google se sign in";
+        }
+      };
       $id("auth-logout").addEventListener("click", async () => {
         await authMod.signOut(auth).catch(() => {});
         $id("auth-state").innerHTML = "<strong>Logout ho gaya.</strong> Phir login karne ke liye email-password ya Google use karo.";
       });
       } catch (err) {
         const msg = "Firebase load nahi hua — internet jaanch karo, phir page refresh karo. (" + ((err && err.code) || "load-failed") + ")";
-        $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); if (!botChecker.check()) return; showError(msg); });
-        $id("auth-google").addEventListener("click", () => { if (!botChecker.check()) return; showError(msg); });
+        formAction = () => showError(msg);
+        googleAction = () => showError(msg);
       } })();
     }
   </script>
