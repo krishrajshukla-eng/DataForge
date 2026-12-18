@@ -4,6 +4,10 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.6] - 2026-12-18
+
+- **All fields hata diya, ek ek karke khulega**: Field Lab me "All fields" wala hissa hata diya — achha nahi lag raha tha. Ab ek samay ek hi field khulta hai, slide ki tarah: upar field ke button, Peeche/Aage button, dots aur "Computer science · 1 / 5" jaisa label. App me bhi waisa hi: "All Tracks" hata diya, Curriculum me ek samay ek hi track, Peeche/Aage aur dots ke saath. Web + app.
+
 ## [1.6.5] - 2026-12-18
 
 - **AI/ML Hub bhara hua**: AI/ML hamara main perspective hai, isliye Learn me poora hub — 6 career raaste (ML Engineer, Data Scientist, GenAI/LLM, Computer Vision, MLOps, AI Product Builder), 6 project ideas, aur official/legal/free resources guide-video-practice roop me. Web + app.

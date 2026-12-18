@@ -91,12 +91,16 @@ fun LearnScreen(
     onQuickOpenAiSathi: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    var selectedTrack by remember { mutableStateOf<LearningTrack?>(null) }
+    var selectedTrack by remember { mutableStateOf(LearningTrack.DATA_SCIENTIST) }
 
     val completedIds = profile?.completedTopicIds?.toSet() ?: emptySet()
+    val trackFilters = listOf(
+        LearningTrack.DATA_SCIENTIST,
+        LearningTrack.DATA_ENGINEER,
+        LearningTrack.DATA_ANALYST
+    )
     val filteredTopics = remember(selectedTrack) {
-        if (selectedTrack == null) CurriculumCatalog.topics
-        else CurriculumCatalog.topics.filter { it.track == selectedTrack }
+        CurriculumCatalog.topics.filter { it.track == selectedTrack }
     }
     val totalTopics = CurriculumCatalog.topics.size
     val completedCount = CurriculumCatalog.topics.count { it.id in completedIds }
@@ -240,7 +244,7 @@ fun LearnScreen(
         item {
             SectionHeader(
                 title = "Curriculum & Offline Quizzes",
-                subtitle = "All tracks & quizzes work offline with instant explanations"
+                subtitle = "Ek samay ek hi track khulega, slide ki tarah — quizzes offline, instant explanations"
             )
         }
 
@@ -248,19 +252,6 @@ fun LearnScreen(
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                item {
-                    FilterChip(
-                        selected = selectedTrack == null,
-                        onClick = { selectedTrack = null },
-                        label = { Text("All Tracks") },
-                        modifier = Modifier.testTag("track_filter_all")
-                    )
-                }
-                val trackFilters = listOf(
-                    LearningTrack.DATA_SCIENTIST,
-                    LearningTrack.DATA_ENGINEER,
-                    LearningTrack.DATA_ANALYST
-                )
                 items(trackFilters) { track ->
                     FilterChip(
                         selected = selectedTrack == track,
@@ -269,6 +260,40 @@ fun LearnScreen(
                         modifier = Modifier.testTag("track_filter_${track.name.lowercase()}")
                     )
                 }
+            }
+        }
+
+        item {
+            val trackIndex = trackFilters.indexOf(selectedTrack).coerceAtLeast(0)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedButton(
+                    onClick = { if (trackIndex > 0) selectedTrack = trackFilters[trackIndex - 1] },
+                    enabled = trackIndex > 0,
+                    modifier = Modifier.testTag("track_slide_prev")
+                ) { Text("← Peeche") }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "${selectedTrack.label} · ${trackIndex + 1} / ${trackFilters.size}",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = trackFilters.indices.joinToString(" ") { if (it == trackIndex) "●" else "○" },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                OutlinedButton(
+                    onClick = {
+                        if (trackIndex < trackFilters.lastIndex) selectedTrack = trackFilters[trackIndex + 1]
+                    },
+                    enabled = trackIndex < trackFilters.lastIndex,
+                    modifier = Modifier.testTag("track_slide_next")
+                ) { Text("Aage →") }
             }
         }
 

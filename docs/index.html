@@ -1638,6 +1638,12 @@
     .slide-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--brand, #9b4e2f); background: transparent; padding: 0; cursor: pointer; }
     .slide-dot[aria-current="true"] { background: var(--brand, #9b4e2f); }
     .slide-label { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 6px; }
+    /* Field Lab: ek samay ek hi field, slide ki tarah (All fields hata diya) */
+    .field-slide-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; flex-wrap: wrap; }
+    .field-slide-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 140px; }
+    .field-slide-label { font-size: .9rem; font-weight: 700; color: var(--ink); text-align: center; }
+    #field-grid.field-slide-in { animation: slide-in .38s ease both; }
+    @media (prefers-reduced-motion: reduce) { #field-grid.field-slide-in { animation: none; } }
     @media (prefers-reduced-motion: reduce) { body.pager-on main > section.slide-active { animation: none; } }
     /* ---------- Sign-in modal, Refreshment, Premium tools (2026-12) ---------- */
     .filter-btn, .tab-btn, .page-btn, .status-btn, .plan-btn, .link-btn, .text-btn,
@@ -2123,7 +2129,8 @@
         <span class="pill-label">Field explorer</span>
         <h2 class="section-title" id="field-lab-title">Start with a problem that matters.</h2>
         <p class="section-lead">Real engineering work begins with observation, constraints and a useful first experiment—not a perfect answer. Choose a field, unpack the thinking, then follow a course or an open-source trail.</p>
-        <div class="filter-row" id="field-filters" role="group" aria-label="Filter problems by engineering field"></div>
+        <div class="filter-row" id="field-filters" role="group" aria-label="Ek field chuno, ek samay ek hi khulega"></div>
+        <div class="field-slide-nav" id="field-slide-nav" aria-label="Field slide"></div>
         <div class="card-grid" id="field-grid"></div>
         <h3 class="subhead">Upcoming branches — aage ki development aur broader hogi 🚀</h3>
         <p class="subnote">Ye kshetra abhi taiyaari me hain, imaandari se "coming soon" hai — jhootha daava nahi. Jo branch pehle chahiye, Help &amp; Feedback me batao, wahi pehle banegi.</p>
@@ -2836,7 +2843,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.5</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.6</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -4135,20 +4142,52 @@
       var fieldMap = {};
       DATA.fields.forEach(function (f) { fieldMap[f.id] = f; });
 
-      var fieldState = { filter: "all", open: {} };
+      var fieldState = { filter: DATA.fields[0].id, open: {} };
       fieldState.open[DATA.fieldProblems[0].id] = true;
 
+      function fieldIndex() {
+        for (var i = 0; i < DATA.fields.length; i++) {
+          if (DATA.fields[i].id === fieldState.filter) return i;
+        }
+        return 0;
+      }
+
       function renderFieldFilters() {
-        var html = '<button type="button" class="filter-btn" data-field="all" aria-pressed="' + (fieldState.filter === "all") + '">All fields</button>';
+        var html = "";
         DATA.fields.forEach(function (f) {
           html += '<button type="button" class="filter-btn" data-field="' + esc(f.id) + '" aria-pressed="' + (fieldState.filter === f.id) + '">' + esc(f.label) + '</button>';
         });
         $("#field-filters").innerHTML = html;
+        renderFieldSlideNav();
+      }
+
+      function renderFieldSlideNav() {
+        var idx = fieldIndex();
+        var current = DATA.fields[idx];
+        var dots = DATA.fields.map(function (f, i) {
+          return '<button type="button" class="slide-dot" data-field-dot="' + esc(f.id) + '" aria-current="' + (i === idx) + '" aria-label="' + esc(f.label) + '"></button>';
+        }).join("");
+        $("#field-slide-nav").innerHTML =
+          '<button type="button" class="slide-btn" data-field-step="-1"' + (idx === 0 ? " disabled" : "") + '>← Peeche</button>' +
+          '<div class="field-slide-mid"><span class="field-slide-label">' + esc(current.label) + " · " + (idx + 1) + " / " + DATA.fields.length + '</span>' +
+          '<span class="slide-dots">' + dots + "</span></div>" +
+          '<button type="button" class="slide-btn" data-field-step="1"' + (idx === DATA.fields.length - 1 ? " disabled" : "") + '>Aage →</button>';
+      }
+
+      function showField(id) {
+        if (!fieldMap[id]) return;
+        fieldState.filter = id;
+        renderFieldFilters();
+        renderFieldGrid();
+        var grid = $("#field-grid");
+        grid.classList.remove("field-slide-in");
+        void grid.offsetWidth;
+        grid.classList.add("field-slide-in");
       }
 
       function renderFieldGrid() {
         var problems = DATA.fieldProblems.filter(function (p) {
-          return fieldState.filter === "all" || p.field === fieldState.filter;
+          return p.field === fieldState.filter;
         });
         $("#field-grid").innerHTML = problems.map(function (p) {
           var f = fieldMap[p.field] || { label: p.field, icon: "" };
@@ -4203,9 +4242,16 @@
       $("#field-filters").addEventListener("click", function (e) {
         var btn = e.target.closest("button[data-field]");
         if (!btn) return;
-        fieldState.filter = btn.getAttribute("data-field");
-        renderFieldFilters();
-        renderFieldGrid();
+        showField(btn.getAttribute("data-field"));
+      });
+
+      $("#field-slide-nav").addEventListener("click", function (e) {
+        var dot = e.target.closest("button[data-field-dot]");
+        if (dot) { showField(dot.getAttribute("data-field-dot")); return; }
+        var step = e.target.closest("button[data-field-step]");
+        if (!step || step.disabled) return;
+        var next = fieldIndex() + parseInt(step.getAttribute("data-field-step"), 10);
+        if (next >= 0 && next < DATA.fields.length) showField(DATA.fields[next].id);
       });
 
       $("#field-grid").addEventListener("click", function (e) {
