@@ -1387,7 +1387,7 @@ private fun WandaFab(onClick: () -> Unit) {
         onClick = onClick,
         interactionSource = interaction,
         containerColor = WandaRed,
-        contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+        contentColor = androidx.compose.ui.graphics.Color.White,
         icon = { Text("🕵️‍♀️", fontSize = 22.sp) },
         text = { Text("Wanda") },
         modifier = Modifier
