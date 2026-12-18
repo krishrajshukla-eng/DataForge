@@ -48,6 +48,54 @@ const dom = new JSDOM(html, {
 await new Promise((r) => setTimeout(r, 800));
 const doc = dom.window.document;
 
+
+// Fetch top news headlines from official RSS feeds at build time (headline,
+// source, date, official link only — article text is never copied).
+const FEEDS = [
+  ["AI Launch", "Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest"],
+  ["AI Launch", "Google AI Blog", "https://blog.google/technology/ai/rss/"],
+  ["Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"],
+  ["Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"],
+  ["Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"],
+  ["Business", "India Today", "https://www.indiatoday.in/rss/home"],
+  ["Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"],
+  ["Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"],
+  ["Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"],
+  ["Engineering", "PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"],
+  ["Finance", "Economic Times Economy", "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"],
+  ["Finance", "BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"],
+];
+function decodeEntities(t) {
+  return t.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/<[^>]+>/g, "").trim();
+}
+async function fetchNews() {
+  const items = [];
+  for (const [cat, source, url] of FEEDS) {
+    try {
+      const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 DataForge" }, signal: AbortSignal.timeout(15000) });
+      if (!res.ok) { console.warn("feed failed", source, res.status); continue; }
+      const xml = await res.text();
+      const blocks = xml.split(/<item[\s>]/).slice(1, 16);
+      for (const b of blocks) {
+        const title = decodeEntities((b.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+        const link = decodeEntities((b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+        const date = decodeEntities((b.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").slice(0, 25);
+        if (title && link.startsWith("http")) items.push({ cat, source, title, url: link, date });
+      }
+    } catch (e) { console.warn("feed error", source, String(e)); }
+  }
+  // Dedupe by title, cap at top 100.
+  const seen = new Set(); const out = [];
+  for (const it of items) { if (!seen.has(it.title)) { seen.add(it.title); out.push(it); } }
+  return out.slice(0, 100);
+}
+const news = await fetchNews();
+console.log("News headlines fetched:", news.length);
+const newsEl = doc.querySelector("#news-data");
+if (newsEl) newsEl.textContent = JSON.stringify(news).replace(/</g, "\\u003c");
+
 // Remove runtime-only UI state that should not be frozen into the snapshot.
 doc.querySelectorAll("#wanda-messages > *").forEach((n) => n.remove());
 const result = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;

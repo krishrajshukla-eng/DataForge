@@ -48,6 +48,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -430,6 +432,8 @@ fun OwnerDashboardScreen(
                         }
                     }
                 }
+                item { OwnerNewsQueue() }
+                item { OwnerUserList(visits = visits, activities = activities) }
             }
 
             1 -> {
@@ -807,6 +811,183 @@ private fun OwnerKpiCard(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+
+private data class NewsSubmissionUi(
+    val id: String, val userId: String, val headline: String, val category: String,
+    val sourceUrl: String, val description: String, val status: String
+)
+
+@Composable
+private fun OwnerNewsQueue() {
+    var items by remember { mutableStateOf<List<NewsSubmissionUi>?>(null) }
+    var message by remember { mutableStateOf("") }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun load() {
+        scope.launch {
+            items = runCatching {
+                com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                    .collection("news_submissions").limit(100).get().await()
+                    .documents.map { d ->
+                        NewsSubmissionUi(
+                            id = d.id,
+                            userId = d.getString("userId").orEmpty(),
+                            headline = d.getString("headline").orEmpty(),
+                            category = d.getString("category").orEmpty(),
+                            sourceUrl = d.getString("sourceUrl").orEmpty(),
+                            description = d.getString("description").orEmpty(),
+                            status = d.getString("status").orEmpty()
+                        )
+                    }.sortedBy { if (it.status == "pending") 0 else 1 }
+            }.getOrElse { message = "Khabar kataar nahi khuli — Firestore rules publish hue hain ya nahi jaancho."; emptyList() }
+        }
+    }
+    LaunchedEffect(Unit) { load() }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionHeader(
+            title = "Khabar jaanch kataar",
+            subtitle = "User ki bheji khabar — source jaanch kar approve karo, tabhi site par jayegi"
+        )
+        val list = items
+        if (list == null) {
+            CircularProgressIndicator(modifier = Modifier.size(22.dp))
+        } else if (list.isEmpty()) {
+            Text("Abhi koi khabar jaanch me nahi hai.", style = MaterialTheme.typography.bodySmall)
+        } else {
+            list.forEach { item ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val badge = when (item.status) {
+                            "approved" -> "✅ Verified — site par hai"
+                            "rejected" -> "❌ Asweekar — site par nahi gayi"
+                            else -> "⏳ Unverified — jaanch me hai"
+                        }
+                        Text(badge, style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
+                        Text(item.headline, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("${item.category} · Learner ${item.userId.takeLast(4)}", style = MaterialTheme.typography.bodySmall)
+                        if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall)
+                        Text(item.sourceUrl, style = MaterialTheme.typography.bodySmall, color = TrackDsAccent)
+                        if (item.status == "pending") {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = {
+                                    scope.launch {
+                                        runCatching {
+                                            com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                                .collection("news_submissions").document(item.id)
+                                                .update(mapOf("status" to "approved", "reviewNote" to "Source jaanch ke baad approve")).await()
+                                        }.onSuccess { message = "Approve ho gayi — ab Verified hai."; load() }
+                                            .onFailure { message = "Approve nahi hua: ${it.message}" }
+                                    }
+                                }) { Text("Approve") }
+                                OutlinedButton(onClick = {
+                                    scope.launch {
+                                        runCatching {
+                                            com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                                .collection("news_submissions").document(item.id)
+                                                .update(mapOf("status" to "rejected", "reviewNote" to "Source pakka nahi laga")).await()
+                                        }.onSuccess { message = "Asweekar kar di."; load() }
+                                            .onFailure { message = "Asweekar nahi hua: ${it.message}" }
+                                    }
+                                }) { Text("Asweekar") }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (message.isNotBlank()) Text(message, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun OwnerUserList(
+    visits: List<com.example.data.model.AppVisit>,
+    activities: List<com.example.data.model.UserActivity>
+) {
+    var sectionFilter by remember { mutableStateOf("Sab") }
+    var selectedUser by remember { mutableStateOf<String?>(null) }
+    var progressText by remember { mutableStateOf("") }
+    var newsText by remember { mutableStateOf("") }
+    val sections = listOf("Sab") + activities.map { it.section }.distinct().sorted()
+    val userIds = (visits.map { it.userId } + activities.map { it.userId }).distinct()
+        .filter { uid -> sectionFilter == "Sab" || activities.any { it.userId == uid && it.section == sectionFilter } }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionHeader(
+            title = "User list — section wise",
+            subtitle = "1st, 2nd user par click karo, usi ki detail khulegi. AI sawal aur private jankari nahi dikhti."
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(sections) { sec ->
+                FilterChip(selected = sectionFilter == sec, onClick = { sectionFilter = sec }, label = { Text(sec) })
+            }
+        }
+        if (userIds.isEmpty()) {
+            Text("Is section me abhi koi user nahi aaya.", style = MaterialTheme.typography.bodySmall)
+        }
+        userIds.forEachIndexed { index, uid ->
+            val userActs = activities.filter { it.userId == uid }
+            val userVisits = visits.filter { it.userId == uid }
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable {
+                    selectedUser = if (selectedUser == uid) null else uid
+                },
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(
+                        "${index + 1}. Learner ${uid.takeLast(4)}",
+                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        "${userVisits.size} visit · ${userActs.size} activity · section: ${userActs.map { it.section }.distinct().joinToString(", ").ifBlank { "—" }}",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    if (selectedUser == uid) {
+                        LaunchedEffect(uid) {
+                            val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                            progressText = runCatching {
+                                val d = db.collection("users").document(uid).get().await()
+                                if (d.exists()) {
+                                    val xp = d.getLong("xp") ?: 0
+                                    val modules = (d.get("completedTopicIds") as? List<*>)?.size ?: 0
+                                    val solved = (d.get("solvedChallengeIds") as? List<*>)?.size ?: 0
+                                    "Progress: XP $xp · Modules $modules · Problems solve $solved"
+                                } else "Progress abhi save nahi hai."
+                            }.getOrElse { "Progress nahi khula — rules publish jaancho." }
+                            newsText = runCatching {
+                                val docs = db.collection("news_submissions")
+                                    .whereEqualTo("userId", uid).limit(20).get().await().documents
+                                if (docs.isEmpty()) "Bheji khabar: koi nahi"
+                                else docs.joinToString("\n") { d ->
+                                    val badge = when (d.getString("status")) {
+                                        "approved" -> "✅ Verified"
+                                        "rejected" -> "❌ Asweekar"
+                                        else -> "⏳ Jaanch me"
+                                    }
+                                    "$badge — ${d.getString("headline").orEmpty()}"
+                                }
+                            }.getOrElse { "Bheji khabar nahi khuli." }
+                        }
+                        val latest = userActs.maxByOrNull { it.createdAt?.toDate()?.time ?: 0L }
+                        Text("Aakhri activity: ${latest?.section ?: "—"}", style = MaterialTheme.typography.bodySmall)
+                        userActs.take(10).forEach { act ->
+                            Text("• ${act.section}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (progressText.isNotBlank()) Text(progressText, style = MaterialTheme.typography.bodySmall)
+                        if (newsText.isNotBlank()) Text(newsText, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
         }
     }
 }

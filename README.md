@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="96" alt="DataForge logo" /></p>
+
 # DataForge — AI-Powered Data Science, Engineering & Career Ecosystem
 
 [![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)

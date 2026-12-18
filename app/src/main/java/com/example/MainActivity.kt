@@ -10,7 +10,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.graphicsLayer
 import com.example.ui.components.AnimatedProgressBar
-import com.example.ui.components.StreakFlame
 import com.example.ui.components.rememberBreathingScale
 import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
@@ -48,6 +47,8 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.MoreVert
+import kotlinx.coroutines.tasks.await
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
@@ -70,6 +71,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -165,7 +167,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            var isDarkTheme by rememberSaveable { mutableStateOf(true) }
+            var themeMode by rememberSaveable { mutableStateOf("dark") } // dark | light | eye
+            val isDarkTheme = themeMode == "dark"
             var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
 
             val baseDensity = LocalDensity.current
@@ -177,7 +180,7 @@ class MainActivity : ComponentActivity() {
             }
 
             CompositionLocalProvider(LocalDensity provides scaledDensity) {
-                DataForgeTheme(darkTheme = isDarkTheme) {
+                DataForgeTheme(darkTheme = isDarkTheme, eyeComfort = themeMode == "eye") {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
@@ -188,7 +191,7 @@ class MainActivity : ComponentActivity() {
                             onZoomIn = { zoomScale = (zoomScale + 0.1f).coerceAtMost(MAX_ZOOM) },
                             onZoomOut = { zoomScale = (zoomScale - 0.1f).coerceAtLeast(MIN_ZOOM) },
                             onResetZoom = { zoomScale = 1.0f },
-                            onToggleTheme = { isDarkTheme = !isDarkTheme }
+                            onToggleTheme = { themeMode = when (themeMode) { "dark" -> "light"; "light" -> "eye"; else -> "dark" } }
                         )
                     }
                 }
@@ -216,6 +219,16 @@ private fun AppNavigation(
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
+    var welcomeDone by rememberSaveable { mutableStateOf(false) }
+    var welcomeStage by rememberSaveable { mutableIntStateOf(0) }
+    if (!welcomeDone) {
+        WelcomeScreen(
+            stage = welcomeStage,
+            onExplore = { welcomeStage = 1 },
+            onStart = { welcomeDone = true }
+        )
+        return
+    }
     val user = currentUser
     if (user == null) {
         AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
@@ -541,6 +554,15 @@ private fun DataForgeMainShell(
                                 contentDescription = "Account, theme and zoom settings"
                             )
                         }
+                        IconButton(
+                            onClick = { showProfileDialog = true },
+                            modifier = Modifier.testTag("account_three_dots_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.MoreVert,
+                                contentDescription = "Mera profile menu"
+                            )
+                        }
                     }
                 )
             },
@@ -772,8 +794,145 @@ private fun DataForgeMainShell(
                         text = "XP: ${profile?.xp ?: 0}",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                    AnimatedProgressBar(
+                        progress = run {
+                            val done = (profile?.completedTopicIds?.size ?: 0) +
+                                (profile?.solvedChallengeIds?.size ?: 0)
+                            val total = CurriculumCatalog.topics.size + totalProblems
+                            if (total > 0) done.toFloat() / total.toFloat() else 0f
+                        }
+                    )
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    // Professional profile card (Naukri/LinkedIn jaisa) — user bhare, wahi share ho
+                    val profContext = androidx.compose.ui.platform.LocalContext.current
+                    val profPrefs = androidx.compose.runtime.remember {
+                        profContext.getSharedPreferences("df_profile", android.content.Context.MODE_PRIVATE)
+                    }
+                    var profHeadline by rememberSaveable { mutableStateOf(profPrefs.getString("headline", "Data Science Student") ?: "Data Science Student") }
+                    var profSkills by rememberSaveable { mutableStateOf(profPrefs.getString("skills", "") ?: "") }
+                    var profGoal by rememberSaveable { mutableStateOf(profPrefs.getString("goal", "") ?: "") }
+                    var profProject by rememberSaveable { mutableStateOf(profPrefs.getString("project", "") ?: "") }
+                    Text("Mera Profile Card", style = MaterialTheme.typography.titleSmall)
+                    OutlinedTextField(
+                        value = profHeadline,
+                        onValueChange = { profHeadline = it; profPrefs.edit().putString("headline", it).apply() },
+                        label = { Text("Headline — jaise Data Science Student") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = profSkills,
+                        onValueChange = { profSkills = it; profPrefs.edit().putString("skills", it).apply() },
+                        label = { Text("Skills — Python, SQL, DSA") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = profProject,
+                        onValueChange = { profProject = it; profPrefs.edit().putString("project", it).apply() },
+                        label = { Text("Sabse achha project") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = profGoal,
+                        onValueChange = { profGoal = it; profPrefs.edit().putString("goal", it).apply() },
+                        label = { Text("Career lakshya") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            val shareText = buildString {
+                                appendLine(profile?.displayName ?: userDisplayName)
+                                appendLine(profHeadline)
+                                appendLine("XP: ${profile?.xp ?: 0} · Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} · Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems")
+                                if (profSkills.isNotBlank()) appendLine("Skills: $profSkills")
+                                if (profProject.isNotBlank()) appendLine("Project: $profProject")
+                                if (profGoal.isNotBlank()) appendLine("Lakshya: $profGoal")
+                                append("DataForge par seekh raha hu — From Learning to Engineering")
+                            }
+                            val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(android.content.Intent.EXTRA_TEXT, shareText)
+                            }
+                            runCatching {
+                                profContext.startActivity(
+                                    android.content.Intent.createChooser(sendIntent, "Profile share karo")
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("share_profile_button")
+                    ) { Text("Profile share karo") }
+                    // Meri bheji khabar — Verified / Unverified nishan ke saath, sirf khud ko
+                    var myNewsText by rememberSaveable { mutableStateOf("Meri bheji khabar load ho rahi hai…") }
+                    androidx.compose.runtime.LaunchedEffect(Unit) {
+                        val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+                        myNewsText = if (uid == null) {
+                            "Sign in karne par tumhari bheji khabar yahan Verified / Jaanch me nishan ke saath dikhegi."
+                        } else {
+                            runCatching {
+                                val docs = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                    .collection("news_submissions")
+                                    .whereEqualTo("userId", uid).limit(20).get().await().documents
+                                if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. Career > AI Helper & News se bhejo."
+                                else docs.joinToString("\n") { d ->
+                                    val badge = when (d.getString("status")) {
+                                        "approved" -> "✅ Verified — site par gayi"
+                                        "rejected" -> "❌ Asweekar — " + (d.getString("reviewNote") ?: "source pakka nahi laga")
+                                        else -> "⏳ Unverified — jaanch me hai"
+                                    }
+                                    badge + "\n" + d.getString("headline").orEmpty()
+                                }
+                            }.getOrElse { "Bheji khabar nahi khuli — internet ya rules publish jaancho." }
+                        }
+                    }
+                    Text("Meri bheji khabar", style = MaterialTheme.typography.titleSmall)
+                    Text(myNewsText, style = MaterialTheme.typography.bodySmall)
+                    var historyText by rememberSaveable { mutableStateOf("History load ho rahi hai…") }
+                    androidx.compose.runtime.LaunchedEffect(Unit) {
+                        val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+                        historyText = if (uid == null) {
+                            "Sign in karne par tumhari activity history yahan dikhegi."
+                        } else {
+                            runCatching {
+                                val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                val lines = mutableListOf<Pair<Long, String>>()
+                                db.collection("user_activities").whereEqualTo("userId", uid).limit(30).get().await()
+                                    .documents.forEach { d ->
+                                        val t = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                                        lines.add(t to "Section gaya: " + d.getString("section").orEmpty())
+                                    }
+                                db.collection("users").document(uid).collection("quiz_attempts").limit(20).get().await()
+                                    .documents.forEach { d ->
+                                        val t = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                                        lines.add(t to "Quiz diya: " + d.getString("topicTitle").orEmpty() +
+                                            " (" + (d.getLong("correctCount") ?: 0) + "/" + (d.getLong("totalQuestions") ?: 0) + ")")
+                                    }
+                                db.collection("news_submissions").whereEqualTo("userId", uid).limit(20).get().await()
+                                    .documents.forEach { d ->
+                                        val t = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                                        lines.add(t to "Khabar bheji: " + d.getString("headline").orEmpty() +
+                                            " (" + d.getString("status").orEmpty() + ")")
+                                    }
+                                val fmt = java.text.SimpleDateFormat("dd MMM, hh:mm a", java.util.Locale.ENGLISH)
+                                if (lines.isEmpty()) "Abhi koi activity save nahi hai. Kuch seekho, quiz do, history yahi banegi."
+                                else lines.sortedByDescending { it.first }.take(30)
+                                    .joinToString("\n") { (t, text) ->
+                                        (if (t > 0) fmt.format(java.util.Date(t)) + " — " else "") + text
+                                    }
+                            }.getOrElse { "History nahi khuli — internet ya rules publish jaancho." }
+                        }
+                    }
+                    Text("Meri History", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Jo tumne app me kiya, samay ke saath. AI sawal ka text history me nahi rakha jata.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(historyText, style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        "Share me email, password ya AI sawal kabhi nahi jata. Bina tumhare dabaye kuch share nahi hota.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -792,7 +951,7 @@ private fun DataForgeMainShell(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text(if (isDarkTheme) "Light" else "Dark")
+                            Text(if (isDarkTheme) "Light / Eye Comfort" else "Dark / Eye Comfort")
                         }
                         OutlinedButton(
                             onClick = onResetZoom,
@@ -1013,3 +1172,123 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
     ) { content() }
 }
 
+
+
+@Composable
+private fun WelcomeScreen(stage: Int, onExplore: () -> Unit, onStart: () -> Unit) {
+    val legends = listOf(
+        "Aryabhata" to "Ganit aur khagol ki neev",
+        "Dr. A.P.J. Abdul Kalam" to "Sapne, mehnat aur rocket vigyaan",
+        "Ada Lovelace" to "Pehli programmer ki soch",
+        "Alan Turing" to "Computer ki neev",
+        "Marie Curie" to "Shodh me lagan",
+        "Srinivasa Ramanujan" to "Ganit ki pratibha"
+    )
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(2200)
+            index = (index + 1) % legends.size
+        }
+    }
+    val colors = listOf(
+        androidx.compose.ui.graphics.Color(0xFF22C55E),
+        androidx.compose.ui.graphics.Color(0xFF0EA5E9),
+        androidx.compose.ui.graphics.Color(0xFFC0C7D1),
+        androidx.compose.ui.graphics.Color(0xFFF97316)
+    )
+    Surface(modifier = Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFF070B14)) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+        ) {
+            Text(
+                "DF",
+                style = MaterialTheme.typography.displayLarge,
+                color = colors[index % colors.size],
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            if (stage == 0) {
+                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text("🤖", style = MaterialTheme.typography.displayLarge)
+                var lang by rememberSaveable { mutableStateOf("hinglish") }
+                Text(
+                    when (lang) {
+                        "hindi" -> "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪"
+                        "english" -> "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
+                        else -> "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪"
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = androidx.compose.ui.graphics.Color(0xFFF97316)
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
+                        OutlinedButton(onClick = { lang = code }) { Text(label) }
+                    }
+                }
+                Text(
+                    "Engineer ne engineer ke liye banaya hai",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
+                )
+                Spacer(modifier = Modifier.height(28.dp))
+                val (name, line) = legends[index]
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = androidx.compose.ui.graphics.Color(0xFF111827),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, colors[index % colors.size])
+                ) {
+                    Column(
+                        modifier = Modifier.padding(24.dp),
+                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            name.split(" ").mapNotNull { it.firstOrNull() }.take(2).joinToString(""),
+                            style = MaterialTheme.typography.displaySmall,
+                            color = colors[index % colors.size],
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+                        )
+                        Text(name, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White)
+                        Text(line, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFFC0C7D1))
+                    }
+                }
+                Spacer(modifier = Modifier.height(28.dp))
+                Button(onClick = onExplore, modifier = Modifier.fillMaxWidth().testTag("welcome_explore_button")) {
+                    Text("Explore DataForge")
+                }
+                Text(
+                    "Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = androidx.compose.ui.graphics.Color(0xFF9AA3B2)
+                )
+            } else {
+                Text(
+                    "Welcome to Legend Organizational Unit",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = colors[0],
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Black
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    "The Web Platform Designed for Engineers",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = colors[3],
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(28.dp))
+                Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_start_button")) {
+                    Text("Explore Now")
+                }
+            }
+            Spacer(modifier = Modifier.height(36.dp))
+            Text(
+                "Developed and Designed by Krishraj Shukla — ek student engineer, tumhaare jaise doston ke liye ☕",
+                style = MaterialTheme.typography.bodySmall,
+                color = androidx.compose.ui.graphics.Color(0xFFC0C7D1)
+            )
+        }
+    }
+}

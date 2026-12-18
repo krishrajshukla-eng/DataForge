@@ -7,6 +7,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val DataForgeDarkColorScheme = darkColorScheme(
@@ -79,12 +80,29 @@ val DataForgeShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp)
 )
 
+private val DataForgeEyeComfortColorScheme = lightColorScheme(
+    primary = Color(0xFF2F6B4F), onPrimary = Color(0xFFFFF8E7),
+    primaryContainer = Color(0xFFDCE8D4), onPrimaryContainer = Color(0xFF24382B),
+    secondary = Color(0xFF9A6B2F), onSecondary = Color(0xFFFFF8E7),
+    background = Color(0xFFF5ECD7), onBackground = Color(0xFF3A3428),
+    surface = Color(0xFFFBF3DF), onSurface = Color(0xFF3A3428),
+    surfaceVariant = Color(0xFFEADFC4), onSurfaceVariant = Color(0xFF5C5546),
+    surfaceContainerLowest = Color(0xFFFBF3DF), surfaceContainerLow = Color(0xFFF5ECD7),
+    surfaceContainer = Color(0xFFEFE3C8), surfaceContainerHigh = Color(0xFFEADFC4),
+    outline = Color(0xFFB8A888), outlineVariant = Color(0xFFD8CBAE)
+)
+
 @Composable
 fun DataForgeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    eyeComfort: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) DataForgeDarkColorScheme else DataForgeLightColorScheme
+    val colorScheme = when {
+        eyeComfort -> DataForgeEyeComfortColorScheme
+        darkTheme -> DataForgeDarkColorScheme
+        else -> DataForgeLightColorScheme
+    }
 
     MaterialTheme(
         colorScheme = colorScheme,

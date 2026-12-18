@@ -20,9 +20,9 @@
   <meta name="twitter:title" content="DataForge — From Learning to Engineering" />
   <meta name="twitter:description" content="A practical engineering and career platform for college students, fresh graduates and early-career engineers." />
   <meta name="twitter:image" content="https://krishrajshukla-eng.github.io/DataForge/og-image.png" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b4e2f'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -189,9 +189,14 @@
     .header-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       white-space: nowrap;
+      margin-left: auto;
+      flex-shrink: 0;
     }
+    .download-btn { min-height: 40px; align-items: center; }
+    img { max-width: 100%; height: auto; }
+    .legend-card img { aspect-ratio: 1; }
     .signin-btn {
       display: inline-flex;
       align-items: center;
@@ -1519,7 +1524,10 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1080px) {
-      .header-in { flex-wrap: wrap; }
+      .header-in { flex-wrap: wrap; row-gap: 6px; }
+      .brand { flex: 0 1 auto; }
+      .header-actions { margin-left: auto; }
+      .signin-btn, .download-btn { padding: 8px 12px; font-size: 0.8rem; }
       .main-nav {
         order: 3;
         flex: 1 0 100%;
@@ -1533,6 +1541,14 @@
       .coach-btn { margin-left: auto; }
     }
 
+    @media (max-width: 640px) {
+      .header-in { gap: 8px; min-height: 54px; }
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 30px; height: 30px; }
+      .header-actions { gap: 6px; }
+      #theme-toggle { display: none; }
+      .signin-btn, .download-btn { padding: 7px 10px; font-size: 0.76rem; }
+    }
     @media (max-width: 920px) {
       .hero { padding: 44px 0 40px; }
       .hero-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -1651,16 +1667,65 @@
       #cert-area, #cert-area * { visibility: visible; }
       #cert-area { position: absolute; inset: 24px; }
     }
+
+    body[data-theme="dark"] { --canvas:#070b14; --ink:#f3f6fb; --card:#111827; --warm:#0d1526; --muted:rgba(226,232,240,.78); --faint:rgba(226,232,240,.72); --line:rgba(192,199,209,.22); --line-strong:rgba(192,199,209,.35); --brand:#22c55e; --brand-dark:#16a34a; }
+    body[data-theme="eye"] { --canvas:#f5ecd7; --ink:#3a3428; --card:#fbf3df; --warm:#efe3c8; --muted:rgba(58,52,40,.78); --faint:rgba(58,52,40,.72); --brand:#2f6b4f; --brand-dark:#24563f; }
+    .brand-mark { border-radius:9px; }
+    .welcome-overlay { position:fixed; inset:0; z-index:90; background:#070b14; color:#fff; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; }
+    .welcome-overlay[hidden] { display:none; }
+    .welcome-logo { width:92px; height:92px; animation:welcomePulse 2.2s ease-in-out infinite; }
+    @keyframes welcomePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    .welcome-legend { margin:22px auto; max-width:420px; border:1px solid #22c55e; border-radius:24px; padding:22px; background:#111827; transition:opacity .4s ease, transform .4s ease; }
+    .welcome-mono { font-size:3rem; font-weight:900; background:linear-gradient(90deg,#22c55e,#0ea5e9,#c0c7d1,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .welcome-energy { background:linear-gradient(90deg,#22c55e,#0ea5e9,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    @media (prefers-reduced-motion: reduce) { .welcome-logo{animation:none} .welcome-legend{transition:none} }
+    .hero-stats { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .hero-stat { border:1px solid var(--line-strong); border-radius:16px; padding:12px 16px; background:var(--card); }
+    .hero-stat strong { font-size:1.35rem; display:block; }
+      .legend-card:nth-child(odd) { transform: rotate(-0.4deg); }
+    .legend-card:nth-child(even) { transform: rotate(0.4deg); }
+    .human-note { background: #fff7ed; border: 1px dashed #f97316; border-radius: 16px; padding: 16px; }
   </style>
 </head>
 <body>
+  
+  <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-label="Welcome to DataForge">
+    <div>
+      <img class="welcome-logo" src="logo.svg" alt="DataForge logo" />
+      <div id="welcome-stage-1">
+        <h1>Welcome to DataForge</h1>
+        <p>Engineer ne engineer ke liye banaya hai</p>
+        <div style="font-size:4rem;" aria-hidden="true">🤖</div>
+        <p id="avatar-greeting" style="font-size:1.15rem;">Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪</p>
+        <label for="lang-select">Bhasha / Language</label>
+        <select class="field-input" id="lang-select" style="max-width:220px;margin:8px auto;">
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">Hindi</option>
+          <option value="english">English</option>
+        </select>
+        <div class="welcome-legend" id="welcome-legend">
+          <div class="welcome-mono" id="welcome-mono">AK</div>
+          <h2 id="welcome-legend-name">Dr. A.P.J. Abdul Kalam</h2>
+          <p id="welcome-legend-line">Sapne, mehnat aur rocket vigyaan</p>
+        </div>
+        <button type="button" class="btn-primary" id="welcome-explore">Explore DataForge</button>
+        <p class="subnote">Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.</p>
+      </div>
+      <div id="welcome-stage-2" hidden>
+        <h1 class="welcome-energy">Welcome to Legend Organizational Unit</h1>
+        <h2 class="welcome-energy">The Web Platform Designed for Engineers</h2>
+        <button type="button" class="btn-primary" id="welcome-start">Explore Now</button>
+      </div>
+      <p style="margin-top:34px;color:#c0c7d1;">Developed and Designed by Krishraj Shukla</p>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript><p class="noscript-note"><strong>JavaScript band hai.</strong> DataForge ke interactive tools (DSA practice, Field Lab, Refreshment, Wanda) ke liye JavaScript chahiye. Android app yahan se download kar sakte ho: <a href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">Download Android app</a>.</p></noscript>
 
   <header class="site-header">
     <div class="wrap header-in">
       <a class="brand" href="#top" aria-label="DataForge home">
-        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <img class="brand-mark" src="logo.svg" alt="" width="34" height="34" />
         <span>DataForge</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -1672,6 +1737,8 @@
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
+        <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Theme</button>
+        <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
       </div>
     </div>
@@ -1688,6 +1755,14 @@
           <div class="hero-actions">
             <a class="btn-primary btn-download-hero" href="#field-lab">Start with Field Lab</a>
             <a class="btn-ghost" href="#pathfinder">See Career Pathway</a>
+            <p id="time-greeting" style="font-weight:700;"></p>
+            <div class="human-note"><strong>Namaste dost 👋</strong> Ye DataForge ek student engineer ne apne jaise students ke liye banaya hai — raat bhar jaag kar, chai pee kar, galtiyon se seekh kar. Yahan har cheez kaam ki hai, dikhawa nahi. — Krishraj</div>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>100</strong>DSA problem</div>
+              <div class="hero-stat"><strong>56</strong>AI agent guide</div>
+              <div class="hero-stat"><strong>16</strong>Legend card</div>
+              <div class="hero-stat"><strong>Top 100</strong>khabar official srot se</div>
+            </div>
             <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download Android app (free)</a>
           </div>
           <p class="hero-lead" style="font-size:0.92rem;margin-top:10px;">Web tools work without an account — your DSA progress is saved in this browser. In the Android app, sign in with Google to sync your progress.</p>
@@ -2007,6 +2082,54 @@
     </section>
 
     <!-- ================= PLANS ================= -->
+
+    <section class="section" id="ai-helper" aria-labelledby="ai-helper-title">
+      <div class="wrap">
+        <span class="pill-label">AI Helper</span>
+        <h2 class="section-title" id="ai-helper-title">Kaunsa AI agent kis kaam ke liye?</h2>
+        <p class="section-lead">56 AI agents ka brief — kis kaam me best, kab istemal karein, free hai ya paid. Keemat aur suvidha samay ke saath badalti hai, official link par jaanch lena. Kisi ka logo nahi, sirf naam aur hamare shabdo me varnan.</p>
+        <div class="tool-grid">
+          <div><label for="ai-search">Kaam khojo</label><input class="field-input" id="ai-search" type="search" placeholder="jaise code, tasveer, padhai" /></div>
+          <div><label for="ai-cat">Shreni</label><select class="field-input" id="ai-cat"><option value="">Sab shreni</option></select></div>
+        </div>
+        <p class="subnote" id="ai-count" aria-live="polite"></p>
+        <div class="card-grid" id="ai-grid"></div>
+        <nav class="pagination" aria-label="AI Helper pages"><button type="button" class="page-btn" id="ai-prev">Previous</button><span id="ai-pageinfo"></span><button type="button" class="page-btn" id="ai-next">Next</button></nav>
+      </div>
+    </section>
+
+    <section class="section" id="news-live" aria-labelledby="news-live-title">
+      <div class="wrap">
+        <span class="pill-label">News</span>
+        <h2 class="section-title" id="news-live-title">Top khabar — pakke srot se</h2>
+        <p class="section-lead">Trading, business, technology, engineering, finance aur naye AI launch ki khabar official RSS sroto se — Economic Times, India Today, BBC, Livemint, Gadgets 360, PIB, IEEE Spectrum. Sirf headline, srot, tareekh aur official link; khabar copy nahi hoti. Website bante samay taaza khabar judti hai, app me khulte hi taaza aati hai.</p>
+        <div class="filter-row" id="news-filters" role="group" aria-label="News shreni"></div>
+        <p class="subnote" id="news-status" aria-live="polite">Khabar load ho rahi hai…</p>
+        <div class="card-grid" id="news-grid"></div>
+        <nav class="pagination" aria-label="News pages"><button type="button" class="page-btn" id="news-prev">Previous</button><span id="news-pageinfo"></span><button type="button" class="page-btn" id="news-next">Next</button></nav>
+        <div class="tool-card" style="margin-top:18px;">
+          <h3>Khabar bhejo — jaanch ke baad hi site par</h3>
+          <p class="subnote">Headline, shreni aur official source link bhejo. Bina source link wali khabar approve nahi hoti. Bheji khabar seedha site par nahi jati, pehle jaanch ki kataar me rehti hai; sahi nikli tabhi dikhegi. App se bhejne par tumhare profile me Verified / Jaanch me hai ka nishan dikhta hai.</p>
+          <form id="news-submit-form" novalidate>
+            <label for="news-headline">Headline</label>
+            <input class="field-input" id="news-headline" type="text" maxlength="160" placeholder="Khabar ki headline apne shabdo me" />
+            <label for="news-cat">Shreni</label>
+            <select class="field-input" id="news-cat">
+              <option>AI Launch</option><option>Trading</option><option>Business</option>
+              <option>Technology</option><option>Engineering</option><option>Finance</option>
+            </select>
+            <label for="news-source">Official source link (https)</label>
+            <input class="field-input" id="news-source" type="url" placeholder="https://…" />
+            <label for="news-desc">Chhota varnan</label>
+            <textarea class="field-input" id="news-desc" rows="3" maxlength="500" placeholder="2-3 line me kya hua"></textarea>
+            <div class="modal-actions"><button type="submit" class="btn-primary">Jaanch ke liye bhejo</button></div>
+            <p class="status-msg" id="news-submit-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="wrap">
         <span class="pill-label">Plans for every pace</span>
@@ -2015,14 +2138,19 @@
 
         <div class="plans-grid" id="plans-grid"></div>
         <div class="plan-detail" id="plan-detail" aria-live="polite"></div>
-        <p class="plans-note"><strong>Payment is manual for now (UPI).</strong> Pay using the UPI details in the <a href="https://github.com/krishrajshukla-eng/DataForge#support--upi-payments" target="_blank" rel="noopener noreferrer">README support section ↗</a>, then send the form below with your transaction ID. The owner checks the payment and emails you an activation code — nothing activates automatically, and no card checkout (Razorpay) is connected yet; that is planned later. Core learning stays free either way.</p>
+        <p class="plans-note"><strong>Payment is manual for now (UPI).</strong> Neeche diye UPI button se bhugtan karo, phir form me transaction ID bhejo. The owner checks the payment and emails you an activation code — nothing activates automatically, and no card checkout (Razorpay) is connected yet; that is planned later. Core learning stays free either way.</p>
         <div class="plans-cta">
           <a class="btn-ghost" href="#field-lab">Try the free tools</a>
         </div>
 
         <div class="premium-tools" id="premium-tools">
           <h3 class="subhead" style="margin-top:0;">Premium tools — activate after UPI payment</h3>
-          <p class="subnote">Step 1: UPI payment karo (details README support section me). Step 2: ye form bhejo — tumhara email app khulega, owner ko transaction ID jayega. Step 3: owner jaanch karke activation code email karega; code yahan daalte hi tools is browser me khul jayenge.</p>
+          <p class="subnote">Step 1: neeche UPI button se payment karo — Premium ₹199 ya Pro ₹499. Step 2: ye form bhejo — tumhara email app khulega, owner ko transaction ID jayega. Step 3: owner jaanch karke activation code email karega; code yahan daalte hi tools is browser me khul jayenge.</p>
+          <div class="modal-actions">
+            <a class="btn-primary" href="upi://pay?pa=8178456486@upi&amp;pn=Krish%20Raj%20Shukla&amp;am=199&amp;cu=INR&amp;tn=DataForge%20Premium">UPI se Premium ₹199 bhejo</a>
+            <a class="btn-ghost" href="upi://pay?pa=8178456486@upi&amp;pn=Krish%20Raj%20Shukla&amp;am=499&amp;cu=INR&amp;tn=DataForge%20Pro">UPI se Pro ₹499 bhejo</a>
+          </div>
+          <p class="subnote">UPI app na khule to apne UPI app me ye ID daal kar bhejo: 8178456486@upi — bhugtan se pehle naam jaanch lena.</p>
           <form id="premium-activate-form" novalidate>
             <div class="tool-grid">
               <div>
@@ -2151,16 +2279,7 @@
           </div>
           <div>
             <h3 class="subhead" style="margin-top:0;">Premium activation code</h3>
-            <p class="subnote">UPI bhugtan apne bank/UPI app me jaanchne ke baad hi code banao aur grahak ko email karo. Ye sirf code banane ki suvidha hai, suraksha nahi — asal jaanch tumhari hai.</p>
-            <label for="owner-email-check">Owner email likho</label>
-            <input class="field-input" id="owner-email-check" type="email" autocomplete="off" placeholder="Owner email" />
-            <label for="owner-plan">Plan</label>
-            <select class="field-input" id="owner-plan">
-              <option value="PREM">Premium — ₹199/month</option>
-              <option value="PRO">Pro — ₹499/month</option>
-            </select>
-            <button type="button" class="btn-primary" id="owner-generate-code" style="margin-top:12px;">Activation code banao</button>
-            <p class="status-msg" id="owner-code-status" role="status" aria-live="polite"></p>
+            <p class="subnote">Activation code sirf Android app ke Owner section se banta hai, jahan owner ka verified login hota hai. Website par code banane ki suvidha jaan-bujh kar nahi hai, taaki koi aur premium code na bana sake. UPI bhugtan jaanchne ke baad app se code bana kar grahak ko email karo.</p>
           </div>
         </div>
       </div>
@@ -2208,7 +2327,14 @@
   <div class="modal-backdrop" id="signin-modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
       <button type="button" class="modal-close" id="signin-close" aria-label="Close sign-in panel">✕</button>
-      <h2 id="signin-title">Sign in</h2>
+      <h2 id="signin-title">Sign in / Registration</h2>
+      <p><strong>Registration:</strong> naam aur email yahan bhar sakte ho, lekin asal account Android app me banta hai (Google ya email-password, Firebase Auth). Web par hum password nahi maangte — suraksha ke liye.</p>
+      <label for="reg-name">Naam</label>
+      <input class="field-input" id="reg-name" type="text" autocomplete="name" />
+      <label for="reg-email">Email</label>
+      <input class="field-input" id="reg-email" type="email" autocomplete="email" />
+      <p class="subnote" id="reg-msg">Terms aur Privacy footer me hain. Bot protection: app me quick math check + Firebase App Check.</p>
+      <a class="btn-primary" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">App me registration karo</a>
       <p><strong>Web par account ki zaroorat nahi hai.</strong> Is website ke saare free tools bina sign in ke chalte hain, aur tumhara DSA progress isi browser me local save hota hai.</p>
       <ul>
         <li><strong>Android app me</strong> Google se sign in hota hai — wahan progress sync hota hai.</li>
@@ -2228,6 +2354,28 @@
   </div>
 
   <!-- ================= WANDA AI HELPER ================= -->
+
+  <div class="modal-backdrop" id="account-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button type="button" class="modal-close" id="account-close" aria-label="Close profile">✕</button>
+      <h2 id="account-title">Mera Profile</h2>
+      <p class="subnote">Naukri/LinkedIn jaisa professional card. Jo bharoge wahi share hoga — email, password ya AI sawal kabhi share me nahi jata. Bina tumhare dabaye kuch share nahi hota.</p>
+      <label for="prof-name">Naam</label><input class="field-input" id="prof-name" type="text" placeholder="Tumhara naam" />
+      <label for="prof-headline">Headline</label><input class="field-input" id="prof-headline" type="text" placeholder="jaise Data Science Student" />
+      <label for="prof-skills">Skills (comma se alag)</label><input class="field-input" id="prof-skills" type="text" placeholder="Python, SQL, DSA" />
+      <label for="prof-goal">Career lakshya</label><input class="field-input" id="prof-goal" type="text" placeholder="jaise Data Engineer banna hai" />
+      <label for="prof-project">Project</label><input class="field-input" id="prof-project" type="text" placeholder="Apna sabse achha project" />
+      <div class="tool-card" id="prof-card" style="margin-top:14px;"></div>
+      <h3>Meri History</h3>
+      <p class="subnote">Is browser ki activity — DSA progress, plan aur profile. AI sawal ka text history me nahi rakha jata. App me poori history samay ke saath milti hai.</p>
+      <div class="tool-card" id="prof-history"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="prof-share">Profile share karo</button>
+        <button type="button" class="btn-ghost" id="prof-copy">Copy karo</button>
+      </div>
+      <p class="status-msg" id="prof-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
   <button type="button" class="wanda-launcher" id="wanda-launcher" aria-controls="wanda-panel" aria-expanded="false">
     <span class="wanda-avatar" aria-hidden="true">W</span>
     <span>Ask Wanda</span>
@@ -2290,7 +2438,7 @@
     <div class="wrap footer-in">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="DataForge home">
-          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <img class="brand-mark" src="logo.svg" alt="" width="34" height="34" />
           <span>DataForge</span>
         </a>
         <p>For curious builders finding their next direction. Start small. Build something real.</p>
@@ -2307,7 +2455,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.3.0 (Wanda)</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.5.0</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -3349,7 +3497,7 @@
         "Progress certificate (printable)",
         "Offline pack (progress + plan file download)"
       ],
-      "detail": "Premium tools neeche isi page par chalte hain. Payment manual UPI se hota hai: README support section se UPI details lo, phir transaction ID wala form bhejo — owner jaanch karke activation code email karega. Koi auto-activation nahi hai."
+      "detail": "Premium tools neeche isi page par chalte hain. Payment manual UPI se hota hai: Plans section ke UPI button se bhugtan karo, phir transaction ID wala form bhejo — owner jaanch karke activation code email karega. Koi auto-activation nahi hai."
     },
     {
       "id": "pro",
@@ -3913,7 +4061,7 @@
       }
 
       /* ---------------- Refreshment (app catalog jaisa) ---------------- */
-      var LEGENDS = [{"id": "aryabhata", "name": "Aryabhata", "category": "Bharat ke Legend", "field": "Mathematician & Astronomer (476-550 CE)", "initials": "Ay", "seekh": "Duniya jo dikhti hai, wahi sach nahi hoti. Aryabhata ne bina telescope ke hisaab se bataya ki Dharti ghoomti hai. Sawaal poochho, hisaab lagao, saboot do.", "action": "Aaj ek cheez chuno jo sab maan lete hain, aur poochho — iska saboot kya hai?", "g1": "#7C3AED", "g2": "#2563EB"}, {"id": "kalam", "name": "Dr. A.P.J. Abdul Kalam", "category": "Bharat ke Legend", "field": "Aerospace Scientist & 11th President of India", "initials": "AK", "seekh": "Chhote sheher aur kam sadhan rukawat nahi hote. Kalam sir ne akhbaar baantne se shuru karke desh ko missile aur sapne dono diye. Bada lakshya, roz ki mehnat.", "action": "Apna bada lakshya ek line me likho, phir uski taraf aaj ka ek chhota kadam uthao.", "g1": "#F59E0B", "g2": "#DC2626"}, {"id": "einstein", "name": "Albert Einstein", "category": "Science Legend", "field": "Theoretical Physicist - Relativity", "initials": "AE", "seekh": "Pratibha se zyada kaam aati hai jigyasa. Mushkil sawaal ke saath der tak baithe rehna hi gehri samajh banata hai, turant haar maan lena nahi.", "action": "Ek mushkil problem ko aaj 25 minute bina phone dekhe suljhane ki koshish karo.", "g1": "#0EA5E9", "g2": "#6366F1"}, {"id": "ramanujan", "name": "Srinivasa Ramanujan", "category": "Bharat ke Legend", "field": "Mathematical Genius - Number Theory", "initials": "SR", "seekh": "Sadhaaran parivar aur kam formal padhai ke baad bhi Ramanujan ne ganit ko nayi disha di. Apne aap seekhne ki aadat sabse badi degree hai.", "action": "Aaj ek topic khud se seekho, bina course ke — sirf kitaab ya notes se.", "g1": "#059669", "g2": "#0D9488"}, {"id": "ada_lovelace", "name": "Ada Lovelace", "category": "Tech Legend", "field": "First Computer Programmer (1815-1852)", "initials": "AL", "seekh": "Jab computer bana bhi nahi tha, Ada ne uske liye pehla program soch liya tha. Aane wale kal ko pehle dekh lena hi asli innovation hai.", "action": "Sochho, tumhari skill 5 saal baad kaisi dikhegi — usi hisaab se aaj ek cheez seekho.", "g1": "#DB2777", "g2": "#9333EA"}, {"id": "turing", "name": "Alan Turing", "category": "Tech Legend", "field": "Father of Computer Science & AI", "initials": "AT", "seekh": "Turing ne mushkil ko chhote-chhote kadmon me toda, aur wahi soch aaj har computer ki neev hai. Badi problem matlab chhote hisse.", "action": "Apni sabse badi problem ko 3 chhote hisson me baanto aur pehla hissa aaj khatam karo.", "g1": "#334155", "g2": "#0F766E"}, {"id": "cv_raman", "name": "Sir C.V. Raman", "category": "Science Legend", "field": "Nobel Laureate in Physics - Raman Effect", "initials": "CR", "seekh": "Samundar ka neela rang dekh kar Raman ne sawaal poochha, aur Nobel mila. Roz ki cheezon me chhupa sawaal hi badi khoj banta hai.", "action": "Aaj aas-paas ki ek aam cheez par 'kyun' poochho aur jawab dhundho.", "g1": "#2563EB", "g2": "#06B6D4"}, {"id": "marie_curie", "name": "Marie Curie", "category": "Science Legend", "field": "Two-Time Nobel Laureate - Physics & Chemistry", "initials": "MC", "seekh": "Do alag vigyaan me Nobel jeetna dikhata hai ki dhairya aur lagataar mehnat kisi bhi rukawat se badi hoti hai. Dar ko samajh me badlo.", "action": "Jis topic se dar lagta hai, uske pehle 2 page aaj hi padh lo.", "g1": "#7C2D12", "g2": "#F59E0B"}, {"id": "bill_gates", "name": "Bill Gates", "category": "Tech Legend", "field": "Microsoft ke sah-sansthapak, software udyami", "initials": "BG", "seekh": "Har ghar tak computer pahunchaane ka sapna dekhna aur use vyavastha me badalna — badi soch tab kaam karti hai jab roz ka system use sambhale.", "action": "Apne lakshya ko ek system me badlo: roz ka samay tay karo aur calendar me likho.", "g1": "#0284C7", "g2": "#16A34A"}, {"id": "jeff_bezos", "name": "Jeff Bezos", "category": "Tech Legend", "field": "Amazon ke sansthapak, e-commerce agrani", "initials": "JB", "seekh": "Grahak ki suvidha ko kendra me rakhkar chhoti shuruaat ko vishal vyavastha banaya ja sakta hai. Lambi soch, roz ka sudhaar.", "action": "Jiske liye kaam kar rahe ho, uski ek dikkat likho aur use aasan banao.", "g1": "#F97316", "g2": "#334155"}, {"id": "elon_musk", "name": "Elon Musk", "category": "Tech Legend", "field": "SpaceX aur Tesla ke netritva ke liye jaane jaate hain", "initials": "EM", "seekh": "Mushkil samasya ko pehle siddhanton se todna — rocket ho ya gaadi, pehle ye poochho ki asal me lagta kya hai, phir naya rasta banao.", "action": "Ek mushkil cheez ki asal laagat aur asal rukawat alag-alag likho.", "g1": "#111827", "g2": "#DC2626"}, {"id": "sundar_pichai", "name": "Sundar Pichai", "category": "Tech Legend", "field": "Google ke CEO, Bharat se vishwa tech netritva", "initials": "SP", "seekh": "Saadharan parivar se vishwa ki sabse badi tech company tak ka safar shaant netritva aur gehri samajh se banta hai, shor se nahi.", "action": "Aaj kisi ki baat poori suno, phir shaant mann se jawab do.", "g1": "#2563EB", "g2": "#16A34A"}, {"id": "soichiro_honda", "name": "Soichiro Honda", "category": "Tech Legend", "field": "Japan ke engineer, Honda Motor ke sansthapak", "initials": "SH", "seekh": "Haathon se kaam seekhna aur asafalta se na darna — Japan ke is engineer ne chhoti workshop se vishwa prasiddh company khadi ki.", "action": "Aaj kuch haathon se banao ya theek karo, sirf padho mat.", "g1": "#DC2626", "g2": "#F8FAFC"}, {"id": "osho", "name": "Osho", "category": "Sochne Wale", "field": "Bharatiya aadhyatmik vicharak", "initials": "Os", "seekh": "Mann ki bhaag-daud ko dekhna seekho. Jo vichaar aaye, use pakdo mat — saans par dhyaan do, mann apne aap shaant hota hai.", "action": "5 minute bina phone ke baitho aur sirf saans ko aate-jaate dekho.", "g1": "#F97316", "g2": "#DB2777"}, {"id": "socrates", "name": "Socrates", "category": "Sochne Wale", "field": "Prachin Greek darshnik (470-399 BCE)", "initials": "So", "seekh": "Sahi sawaal poochhna aadha jawab hai. Socrates ne sikhaaya ki apni agyaanta ko pehchanna hi gyaan ki shuruaat hai.", "action": "Aaj har jawab se pehle ek sawaal aur poochho — kyun?", "g1": "#78716C", "g2": "#44403C"}, {"id": "aristotle", "name": "Aristotle", "category": "Sochne Wale", "field": "Prachin Greek darshnik aur vigyaan ke pita", "initials": "Ar", "seekh": "Roz ki aadat hi charitra hai. Aristotle ki seekh hai ki uttamta ek kaam nahi, roz dohraayi jaane wali aadat hai.", "action": "Ek achhi aadat chuno aur use aaj se 7 din bina tode nibhao.", "g1": "#92400E", "g2": "#78350F"}];
+      var LEGENDS = [{"id": "aryabhata", "name": "Aryabhata", "category": "Bharat ke Legend", "field": "Mathematician & Astronomer (476-550 CE)", "initials": "Ay", "seekh": "Duniya jo dikhti hai, wahi sach nahi hoti. Aryabhata ne bina telescope ke hisaab se bataya ki Dharti ghoomti hai. Sawaal poochho, hisaab lagao, saboot do.", "action": "Aaj ek cheez chuno jo sab maan lete hain, aur poochho — iska saboot kya hai?", "g1": "#7C3AED", "g2": "#2563EB"}, {"id": "kalam", "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam_(cropped).jpg?width=400", "credit": "Photo: Government of India, GODL-India license, Wikimedia Commons", "name": "Dr. A.P.J. Abdul Kalam", "category": "Bharat ke Legend", "field": "Aerospace Scientist & 11th President of India", "initials": "AK", "seekh": "Chhote sheher aur kam sadhan rukawat nahi hote. Kalam sir ne akhbaar baantne se shuru karke desh ko missile aur sapne dono diye. Bada lakshya, roz ki mehnat.", "action": "Apna bada lakshya ek line me likho, phir uski taraf aaj ka ek chhota kadam uthao.", "g1": "#F59E0B", "g2": "#DC2626"}, {"id": "einstein", "name": "Albert Einstein", "category": "Science Legend", "field": "Theoretical Physicist - Relativity", "initials": "AE", "seekh": "Pratibha se zyada kaam aati hai jigyasa. Mushkil sawaal ke saath der tak baithe rehna hi gehri samajh banata hai, turant haar maan lena nahi.", "action": "Ek mushkil problem ko aaj 25 minute bina phone dekhe suljhane ki koshish karo.", "g1": "#0EA5E9", "g2": "#6366F1"}, {"id": "ramanujan", "name": "Srinivasa Ramanujan", "category": "Bharat ke Legend", "field": "Mathematical Genius - Number Theory", "initials": "SR", "seekh": "Sadhaaran parivar aur kam formal padhai ke baad bhi Ramanujan ne ganit ko nayi disha di. Apne aap seekhne ki aadat sabse badi degree hai.", "action": "Aaj ek topic khud se seekho, bina course ke — sirf kitaab ya notes se.", "g1": "#059669", "g2": "#0D9488"}, {"id": "ada_lovelace", "name": "Ada Lovelace", "category": "Tech Legend", "field": "First Computer Programmer (1815-1852)", "initials": "AL", "seekh": "Jab computer bana bhi nahi tha, Ada ne uske liye pehla program soch liya tha. Aane wale kal ko pehle dekh lena hi asli innovation hai.", "action": "Sochho, tumhari skill 5 saal baad kaisi dikhegi — usi hisaab se aaj ek cheez seekho.", "g1": "#DB2777", "g2": "#9333EA"}, {"id": "turing", "name": "Alan Turing", "category": "Tech Legend", "field": "Father of Computer Science & AI", "initials": "AT", "seekh": "Turing ne mushkil ko chhote-chhote kadmon me toda, aur wahi soch aaj har computer ki neev hai. Badi problem matlab chhote hisse.", "action": "Apni sabse badi problem ko 3 chhote hisson me baanto aur pehla hissa aaj khatam karo.", "g1": "#334155", "g2": "#0F766E"}, {"id": "cv_raman", "name": "Sir C.V. Raman", "category": "Science Legend", "field": "Nobel Laureate in Physics - Raman Effect", "initials": "CR", "seekh": "Samundar ka neela rang dekh kar Raman ne sawaal poochha, aur Nobel mila. Roz ki cheezon me chhupa sawaal hi badi khoj banta hai.", "action": "Aaj aas-paas ki ek aam cheez par 'kyun' poochho aur jawab dhundho.", "g1": "#2563EB", "g2": "#06B6D4"}, {"id": "marie_curie", "name": "Marie Curie", "category": "Science Legend", "field": "Two-Time Nobel Laureate - Physics & Chemistry", "initials": "MC", "seekh": "Do alag vigyaan me Nobel jeetna dikhata hai ki dhairya aur lagataar mehnat kisi bhi rukawat se badi hoti hai. Dar ko samajh me badlo.", "action": "Jis topic se dar lagta hai, uske pehle 2 page aaj hi padh lo.", "g1": "#7C2D12", "g2": "#F59E0B"}, {"id": "bill_gates", "name": "Bill Gates", "category": "Tech Legend", "field": "Microsoft ke sah-sansthapak, software udyami", "initials": "BG", "seekh": "Har ghar tak computer pahunchaane ka sapna dekhna aur use vyavastha me badalna — badi soch tab kaam karti hai jab roz ka system use sambhale.", "action": "Apne lakshya ko ek system me badlo: roz ka samay tay karo aur calendar me likho.", "g1": "#0284C7", "g2": "#16A34A"}, {"id": "jeff_bezos", "name": "Jeff Bezos", "category": "Tech Legend", "field": "Amazon ke sansthapak, e-commerce agrani", "initials": "JB", "seekh": "Grahak ki suvidha ko kendra me rakhkar chhoti shuruaat ko vishal vyavastha banaya ja sakta hai. Lambi soch, roz ka sudhaar.", "action": "Jiske liye kaam kar rahe ho, uski ek dikkat likho aur use aasan banao.", "g1": "#F97316", "g2": "#334155"}, {"id": "elon_musk", "name": "Elon Musk", "category": "Tech Legend", "field": "SpaceX aur Tesla ke netritva ke liye jaane jaate hain", "initials": "EM", "seekh": "Mushkil samasya ko pehle siddhanton se todna — rocket ho ya gaadi, pehle ye poochho ki asal me lagta kya hai, phir naya rasta banao.", "action": "Ek mushkil cheez ki asal laagat aur asal rukawat alag-alag likho.", "g1": "#111827", "g2": "#DC2626"}, {"id": "sundar_pichai", "name": "Sundar Pichai", "category": "Tech Legend", "field": "Google ke CEO, Bharat se vishwa tech netritva", "initials": "SP", "seekh": "Saadharan parivar se vishwa ki sabse badi tech company tak ka safar shaant netritva aur gehri samajh se banta hai, shor se nahi.", "action": "Aaj kisi ki baat poori suno, phir shaant mann se jawab do.", "g1": "#2563EB", "g2": "#16A34A"}, {"id": "soichiro_honda", "name": "Soichiro Honda", "category": "Tech Legend", "field": "Japan ke engineer, Honda Motor ke sansthapak", "initials": "SH", "seekh": "Haathon se kaam seekhna aur asafalta se na darna — Japan ke is engineer ne chhoti workshop se vishwa prasiddh company khadi ki.", "action": "Aaj kuch haathon se banao ya theek karo, sirf padho mat.", "g1": "#DC2626", "g2": "#F8FAFC"}, {"id": "osho", "name": "Osho", "category": "Sochne Wale", "field": "Bharatiya aadhyatmik vicharak", "initials": "Os", "seekh": "Mann ki bhaag-daud ko dekhna seekho. Jo vichaar aaye, use pakdo mat — saans par dhyaan do, mann apne aap shaant hota hai.", "action": "5 minute bina phone ke baitho aur sirf saans ko aate-jaate dekho.", "g1": "#F97316", "g2": "#DB2777"}, {"id": "socrates", "name": "Socrates", "category": "Sochne Wale", "field": "Prachin Greek darshnik (470-399 BCE)", "initials": "So", "seekh": "Sahi sawaal poochhna aadha jawab hai. Socrates ne sikhaaya ki apni agyaanta ko pehchanna hi gyaan ki shuruaat hai.", "action": "Aaj har jawab se pehle ek sawaal aur poochho — kyun?", "g1": "#78716C", "g2": "#44403C"}, {"id": "aristotle", "name": "Aristotle", "category": "Sochne Wale", "field": "Prachin Greek darshnik aur vigyaan ke pita", "initials": "Ar", "seekh": "Roz ki aadat hi charitra hai. Aristotle ki seekh hai ki uttamta ek kaam nahi, roz dohraayi jaane wali aadat hai.", "action": "Ek achhi aadat chuno aur use aaj se 7 din bina tode nibhao.", "g1": "#92400E", "g2": "#78350F"}];
       var PLAYLIST = [{"id": "focus", "title": "Focus Flow", "desc": "Lo-fi aur halki instrumental dhun, coding aur padhai ke liye. YouTube par official channels ke results khulenge.", "url": "https://www.youtube.com/results?search_query=lofi+beats+to+study+focus+official"}, {"id": "motivation", "title": "Motivation Charge", "desc": "Subah ya thakan ke time josh bharne wale gaane. Apne pasandeeda singer ke official channel se suno.", "url": "https://www.youtube.com/results?search_query=motivational+songs+hindi+official+video"}, {"id": "calm", "title": "Calm Mind", "desc": "Bansuri, piano aur baarish ki awaaz — mann shaant karne ke liye, sone se pehle bhi kaam aayegi.", "url": "https://www.youtube.com/results?search_query=bansuri+flute+peaceful+music+official"}];
       var legendState = { category: "Sab", open: {} };
       function renderLegendFilters() {
@@ -3927,7 +4075,9 @@
         $("#legend-grid").innerHTML = items.map(function (l) {
           var open = !!legendState.open[l.id];
           return '<article class="legend-card">' +
-            '<span class="legend-mono" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>' +
+            (l.photo
+              ? '<img src="' + esc(l.photo) + '" alt="' + esc(l.name) + '" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:50%;" /><p class="subnote">' + esc(l.credit || "") + '</p>'
+              : '<span class="legend-mono" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(l.g1) + ',' + esc(l.g2) + ')">' + esc(l.initials) + '</span>') +
             '<span class="legend-cat">' + esc(l.category) + '</span>' +
             '<h3>' + esc(l.name) + '</h3>' +
             '<p class="legend-field">' + esc(l.field) + '</p>' +
@@ -4109,20 +4259,6 @@
           try { solved = Object.keys(dsaState.solved || {}).length; } catch (err) { solved = 0; }
           note.textContent = "Is browser ka local sach: yahan " + solved + " DSA problem solve save hain. Ye sirf is device ki ginati hai, saare visitor ki nahi.";
         }
-        var btn = $("#owner-generate-code");
-        if (!btn) return;
-        btn.addEventListener("click", function () {
-          var email = $("#owner-email-check").value.trim().toLowerCase();
-          var status = $("#owner-code-status");
-          if (email !== "krishrajshukla@gmail.com") {
-            setIoStatus(status, "Ye suvidha sirf owner email ke liye hai.", false);
-            return;
-          }
-          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          var code = "DF-" + $("#owner-plan").value + "-";
-          for (var i = 0; i < 6; i += 1) code += chars.charAt(Math.floor(Math.random() * chars.length));
-          setIoStatus(status, "Code: " + code + " — UPI jaanch ke baad grahak ko email karo. Har grahak ke liye naya code banao.", true);
-        });
       }
       function initPremium() {
         $("#planner-goal").innerHTML = DATA.dsaTopics.map(function (g) {
@@ -4142,7 +4278,7 @@
           var errorEl = $("#premium-form-error");
           var problem = "";
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problem = "Sahi email likho — activation code wahi aayega.";
-          else if (txn.length < 6) problem = "UPI transaction / UTR ID likho (kam se kam 6 akshar). Payment pehle README support section se karo.";
+          else if (txn.length < 6) problem = "UPI transaction / UTR ID likho (kam se kam 6 akshar). Payment pehle Plans section ke UPI button se karo.";
           if (problem) {
             errorEl.hidden = false;
             errorEl.textContent = problem;
@@ -4459,7 +4595,7 @@
           DATA.plans.forEach(function (p) {
             plansHtml += "<li><strong>" + esc(p.name) + "</strong> — " + esc(p.price) + esc(p.cadence) + ": " + esc(p.intro) + " <em>(" + p.features.map(esc).join(", ") + ")</em></li>";
           });
-          plansHtml += "</ul><p><strong>How payment works:</strong> core learning stays free. Premium/Pro payment is manual UPI for now — pay via the README support section, send the transaction-ID form in the <a href='#plans'>Plans section</a>, and the owner emails an activation code after checking. No auto-activation, no card checkout yet.</p>";
+          plansHtml += "</ul><p><strong>How payment works:</strong> core learning stays free. Premium/Pro payment is manual UPI for now — pay via the UPI button in the Plans section, send the transaction-ID form in the <a href='#plans'>Plans section</a>, and the owner emails an activation code after checking. No auto-activation, no card checkout yet.</p>";
           return { html: plansHtml, suggestions: ["Try the free tools", "Build a 6-hour AI/ML study plan", "What can you do?"] };
         }
 
@@ -5251,7 +5387,7 @@
       function initSectionSlides() {
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
         if (!sections.length) return;
-        var labels = { top: "Home", "hackathon-news": "Hackathon & News", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans", "help-feedback": "Help & Feedback" };
+        var labels = { top: "Home", "hackathon-news": "Hackathon & News", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans", "help-feedback": "Help & Feedback", "ai-helper": "AI Helper", "news-live": "News", owner: "Owner" };
         var current = 0;
         document.body.classList.add("pager-on");
         var dotsBox = $("#slide-dots");
@@ -5265,7 +5401,7 @@
             sec.classList.toggle("from-left", !!fromLeft && i === current);
             if (i === current) sec.removeAttribute("aria-hidden"); else sec.setAttribute("aria-hidden", "true");
           });
-          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "career", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "" };
+          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "career", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "", "ai-helper": "learn", "news-live": "career" };
           document.querySelectorAll(".main-nav a").forEach(function (a) {
             var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
@@ -5307,6 +5443,220 @@
         if (!goToId(startId, false)) show(0, false, false);
       }
 
+
+      /* AI Helper + News + Profile */
+      var AI_AGENTS = [{"name": "ChatGPT", "cat": "Coding", "best": "Code samjhna, bug dhoondhna, script likhna", "when": "Jab code ka matlab ya galti samajhni ho", "price": "Free tier + Paid", "url": "https://chatgpt.com"}, {"name": "Claude", "cat": "Coding", "best": "Bada code padhna, saaf likhna, review", "when": "Jab lambi file ya document dhyaan se padhna ho", "price": "Free tier + Paid", "url": "https://claude.ai"}, {"name": "Gemini", "cat": "Coding", "best": "Google tools ke saath kaam, multimodal sawal", "when": "Jab photo/document ke saath sawal ho", "price": "Free tier + Paid", "url": "https://gemini.google.com"}, {"name": "GitHub Copilot", "cat": "Coding", "best": "Editor me code sujhaav", "when": "Jab VS Code me tez code likhna ho", "price": "Paid, kuch logo ke liye free", "url": "https://github.com/features/copilot"}, {"name": "Cursor", "cat": "Coding", "best": "AI-first code editor", "when": "Jab poore project me badlav karna ho", "price": "Free tier + Paid", "url": "https://cursor.com"}, {"name": "Windsurf", "cat": "Coding", "best": "AI code editor, agent flow", "when": "Jab editor ke andar agent chahiye", "price": "Free tier + Paid", "url": "https://windsurf.com"}, {"name": "Replit Agent", "cat": "Coding", "best": "Browser me app banana aur chalana", "when": "Jab bina setup chhota app banana ho", "price": "Free tier + Paid", "url": "https://replit.com"}, {"name": "Devin", "cat": "Coding", "best": "Sofware kaam ke liye agent", "when": "Jab team ke coding kaam agent ko dene hon", "price": "Paid", "url": "https://devin.ai"}, {"name": "Tabnine", "cat": "Coding", "best": "Code completion, privacy par zor", "when": "Jab company code ki privacy mahatvapurn ho", "price": "Free tier + Paid", "url": "https://www.tabnine.com"}, {"name": "Amazon Q Developer", "cat": "Coding", "best": "AWS aur code me madad", "when": "Jab AWS par kaam ho", "price": "Free tier + Paid", "url": "https://aws.amazon.com/q/developer/"}, {"name": "Aider", "cat": "Coding", "best": "Terminal se code badlav, open source", "when": "Jab git repo me terminal se kaam ho", "price": "Free, apni API key lag sakti hai", "url": "https://aider.chat"}, {"name": "Continue", "cat": "Coding", "best": "Open source AI code assistant", "when": "Jab apna model chun kar editor me lagana ho", "price": "Free, model ka kharch alag", "url": "https://www.continue.dev"}, {"name": "Sourcegraph Cody", "cat": "Coding", "best": "Bade codebase me khoj aur jawab", "when": "Jab bade project me code dhoondhna ho", "price": "Free tier + Paid", "url": "https://sourcegraph.com/cody"}, {"name": "NotebookLM", "cat": "Padhai", "best": "Apne notes/PDF se sawal-jawab", "when": "Jab apni kitab ke notes se padhna ho", "price": "Free tier + Paid", "url": "https://notebooklm.google.com"}, {"name": "Khanmigo", "cat": "Padhai", "best": "Khan Academy ka tutor", "when": "Jab step-by-step seekhna ho, jawab seedha na chahiye", "price": "Paid, kuch jagah free", "url": "https://www.khanmigo.ai"}, {"name": "Socratic by Google", "cat": "Padhai", "best": "Photo se homework madad", "when": "Jab sawal ki photo se samajhna ho", "price": "Free", "url": "https://socratic.org"}, {"name": "Photomath", "cat": "Padhai", "best": "Maths sawal scan karke hal", "when": "Jab ganit ke step dekhne hon", "price": "Free tier + Paid", "url": "https://photomath.com"}, {"name": "WolframAlpha", "cat": "Padhai", "best": "Ganit aur vigyaan ke pakke jawab", "when": "Jab hisaab-kitab sahi chahiye", "price": "Free tier + Paid", "url": "https://www.wolframalpha.com"}, {"name": "Quizlet AI", "cat": "Padhai", "best": "Flashcard aur quiz banana", "when": "Jab revision ke liye card banane hon", "price": "Free tier + Paid", "url": "https://quizlet.com"}, {"name": "Duolingo", "cat": "Padhai", "best": "Bhasha seekhna roz ke abhyaas se", "when": "Jab English ya nayi bhasha seekhni ho", "price": "Free tier + Paid", "url": "https://www.duolingo.com"}, {"name": "Grammarly", "cat": "Likhna", "best": "English vyakaran aur saaf likhai", "when": "Jab email ya essay sudharna ho", "price": "Free tier + Paid", "url": "https://www.grammarly.com"}, {"name": "Jasper", "cat": "Likhna", "best": "Marketing copy likhna", "when": "Jab vigyapan ya brand ki likhai ho", "price": "Paid", "url": "https://www.jasper.ai"}, {"name": "Copy.ai", "cat": "Likhna", "best": "Chhoti marketing copy, vichaar", "when": "Jab headline ya post ke vichaar chahiye", "price": "Free tier + Paid", "url": "https://www.copy.ai"}, {"name": "Writesonic", "cat": "Likhna", "best": "Blog aur copy ka masuda", "when": "Jab blog ka pehla masuda chahiye", "price": "Free tier + Paid", "url": "https://writesonic.com"}, {"name": "Notion AI", "cat": "Likhna", "best": "Notes ka saar aur masuda", "when": "Jab Notion notes ko saaf karna ho", "price": "Paid add-on", "url": "https://www.notion.com/product/ai"}, {"name": "QuillBot", "cat": "Likhna", "best": "Paraphrase aur vyakaran", "when": "Jab apni likhai dusre shabdo me karni ho", "price": "Free tier + Paid", "url": "https://quillbot.com"}, {"name": "Midjourney", "cat": "Tasveer", "best": "Kalpanik tasveer banana", "when": "Jab poster ya kala wali tasveer chahiye", "price": "Paid", "url": "https://www.midjourney.com"}, {"name": "DALL-E", "cat": "Tasveer", "best": "Baat se tasveer banana", "when": "Jab ChatGPT ke andar tasveer banani ho", "price": "Paid plan me", "url": "https://openai.com/index/dall-e-3/"}, {"name": "Stable Diffusion", "cat": "Tasveer", "best": "Open model se tasveer", "when": "Jab apne computer par tasveer banana ho", "price": "Free, computer chahiye", "url": "https://stability.ai"}, {"name": "Adobe Firefly", "cat": "Tasveer", "best": "Design ke liye tasveer aur badlav", "when": "Jab vyapaar ke design me istemal ho", "price": "Free tier + Paid", "url": "https://www.adobe.com/products/firefly.html"}, {"name": "Leonardo AI", "cat": "Tasveer", "best": "Game aur design tasveerein", "when": "Jab character ya game art chahiye", "price": "Free tier + Paid", "url": "https://leonardo.ai"}, {"name": "Ideogram", "cat": "Tasveer", "best": "Tasveer me sahi akshar likhna", "when": "Jab poster me naam saaf chahiye", "price": "Free tier + Paid", "url": "https://ideogram.ai"}, {"name": "FLUX", "cat": "Tasveer", "best": "Khula tasveer model", "when": "Jab open model aazmana ho", "price": "Free model, seva paid ho sakti hai", "url": "https://blackforestlabs.ai"}, {"name": "Runway", "cat": "Video", "best": "Baat se video banana, edit", "when": "Jab chhota video banana ya badalna ho", "price": "Free tier + Paid", "url": "https://runwayml.com"}, {"name": "Pika", "cat": "Video", "best": "Chhote AI video clip", "when": "Jab reel jaisa clip banana ho", "price": "Free tier + Paid", "url": "https://pika.art"}, {"name": "Sora", "cat": "Video", "best": "Baat se asal jaisa video", "when": "Jab lamba drishya banana ho, uplabdhata desh par hai", "price": "Paid plan me", "url": "https://sora.chatgpt.com"}, {"name": "Kling AI", "cat": "Video", "best": "AI video banana", "when": "Jab harkat wala clip chahiye", "price": "Free tier + Paid", "url": "https://klingai.com"}, {"name": "CapCut", "cat": "Video", "best": "Video edit, caption, effect", "when": "Jab phone par reel edit karni ho", "price": "Free tier + Paid", "url": "https://www.capcut.com"}, {"name": "Descript", "cat": "Video", "best": "Bol kar video/podcast edit", "when": "Jab recording ka text sudhar kar edit ho", "price": "Free tier + Paid", "url": "https://www.descript.com"}, {"name": "ElevenLabs", "cat": "Awaaz", "best": "Asal jaisi awaaz banana", "when": "Jab video ke liye awaaz chahiye", "price": "Free tier + Paid", "url": "https://elevenlabs.io"}, {"name": "Whisper", "cat": "Awaaz", "best": "Boli ko text me badalna, open source", "when": "Jab recording likhni ho", "price": "Free", "url": "https://openai.com/index/whisper/"}, {"name": "Murf AI", "cat": "Awaaz", "best": "Voiceover banana", "when": "Jab prastuti ke liye awaaz chahiye", "price": "Free tier + Paid", "url": "https://murf.ai"}, {"name": "Suno", "cat": "Awaaz", "best": "Baat se gaana banana", "when": "Jab apna gaana aazmana ho", "price": "Free tier + Paid", "url": "https://suno.com"}, {"name": "Udio", "cat": "Awaaz", "best": "AI sangeet banana", "when": "Jab dhun aur gaana banana ho", "price": "Free tier + Paid", "url": "https://www.udio.com"}, {"name": "Perplexity", "cat": "Research", "best": "Srot ke saath jawab khojna", "when": "Jab jawab ke saath link chahiye", "price": "Free tier + Paid", "url": "https://www.perplexity.ai"}, {"name": "Elicit", "cat": "Research", "best": "Shodh patra khojna aur saar", "when": "Jab research paper padhne hon", "price": "Free tier + Paid", "url": "https://elicit.com"}, {"name": "Consensus", "cat": "Research", "best": "Shodh par aadharit jawab", "when": "Jab vigyaan ke sawal ka saboot chahiye", "price": "Free tier + Paid", "url": "https://consensus.app"}, {"name": "Semantic Scholar", "cat": "Research", "best": "Shodh patra ki khoj", "when": "Jab paper aur uske hawale dhoondhne hon", "price": "Free", "url": "https://www.semanticscholar.org"}, {"name": "Julius AI", "cat": "Data", "best": "Data file se vishleshan aur chart", "when": "Jab Excel/CSV se chart banana ho", "price": "Free tier + Paid", "url": "https://julius.ai"}, {"name": "Rows AI", "cat": "Data", "best": "Spreadsheet me AI", "when": "Jab sheet ke andar vishleshan ho", "price": "Free tier + Paid", "url": "https://rows.com"}, {"name": "Hex", "cat": "Data", "best": "Data notebook aur dashboard", "when": "Jab team ke saath data ka kaam ho", "price": "Free tier + Paid", "url": "https://hex.tech"}, {"name": "Tableau Pulse", "cat": "Data", "best": "Data me badlav ki khabar", "when": "Jab dashboard ke badlav samajhne hon", "price": "Paid", "url": "https://www.tableau.com/products/tableau-pulse"}, {"name": "Power BI Copilot", "cat": "Data", "best": "Report banana baat-cheet se", "when": "Jab Microsoft Power BI me report ho", "price": "Paid license me", "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi"}, {"name": "DeepSeek", "cat": "Coding", "best": "Khule model, code aur tark", "when": "Jab kam kharch me majboot model aazmana ho", "price": "Free tier + Paid API", "url": "https://www.deepseek.com"}, {"name": "Mistral AI", "cat": "Coding", "best": "Khule model, Europe ki company", "when": "Jab open model apne kaam me lagana ho", "price": "Free tier + Paid", "url": "https://mistral.ai"}, {"name": "Meta AI", "cat": "Padhai", "best": "Roz ke sawal, WhatsApp/Instagram me", "when": "Jab phone app ke andar madad chahiye", "price": "Free", "url": "https://www.meta.ai"}];
+      var aiPage = 0;
+      function renderAi() {
+        var q = ($("#ai-search").value || "").toLowerCase();
+        var cat = $("#ai-cat").value;
+        var list = AI_AGENTS.filter(function (a) {
+          return (!cat || a.cat === cat) && (!q || (a.name + " " + a.cat + " " + a.best + " " + a.when).toLowerCase().indexOf(q) >= 0);
+        });
+        var per = 12, pages = Math.max(1, Math.ceil(list.length / per));
+        aiPage = Math.max(0, Math.min(aiPage, pages - 1));
+        $("#ai-grid").innerHTML = list.slice(aiPage * per, aiPage * per + per).map(function (a) {
+          return '<article class="card"><span class="pill-label">' + esc(a.cat) + '</span><h3>' + esc(a.name) + '</h3><p><strong>Best:</strong> ' + esc(a.best) + '</p><p><strong>Kab:</strong> ' + esc(a.when) + '</p><p><strong>Keemat:</strong> ' + esc(a.price) + '</p><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Official site ↗</a></article>';
+        }).join("") || '<p>Koi agent nahi mila, khoj badlo.</p>';
+        $("#ai-count").textContent = list.length + " AI agent mile";
+        $("#ai-pageinfo").textContent = (aiPage + 1) + " / " + pages;
+        $("#ai-prev").disabled = aiPage === 0; $("#ai-next").disabled = aiPage >= pages - 1;
+      }
+      function initAiHelper() {
+        var cats = []; AI_AGENTS.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+        $("#ai-cat").innerHTML = '<option value="">Sab shreni</option>' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join("");
+        $("#ai-search").addEventListener("input", function () { aiPage = 0; renderAi(); });
+        $("#ai-cat").addEventListener("change", function () { aiPage = 0; renderAi(); });
+        $("#ai-prev").addEventListener("click", function () { aiPage -= 1; renderAi(); });
+        $("#ai-next").addEventListener("click", function () { aiPage += 1; renderAi(); });
+        renderAi();
+      }
+      var NEWS_CATS = ["Sab", "AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance"];
+      var newsCat = "Sab", newsPage = 0;
+      function newsItems() {
+        var el = document.getElementById("news-data");
+        if (!el) return [];
+        try { return JSON.parse(el.textContent || "[]"); } catch (e) { return []; }
+      }
+      function renderNews() {
+        var all = newsItems();
+        var list = all.filter(function (n) { return newsCat === "Sab" || n.cat === newsCat; });
+        var per = 10, pages = Math.max(1, Math.ceil(list.length / per));
+        newsPage = Math.max(0, Math.min(newsPage, pages - 1));
+        $("#news-grid").innerHTML = list.slice(newsPage * per, newsPage * per + per).map(function (n) {
+          return '<article class="card"><span class="pill-label">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.source) + (n.date ? " · " + esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
+        }).join("");
+        $("#news-status").textContent = all.length ? (list.length + " khabar · srot ka naam har card par hai") : "Khabar abhi load nahi hui — app me taaza khabar milti hai, ya kuch der baad phir dekho.";
+        $("#news-pageinfo").textContent = (newsPage + 1) + " / " + pages;
+        $("#news-prev").disabled = newsPage === 0; $("#news-next").disabled = newsPage >= pages - 1;
+      }
+      function initNews() {
+        $("#news-filters").innerHTML = NEWS_CATS.map(function (c) {
+          return '<button type="button" class="filter-chip" data-news-cat="' + esc(c) + '" aria-pressed="' + (c === newsCat) + '">' + esc(c) + '</button>';
+        }).join("");
+        $("#news-filters").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-news-cat]"); if (!b) return;
+          newsCat = b.getAttribute("data-news-cat"); newsPage = 0;
+          document.querySelectorAll("[data-news-cat]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          renderNews();
+        });
+        $("#news-prev").addEventListener("click", function () { newsPage -= 1; renderNews(); });
+        $("#news-next").addEventListener("click", function () { newsPage += 1; renderNews(); });
+        renderNews();
+      }
+      function profileData() {
+        var solved = 0; try { solved = Object.keys(dsaState.solved || {}).length; } catch (e) {}
+        var stars = solved >= 80 ? 5 : solved >= 50 ? 4 : solved >= 25 ? 3 : solved >= 10 ? 2 : solved > 0 ? 1 : 0;
+        return {
+          name: $("#prof-name").value.trim() || "DataForge Learner",
+          headline: $("#prof-headline").value.trim() || "Data Science Student",
+          skills: $("#prof-skills").value.trim(),
+          goal: $("#prof-goal").value.trim(),
+          project: $("#prof-project").value.trim(),
+          solved: solved, stars: stars,
+          plan: (premiumState && premiumState.plan) ? premiumState.plan : "Free"
+        };
+      }
+      function profileText() {
+        var d = profileData();
+        var lines = [d.name, d.headline, "⭐".repeat(d.stars) + (d.stars ? "" : "Abhi shuruaat") + " · DSA " + d.solved + "/100 solve · Plan: " + d.plan];
+        if (d.skills) lines.push("Skills: " + d.skills);
+        if (d.project) lines.push("Project: " + d.project);
+        if (d.goal) lines.push("Lakshya: " + d.goal);
+        lines.push("DataForge par seekh raha hu — From Learning to Engineering");
+        return lines.join("\n");
+      }
+      function renderProfile() {
+        var d = profileData();
+        $("#prof-card").innerHTML = "<h3>" + esc(d.name) + "</h3><p><strong>" + esc(d.headline) + "</strong></p><p>" +
+          "⭐".repeat(d.stars) + " · DSA " + d.solved + "/100 · Plan: " + esc(d.plan) + "</p>" +
+          (d.skills ? "<p>Skills: " + esc(d.skills) + "</p>" : "") +
+          (d.project ? "<p>Project: " + esc(d.project) + "</p>" : "") +
+          (d.goal ? "<p>Lakshya: " + esc(d.goal) + "</p>" : "");
+        try { localStorage.setItem("df-profile", JSON.stringify({ name: $("#prof-name").value, headline: $("#prof-headline").value, skills: $("#prof-skills").value, goal: $("#prof-goal").value, project: $("#prof-project").value })); } catch (e) {}
+      }
+
+      function initNewsSubmit() {
+        var form = $("#news-submit-form");
+        if (!form) return;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var headline = $("#news-headline").value.trim();
+          var source = $("#news-source").value.trim();
+          var status = $("#news-submit-status");
+          if (headline.length < 8) { status.textContent = "Headline thodi saaf likho (kam se kam 8 akshar)."; return; }
+          if (!/^https:\/\/.+/.test(source)) { status.textContent = "Official source ka https link lazmi hai — bina source khabar approve nahi hoti."; return; }
+          var subject = encodeURIComponent("DataForge Khabar Jaanch: " + headline);
+          var body = encodeURIComponent("Shreni: " + $("#news-cat").value + "\nHeadline: " + headline + "\nSource: " + source + "\nVarnan: " + $("#news-desc").value.trim());
+          window.location.href = "mailto:live79584@gmail.com?subject=" + subject + "&body=" + body;
+          status.textContent = "Tumhara email app khul raha hai — wahan se bhejo. Khabar jaanch ke baad hi site par aayegi.";
+        });
+      }
+
+      function initWelcomeTheme() {
+        var saved = "light";
+        try { saved = localStorage.getItem("df-theme") || "light"; } catch (e) {}
+        document.body.setAttribute("data-theme", saved);
+        $("#theme-toggle").addEventListener("click", function () {
+          var cur = document.body.getAttribute("data-theme") || "light";
+          var next = cur === "light" ? "dark" : cur === "dark" ? "eye" : "light";
+          document.body.setAttribute("data-theme", next);
+          try { localStorage.setItem("df-theme", next); } catch (e) {}
+          this.textContent = next === "eye" ? "Eye Comfort" : next === "dark" ? "Dark" : "Light";
+        });
+        $("#theme-toggle").textContent = saved === "eye" ? "Eye Comfort" : saved === "dark" ? "Dark" : "Light";
+        var legends = [
+          ["AK", "Dr. A.P.J. Abdul Kalam", "Sapne, mehnat aur rocket vigyaan"],
+          ["AR", "Aryabhata", "Ganit aur khagol ki neev"],
+          ["AL", "Ada Lovelace", "Pehli programmer ki soch"],
+          ["AT", "Alan Turing", "Computer ki neev"],
+          ["MC", "Marie Curie", "Shodh me lagan"],
+          ["SR", "Srinivasa Ramanujan", "Ganit ki pratibha"]
+        ];
+        var i = 0;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced) {
+          setInterval(function () {
+            i = (i + 1) % legends.length;
+            $("#welcome-mono").textContent = legends[i][0];
+            $("#welcome-legend-name").textContent = legends[i][1];
+            $("#welcome-legend-line").textContent = legends[i][2];
+          }, 2200);
+        }
+        try {
+          if (sessionStorage.getItem("df-welcome-done")) $("#welcome-overlay").hidden = true;
+        } catch (e) {}
+        $("#welcome-explore").addEventListener("click", function () {
+          $("#welcome-stage-1").hidden = true;
+          $("#welcome-stage-2").hidden = false;
+        });
+        $("#welcome-start").addEventListener("click", function () {
+          $("#welcome-overlay").hidden = true;
+          try { sessionStorage.setItem("df-welcome-done", "1"); } catch (e) {}
+        });
+      }
+
+      function initAvatarGreeting() {
+        var greetings = {
+          hinglish: "Aaiye malik! Aur kaam kar rahe ho — thakna mat, aapko bahut aage jana hai. 💪",
+          hindi: "आइए मालिक! और काम कर रहे हो — थकना मत, आपको बहुत आगे जाना है। 💪",
+          english: "Welcome, boss! Keep working — do not tire, you have far to go. 💪"
+        };
+        var sel = $("#lang-select");
+        if (!sel) return;
+        try { sel.value = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
+        function apply() {
+          $("#avatar-greeting").textContent = greetings[sel.value] || greetings.hinglish;
+          try { localStorage.setItem("df-lang", sel.value); } catch (e) {}
+        }
+        sel.addEventListener("change", apply);
+        apply();
+      }
+
+      function initTimeGreeting() {
+        var el = $("#time-greeting"); if (!el) return;
+        var start = Date.now();
+        var name = "";
+        try { name = (JSON.parse(localStorage.getItem("df-profile") || "{}").name || "").split(" ")[0]; } catch (e) {}
+        function render() {
+          var mins = Math.floor((Date.now() - start) / 60000);
+          var lang = "hinglish";
+          try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
+          var who = name || "boss";
+          var msg;
+          if (mins >= 120) msg = lang === "english" ? "🔥 2 hours, " + who + "! You are on fire today!" : lang === "hindi" ? "🔥 2 घंटे, " + who + "! आज तो मूड में हो!" : "🔥 2 ghante, " + who + "! Aaj to mood me hai boss!";
+          else if (mins >= 45) msg = lang === "english" ? "☕ " + who + ", take a chai break, then back to it." : lang === "hindi" ? "☕ " + who + ", चाय पी लो, फिर लग जाओ।" : "☕ " + who + ", chai pi lo, phir lag jao.";
+          else msg = lang === "english" ? "🤖 Welcome, " + who + "! Keep going, do not tire." : lang === "hindi" ? "🤖 आइए " + who + "! थकना मत, बहुत आगे जाना है।" : "🤖 Aaiye " + who + "! Thakna mat, bahut aage jana hai.";
+          el.textContent = msg;
+        }
+        render();
+        setInterval(render, 60000);
+      }
+      function initProfile() {
+        try {
+          var saved = JSON.parse(localStorage.getItem("df-profile") || "{}");
+          ["name", "headline", "skills", "goal", "project"].forEach(function (k) { if (saved[k]) $("#prof-" + k).value = saved[k]; });
+        } catch (e) {}
+        ["prof-name", "prof-headline", "prof-skills", "prof-goal", "prof-project"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", renderProfile);
+        });
+        $("#account-dots").addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
+        $("#account-close").addEventListener("click", function () { $("#account-modal").hidden = true; });
+        $("#account-modal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+        $("#prof-share").addEventListener("click", function () {
+          var text = profileText();
+          if (navigator.share) { navigator.share({ title: "Mera DataForge Profile", text: text }).catch(function () {}); }
+          else { $("#prof-status").textContent = "Share yahan uplabdh nahi, Copy karo dabao."; }
+        });
+        $("#prof-copy").addEventListener("click", function () {
+          var text = profileText();
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { $("#prof-status").textContent = "Profile copy ho gaya."; });
+        });
+        renderProfile();
+        var d = profileData();
+        $("#prof-history").innerHTML = "<p>DSA solve: " + d.solved + "/100 · Stars: " + d.stars + " · Plan: " + esc(d.plan) + "</p>" +
+          "<p>" + (d.skills ? "Skills: " + esc(d.skills) : "Skills abhi nahi bhare") + "</p>";
+      }
       /* ---------------- Boot ---------------- */
       renderFieldFilters();
       renderFieldGrid();
@@ -5341,8 +5691,16 @@
           $("#help-form-status").textContent = "Tumhara email app khul raha hai — wahan se bhej do, hum padh kar sudhaar karenge.";
         });
       }
+      initWelcomeTheme();
+      initAvatarGreeting();
+      initTimeGreeting();
+      initAiHelper();
+      initNews();
+      initNewsSubmit();
+      initProfile();
       initSectionSlides();
     })();
   </script>
+  <script type="application/json" id="news-data">[]</script>
 </body>
 </html>

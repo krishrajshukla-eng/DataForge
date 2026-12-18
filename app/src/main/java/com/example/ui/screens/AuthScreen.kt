@@ -64,6 +64,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.R
@@ -91,6 +92,9 @@ fun AuthScreen(
     var isLoading by remember { mutableStateOf(false) }
     var isCheckingSession by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var regName by remember { mutableStateOf("") }
+    var regEmail by remember { mutableStateOf("") }
+    var regPassword by remember { mutableStateOf("") }
 
     // Simple on-device math check: a UX speed bump against casual automation only.
     // It is NOT server-verified security; real bot protection is Firebase App Check
@@ -383,6 +387,7 @@ fun AuthScreen(
                     }
                 }
 
+
                 Button(
                     onClick = {
                         if (!humanVerified) {
@@ -440,6 +445,47 @@ fun AuthScreen(
                         )
                     }
                 }
+
+                Text("Naya account banao (Registration)", style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text("Naam") }, modifier = Modifier.fillMaxWidth())
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text("Email") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth())
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text("Password (kam se kam 6 akshar)") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        when {
+                            !humanVerified -> errorMessage = "Pehle upar quick math check poora karo."
+                            regName.trim().length < 2 -> errorMessage = "Apna naam likho."
+                            !regEmail.contains("@") -> errorMessage = "Sahi email likho."
+                            regPassword.length < 6 -> errorMessage = "Password kam se kam 6 akshar ka rakho."
+                            else -> {
+                                isLoading = true
+                                com.google.firebase.auth.FirebaseAuth.getInstance()
+                                    .createUserWithEmailAndPassword(regEmail.trim(), regPassword)
+                                    .addOnSuccessListener { result ->
+                                        val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
+                                            .setDisplayName(regName.trim()).build()
+                                        result.user?.updateProfile(profile)
+                                        regPassword = ""
+                                        isLoading = false
+                                        onAuthSuccess()
+                                    }
+                                    .addOnFailureListener { e ->
+                                        regPassword = ""
+                                        isLoading = false
+                                        errorMessage = e.message ?: "Registration nahi hua, dobara koshish karo."
+                                    }
+                            }
+                        }
+                    },
+                    enabled = !isLoading,
+                    modifier = Modifier.fillMaxWidth().height(50.dp)
+                ) { Text("Register karo") }
+                Text("Register karke tum Terms aur Privacy se sahmat hote ho. Password Firebase Auth me surakshit rehta hai, hum kabhi log nahi karte.", style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(

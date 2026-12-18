@@ -249,10 +249,35 @@ service cloud.firestore {
       allow delete: if isOwnerAdmin();
     }
 
+
+    // --- USER NEWS SUBMISSIONS (verify karke hi site par) ---
+    // User sirf apni khabar jod sakta hai (status pending, https source lazmi).
+    // Padhna: apni khabar, approved khabar sabko, baaki sirf owner.
+    // Approve/reject sirf verified owner admin.
+    match /news_submissions/{submissionId} {
+      allow get, list: if isOwnerAdmin() ||
+                         (isSignedIn() && resource.data.userId == request.auth.uid) ||
+                         resource.data.status == 'approved';
+      allow create: if isSignedIn() &&
+                       isValidId(submissionId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasOnly(['userId', 'headline', 'category', 'sourceUrl', 'description', 'status', 'createdAt']) &&
+                       incoming().headline is string && incoming().headline.size() >= 8 && incoming().headline.size() <= 160 &&
+                       incoming().category in ['AI Launch', 'Trading', 'Business', 'Technology', 'Engineering', 'Finance'] &&
+                       incoming().sourceUrl is string && incoming().sourceUrl.matches('https://.+') && incoming().sourceUrl.size() <= 500 &&
+                       incoming().description is string && incoming().description.size() <= 500 &&
+                       incoming().status == 'pending' &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+      allow update: if isOwnerAdmin() &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote']) &&
+                       incoming().status in ['approved', 'rejected', 'pending'];
+      allow delete: if isOwnerAdmin() || (isSignedIn() && existing().userId == request.auth.uid && existing().status == 'pending');
+    }
+
     // --- USER PROFILE & PRIVATE SUBCOLLECTIONS ---
     match /users/{userId} {
-      allow get: if isOwner(userId) && isValidId(userId);
-      allow list: if false;
+      allow get: if (isOwner(userId) || isOwnerAdmin()) && isValidId(userId);
+      allow list: if isOwnerAdmin();
 
       allow create: if isOwner(userId) &&
                        isValidId(userId) &&
