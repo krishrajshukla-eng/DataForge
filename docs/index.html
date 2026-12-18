@@ -1786,7 +1786,7 @@
     .welcome-legend-credit a { color: #93c5fd; font-weight: 700; }
     .welcome-layout { display: flex; align-items: center; justify-content: center; gap: 28px; width: min(1120px, 100%); max-height: 100%; overflow-y: auto; padding: 8px; }
     .welcome-main { max-width: 620px; }
-    .avatar-pair-card { flex: 0 0 320px; background: #fff8ec; border: 1px solid #d8c3a5; border-radius: 24px; padding: 16px; color: #2b2118; box-shadow: 0 18px 50px rgba(59,42,25,.22); }
+    .avatar-pair-card { flex: 0 0 320px; visibility: visible; opacity: 1; background: #fff8ec; border: 1px solid #d8c3a5; border-radius: 24px; padding: 16px; color: #2b2118; box-shadow: 0 18px 50px rgba(59,42,25,.22); }
     .avatar-pair-card.light { background: var(--card); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow); }
     .avatar-pair-svg { width: 100%; height: auto; display: block; animation: avatar-breathe 4.5s ease-in-out infinite; transform-origin: 50% 92%; }
     @keyframes avatar-breathe { 0%,100% { transform: translateY(0) rotate(-.25deg); } 50% { transform: translateY(-3px) rotate(.25deg); } }
@@ -1823,6 +1823,25 @@
       .brand span { font-size: .95rem; }
     }
 
+
+    /* Bot checker: I am not a robot + sum, humanised card */
+    .bot-check { max-width: 380px; margin: 16px auto; padding: 16px 18px; border: 1.5px solid var(--line-strong, #cbbfa8); border-radius: 16px; background: var(--warm, #fdf6ea); color: var(--ink); text-align: left; box-shadow: 0 6px 18px rgba(90,70,40,.10); }
+    .bot-check .bot-row { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+    .bot-check input[type="checkbox"] { width: 26px; height: 26px; accent-color: #1d6fb8; cursor: pointer; flex: none; }
+    .bot-check .bot-sum { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .bot-check .bot-sum input { width: 90px; }
+    .bot-check .bot-msg { margin-top: 10px; font-size: .92rem; min-height: 1.2em; }
+    .bot-check .bot-shield { margin-left: auto; font-size: 1.5rem; }
+    /* Topic drawing sajawat: har section me sambandhit original emoji drishya */
+    .topic-decor { display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 4vw, 34px); padding: 18px 10px 6px; margin-top: 22px; border-top: 1.5px dashed var(--line-strong, #cbbfa8); font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1; user-select: none; }
+    .topic-decor span { display: inline-block; animation: decor-float 3.6s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(90,70,40,.18)); }
+    .topic-decor span:nth-child(2) { animation-delay: .5s; font-size: 1.35em; }
+    .topic-decor span:nth-child(3) { animation-delay: 1s; }
+    .topic-decor span:nth-child(4) { animation-delay: 1.5s; font-size: 1.2em; }
+    .topic-decor span:nth-child(5) { animation-delay: 2s; }
+    .topic-decor small { display: block; text-align: center; font-size: .8rem; color: var(--muted, #6b6252); margin-top: 4px; letter-spacing: .02em; }
+    @keyframes decor-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) { .topic-decor span { animation: none; } }
   </style>
 </head>
 <body>
@@ -1849,7 +1868,17 @@
           <p class="welcome-legend-credit" id="welcome-legend-credit"></p>
         </div>
         <button type="button" class="btn-primary" id="welcome-explore">Explore DataForge</button>
-        <p class="subnote">Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.</p>
+        <p class="subnote">Explore dabane par bot jaanch hogi — "I am not a robot" tick aur chhota sa sum. Seedha andar nahi, pehle jaanch.</p>
+        <div class="bot-check" id="welcome-bot" hidden>
+          <label class="bot-row" for="welcome-bot-tick"><input type="checkbox" id="welcome-bot-tick" /> I am not a robot <span class="bot-shield" aria-hidden="true">🛡️</span></label>
+          <div class="bot-sum">
+            <label for="welcome-bot-sum" id="welcome-bot-label">Sum: 3 + 4 = ?</label>
+            <input class="field-input" id="welcome-bot-sum" type="number" inputmode="numeric" autocomplete="off" aria-label="Sum ka jawab" />
+            <button type="button" class="btn-primary" id="welcome-bot-verify">Verify karo</button>
+          </div>
+          <p class="bot-msg" id="welcome-bot-msg" role="status" aria-live="polite"></p>
+          <p class="subnote">Ye jaanch casual bots ko rokti hai. Asal suraksha Firebase App Check aur rules se aati hai — imaandari se.</p>
+        </div>
       </div>
       <div id="welcome-stage-2" hidden>
         <h1 class="welcome-energy">Welcome to Legend Organizational Unit</h1>
@@ -2621,9 +2650,13 @@
         <input class="field-input" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
         <label for="auth-password">Password</label>
         <input class="field-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Kam se kam 6 akshar" />
-        <div id="auth-math-wrap" hidden>
-          <label for="auth-math" id="auth-math-label">Bot jaanch: 3 + 4 = ?</label>
-          <input class="field-input" id="auth-math" type="number" inputmode="numeric" autocomplete="off" />
+        <div class="bot-check" id="auth-bot" style="margin:14px 0;">
+          <label class="bot-row" for="auth-bot-tick"><input type="checkbox" id="auth-bot-tick" /> I am not a robot <span class="bot-shield" aria-hidden="true">🛡️</span></label>
+          <div class="bot-sum">
+            <label for="auth-math" id="auth-math-label">Sum: 3 + 4 = ?</label>
+            <input class="field-input" id="auth-math" type="number" inputmode="numeric" autocomplete="off" aria-label="Sum ka jawab" />
+          </div>
+          <p class="bot-msg" id="auth-bot-msg" role="status" aria-live="polite"></p>
         </div>
         <p class="form-error" id="auth-error" role="alert" hidden></p>
         <div class="modal-actions">
@@ -2632,7 +2665,7 @@
           <button type="button" class="btn-ghost" id="auth-logout" hidden>Logout</button>
         </div>
       </form>
-      <p class="subnote">Bot protection: register par quick math jaanch + Firebase ki suraksha. Terms aur Privacy footer me hain. Bina account bhi free tools chalte hain.</p>
+      <p class="subnote">Bot protection: login aur register dono par "I am not a robot" tick + sum jaanch, galat koshish par rukawat, aur Firebase App Check ki asal suraksha. Terms aur Privacy footer me hain. Bina account bhi free tools chalte hain.</p>
       <div class="modal-actions">
         <button type="button" class="btn-ghost" id="signin-continue">Continue without account</button>
         <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
@@ -6114,6 +6147,79 @@
         });
       }
 
+      /* Bot checker: tick + jod-ghata sum + samay jaanch + galat koshish par rukawat.
+         Casual bots rukte hain; asal suraksha Firebase App Check + rules hai. */
+      function makeBotChecker(ids, onPass) {
+        var tick = $(ids.tick), sum = $(ids.sum), label = $(ids.label), msg = $(ids.msg);
+        var a = 3, b = 4, minus = false, issuedAt = 0, fails = 0, lockedUntil = 0, timer = null;
+        function newSum() {
+          minus = Math.random() < 0.5;
+          a = 3 + Math.floor(Math.random() * 9);
+          b = 2 + Math.floor(Math.random() * 8);
+          if (minus && b > a) { var t = a; a = b; b = t; }
+          if (label) label.textContent = "Sum: " + a + (minus ? " − " : " + ") + b + " = ?";
+          if (sum) sum.value = "";
+          issuedAt = Date.now();
+        }
+        function say(t) { if (msg) msg.textContent = t || ""; }
+        function lockSeconds() { return Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000)); }
+        function tickLock() {
+          var left = lockSeconds();
+          if (left > 0) { say("Bahut galat koshish ho gayi. " + left + " second ruko, phir naya sum milega."); timer = setTimeout(tickLock, 500); }
+          else { say("Ab naya sum try karo."); newSum(); }
+        }
+        function fail(why) {
+          fails++;
+          if (tick) tick.checked = false;
+          if (fails >= 3) {
+            lockedUntil = Date.now() + Math.min(120, 30 * Math.pow(2, fails - 3)) * 1000;
+            say(why + " Rukawat lagi hai.");
+            clearTimeout(timer); tickLock();
+          } else { say(why + " Naya sum diya hai. (" + fails + "/3)"); newSum(); }
+          return false;
+        }
+        function check() {
+          if (lockSeconds() > 0) { say("Ruko, " + lockSeconds() + " second baki hain."); return false; }
+          if (!tick || !tick.checked) { say("Pehle \u201cI am not a robot\u201d par tick karo."); if (tick) tick.focus(); return false; }
+          if (Date.now() - issuedAt < 900) return fail("Bahut tez jawab — bot jaisi gati lagi.");
+          var want = minus ? a - b : a + b;
+          if (!sum || Number(sum.value) !== want) return fail("Sum ka jawab galat hai.");
+          fails = 0; say("Jaanch poori — swagat hai! ✅");
+          return true;
+        }
+        if (ids.verify) { var v = $(ids.verify); if (v) v.addEventListener("click", function () { if (check() && onPass) onPass(); }); }
+        newSum();
+        return { check: check, arm: function () { newSum(); say(""); } };
+      }
+      window.__dfMakeBotChecker = makeBotChecker;
+
+      /* Har section me sambandhit original drawing sajawat (emoji drishya, koi copy tasveer nahi) */
+      function initTopicDecor() {
+        var scenes = {
+          "top": ["🎓", "📚", "💻", "☕", "🌱"],
+          "field-lab": ["🏭", "⚙️", "🔬", "🧪", "🛠️"],
+          "coding-lab": ["💻", "⌨️", "🤖", "🔁", "🚀"],
+          "dsa-practice": ["🧩", "🌳", "🔢", "⏱️", "🏆"],
+          "pathfinder": ["🗺️", "🧭", "🎯", "🪜", "🌄"],
+          "people-perspective": ["🌿", "📖", "🕯️", "🤝", "💭"],
+          "refreshment": ["🧘", "🎵", "🍵", "🌸", "😌"],
+          "startup-opportunities": ["💼", "📈", "🏢", "💡", "🤝"],
+          "hackathon-news": ["🏆", "⏰", "👥", "💻", "🎉"],
+          "ai-helper": ["🤖", "🧠", "✨", "🛠️", "📚"],
+          "news-live": ["📰", "📡", "🌍", "💹", "🔴"],
+          "plans": ["💳", "🎓", "⭐", "📜", "🤝"],
+          "help-feedback": ["💬", "📩", "🙏", "🛠️", "❤️"]
+        };
+        Object.keys(scenes).forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (!sec || sec.querySelector(".topic-decor")) return;
+          var d = document.createElement("div");
+          d.className = "topic-decor"; d.setAttribute("aria-hidden", "true");
+          d.innerHTML = scenes[id].map(function (e) { return "<span>" + e + "</span>"; }).join("");
+          sec.appendChild(d);
+        });
+      }
+
       function initWelcomeTheme() {
         var saved = "light";
         try { saved = localStorage.getItem("df-theme") || "light"; } catch (e) {}
@@ -6159,9 +6265,18 @@
         try {
           if (sessionStorage.getItem("df-welcome-done")) $("#welcome-overlay").hidden = true;
         } catch (e) {}
-        $("#welcome-explore").addEventListener("click", function () {
+        var wBot = makeBotChecker({
+          tick: "#welcome-bot-tick", sum: "#welcome-bot-sum", label: "#welcome-bot-label",
+          msg: "#welcome-bot-msg", verify: "#welcome-bot-verify"
+        }, function () {
           $("#welcome-stage-1").hidden = true;
           $("#welcome-stage-2").hidden = false;
+        });
+        $("#welcome-explore").addEventListener("click", function () {
+          $("#welcome-bot").hidden = false;
+          $("#welcome-explore").hidden = true;
+          wBot.arm();
+          var t = $("#welcome-bot-tick"); if (t) t.focus();
         });
         $("#welcome-start").addEventListener("click", function () {
           $("#welcome-overlay").hidden = true;
@@ -6229,13 +6344,18 @@
       }
       function initTimeGreeting() {
         var start = Date.now();
-        try { if (localStorage.getItem("df-avatar-off") === "1") { var w = $("#welcome-avatar-pair"); if (w) w.hidden = true; var h = $("#hero-avatar-pair"); if (h) h.hidden = true; } } catch (e) {}
+        /* Avatar jodi sthir dikhegi — aakar gayab nahi hogi.
+           Purani "band" pasand saaf kar do; band sirf isi baar ke liye, agle visit par dost phir aayenge. */
+        try { localStorage.removeItem("df-avatar-off"); } catch (e) {}
+        ["welcome-avatar-pair", "hero-avatar-pair"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) { el.hidden = false; el.style.display = ""; }
+        });
         ["avatar-pair-close", "hero-avatar-close"].forEach(function (id) {
           var b = document.getElementById(id);
           if (b) b.addEventListener("click", function () {
-            try { localStorage.setItem("df-avatar-off", "1"); } catch (e) {}
-            var w = $("#welcome-avatar-pair"); if (w) w.hidden = true;
-            var h = $("#hero-avatar-pair"); if (h) h.hidden = true;
+            var card = b.closest(".avatar-pair-card");
+            if (card) card.hidden = true;
           });
         });
         function render() {
@@ -6321,6 +6441,7 @@
       initNewsSubmit();
       initProfile();
       initSectionSlides();
+      initTopicDecor();
     })();
   </script>
 
@@ -6336,20 +6457,16 @@
     const FIRESTORE_DATABASE_ID = "ai-studio-android-dataforg-bb6143fe-b7d8-42a9-b45e-ed01754a1b2a";
     const $id = (id) => document.getElementById(id);
     let mode = "login";
-    let mathA = 3, mathB = 4;
-    function newMath() {
-      mathA = 2 + Math.floor(Math.random() * 7);
-      mathB = 2 + Math.floor(Math.random() * 7);
-      $id("auth-math-label").textContent = "Bot jaanch: " + mathA + " + " + mathB + " = ?";
-    }
+    const botChecker = window.__dfMakeBotChecker
+      ? window.__dfMakeBotChecker({ tick: "#auth-bot-tick", sum: "#auth-math", label: "#auth-math-label", msg: "#auth-bot-msg" }, null)
+      : { check: () => true, arm: () => {} };
     function setMode(m) {
       mode = m;
       $id("auth-name-wrap").hidden = m !== "register";
-      $id("auth-math-wrap").hidden = m !== "register";
       $id("auth-submit").textContent = m === "register" ? "Account banao" : "Login karo";
       $id("auth-tab-login").className = m === "login" ? "btn-primary" : "btn-ghost";
       $id("auth-tab-register").className = m === "register" ? "btn-primary" : "btn-ghost";
-      if (m === "register") newMath();
+      botChecker.arm();
     }
     $id("auth-tab-login").addEventListener("click", () => setMode("login"));
     $id("auth-tab-register").addEventListener("click", () => setMode("register"));
@@ -6372,8 +6489,8 @@
     const usernameOk = (u) => /^[a-z0-9_]{3,20}$/.test(u);
     if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.appId) {
       const msg = "Web login ka Firebase config abhi jodna baki hai (owner: Firebase console me Web app jod kar apiKey/appId yahan bharna hai). Tab tak app se login karo — account wahi chalega.";
-      $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); showError(msg); });
-      $id("auth-google").addEventListener("click", () => showError(msg));
+      $id("auth-form").addEventListener("submit", (e) => { e.preventDefault(); if (!botChecker.check()) return; showError(msg); });
+      $id("auth-google").addEventListener("click", () => { if (!botChecker.check()) return; showError(msg); });
     } else {
       const [{ initializeApp }, authMod, fsMod] = await Promise.all([
         import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
@@ -6438,6 +6555,7 @@
       });
       $id("auth-form").addEventListener("submit", async (e) => {
         e.preventDefault(); showError("");
+        if (!botChecker.check()) return;
         const email = $id("auth-email").value.trim();
         const password = $id("auth-password").value;
         try {
@@ -6446,7 +6564,6 @@
             const username = $id("auth-username").value.trim().toLowerCase();
             if (name.length < 2) return showError("Apna naam likho.");
             if (!usernameOk(username)) return showError("Username 3-20 akshar: sirf chhote English akshar, number, underscore.");
-            if (Number($id("auth-math").value) !== mathA + mathB) { newMath(); return showError("Bot jaanch ka jawab galat hai. Naya sawal diya hai."); }
             if (await usernameTaken(username)) return showError("Ye username liya hua hai. Sujhaav: " + username + Math.floor(10 + Math.random() * 89) + " ya " + username + "_df");
             const cred = await authMod.createUserWithEmailAndPassword(auth, email, password);
             try {
@@ -6466,11 +6583,13 @@
             const cred = await authMod.signInWithEmailAndPassword(auth, email, password);
             await ensureProfile(cred.user, "", "");
           }
+          botChecker.arm();
           $id("signin-modal").hidden = true;
-        } catch (err) { showError(hindiError(err)); }
+        } catch (err) { botChecker.arm(); showError(hindiError(err)); }
       });
       $id("auth-google").addEventListener("click", async () => {
         showError("");
+        if (!botChecker.check()) return;
         try {
           const cred = await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider());
           await ensureProfile(cred.user, "", "");

@@ -89,6 +89,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Button
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -659,6 +661,7 @@ private fun DataForgeMainShell(
                         currentTab = currentTab,
                         onSelect = { currentTab = it }
                     )
+                    TopicDecorStrip(currentTab = currentTab)
                 }
                 Box(modifier = Modifier.weight(1f)) {
                 TabEntranceBox(currentTab = currentTab) {
@@ -1579,6 +1582,50 @@ private fun TabEntranceBox(currentTab: MainTab, content: @Composable () -> Unit)
 
 
 
+/* Har section me sambandhit original drawing sajawat — emoji drishya, koi copy tasveer nahi.
+   Khali jagah bhari lagti hai, halki harkat, reduced-motion par sthir. */
+@Composable
+private fun TopicDecorStrip(currentTab: MainTab) {
+    val scene = when (currentTab) {
+        MainTab.LEARN -> listOf("🎓", "📚", "💻", "☕", "🌱")
+        MainTab.PRACTICE -> listOf("🧩", "⌨️", "🤖", "🔁", "🏆")
+        MainTab.CAREER -> listOf("💼", "📈", "🏢", "🎯", "🤝")
+        MainTab.WELLNESS -> listOf("🧘", "🎵", "🍵", "🌸", "😌")
+        MainTab.PLANS -> listOf("💳", "🎓", "⭐", "📜", "🤝")
+        MainTab.AI_HELPER -> listOf("🤖", "🧠", "✨", "🛠️", "📚")
+        MainTab.NEWS -> listOf("📰", "📡", "🌍", "💹", "🔴")
+        MainTab.HACKATHON -> listOf("🏆", "⏰", "👥", "💻", "🎉")
+        MainTab.HELP -> listOf("💬", "📩", "🙏", "🛠️", "❤️")
+    }
+    val reducedMotion = rememberReducedMotion()
+    val bob = remember { Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(currentTab, reducedMotion) {
+        if (reducedMotion) { bob.snapTo(0f) } else {
+            while (true) {
+                bob.animateTo(1f, animationSpec = tween(durationMillis = 1800))
+                bob.animateTo(0f, animationSpec = tween(durationMillis = 1800))
+            }
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        scene.forEachIndexed { i, emoji ->
+            val lift = if (i % 2 == 0) bob.value else 1f - bob.value
+            Text(
+                emoji,
+                fontSize = if (i == 2) 30.sp else 23.sp,
+                modifier = Modifier.graphicsLayer {
+                    translationY = -lift * 7f
+                    rotationZ = (lift - 0.5f) * 5f
+                }
+            )
+        }
+    }
+}
+
 @Composable
 private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Unit, onExplore: () -> Unit, onStart: () -> Unit) {
     val welcomeIds = listOf("kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan")
@@ -1603,6 +1650,29 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val colors = listOf(primaryColor, secondaryColor, tertiaryColor, secondaryColor)
     val legend = legends.getOrNull(index)
+    var botGateOpen by rememberSaveable { mutableStateOf(false) }
+    var botTick by rememberSaveable { mutableStateOf(false) }
+    var botInput by rememberSaveable { mutableStateOf("") }
+    var botMsg by rememberSaveable { mutableStateOf<String?>(null) }
+    var botSeed by rememberSaveable { mutableIntStateOf(kotlin.random.Random.nextInt(1000, 99999)) }
+    var botIssuedAt by rememberSaveable { mutableLongStateOf(System.currentTimeMillis()) }
+    var botFails by rememberSaveable { mutableIntStateOf(0) }
+    var botLockedUntil by rememberSaveable { mutableLongStateOf(0L) }
+    var botLockLeft by rememberSaveable { mutableIntStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(botLockedUntil) {
+        while (System.currentTimeMillis() < botLockedUntil) {
+            botLockLeft = ((botLockedUntil - System.currentTimeMillis() + 999) / 1000).toInt()
+            kotlinx.coroutines.delay(500)
+        }
+        botLockLeft = 0
+    }
+    val botNumA = (botSeed % 9) + 3
+    val botNumB = ((botSeed / 7) % 8) + 2
+    val botMinus = botSeed % 2 == 0
+    val botBig = maxOf(botNumA, botNumB)
+    val botSmall = minOf(botNumA, botNumB)
+    val botAnswer = if (botMinus) botBig - botSmall else botNumA + botNumB
+    val botLabel = if (botMinus) "$botBig − $botSmall" else "$botNumA + $botNumB"
 
     @Composable
     fun WelcomeContent(modifier: Modifier = Modifier, scrollable: Boolean = true) {
@@ -1685,15 +1755,101 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                     }
                 }
                 Spacer(modifier = Modifier.height(20.dp))
-                Button(onClick = onExplore, modifier = Modifier.fillMaxWidth().testTag("welcome_explore_button")) {
-                    Text("Explore DataForge")
+                if (!botGateOpen) {
+                    Button(
+                        onClick = { botGateOpen = true; botIssuedAt = System.currentTimeMillis() },
+                        modifier = Modifier.fillMaxWidth().testTag("welcome_explore_button")
+                    ) {
+                        Text("Explore DataForge")
+                    }
+                    Text(
+                        "Explore dabane par bot jaanch hogi — \u201cI am not a robot\u201d tick aur chhota sa sum. Seedha andar nahi, pehle jaanch.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                } else {
+                    // Bot checker: tick + jod-ghata sum + samay jaanch + galat koshish par rukawat.
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(
+                                    checked = botTick,
+                                    onCheckedChange = { botTick = it; botMsg = null },
+                                    modifier = Modifier.testTag("welcome_not_robot_tick")
+                                )
+                                Text(
+                                    "I am not a robot",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.weight(1f))
+                                Text("🛡️", fontSize = 24.sp)
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedTextField(
+                                    value = botInput,
+                                    onValueChange = { botInput = it.filter { ch -> ch.isDigit() }.take(3); botMsg = null },
+                                    label = { Text("Sum: $botLabel = ?") },
+                                    singleLine = true,
+                                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
+                                    ),
+                                    modifier = Modifier.weight(1f).testTag("welcome_bot_sum_input")
+                                )
+                                Button(
+                                    onClick = {
+                                        val elapsed = System.currentTimeMillis() - botIssuedAt
+                                        when {
+                                            botLockLeft > 0 -> botMsg = "Ruko, $botLockLeft second baki hain."
+                                            !botTick -> botMsg = "Pehle \u201cI am not a robot\u201d par tick karo."
+                                            elapsed < 900L -> {
+                                                botFails++
+                                                botMsg = "Bahut tez jawab — bot jaisi gati lagi. ($botFails/3)"
+                                                if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
+                                                botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
+                                            }
+                                            botInput.trim().toIntOrNull() == botAnswer -> onExplore()
+                                            else -> {
+                                                botFails++
+                                                botMsg = "Sum ka jawab galat hai. Naya sum diya hai. ($botFails/3)"
+                                                if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
+                                                botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
+                                            }
+                                        }
+                                    },
+                                    enabled = botLockLeft == 0,
+                                    modifier = Modifier.height(52.dp).testTag("welcome_bot_verify_button")
+                                ) { Text("Verify karo") }
+                            }
+                            if (botLockLeft > 0) {
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    "⏳ Bahut galat koshish ho gayi. $botLockLeft second ruko, phir naya sum milega.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
+                            if (botMsg != null) {
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(botMsg!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            }
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                "Ye jaanch casual bots ko rokti hai. Asal suraksha Firebase App Check aur rules se aati hai — imaandari se.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
-                Text(
-                    "Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
             } else {
                 Text(
                     "Welcome to Legend Organizational Unit",
