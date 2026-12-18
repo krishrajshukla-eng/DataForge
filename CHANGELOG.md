@@ -9,6 +9,11 @@ All notable changes to **DataForge** are documented in this file.
 - **XP ek hi baar**: topic ya challenge dobara complete karne par XP har tap par badh jata tha — progress nakli ho sakta tha. Ab Firestore transaction asal sthiti padh kar sirf pehli baar XP deta hai; roadmap milestone on/off ghumane se bhi XP nahi badhega. Niyam `XpAwardPolicy` me hai aur unit test se bandha hai.
 - **9 section saare dikhenge**: website upar ki patti me aakhri section (Hackathon kata hua, Help & Feedback scroll ke peeche) chhup jate the. Ab badi aur beech wali screen par patti do pankti me lapet jati hai, saare 9 naam poore dikhte hain; chhote phone par ek pankti slide hoti hai aur jis section me ho wo khud saamne aa jata hai.
 - **Wanda par halki seema**: do sawal ke beech 1.5 second ka antar aur sawal 1000 akshar tak — muft AI seva par bojh kam, user ko saaf Hindi sandesh, jawab ki gati waisi hi.
+- **Engineer wali feel — original journey painting**: School → College → Pehli Job → Apna Business → Growth ki painting web par SVG aur app me Canvas se, bilkul apni banayi hui, koi copy tasveer nahi. Raaste ki bindiyaan chalti hain, suraj ki kirnein dheere ghoomti hain, jhanda/briefcase halka hilta hai — overload nahi, reduced-motion par sab sthir.
+- **Dusri learning website se tulna, kami poori**: `docs/startup/Competitor-Comparison.md` me Khan Academy, freeCodeCamp, Codecademy, Coursera, LeetCode, GeeksforGeeks, Unstop, Duolingo se tulna — unme kya achha, hamare me kya kami, aur apne tareeke se kya sudhara. Copy kuch nahi.
+- **Aaj ka lakshya + asal streak**: roz ek chhota asal kaam (14 lakshya, tareekh se tay), ho jaye to nishan, lagan ka asal ank web (browser) aur app (phone) dono par. Nakli streak nahi.
+- **Poori site khoj**: "Kya seekhna hai?" dabba — python, gate, job, news likho, seedha wahi section khule. 12 pravishti.
+- **Daava sachha kiya**: hero me "Top 100 khabar" hata kar asal "15 taaza khabar" likha.
 - **Development queue likhi**: `docs/startup/Development-Queue.md` me bacha hua kaam kram se — asal phone/Google test, App Check enforce, asal student tester, naam/trademark, Cloudflare Worker, Razorpay/server premium, content badhana. Kuch chhupa nahi, nakli daava nahi.
 
 ## [1.6.8] - 2026-12-18

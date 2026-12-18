@@ -71,6 +71,8 @@ import com.example.data.model.InteractiveNotebook
 import com.example.data.model.LearningTrack
 import com.example.data.model.UserProfile
 import com.example.ui.components.AccentPill
+import com.example.ui.components.DailyChallengeCard
+import com.example.ui.components.EngineerJourneyCard
 import com.example.ui.components.MetricBadgeTile
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.SlidingSectionPager
@@ -129,6 +131,10 @@ fun LearnScreen(
                 dailyMinutes = profile?.dailyMinutes?.toInt() ?: 45
             )
         }
+
+        item { EngineerJourneyCard() }
+
+        item { DailyChallengeCard() }
 
         item {
             Row(
