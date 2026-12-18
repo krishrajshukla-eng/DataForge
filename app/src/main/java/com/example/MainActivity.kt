@@ -152,7 +152,7 @@ private enum class MainTab(
     PRACTICE("practice", "Coding", "DRILLS", Icons.Filled.Code, Icons.Outlined.Code),
     CAREER("career", "Career", "CAREER", Icons.Filled.Work, Icons.Outlined.WorkOutline),
     RESEARCH("research", "Explore", "RESEARCH", Icons.Filled.Public, Icons.Outlined.Public),
-    WELLNESS("wellness", "Peace", "PEACE", Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement)
+    WELLNESS("wellness", "Refreshment", "REFRESH", Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement)
 }
 
 class MainActivity : ComponentActivity() {

@@ -24,6 +24,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -95,102 +99,76 @@ fun WellnessMotivationScreen(
         RefreshmentCatalog.legendOfTheDay(Calendar.getInstance().get(Calendar.DAY_OF_YEAR))
     }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    text = "Refreshment",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "Thak gaye ho? Yahan saans lo, legend se seekho, phir taaza mann se wapas padhai par.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(pagerState.currentPage) { activeTab = pagerState.currentPage }
 
-        item {
+    Column(modifier = modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(text = "Refreshment", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                text = "Thak gaye ho? Saans lo, legend se seekho. Ungli se slide karo ya upar ke tab dabao.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(
-                    selected = activeTab == 0,
-                    onClick = { activeTab = 0 },
-                    shape = SegmentedButtonDefaults.itemShape(0, 3),
-                    modifier = Modifier.testTag("refreshment_tab_legends")
-                ) { Text("Legends") }
-                SegmentedButton(
-                    selected = activeTab == 1,
-                    onClick = { activeTab = 1 },
-                    shape = SegmentedButtonDefaults.itemShape(1, 3),
-                    modifier = Modifier.testTag("refreshment_tab_mind_chill")
-                ) { Text("Mind Chill") }
-                SegmentedButton(
-                    selected = activeTab == 2,
-                    onClick = { activeTab = 2 },
-                    shape = SegmentedButtonDefaults.itemShape(2, 3),
-                    modifier = Modifier.testTag("refreshment_tab_playlist")
-                ) { Text("Playlist") }
+                SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.testTag("refreshment_tab_legends")) { Text("Legends") }
+                SegmentedButton(selected = activeTab == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.testTag("refreshment_tab_mind_chill")) { Text("Mind Chill") }
+                SegmentedButton(selected = activeTab == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.testTag("refreshment_tab_playlist")) { Text("Playlist") }
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                repeat(3) { i ->
+                    Box(
+                        modifier = Modifier
+                            .padding(horizontal = 4.dp)
+                            .size(if (i == activeTab) 10.dp else 8.dp)
+                            .background(
+                                color = if (i == activeTab) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                shape = CircleShape
+                            )
+                    )
+                }
             }
         }
 
-        when (activeTab) {
-            0 -> {
-                item {
-                    SectionHeader(
-                        title = "Aaj ke Legend",
-                        subtitle = "Roz ek naya legend, card par tap karke seekh kholo"
-                    )
-                }
-                item { LegendFlipCard(legend = todayLegend, isToday = true) }
-                item {
-                    SectionHeader(
-                        title = "Sab Legends",
-                        subtitle = "Har card me ek seekh aur aaj ka ek chhota action"
-                    )
-                }
-                item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        RefreshmentCatalog.categories.forEach { category ->
-                            FilterChip(
-                                selected = selectedCategory == category,
-                                onClick = { selectedCategory = category },
-                                label = { Text(category) },
-                                modifier = Modifier.testTag("legend_category_$category")
-                            )
+        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                when (page) {
+                    0 -> {
+                        item { SectionHeader(title = "Aaj ke Legend", subtitle = "Roz ek naya legend, card par tap karke seekh kholo") }
+                        item { LegendFlipCard(legend = todayLegend, isToday = true) }
+                        item { SectionHeader(title = "Sab Legends", subtitle = "Har card me ek seekh aur aaj ka ek chhota action") }
+                        item {
+                            Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                RefreshmentCatalog.categories.forEach { category ->
+                                    FilterChip(selected = selectedCategory == category, onClick = { selectedCategory = category }, label = { Text(category) }, modifier = Modifier.testTag("legend_category_$category"))
+                                }
+                            }
+                        }
+                        items(RefreshmentCatalog.legendsInCategory(selectedCategory), key = { it.id }) { legend ->
+                            LegendFlipCard(legend = legend, isToday = legend.id == todayLegend.id)
                         }
                     }
-                }
-                items(
-                    RefreshmentCatalog.legendsInCategory(selectedCategory),
-                    key = { it.id }
-                ) { legend ->
-                    LegendFlipCard(legend = legend, isToday = legend.id == todayLegend.id)
-                }
-            }
-            1 -> {
-                item { BreathingCard() }
-                item { EyeRuleCard() }
-                item { StretchCard() }
-            }
-            else -> {
-                item {
-                    SectionHeader(
-                        title = "Legend Playlist",
-                        subtitle = "Gaane YouTube par official channel se khulenge, app me kuch download nahi hota"
-                    )
-                }
-                items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
-                    PlaylistCard(category = category, onOpen = { openUrl(category.youtubeSearchUrl) })
+                    1 -> {
+                        item { BreathingCard() }
+                        item { EyeRuleCard() }
+                        item { StretchCard() }
+                    }
+                    else -> {
+                        item { SectionHeader(title = "Legend Playlist", subtitle = "Gaane YouTube par official channel se khulenge, app me kuch download nahi hota") }
+                        items(RefreshmentCatalog.playlist, key = { it.id }) { category ->
+                            PlaylistCard(category = category, onOpen = { openUrl(category.youtubeSearchUrl) })
+                        }
+                    }
                 }
             }
         }
