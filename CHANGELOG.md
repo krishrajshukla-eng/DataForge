@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### AI Helper, News, Profile card
+- **AI Helper**: 56 AI agents ka brief web + app, shreni (coding, padhai, likhna, tasveer, video, awaaz, research, data), khoj/filter, pagination, official link, keemat imaandari se.
+- **News**: top 100 khabar official RSS sroto se (Economic Times, India Today, BBC, Livemint, Gadgets 360, PIB, IEEE Spectrum, Google AI Blog) — headline, srot, tareekh, official link; khabar copy nahi. Shreni: AI Launch, Trading, Business, Technology, Engineering, Finance. Web par site bante samay taaza, app me khulte hi taaza.
+- **Three dots profile**: upar ⋮ menu, Naukri/LinkedIn jaisa professional card — naam, headline, skills, project, lakshya, progress. User bhare/badle, wahi share ho; private jankari share me kabhi nahi.
+
 ### Poora review fix
 - **Suraksha**: website se premium activation code banane ki suvidha hata di — koi bhi owner email likh kar code bana sakta tha. Code ab sirf app ke verified Owner section se banta hai.
 - **Plans UPI**: bhugtan ke UPI button Plans page par hi hain, user ko GitHub README nahi kholna padta.

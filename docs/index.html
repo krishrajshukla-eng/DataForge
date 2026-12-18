@@ -1672,6 +1672,7 @@
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
+        <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk">⬇ Download app</a>
       </div>
     </div>
@@ -2007,6 +2008,34 @@
     </section>
 
     <!-- ================= PLANS ================= -->
+
+    <section class="section" id="ai-helper" aria-labelledby="ai-helper-title">
+      <div class="wrap">
+        <span class="pill-label">AI Helper</span>
+        <h2 class="section-title" id="ai-helper-title">Kaunsa AI agent kis kaam ke liye?</h2>
+        <p class="section-lead">56 AI agents ka brief — kis kaam me best, kab istemal karein, free hai ya paid. Keemat aur suvidha samay ke saath badalti hai, official link par jaanch lena. Kisi ka logo nahi, sirf naam aur hamare shabdo me varnan.</p>
+        <div class="tool-grid">
+          <div><label for="ai-search">Kaam khojo</label><input class="field-input" id="ai-search" type="search" placeholder="jaise code, tasveer, padhai" /></div>
+          <div><label for="ai-cat">Shreni</label><select class="field-input" id="ai-cat"><option value="">Sab shreni</option></select></div>
+        </div>
+        <p class="subnote" id="ai-count" aria-live="polite"></p>
+        <div class="card-grid" id="ai-grid"></div>
+        <nav class="pagination" aria-label="AI Helper pages"><button type="button" class="page-btn" id="ai-prev">Previous</button><span id="ai-pageinfo"></span><button type="button" class="page-btn" id="ai-next">Next</button></nav>
+      </div>
+    </section>
+
+    <section class="section" id="news-live" aria-labelledby="news-live-title">
+      <div class="wrap">
+        <span class="pill-label">News</span>
+        <h2 class="section-title" id="news-live-title">Top khabar — pakke srot se</h2>
+        <p class="section-lead">Trading, business, technology, engineering, finance aur naye AI launch ki khabar official RSS sroto se — Economic Times, India Today, BBC, Livemint, Gadgets 360, PIB, IEEE Spectrum. Sirf headline, srot, tareekh aur official link; khabar copy nahi hoti. Website bante samay taaza khabar judti hai, app me khulte hi taaza aati hai.</p>
+        <div class="filter-row" id="news-filters" role="group" aria-label="News shreni"></div>
+        <p class="subnote" id="news-status" aria-live="polite">Khabar load ho rahi hai…</p>
+        <div class="card-grid" id="news-grid"></div>
+        <nav class="pagination" aria-label="News pages"><button type="button" class="page-btn" id="news-prev">Previous</button><span id="news-pageinfo"></span><button type="button" class="page-btn" id="news-next">Next</button></nav>
+      </div>
+    </section>
+
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="wrap">
         <span class="pill-label">Plans for every pace</span>
@@ -2224,6 +2253,25 @@
   </div>
 
   <!-- ================= WANDA AI HELPER ================= -->
+
+  <div class="modal-backdrop" id="account-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button type="button" class="modal-close" id="account-close" aria-label="Close profile">✕</button>
+      <h2 id="account-title">Mera Profile</h2>
+      <p class="subnote">Naukri/LinkedIn jaisa professional card. Jo bharoge wahi share hoga — email, password ya AI sawal kabhi share me nahi jata. Bina tumhare dabaye kuch share nahi hota.</p>
+      <label for="prof-name">Naam</label><input class="field-input" id="prof-name" type="text" placeholder="Tumhara naam" />
+      <label for="prof-headline">Headline</label><input class="field-input" id="prof-headline" type="text" placeholder="jaise Data Science Student" />
+      <label for="prof-skills">Skills (comma se alag)</label><input class="field-input" id="prof-skills" type="text" placeholder="Python, SQL, DSA" />
+      <label for="prof-goal">Career lakshya</label><input class="field-input" id="prof-goal" type="text" placeholder="jaise Data Engineer banna hai" />
+      <label for="prof-project">Project</label><input class="field-input" id="prof-project" type="text" placeholder="Apna sabse achha project" />
+      <div class="tool-card" id="prof-card" style="margin-top:14px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="prof-share">Profile share karo</button>
+        <button type="button" class="btn-ghost" id="prof-copy">Copy karo</button>
+      </div>
+      <p class="status-msg" id="prof-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
   <button type="button" class="wanda-launcher" id="wanda-launcher" aria-controls="wanda-panel" aria-expanded="false">
     <span class="wanda-avatar" aria-hidden="true">W</span>
     <span>Ask Wanda</span>
@@ -5233,7 +5281,7 @@
       function initSectionSlides() {
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
         if (!sections.length) return;
-        var labels = { top: "Home", "hackathon-news": "Hackathon & News", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans", "help-feedback": "Help & Feedback" };
+        var labels = { top: "Home", "hackathon-news": "Hackathon & News", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans", "help-feedback": "Help & Feedback", "ai-helper": "AI Helper", "news-live": "News", owner: "Owner" };
         var current = 0;
         document.body.classList.add("pager-on");
         var dotsBox = $("#slide-dots");
@@ -5247,7 +5295,7 @@
             sec.classList.toggle("from-left", !!fromLeft && i === current);
             if (i === current) sec.removeAttribute("aria-hidden"); else sec.setAttribute("aria-hidden", "true");
           });
-          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "career", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "" };
+          var navGroups = { top: "learn", "field-lab": "learn", "coding-lab": "learn", "dsa-practice": "practice", pathfinder: "career", "startup-opportunities": "career", "hackathon-news": "career", refreshment: "refreshment", "people-perspective": "refreshment", plans: "plans", owner: "", "help-feedback": "", "ai-helper": "learn", "news-live": "career" };
           document.querySelectorAll(".main-nav a").forEach(function (a) {
             var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
@@ -5289,6 +5337,120 @@
         if (!goToId(startId, false)) show(0, false, false);
       }
 
+
+      /* AI Helper + News + Profile */
+      var AI_AGENTS = [{"name": "ChatGPT", "cat": "Coding", "best": "Code samjhna, bug dhoondhna, script likhna", "when": "Jab code ka matlab ya galti samajhni ho", "price": "Free tier + Paid", "url": "https://chatgpt.com"}, {"name": "Claude", "cat": "Coding", "best": "Bada code padhna, saaf likhna, review", "when": "Jab lambi file ya document dhyaan se padhna ho", "price": "Free tier + Paid", "url": "https://claude.ai"}, {"name": "Gemini", "cat": "Coding", "best": "Google tools ke saath kaam, multimodal sawal", "when": "Jab photo/document ke saath sawal ho", "price": "Free tier + Paid", "url": "https://gemini.google.com"}, {"name": "GitHub Copilot", "cat": "Coding", "best": "Editor me code sujhaav", "when": "Jab VS Code me tez code likhna ho", "price": "Paid, kuch logo ke liye free", "url": "https://github.com/features/copilot"}, {"name": "Cursor", "cat": "Coding", "best": "AI-first code editor", "when": "Jab poore project me badlav karna ho", "price": "Free tier + Paid", "url": "https://cursor.com"}, {"name": "Windsurf", "cat": "Coding", "best": "AI code editor, agent flow", "when": "Jab editor ke andar agent chahiye", "price": "Free tier + Paid", "url": "https://windsurf.com"}, {"name": "Replit Agent", "cat": "Coding", "best": "Browser me app banana aur chalana", "when": "Jab bina setup chhota app banana ho", "price": "Free tier + Paid", "url": "https://replit.com"}, {"name": "Devin", "cat": "Coding", "best": "Sofware kaam ke liye agent", "when": "Jab team ke coding kaam agent ko dene hon", "price": "Paid", "url": "https://devin.ai"}, {"name": "Tabnine", "cat": "Coding", "best": "Code completion, privacy par zor", "when": "Jab company code ki privacy mahatvapurn ho", "price": "Free tier + Paid", "url": "https://www.tabnine.com"}, {"name": "Amazon Q Developer", "cat": "Coding", "best": "AWS aur code me madad", "when": "Jab AWS par kaam ho", "price": "Free tier + Paid", "url": "https://aws.amazon.com/q/developer/"}, {"name": "Aider", "cat": "Coding", "best": "Terminal se code badlav, open source", "when": "Jab git repo me terminal se kaam ho", "price": "Free, apni API key lag sakti hai", "url": "https://aider.chat"}, {"name": "Continue", "cat": "Coding", "best": "Open source AI code assistant", "when": "Jab apna model chun kar editor me lagana ho", "price": "Free, model ka kharch alag", "url": "https://www.continue.dev"}, {"name": "Sourcegraph Cody", "cat": "Coding", "best": "Bade codebase me khoj aur jawab", "when": "Jab bade project me code dhoondhna ho", "price": "Free tier + Paid", "url": "https://sourcegraph.com/cody"}, {"name": "NotebookLM", "cat": "Padhai", "best": "Apne notes/PDF se sawal-jawab", "when": "Jab apni kitab ke notes se padhna ho", "price": "Free tier + Paid", "url": "https://notebooklm.google.com"}, {"name": "Khanmigo", "cat": "Padhai", "best": "Khan Academy ka tutor", "when": "Jab step-by-step seekhna ho, jawab seedha na chahiye", "price": "Paid, kuch jagah free", "url": "https://www.khanmigo.ai"}, {"name": "Socratic by Google", "cat": "Padhai", "best": "Photo se homework madad", "when": "Jab sawal ki photo se samajhna ho", "price": "Free", "url": "https://socratic.org"}, {"name": "Photomath", "cat": "Padhai", "best": "Maths sawal scan karke hal", "when": "Jab ganit ke step dekhne hon", "price": "Free tier + Paid", "url": "https://photomath.com"}, {"name": "WolframAlpha", "cat": "Padhai", "best": "Ganit aur vigyaan ke pakke jawab", "when": "Jab hisaab-kitab sahi chahiye", "price": "Free tier + Paid", "url": "https://www.wolframalpha.com"}, {"name": "Quizlet AI", "cat": "Padhai", "best": "Flashcard aur quiz banana", "when": "Jab revision ke liye card banane hon", "price": "Free tier + Paid", "url": "https://quizlet.com"}, {"name": "Duolingo", "cat": "Padhai", "best": "Bhasha seekhna roz ke abhyaas se", "when": "Jab English ya nayi bhasha seekhni ho", "price": "Free tier + Paid", "url": "https://www.duolingo.com"}, {"name": "Grammarly", "cat": "Likhna", "best": "English vyakaran aur saaf likhai", "when": "Jab email ya essay sudharna ho", "price": "Free tier + Paid", "url": "https://www.grammarly.com"}, {"name": "Jasper", "cat": "Likhna", "best": "Marketing copy likhna", "when": "Jab vigyapan ya brand ki likhai ho", "price": "Paid", "url": "https://www.jasper.ai"}, {"name": "Copy.ai", "cat": "Likhna", "best": "Chhoti marketing copy, vichaar", "when": "Jab headline ya post ke vichaar chahiye", "price": "Free tier + Paid", "url": "https://www.copy.ai"}, {"name": "Writesonic", "cat": "Likhna", "best": "Blog aur copy ka masuda", "when": "Jab blog ka pehla masuda chahiye", "price": "Free tier + Paid", "url": "https://writesonic.com"}, {"name": "Notion AI", "cat": "Likhna", "best": "Notes ka saar aur masuda", "when": "Jab Notion notes ko saaf karna ho", "price": "Paid add-on", "url": "https://www.notion.com/product/ai"}, {"name": "QuillBot", "cat": "Likhna", "best": "Paraphrase aur vyakaran", "when": "Jab apni likhai dusre shabdo me karni ho", "price": "Free tier + Paid", "url": "https://quillbot.com"}, {"name": "Midjourney", "cat": "Tasveer", "best": "Kalpanik tasveer banana", "when": "Jab poster ya kala wali tasveer chahiye", "price": "Paid", "url": "https://www.midjourney.com"}, {"name": "DALL-E", "cat": "Tasveer", "best": "Baat se tasveer banana", "when": "Jab ChatGPT ke andar tasveer banani ho", "price": "Paid plan me", "url": "https://openai.com/index/dall-e-3/"}, {"name": "Stable Diffusion", "cat": "Tasveer", "best": "Open model se tasveer", "when": "Jab apne computer par tasveer banana ho", "price": "Free, computer chahiye", "url": "https://stability.ai"}, {"name": "Adobe Firefly", "cat": "Tasveer", "best": "Design ke liye tasveer aur badlav", "when": "Jab vyapaar ke design me istemal ho", "price": "Free tier + Paid", "url": "https://www.adobe.com/products/firefly.html"}, {"name": "Leonardo AI", "cat": "Tasveer", "best": "Game aur design tasveerein", "when": "Jab character ya game art chahiye", "price": "Free tier + Paid", "url": "https://leonardo.ai"}, {"name": "Ideogram", "cat": "Tasveer", "best": "Tasveer me sahi akshar likhna", "when": "Jab poster me naam saaf chahiye", "price": "Free tier + Paid", "url": "https://ideogram.ai"}, {"name": "FLUX", "cat": "Tasveer", "best": "Khula tasveer model", "when": "Jab open model aazmana ho", "price": "Free model, seva paid ho sakti hai", "url": "https://blackforestlabs.ai"}, {"name": "Runway", "cat": "Video", "best": "Baat se video banana, edit", "when": "Jab chhota video banana ya badalna ho", "price": "Free tier + Paid", "url": "https://runwayml.com"}, {"name": "Pika", "cat": "Video", "best": "Chhote AI video clip", "when": "Jab reel jaisa clip banana ho", "price": "Free tier + Paid", "url": "https://pika.art"}, {"name": "Sora", "cat": "Video", "best": "Baat se asal jaisa video", "when": "Jab lamba drishya banana ho, uplabdhata desh par hai", "price": "Paid plan me", "url": "https://sora.chatgpt.com"}, {"name": "Kling AI", "cat": "Video", "best": "AI video banana", "when": "Jab harkat wala clip chahiye", "price": "Free tier + Paid", "url": "https://klingai.com"}, {"name": "CapCut", "cat": "Video", "best": "Video edit, caption, effect", "when": "Jab phone par reel edit karni ho", "price": "Free tier + Paid", "url": "https://www.capcut.com"}, {"name": "Descript", "cat": "Video", "best": "Bol kar video/podcast edit", "when": "Jab recording ka text sudhar kar edit ho", "price": "Free tier + Paid", "url": "https://www.descript.com"}, {"name": "ElevenLabs", "cat": "Awaaz", "best": "Asal jaisi awaaz banana", "when": "Jab video ke liye awaaz chahiye", "price": "Free tier + Paid", "url": "https://elevenlabs.io"}, {"name": "Whisper", "cat": "Awaaz", "best": "Boli ko text me badalna, open source", "when": "Jab recording likhni ho", "price": "Free", "url": "https://openai.com/index/whisper/"}, {"name": "Murf AI", "cat": "Awaaz", "best": "Voiceover banana", "when": "Jab prastuti ke liye awaaz chahiye", "price": "Free tier + Paid", "url": "https://murf.ai"}, {"name": "Suno", "cat": "Awaaz", "best": "Baat se gaana banana", "when": "Jab apna gaana aazmana ho", "price": "Free tier + Paid", "url": "https://suno.com"}, {"name": "Udio", "cat": "Awaaz", "best": "AI sangeet banana", "when": "Jab dhun aur gaana banana ho", "price": "Free tier + Paid", "url": "https://www.udio.com"}, {"name": "Perplexity", "cat": "Research", "best": "Srot ke saath jawab khojna", "when": "Jab jawab ke saath link chahiye", "price": "Free tier + Paid", "url": "https://www.perplexity.ai"}, {"name": "Elicit", "cat": "Research", "best": "Shodh patra khojna aur saar", "when": "Jab research paper padhne hon", "price": "Free tier + Paid", "url": "https://elicit.com"}, {"name": "Consensus", "cat": "Research", "best": "Shodh par aadharit jawab", "when": "Jab vigyaan ke sawal ka saboot chahiye", "price": "Free tier + Paid", "url": "https://consensus.app"}, {"name": "Semantic Scholar", "cat": "Research", "best": "Shodh patra ki khoj", "when": "Jab paper aur uske hawale dhoondhne hon", "price": "Free", "url": "https://www.semanticscholar.org"}, {"name": "Julius AI", "cat": "Data", "best": "Data file se vishleshan aur chart", "when": "Jab Excel/CSV se chart banana ho", "price": "Free tier + Paid", "url": "https://julius.ai"}, {"name": "Rows AI", "cat": "Data", "best": "Spreadsheet me AI", "when": "Jab sheet ke andar vishleshan ho", "price": "Free tier + Paid", "url": "https://rows.com"}, {"name": "Hex", "cat": "Data", "best": "Data notebook aur dashboard", "when": "Jab team ke saath data ka kaam ho", "price": "Free tier + Paid", "url": "https://hex.tech"}, {"name": "Tableau Pulse", "cat": "Data", "best": "Data me badlav ki khabar", "when": "Jab dashboard ke badlav samajhne hon", "price": "Paid", "url": "https://www.tableau.com/products/tableau-pulse"}, {"name": "Power BI Copilot", "cat": "Data", "best": "Report banana baat-cheet se", "when": "Jab Microsoft Power BI me report ho", "price": "Paid license me", "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi"}, {"name": "DeepSeek", "cat": "Coding", "best": "Khule model, code aur tark", "when": "Jab kam kharch me majboot model aazmana ho", "price": "Free tier + Paid API", "url": "https://www.deepseek.com"}, {"name": "Mistral AI", "cat": "Coding", "best": "Khule model, Europe ki company", "when": "Jab open model apne kaam me lagana ho", "price": "Free tier + Paid", "url": "https://mistral.ai"}, {"name": "Meta AI", "cat": "Padhai", "best": "Roz ke sawal, WhatsApp/Instagram me", "when": "Jab phone app ke andar madad chahiye", "price": "Free", "url": "https://www.meta.ai"}];
+      var aiPage = 0;
+      function renderAi() {
+        var q = ($("#ai-search").value || "").toLowerCase();
+        var cat = $("#ai-cat").value;
+        var list = AI_AGENTS.filter(function (a) {
+          return (!cat || a.cat === cat) && (!q || (a.name + " " + a.cat + " " + a.best + " " + a.when).toLowerCase().indexOf(q) >= 0);
+        });
+        var per = 12, pages = Math.max(1, Math.ceil(list.length / per));
+        aiPage = Math.max(0, Math.min(aiPage, pages - 1));
+        $("#ai-grid").innerHTML = list.slice(aiPage * per, aiPage * per + per).map(function (a) {
+          return '<article class="card"><span class="pill-label">' + esc(a.cat) + '</span><h3>' + esc(a.name) + '</h3><p><strong>Best:</strong> ' + esc(a.best) + '</p><p><strong>Kab:</strong> ' + esc(a.when) + '</p><p><strong>Keemat:</strong> ' + esc(a.price) + '</p><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Official site ↗</a></article>';
+        }).join("") || '<p>Koi agent nahi mila, khoj badlo.</p>';
+        $("#ai-count").textContent = list.length + " AI agent mile";
+        $("#ai-pageinfo").textContent = (aiPage + 1) + " / " + pages;
+        $("#ai-prev").disabled = aiPage === 0; $("#ai-next").disabled = aiPage >= pages - 1;
+      }
+      function initAiHelper() {
+        var cats = []; AI_AGENTS.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+        $("#ai-cat").innerHTML = '<option value="">Sab shreni</option>' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join("");
+        $("#ai-search").addEventListener("input", function () { aiPage = 0; renderAi(); });
+        $("#ai-cat").addEventListener("change", function () { aiPage = 0; renderAi(); });
+        $("#ai-prev").addEventListener("click", function () { aiPage -= 1; renderAi(); });
+        $("#ai-next").addEventListener("click", function () { aiPage += 1; renderAi(); });
+        renderAi();
+      }
+      var NEWS_CATS = ["Sab", "AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance"];
+      var newsCat = "Sab", newsPage = 0;
+      function newsItems() {
+        var el = document.getElementById("news-data");
+        if (!el) return [];
+        try { return JSON.parse(el.textContent || "[]"); } catch (e) { return []; }
+      }
+      function renderNews() {
+        var all = newsItems();
+        var list = all.filter(function (n) { return newsCat === "Sab" || n.cat === newsCat; });
+        var per = 10, pages = Math.max(1, Math.ceil(list.length / per));
+        newsPage = Math.max(0, Math.min(newsPage, pages - 1));
+        $("#news-grid").innerHTML = list.slice(newsPage * per, newsPage * per + per).map(function (n) {
+          return '<article class="card"><span class="pill-label">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.source) + (n.date ? " · " + esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
+        }).join("");
+        $("#news-status").textContent = all.length ? (list.length + " khabar · srot ka naam har card par hai") : "Khabar abhi load nahi hui — app me taaza khabar milti hai, ya kuch der baad phir dekho.";
+        $("#news-pageinfo").textContent = (newsPage + 1) + " / " + pages;
+        $("#news-prev").disabled = newsPage === 0; $("#news-next").disabled = newsPage >= pages - 1;
+      }
+      function initNews() {
+        $("#news-filters").innerHTML = NEWS_CATS.map(function (c) {
+          return '<button type="button" class="filter-chip" data-news-cat="' + esc(c) + '" aria-pressed="' + (c === newsCat) + '">' + esc(c) + '</button>';
+        }).join("");
+        $("#news-filters").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-news-cat]"); if (!b) return;
+          newsCat = b.getAttribute("data-news-cat"); newsPage = 0;
+          document.querySelectorAll("[data-news-cat]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          renderNews();
+        });
+        $("#news-prev").addEventListener("click", function () { newsPage -= 1; renderNews(); });
+        $("#news-next").addEventListener("click", function () { newsPage += 1; renderNews(); });
+        renderNews();
+      }
+      function profileData() {
+        var solved = 0; try { solved = Object.keys(dsaState.solved || {}).length; } catch (e) {}
+        var stars = solved >= 80 ? 5 : solved >= 50 ? 4 : solved >= 25 ? 3 : solved >= 10 ? 2 : solved > 0 ? 1 : 0;
+        return {
+          name: $("#prof-name").value.trim() || "DataForge Learner",
+          headline: $("#prof-headline").value.trim() || "Data Science Student",
+          skills: $("#prof-skills").value.trim(),
+          goal: $("#prof-goal").value.trim(),
+          project: $("#prof-project").value.trim(),
+          solved: solved, stars: stars,
+          plan: (premiumState && premiumState.plan) ? premiumState.plan : "Free"
+        };
+      }
+      function profileText() {
+        var d = profileData();
+        var lines = [d.name, d.headline, "⭐".repeat(d.stars) + (d.stars ? "" : "Abhi shuruaat") + " · DSA " + d.solved + "/100 solve · Plan: " + d.plan];
+        if (d.skills) lines.push("Skills: " + d.skills);
+        if (d.project) lines.push("Project: " + d.project);
+        if (d.goal) lines.push("Lakshya: " + d.goal);
+        lines.push("DataForge par seekh raha hu — From Learning to Engineering");
+        return lines.join("\n");
+      }
+      function renderProfile() {
+        var d = profileData();
+        $("#prof-card").innerHTML = "<h3>" + esc(d.name) + "</h3><p><strong>" + esc(d.headline) + "</strong></p><p>" +
+          "⭐".repeat(d.stars) + " · DSA " + d.solved + "/100 · Plan: " + esc(d.plan) + "</p>" +
+          (d.skills ? "<p>Skills: " + esc(d.skills) + "</p>" : "") +
+          (d.project ? "<p>Project: " + esc(d.project) + "</p>" : "") +
+          (d.goal ? "<p>Lakshya: " + esc(d.goal) + "</p>" : "");
+        try { localStorage.setItem("df-profile", JSON.stringify({ name: $("#prof-name").value, headline: $("#prof-headline").value, skills: $("#prof-skills").value, goal: $("#prof-goal").value, project: $("#prof-project").value })); } catch (e) {}
+      }
+      function initProfile() {
+        try {
+          var saved = JSON.parse(localStorage.getItem("df-profile") || "{}");
+          ["name", "headline", "skills", "goal", "project"].forEach(function (k) { if (saved[k]) $("#prof-" + k).value = saved[k]; });
+        } catch (e) {}
+        ["prof-name", "prof-headline", "prof-skills", "prof-goal", "prof-project"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", renderProfile);
+        });
+        $("#account-dots").addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
+        $("#account-close").addEventListener("click", function () { $("#account-modal").hidden = true; });
+        $("#account-modal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+        $("#prof-share").addEventListener("click", function () {
+          var text = profileText();
+          if (navigator.share) { navigator.share({ title: "Mera DataForge Profile", text: text }).catch(function () {}); }
+          else { $("#prof-status").textContent = "Share yahan uplabdh nahi, Copy karo dabao."; }
+        });
+        $("#prof-copy").addEventListener("click", function () {
+          var text = profileText();
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { $("#prof-status").textContent = "Profile copy ho gaya."; });
+        });
+        renderProfile();
+      }
       /* ---------------- Boot ---------------- */
       renderFieldFilters();
       renderFieldGrid();
@@ -5323,8 +5485,12 @@
           $("#help-form-status").textContent = "Tumhara email app khul raha hai — wahan se bhej do, hum padh kar sudhaar karenge.";
         });
       }
+      initAiHelper();
+      initNews();
+      initProfile();
       initSectionSlides();
     })();
   </script>
+  <script type="application/json" id="news-data">[]</script>
 </body>
 </html>

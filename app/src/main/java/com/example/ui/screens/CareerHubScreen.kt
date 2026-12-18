@@ -55,7 +55,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.catalog.AiHelperCatalog
 import com.example.data.catalog.CareerAndWellnessCatalog
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
 import com.example.data.model.CareerGrowthComparison
 import com.example.data.model.CompanyOpportunity
 import com.example.data.model.InterviewEvaluationResult
@@ -76,7 +82,8 @@ private val CAREER_TABS = listOf(
     "Jobs & Companies",
     "Skills & Job/Biz",
     "Social Legends",
-    "Hackathon & News"
+    "Hackathon & News",
+    "AI Helper & News"
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -464,6 +471,23 @@ fun CareerHubScreen(
                 }
             }
 
+            5 -> {
+                item {
+                    SectionHeader(
+                        title = "AI Helper — kaunsa agent kis kaam ke liye",
+                        subtitle = "${AiHelperCatalog.agents.size} AI agents ka brief, keemat official link par jaanchna"
+                    )
+                }
+                item { AiHelperSection(openUrl = openUrl) }
+                item {
+                    SectionHeader(
+                        title = "Top khabar — pakke srot se",
+                        subtitle = "Headline, srot, tareekh aur official link. Khabar copy nahi hoti."
+                    )
+                }
+                item { LiveNewsSection(openUrl = openUrl) }
+            }
+
             3 -> {
                 // LINKEDIN LEGENDS, INSTAGRAM & YOUTUBE MENTORS
                 item {
@@ -782,6 +806,163 @@ private fun NewsSourceCard(title: String, body: String, onOpen: () -> Unit) {
                 Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Official source kholo", modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+
+@Composable
+private fun AiHelperSection(openUrl: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("Sab") }
+    var page by remember { mutableIntStateOf(0) }
+    val filtered = AiHelperCatalog.agents.filter { a ->
+        (category == "Sab" || a.category == category) &&
+            (query.isBlank() || (a.name + " " + a.category + " " + a.bestFor + " " + a.whenToUse).contains(query, ignoreCase = true))
+    }
+    val perPage = 10
+    val pages = maxOf(1, (filtered.size + perPage - 1) / perPage)
+    val safePage = page.coerceIn(0, pages - 1)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it; page = 0 },
+            label = { Text("Kaam khojo — jaise code, tasveer, padhai") },
+            modifier = Modifier.fillMaxWidth().testTag("ai_helper_search"),
+            singleLine = true
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(listOf("Sab") + AiHelperCatalog.categories) { cat ->
+                FilterChip(
+                    selected = category == cat,
+                    onClick = { category = cat; page = 0 },
+                    label = { Text(cat) }
+                )
+            }
+        }
+        Text("${filtered.size} AI agent mile", style = MaterialTheme.typography.bodySmall)
+        filtered.drop(safePage * perPage).take(perPage).forEach { agent ->
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable { openUrl(agent.officialUrl) },
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(agent.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        AccentPill(text = agent.category, accentColor = TrackDsAccent)
+                    }
+                    Text("Best: ${agent.bestFor}", style = MaterialTheme.typography.bodySmall)
+                    Text("Kab: ${agent.whenToUse}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Keemat: ${agent.pricing} · Official site kholo ↗", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+                }
+            }
+        }
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(onClick = { page = safePage - 1 }, enabled = safePage > 0) { Text("Peeche") }
+            Text("${safePage + 1} / $pages")
+            OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text("Aage") }
+        }
+    }
+}
+
+private data class NewsItem(val category: String, val source: String, val title: String, val url: String, val date: String)
+
+private val NEWS_FEEDS = listOf(
+    Triple("AI Launch", "Gadgets 360", "https://feeds.feedburner.com/gadgets360-latest"),
+    Triple("AI Launch", "Google AI Blog", "https://blog.google/technology/ai/rss/"),
+    Triple("Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
+    Triple("Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"),
+    Triple("Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+    Triple("Business", "India Today", "https://www.indiatoday.in/rss/home"),
+    Triple("Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
+    Triple("Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"),
+    Triple("Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"),
+    Triple("Engineering", "PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
+    Triple("Finance", "Economic Times Economy", "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"),
+    Triple("Finance", "BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml")
+)
+
+private fun decodeXml(text: String): String = text
+    .replace(Regex("<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>"), "$1")
+    .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    .replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
+    .replace(Regex("<[^>]+>"), "").trim()
+
+private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
+    val items = mutableListOf<NewsItem>()
+    for ((cat, source, feedUrl) in NEWS_FEEDS) {
+        runCatching {
+            val conn = URL(feedUrl).openConnection() as HttpURLConnection
+            conn.connectTimeout = 12000
+            conn.readTimeout = 12000
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0 DataForge")
+            val xml = conn.inputStream.bufferedReader().use { it.readText() }
+            xml.split(Regex("<item[\\s>]")).drop(1).take(15).forEach { block ->
+                val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
+                val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
+                val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
+                if (title.isNotBlank() && link.startsWith("http")) {
+                    items.add(NewsItem(cat, source, title, link, date))
+                }
+            }
+        }
+    }
+    items.distinctBy { it.title }.take(100)
+}
+
+@Composable
+private fun LiveNewsSection(openUrl: (String) -> Unit) {
+    var news by remember { mutableStateOf<List<NewsItem>?>(null) }
+    var category by remember { mutableStateOf("Sab") }
+    var page by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { news = fetchNews() }
+    val categories = listOf("Sab", "AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance")
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(categories) { cat ->
+                FilterChip(selected = category == cat, onClick = { category = cat; page = 0 }, label = { Text(cat) })
+            }
+        }
+        val all = news
+        if (all == null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                Text("Taaza khabar official sroto se aa rahi hai…")
+            }
+        } else if (all.isEmpty()) {
+            Text("Khabar abhi nahi aa payi — internet jaancho, ya Hackathon & News tab ke official link dekho. Nakli khabar hum nahi dikhate.")
+        } else {
+            val filtered = all.filter { category == "Sab" || it.category == category }
+            val perPage = 10
+            val pages = maxOf(1, (filtered.size + perPage - 1) / perPage)
+            val safePage = page.coerceIn(0, pages - 1)
+            Text("${filtered.size} khabar · har card par srot ka naam hai", style = MaterialTheme.typography.bodySmall)
+            filtered.drop(safePage * perPage).take(perPage).forEach { item ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth().clickable { openUrl(item.url) },
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        AccentPill(text = item.category, accentColor = TrackDeAccent)
+                        Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(
+                            item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text("Poori khabar official site par ↗", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+                    }
+                }
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(onClick = { page = safePage - 1 }, enabled = safePage > 0) { Text("Peeche") }
+                Text("${safePage + 1} / $pages")
+                OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text("Aage") }
+            }
         }
     }
 }

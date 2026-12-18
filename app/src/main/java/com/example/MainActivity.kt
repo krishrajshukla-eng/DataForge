@@ -47,6 +47,7 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
@@ -69,6 +70,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -540,6 +542,15 @@ private fun DataForgeMainShell(
                                 contentDescription = "Account, theme and zoom settings"
                             )
                         }
+                        IconButton(
+                            onClick = { showProfileDialog = true },
+                            modifier = Modifier.testTag("account_three_dots_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.MoreVert,
+                                contentDescription = "Mera profile menu"
+                            )
+                        }
                     }
                 )
             },
@@ -781,6 +792,68 @@ private fun DataForgeMainShell(
                     )
                     Text(
                         text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    // Professional profile card (Naukri/LinkedIn jaisa) — user bhare, wahi share ho
+                    val profContext = androidx.compose.ui.platform.LocalContext.current
+                    val profPrefs = androidx.compose.runtime.remember {
+                        profContext.getSharedPreferences("df_profile", android.content.Context.MODE_PRIVATE)
+                    }
+                    var profHeadline by rememberSaveable { mutableStateOf(profPrefs.getString("headline", "Data Science Student") ?: "Data Science Student") }
+                    var profSkills by rememberSaveable { mutableStateOf(profPrefs.getString("skills", "") ?: "") }
+                    var profGoal by rememberSaveable { mutableStateOf(profPrefs.getString("goal", "") ?: "") }
+                    var profProject by rememberSaveable { mutableStateOf(profPrefs.getString("project", "") ?: "") }
+                    Text("Mera Profile Card", style = MaterialTheme.typography.titleSmall)
+                    OutlinedTextField(
+                        value = profHeadline,
+                        onValueChange = { profHeadline = it; profPrefs.edit().putString("headline", it).apply() },
+                        label = { Text("Headline — jaise Data Science Student") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = profSkills,
+                        onValueChange = { profSkills = it; profPrefs.edit().putString("skills", it).apply() },
+                        label = { Text("Skills — Python, SQL, DSA") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = profProject,
+                        onValueChange = { profProject = it; profPrefs.edit().putString("project", it).apply() },
+                        label = { Text("Sabse achha project") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedTextField(
+                        value = profGoal,
+                        onValueChange = { profGoal = it; profPrefs.edit().putString("goal", it).apply() },
+                        label = { Text("Career lakshya") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            val shareText = buildString {
+                                appendLine(profile?.displayName ?: userDisplayName)
+                                appendLine(profHeadline)
+                                appendLine("XP: ${profile?.xp ?: 0} · Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} · Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems")
+                                if (profSkills.isNotBlank()) appendLine("Skills: $profSkills")
+                                if (profProject.isNotBlank()) appendLine("Project: $profProject")
+                                if (profGoal.isNotBlank()) appendLine("Lakshya: $profGoal")
+                                append("DataForge par seekh raha hu — From Learning to Engineering")
+                            }
+                            val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(android.content.Intent.EXTRA_TEXT, shareText)
+                            }
+                            runCatching {
+                                profContext.startActivity(
+                                    android.content.Intent.createChooser(sendIntent, "Profile share karo")
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("share_profile_button")
+                    ) { Text("Profile share karo") }
+                    Text(
+                        "Share me email, password ya AI sawal kabhi nahi jata. Bina tumhare dabaye kuch share nahi hota.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

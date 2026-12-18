@@ -1,0 +1,73 @@
+package com.example.data.catalog
+
+data class AiAgent(
+    val name: String,
+    val category: String,
+    val bestFor: String,
+    val whenToUse: String,
+    val pricing: String,
+    val officialUrl: String
+)
+
+/** 56 AI agents ka brief. Keemat samay ke saath badalti hai, official link par jaanchna. */
+object AiHelperCatalog {
+    val agents: List<AiAgent> = listOf(
+    AiAgent("ChatGPT", "Coding", "Code samjhna, bug dhoondhna, script likhna", "Jab code ka matlab ya galti samajhni ho", "Free tier + Paid", "https://chatgpt.com"),
+    AiAgent("Claude", "Coding", "Bada code padhna, saaf likhna, review", "Jab lambi file ya document dhyaan se padhna ho", "Free tier + Paid", "https://claude.ai"),
+    AiAgent("Gemini", "Coding", "Google tools ke saath kaam, multimodal sawal", "Jab photo/document ke saath sawal ho", "Free tier + Paid", "https://gemini.google.com"),
+    AiAgent("GitHub Copilot", "Coding", "Editor me code sujhaav", "Jab VS Code me tez code likhna ho", "Paid, kuch logo ke liye free", "https://github.com/features/copilot"),
+    AiAgent("Cursor", "Coding", "AI-first code editor", "Jab poore project me badlav karna ho", "Free tier + Paid", "https://cursor.com"),
+    AiAgent("Windsurf", "Coding", "AI code editor, agent flow", "Jab editor ke andar agent chahiye", "Free tier + Paid", "https://windsurf.com"),
+    AiAgent("Replit Agent", "Coding", "Browser me app banana aur chalana", "Jab bina setup chhota app banana ho", "Free tier + Paid", "https://replit.com"),
+    AiAgent("Devin", "Coding", "Sofware kaam ke liye agent", "Jab team ke coding kaam agent ko dene hon", "Paid", "https://devin.ai"),
+    AiAgent("Tabnine", "Coding", "Code completion, privacy par zor", "Jab company code ki privacy mahatvapurn ho", "Free tier + Paid", "https://www.tabnine.com"),
+    AiAgent("Amazon Q Developer", "Coding", "AWS aur code me madad", "Jab AWS par kaam ho", "Free tier + Paid", "https://aws.amazon.com/q/developer/"),
+    AiAgent("Aider", "Coding", "Terminal se code badlav, open source", "Jab git repo me terminal se kaam ho", "Free, apni API key lag sakti hai", "https://aider.chat"),
+    AiAgent("Continue", "Coding", "Open source AI code assistant", "Jab apna model chun kar editor me lagana ho", "Free, model ka kharch alag", "https://www.continue.dev"),
+    AiAgent("Sourcegraph Cody", "Coding", "Bade codebase me khoj aur jawab", "Jab bade project me code dhoondhna ho", "Free tier + Paid", "https://sourcegraph.com/cody"),
+    AiAgent("NotebookLM", "Padhai", "Apne notes/PDF se sawal-jawab", "Jab apni kitab ke notes se padhna ho", "Free tier + Paid", "https://notebooklm.google.com"),
+    AiAgent("Khanmigo", "Padhai", "Khan Academy ka tutor", "Jab step-by-step seekhna ho, jawab seedha na chahiye", "Paid, kuch jagah free", "https://www.khanmigo.ai"),
+    AiAgent("Socratic by Google", "Padhai", "Photo se homework madad", "Jab sawal ki photo se samajhna ho", "Free", "https://socratic.org"),
+    AiAgent("Photomath", "Padhai", "Maths sawal scan karke hal", "Jab ganit ke step dekhne hon", "Free tier + Paid", "https://photomath.com"),
+    AiAgent("WolframAlpha", "Padhai", "Ganit aur vigyaan ke pakke jawab", "Jab hisaab-kitab sahi chahiye", "Free tier + Paid", "https://www.wolframalpha.com"),
+    AiAgent("Quizlet AI", "Padhai", "Flashcard aur quiz banana", "Jab revision ke liye card banane hon", "Free tier + Paid", "https://quizlet.com"),
+    AiAgent("Duolingo", "Padhai", "Bhasha seekhna roz ke abhyaas se", "Jab English ya nayi bhasha seekhni ho", "Free tier + Paid", "https://www.duolingo.com"),
+    AiAgent("Grammarly", "Likhna", "English vyakaran aur saaf likhai", "Jab email ya essay sudharna ho", "Free tier + Paid", "https://www.grammarly.com"),
+    AiAgent("Jasper", "Likhna", "Marketing copy likhna", "Jab vigyapan ya brand ki likhai ho", "Paid", "https://www.jasper.ai"),
+    AiAgent("Copy.ai", "Likhna", "Chhoti marketing copy, vichaar", "Jab headline ya post ke vichaar chahiye", "Free tier + Paid", "https://www.copy.ai"),
+    AiAgent("Writesonic", "Likhna", "Blog aur copy ka masuda", "Jab blog ka pehla masuda chahiye", "Free tier + Paid", "https://writesonic.com"),
+    AiAgent("Notion AI", "Likhna", "Notes ka saar aur masuda", "Jab Notion notes ko saaf karna ho", "Paid add-on", "https://www.notion.com/product/ai"),
+    AiAgent("QuillBot", "Likhna", "Paraphrase aur vyakaran", "Jab apni likhai dusre shabdo me karni ho", "Free tier + Paid", "https://quillbot.com"),
+    AiAgent("Midjourney", "Tasveer", "Kalpanik tasveer banana", "Jab poster ya kala wali tasveer chahiye", "Paid", "https://www.midjourney.com"),
+    AiAgent("DALL-E", "Tasveer", "Baat se tasveer banana", "Jab ChatGPT ke andar tasveer banani ho", "Paid plan me", "https://openai.com/index/dall-e-3/"),
+    AiAgent("Stable Diffusion", "Tasveer", "Open model se tasveer", "Jab apne computer par tasveer banana ho", "Free, computer chahiye", "https://stability.ai"),
+    AiAgent("Adobe Firefly", "Tasveer", "Design ke liye tasveer aur badlav", "Jab vyapaar ke design me istemal ho", "Free tier + Paid", "https://www.adobe.com/products/firefly.html"),
+    AiAgent("Leonardo AI", "Tasveer", "Game aur design tasveerein", "Jab character ya game art chahiye", "Free tier + Paid", "https://leonardo.ai"),
+    AiAgent("Ideogram", "Tasveer", "Tasveer me sahi akshar likhna", "Jab poster me naam saaf chahiye", "Free tier + Paid", "https://ideogram.ai"),
+    AiAgent("FLUX", "Tasveer", "Khula tasveer model", "Jab open model aazmana ho", "Free model, seva paid ho sakti hai", "https://blackforestlabs.ai"),
+    AiAgent("Runway", "Video", "Baat se video banana, edit", "Jab chhota video banana ya badalna ho", "Free tier + Paid", "https://runwayml.com"),
+    AiAgent("Pika", "Video", "Chhote AI video clip", "Jab reel jaisa clip banana ho", "Free tier + Paid", "https://pika.art"),
+    AiAgent("Sora", "Video", "Baat se asal jaisa video", "Jab lamba drishya banana ho, uplabdhata desh par hai", "Paid plan me", "https://sora.chatgpt.com"),
+    AiAgent("Kling AI", "Video", "AI video banana", "Jab harkat wala clip chahiye", "Free tier + Paid", "https://klingai.com"),
+    AiAgent("CapCut", "Video", "Video edit, caption, effect", "Jab phone par reel edit karni ho", "Free tier + Paid", "https://www.capcut.com"),
+    AiAgent("Descript", "Video", "Bol kar video/podcast edit", "Jab recording ka text sudhar kar edit ho", "Free tier + Paid", "https://www.descript.com"),
+    AiAgent("ElevenLabs", "Awaaz", "Asal jaisi awaaz banana", "Jab video ke liye awaaz chahiye", "Free tier + Paid", "https://elevenlabs.io"),
+    AiAgent("Whisper", "Awaaz", "Boli ko text me badalna, open source", "Jab recording likhni ho", "Free", "https://openai.com/index/whisper/"),
+    AiAgent("Murf AI", "Awaaz", "Voiceover banana", "Jab prastuti ke liye awaaz chahiye", "Free tier + Paid", "https://murf.ai"),
+    AiAgent("Suno", "Awaaz", "Baat se gaana banana", "Jab apna gaana aazmana ho", "Free tier + Paid", "https://suno.com"),
+    AiAgent("Udio", "Awaaz", "AI sangeet banana", "Jab dhun aur gaana banana ho", "Free tier + Paid", "https://www.udio.com"),
+    AiAgent("Perplexity", "Research", "Srot ke saath jawab khojna", "Jab jawab ke saath link chahiye", "Free tier + Paid", "https://www.perplexity.ai"),
+    AiAgent("Elicit", "Research", "Shodh patra khojna aur saar", "Jab research paper padhne hon", "Free tier + Paid", "https://elicit.com"),
+    AiAgent("Consensus", "Research", "Shodh par aadharit jawab", "Jab vigyaan ke sawal ka saboot chahiye", "Free tier + Paid", "https://consensus.app"),
+    AiAgent("Semantic Scholar", "Research", "Shodh patra ki khoj", "Jab paper aur uske hawale dhoondhne hon", "Free", "https://www.semanticscholar.org"),
+    AiAgent("Julius AI", "Data", "Data file se vishleshan aur chart", "Jab Excel/CSV se chart banana ho", "Free tier + Paid", "https://julius.ai"),
+    AiAgent("Rows AI", "Data", "Spreadsheet me AI", "Jab sheet ke andar vishleshan ho", "Free tier + Paid", "https://rows.com"),
+    AiAgent("Hex", "Data", "Data notebook aur dashboard", "Jab team ke saath data ka kaam ho", "Free tier + Paid", "https://hex.tech"),
+    AiAgent("Tableau Pulse", "Data", "Data me badlav ki khabar", "Jab dashboard ke badlav samajhne hon", "Paid", "https://www.tableau.com/products/tableau-pulse"),
+    AiAgent("Power BI Copilot", "Data", "Report banana baat-cheet se", "Jab Microsoft Power BI me report ho", "Paid license me", "https://www.microsoft.com/en-us/power-platform/products/power-bi"),
+    AiAgent("DeepSeek", "Coding", "Khule model, code aur tark", "Jab kam kharch me majboot model aazmana ho", "Free tier + Paid API", "https://www.deepseek.com"),
+    AiAgent("Mistral AI", "Coding", "Khule model, Europe ki company", "Jab open model apne kaam me lagana ho", "Free tier + Paid", "https://mistral.ai"),
+    AiAgent("Meta AI", "Padhai", "Roz ke sawal, WhatsApp/Instagram me", "Jab phone app ke andar madad chahiye", "Free", "https://www.meta.ai")
+    )
+    val categories: List<String> = agents.map { it.category }.distinct()
+}
