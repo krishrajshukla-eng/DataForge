@@ -71,6 +71,8 @@ import com.example.data.catalog.LegendCard
 import com.example.data.catalog.PlaylistCategory
 import com.example.data.catalog.RefreshmentCatalog
 import com.example.ui.components.AccentPill
+import com.example.ui.components.LegendCreditText
+import com.example.ui.components.LegendPhoto
 import com.example.ui.components.SectionHeader
 import com.example.ui.theme.TrackDaAccent
 import com.example.ui.theme.TrackDeAccent
@@ -177,36 +179,7 @@ fun WellnessMotivationScreen(
 
 @Composable
 private fun LegendMonogram(legend: LegendCard, sizeDp: Int = 64) {
-    // Halki saans leti gradient ring — zinda lage, bhaari na pade.
-    val transition = rememberInfiniteTransition(label = "legend_ring")
-    val pulse by transition.animateFloat(
-        initialValue = 0.96f,
-        targetValue = 1.04f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1600),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "legend_ring_pulse"
-    )
-    Box(
-        modifier = Modifier
-            .size(sizeDp.dp)
-            .scale(pulse)
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(Color(legend.gradientStartArgb), Color(legend.gradientEndArgb))
-                ),
-                shape = CircleShape
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = legend.initials,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = Color.White
-        )
-    }
+    LegendPhoto(legend = legend, sizeDp = sizeDp)
 }
 
 @Composable
@@ -257,13 +230,16 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                         Text(
                             legend.category,
                             style = MaterialTheme.typography.labelSmall,
-                            color = TrackDaAccent
+                            color = MaterialTheme.colorScheme.tertiary,
+                            fontWeight = FontWeight.Bold
                         )
                         Text(
                             legend.field,
                             style = MaterialTheme.typography.labelSmall,
-                            color = TrackDeAccent
+                            color = MaterialTheme.colorScheme.secondary,
+                            fontWeight = FontWeight.Bold
                         )
+                        LegendCreditText(legend = legend)
                         Text(
                             "Seekh dekhne ke liye card par tap karo",
                             style = MaterialTheme.typography.bodySmall,

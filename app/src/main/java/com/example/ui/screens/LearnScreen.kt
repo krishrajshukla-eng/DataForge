@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -35,7 +37,9 @@ import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Work
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -97,10 +102,10 @@ fun LearnScreen(
     val completedCount = CurriculumCatalog.topics.count { it.id in completedIds }
     val completionFraction = if (totalTopics == 0) 0f else completedCount.toFloat() / totalTopics.toFloat()
 
-    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 4 })
     SlidingSectionPager(
-        tabs = listOf("Home", "Notebooks", "Curriculum"),
-        tabTestTags = listOf("learn_tab_home", "learn_tab_notebooks", "learn_tab_curriculum"),
+        tabs = listOf("Home", "Notebooks", "Curriculum", "Vibe Coding"),
+        tabTestTags = listOf("learn_tab_home", "learn_tab_notebooks", "learn_tab_curriculum", "learn_tab_vibe_coding"),
         pagerState = pagerState,
         modifier = modifier
     ) { page ->
@@ -230,7 +235,7 @@ fun LearnScreen(
         }
 
                 }
-                else -> {
+                2 -> {
         // Curriculum Tracks & Offline Quizzes
         item {
             SectionHeader(
@@ -274,6 +279,26 @@ fun LearnScreen(
                 onClick = { onOpenTopic(topic.id) }
             )
         }
+                }
+                else -> {
+                    item {
+                        SectionHeader(
+                            title = "Vibe Coding — AI ke saath advanced bano",
+                            subtitle = "AI ke saath tez code karo, par andha bharosa nahi: prompt, jaanch, test, sudhaar"
+                        )
+                    }
+                    items(VIBE_CODING_STEPS, key = { it.first }) { (title, body) ->
+                        VibeInfoCard(title = title, body = body)
+                    }
+                    item {
+                        SectionHeader(
+                            title = "Har topic ek jaisa: Guide, Video, Practice",
+                            subtitle = "SQL, ML, Data Science, DSA aur nayi languages — legal official source hi"
+                        )
+                    }
+                    items(NEW_LANGUAGES, key = { it.name }) { lang ->
+                        LanguageCard(lang = lang)
+                    }
                 }
             }
         }
@@ -575,6 +600,76 @@ private fun TopicCard(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
+            }
+        }
+    }
+}
+
+
+private data class LanguageGuide(
+    val name: String,
+    val why: String,
+    val guideUrl: String,
+    val videoUrl: String,
+    val practiceUrl: String
+)
+
+private val VIBE_CODING_STEPS = listOf(
+    "Step 1: Sahi prompt likho" to "Goal, context, file, expected output aur test saaf likho. Chhota kaam do, ek saath poora app mat maango. Prompt jitna saaf, jawab utna kaam ka.",
+    "Step 2: Code jaancho, andha copy nahi" to "AI ka code padho, samjho, security aur galti jaancho. Password/API key kabhi prompt me mat do. Samajh na aaye to AI se line-by-line samjhao.",
+    "Step 3: Test aur galti sudharo" to "Code chalao, error padho, chhota test banao. Error ka poora message AI ko do, phir fix jaanch kar lagao. Git me chhote commit rakho taaki galti wapas ho sake.",
+    "Step 4: Advanced banna" to "AI se sirf jawab nahi, design, trade-off aur behtar tareeka poochho. Khud code likhne ki practice bhi rakho — interview me samajh kaam aayegi, copy nahi."
+)
+
+private val NEW_LANGUAGES = listOf(
+    LanguageGuide("Python", "Data, automation aur ML ki neev.", "https://docs.python.org/3/tutorial/", "https://www.youtube.com/results?search_query=Python+beginner+course+freeCodeCamp", "https://www.hackerrank.com/domains/python"),
+    LanguageGuide("JavaScript", "Web ka dil — browser aur Node dono.", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "https://www.youtube.com/results?search_query=JavaScript+beginner+course+The+Net+Ninja", "https://www.hackerrank.com/domains/javascript"),
+    LanguageGuide("TypeScript", "JavaScript me type suraksha — bade project me galti pehle pakdo.", "https://www.typescriptlang.org/docs/handbook/intro.html", "https://www.youtube.com/results?search_query=TypeScript+beginner+course+freeCodeCamp", "https://www.typescriptlang.org/play"),
+    LanguageGuide("Java", "Backend aur Android ki purani majboot neev.", "https://dev.java/learn/", "https://www.youtube.com/results?search_query=Java+beginner+course+freeCodeCamp", "https://www.hackerrank.com/domains/java"),
+    LanguageGuide("Kotlin", "Android aur backend — null safety, coroutines, Compose ki neev.", "https://kotlinlang.org/docs/home.html", "https://www.youtube.com/results?search_query=Kotlin+beginner+course+Android+freeCodeCamp", "https://play.kotlinlang.org/"),
+    LanguageGuide("C++", "DSA aur system code ke liye tez bhasha.", "https://www.learncpp.com/", "https://www.youtube.com/results?search_query=C%2B%2B+beginner+course+freeCodeCamp", "https://www.hackerrank.com/domains/cpp"),
+    LanguageGuide("Rust", "Ownership, borrowing, error handling — tez aur surakshit system code.", "https://doc.rust-lang.org/book/", "https://www.youtube.com/results?search_query=Rust+beginner+course+freeCodeCamp", "https://github.com/rust-lang/rustlings"),
+    LanguageGuide("Go", "Backend, API aur cloud tools — saaf bhasha, tez compile.", "https://go.dev/learn/", "https://www.youtube.com/results?search_query=Go+Golang+beginner+course+freeCodeCamp", "https://go.dev/tour/"),
+    LanguageGuide("SQL Advanced", "Join, index, transaction, window function — data kaam ke liye.", "https://www.postgresql.org/docs/current/tutorial.html", "https://www.youtube.com/results?search_query=advanced+SQL+window+functions+index+tutorial", "https://sqlbolt.com/"),
+    LanguageGuide("ML", "Model, training, evaluation — Google ML crash course se shuru karo.", "https://developers.google.com/machine-learning/crash-course", "https://www.youtube.com/results?search_query=machine+learning+course+freeCodeCamp", "https://www.kaggle.com/learn"),
+    LanguageGuide("Data Science", "Pandas se data saaf karna, groupby, merge aur chart banana.", "https://pandas.pydata.org/docs/user_guide/index.html", "https://www.youtube.com/results?search_query=data+science+python+pandas+course+freeCodeCamp", "https://www.kaggle.com/learn/pandas"),
+    LanguageGuide("DSA", "Array, tree, graph, sorting — interview ki neev.", "https://www.geeksforgeeks.org/data-structures/", "https://www.youtube.com/results?search_query=data+structures+algorithms+course+freeCodeCamp", "https://leetcode.com/problemset/"),
+    LanguageGuide("HTML & CSS", "Accessible, semantic web page aur styling.", "https://developer.mozilla.org/en-US/docs/Learn_web_development", "https://www.youtube.com/results?search_query=HTML+CSS+beginner+project+freeCodeCamp", "https://www.frontendmentor.io/challenges")
+)
+@Composable
+private fun VibeInfoCard(title: String, body: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun LanguageCard(lang: LanguageGuide) {
+    val context = LocalContext.current
+    fun open(url: String) {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(lang.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(lang.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { open(lang.guideUrl) }, modifier = Modifier.weight(1f)) { Text("Guide") }
+                OutlinedButton(onClick = { open(lang.videoUrl) }, modifier = Modifier.weight(1f)) { Text("Video") }
+                OutlinedButton(onClick = { open(lang.practiceUrl) }, modifier = Modifier.weight(1f)) { Text("Practice") }
             }
         }
     }

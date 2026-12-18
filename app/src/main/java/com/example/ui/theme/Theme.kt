@@ -83,13 +83,20 @@ val DataForgeShapes = Shapes(
 private val DataForgeEyeComfortColorScheme = lightColorScheme(
     primary = Color(0xFF2F6B4F), onPrimary = Color(0xFFFFF8E7),
     primaryContainer = Color(0xFFDCE8D4), onPrimaryContainer = Color(0xFF24382B),
-    secondary = Color(0xFF9A6B2F), onSecondary = Color(0xFFFFF8E7),
+    secondary = Color(0xFF7A5518), onSecondary = Color(0xFFFFF8E7),
+    secondaryContainer = Color(0xFFEADFC4), onSecondaryContainer = Color(0xFF3A3428),
+    tertiary = Color(0xFF24563F), onTertiary = Color(0xFFFFF8E7),
+    tertiaryContainer = Color(0xFFDCE8D4), onTertiaryContainer = Color(0xFF24382B),
+    error = Color(0xFF8C1D18), onError = Color(0xFFFFF8E7),
+    errorContainer = Color(0xFFF2D8C9), onErrorContainer = Color(0xFF4A1710),
+    inverseSurface = Color(0xFF3A3428), inverseOnSurface = Color(0xFFF5ECD7),
+    inversePrimary = Color(0xFFB7D3C0), scrim = Color(0xFF3A3428),
     background = Color(0xFFF5ECD7), onBackground = Color(0xFF3A3428),
     surface = Color(0xFFFBF3DF), onSurface = Color(0xFF3A3428),
     surfaceVariant = Color(0xFFEADFC4), onSurfaceVariant = Color(0xFF5C5546),
     surfaceContainerLowest = Color(0xFFFBF3DF), surfaceContainerLow = Color(0xFFF5ECD7),
     surfaceContainer = Color(0xFFEFE3C8), surfaceContainerHigh = Color(0xFFEADFC4),
-    outline = Color(0xFFB8A888), outlineVariant = Color(0xFFD8CBAE)
+    outline = Color(0xFF7A6F55), outlineVariant = Color(0xFFB8A888)
 )
 
 @Composable
