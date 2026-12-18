@@ -154,7 +154,6 @@ import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.ResearchFeedScreen
 import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
-import com.example.ui.screens.WandaRed
 import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
 import com.example.ui.theme.DataForgeTheme
@@ -417,7 +416,8 @@ private fun DataForgeMainShell(
             isLoading = wandaLoading,
             onSendMessage = { msg -> viewModel.sendWandaMessage(msg) },
             onClearChat = { viewModel.clearWandaChat() },
-            onBack = { showWanda = false }
+            onBack = { showWanda = false },
+            themeMode = themeMode
         )
         return
     }
@@ -645,7 +645,7 @@ private fun DataForgeMainShell(
             },
             floatingActionButton = {
                 if (!effectiveOwnerMode) {
-                    WandaFab(onClick = { showWanda = true })
+                    WandaFab(themeMode = themeMode, onClick = { showWanda = true })
                 }
             },
         ) { innerPadding ->
@@ -1533,14 +1533,14 @@ private fun EqualLearnTab(
 }
 
 @Composable
-private fun WandaFab(onClick: () -> Unit) {
+private fun WandaFab(themeMode: String = "light", onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val pulse = rememberBreathingScale(enabled = true)
     val press = rememberPressScale(interaction)
     ExtendedFloatingActionButton(
         onClick = onClick,
         interactionSource = interaction,
-        containerColor = WandaRed,
+        containerColor = com.example.ui.screens.wandaColorFor(themeMode),
         contentColor = androidx.compose.ui.graphics.Color.White,
         icon = { Text("🕵️‍♀️", fontSize = 22.sp) },
         text = { Text("Wanda") },

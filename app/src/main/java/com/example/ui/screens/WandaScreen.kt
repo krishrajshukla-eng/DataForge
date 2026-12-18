@@ -75,10 +75,11 @@ import com.example.data.ai.WandaLocalKnowledge
 import com.example.data.model.AiChatMessage
 import java.util.Locale
 
-/** Wanda's own red identity colour (original mark, no borrowed imagery). */
-// Wanda ka rang neela (user ki pasand) — naam purana, rang naya
-val WandaRed = Color(0xFF1D4ED8)
-private val WandaRedSoft = Color(0xFFE3ECFD)
+/** Wanda rang theme ke hisaab se: Light me neeli, Dark/Eye Comfort me hari. */
+val WandaBlue = Color(0xFF1D4ED8)
+val WandaGreen = Color(0xFF15803D)
+fun wandaColorFor(themeMode: String): Color =
+    if (themeMode == "dark" || themeMode == "eye") WandaGreen else WandaBlue
 
 private val WANDA_QUICK_PROMPTS = listOf(
     "Mera roadmap banao",
@@ -93,10 +94,11 @@ private val WANDA_QUICK_PROMPTS = listOf(
  * Deliberately not based on any film/comic character, logo or costume.
  */
 @Composable
-fun WandaMark(modifier: Modifier = Modifier) {
+fun WandaMark(modifier: Modifier = Modifier, themeMode: String = "light") {
+    val wandaColor = wandaColorFor(themeMode)
     Box(
         modifier = modifier
-            .background(WandaRed, CircleShape),
+            .background(wandaColor, CircleShape),
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.fillMaxSize(0.62f)) {
@@ -132,8 +134,11 @@ fun WandaScreen(
     onSendMessage: (String) -> Unit,
     onClearChat: () -> Unit,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    themeMode: String = "light"
 ) {
+    val wandaColor = wandaColorFor(themeMode)
+    val wandaSoft = if (themeMode == "dark" || themeMode == "eye") Color(0xFFDCF2E3) else Color(0xFFE3ECFD)
     val context = LocalContext.current
     var draft by rememberSaveable { mutableStateOf("") }
     var voiceOn by rememberSaveable { mutableStateOf(true) }
@@ -320,7 +325,7 @@ fun WandaScreen(
                 },
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        WandaMark(modifier = Modifier.size(34.dp))
+                        WandaMark(modifier = Modifier.size(34.dp), themeMode = themeMode)
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
@@ -356,7 +361,7 @@ fun WandaScreen(
                             } else {
                                 "Wanda ki awaaz chalu karo"
                             },
-                            tint = if (voiceOn) WandaRed else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (voiceOn) wandaColor else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     IconButton(
@@ -425,8 +430,8 @@ fun WandaScreen(
                         } else {
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
-                                color = WandaRedSoft,
-                                border = BorderStroke(1.dp, WandaRed.copy(alpha = 0.35f))
+                                color = wandaSoft,
+                                border = BorderStroke(1.dp, wandaColor.copy(alpha = 0.35f))
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -435,13 +440,13 @@ fun WandaScreen(
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(16.dp),
                                         strokeWidth = 2.dp,
-                                        color = WandaRed
+                                        color = wandaColor
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
                                         text = "Wanda soch rahi hai…",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = WandaRed
+                                        color = wandaColor
                                     )
                                 }
                             }
@@ -485,7 +490,7 @@ fun WandaScreen(
                             } else {
                                 "Bol kar poochho"
                             },
-                            tint = if (isListening) WandaRed else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (isListening) wandaColor else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     OutlinedTextField(
@@ -515,7 +520,7 @@ fun WandaScreen(
                             imageVector = Icons.AutoMirrored.Rounded.Send,
                             contentDescription = "Wanda ko bhejo",
                             tint = if (draft.isNotBlank() && !isLoading) {
-                                WandaRed
+                                wandaColor
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             }
@@ -535,7 +540,7 @@ private fun WandaBubble(isUser: Boolean, text: String) {
         verticalAlignment = Alignment.Top
     ) {
         if (!isUser) {
-            WandaMark(modifier = Modifier.size(28.dp))
+            WandaMark(modifier = Modifier.size(28.dp), themeMode = themeMode)
             Spacer(modifier = Modifier.width(8.dp))
         }
         Surface(
@@ -549,14 +554,14 @@ private fun WandaBubble(isUser: Boolean, text: String) {
             color = if (isUser) {
                 MaterialTheme.colorScheme.surfaceContainerLow
             } else {
-                WandaRedSoft
+                wandaSoft
             },
             border = BorderStroke(
                 1.dp,
                 if (isUser) {
                     MaterialTheme.colorScheme.outlineVariant
                 } else {
-                    WandaRed.copy(alpha = 0.35f)
+                    wandaColor.copy(alpha = 0.35f)
                 }
             )
         ) {
@@ -564,7 +569,7 @@ private fun WandaBubble(isUser: Boolean, text: String) {
                 Text(
                     text = if (isUser) "Aap" else "Wanda",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = if (isUser) MaterialTheme.colorScheme.onSurfaceVariant else WandaRed
+                    color = if (isUser) MaterialTheme.colorScheme.onSurfaceVariant else wandaColor
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
