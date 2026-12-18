@@ -6402,10 +6402,19 @@
       ];
       var liveNews = null, newsFetching = false;
       function newsItems() {
-        if (liveNews && liveNews.length) return liveNews;
+        var embedded = [];
         var el = document.getElementById("news-data");
-        if (!el) return [];
-        try { return JSON.parse(el.textContent || "[]"); } catch (e) { return []; }
+        if (el) { try { embedded = JSON.parse(el.textContent || "[]"); } catch (e) { embedded = []; } }
+        if (!liveNews || !liveNews.length) return embedded;
+        // Merge live headlines into the build-time set instead of replacing
+        // it: a slow/blocked feed proxy must never empty a category that
+        // already had headlines from the last deploy.
+        var seen = {}, merged = [];
+        liveNews.concat(embedded).forEach(function (n) {
+          if (n && n.title && !seen[n.title]) { seen[n.title] = 1; merged.push(n); }
+        });
+        merged.sort(function (a, b) { return (Date.parse(b.date) || b.ts || 0) - (Date.parse(a.date) || a.ts || 0); });
+        return merged.slice(0, 100);
       }
       function parseRss(xml, cat, source) {
         var out = [];
@@ -6435,7 +6444,7 @@
         newsFetching = true;
         var jobs = NEWS_FEEDS.map(function (f) {
           var ctrl = ("AbortController" in window) ? new AbortController() : null;
-          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
           var url = f[2].indexOf("blog.google") >= 0 ? f[2] : "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]);
           return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
             if (timer) clearTimeout(timer);

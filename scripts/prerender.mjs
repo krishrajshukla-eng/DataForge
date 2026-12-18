@@ -50,10 +50,26 @@ async function fetchNews() {
       }
     } catch (e) { console.warn("feed error", source, String(e)); }
   }));
-  // Dedupe by title, cap at top 100.
-  const seen = new Set(); const out = [];
-  for (const it of items) { if (!seen.has(it.title)) { seen.add(it.title); out.push(it); } }
-  out.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)); return out.slice(0, 100);
+  // Dedupe by title, then pick round-robin across categories so a
+  // high-volume feed cannot push a whole category (e.g. Engineering)
+  // out of the top 100. Within each category, newest first.
+  const seen = new Set(); const uniq = [];
+  for (const it of items) { if (!seen.has(it.title)) { seen.add(it.title); uniq.push(it); } }
+  const byCat = new Map();
+  for (const it of uniq) {
+    if (!byCat.has(it.cat)) byCat.set(it.cat, []);
+    byCat.get(it.cat).push(it);
+  }
+  for (const list of byCat.values()) list.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+  const out = [];
+  let added = true;
+  while (out.length < 100 && added) {
+    added = false;
+    for (const list of byCat.values()) {
+      if (list.length && out.length < 100) { out.push(list.shift()); added = true; }
+    }
+  }
+  out.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)); return out;
 }
 const news = await fetchNews();
 console.log("News headlines fetched:", news.length);
@@ -89,6 +105,10 @@ const dom = new JSDOM(html, {
       disconnect() {}
     };
     window.scrollTo = () => {};
+    // JSDOM has no fetch; the page's live-news refresh would throw
+    // "fetch is not defined" and fail the whole deploy. Reject quietly:
+    // the build-time headlines embedded above are what the snapshot shows.
+    window.fetch = () => Promise.reject(new Error("fetch unavailable during prerender"));
   },
 });
 await new Promise((r) => setTimeout(r, 800));
@@ -106,3 +126,7 @@ if (probes.some(([, n]) => n < 200) || errors.length) {
 }
 fs.writeFileSync(path.join(out, "index.html"), result);
 console.log("Prerendered OK", probes, (result.length / 1024).toFixed(0) + " KB");
+// Page timers (Wanda/avatar/news refresh) would otherwise keep Node
+// alive and hang the deploy job after a successful prerender.
+dom.window.close();
+process.exit(0);
