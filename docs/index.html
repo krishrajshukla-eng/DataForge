@@ -99,8 +99,8 @@
       top: 0;
       z-index: 50;
       background: rgba(251, 247, 240, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -108,7 +108,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 72px;
+      min-height: 60px;
       padding-top: 10px;
       padding-bottom: 10px;
     }
@@ -160,6 +160,13 @@
     .main-nav a:hover {
       background: rgba(41, 37, 31, 0.06);
       color: var(--ink);
+    }
+
+    /* Jis section me ho, wo nav me dark dikhe */
+    .main-nav a.nav-active {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
     }
 
     .coach-btn {
@@ -223,7 +230,7 @@
     /* ---------- Shared section bits ---------- */
     section[id] { scroll-margin-top: 86px; }
 
-    .section { padding: 72px 0; }
+    .section { padding: 40px 0 44px; }
 
     .pill-label {
       display: inline-flex;
@@ -294,7 +301,7 @@
     .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 64px 0 56px; }
+    .hero { padding: 40px 0 36px; }
 
     .hero-grid {
       display: grid;
@@ -1657,11 +1664,13 @@
         <span>DataForge</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Learn</span><a href="#field-lab">Field Lab</a><a href="#coding-lab">Coding</a></span>
-        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Practice</span><a href="#dsa-practice">DSA</a></span>
-        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Career</span><a href="#pathfinder">Pathway</a><a href="#startup-opportunities">Startup</a></span>
-        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Refreshment</span><a href="#refreshment">Legends</a><a href="#people-perspective">Perspective</a></span>
-        <span class="nav-group"><span class="nav-group-label" aria-hidden="true">Plans</span><a href="#plans">Pricing</a></span>
+        <a href="#field-lab">Field Lab</a>
+        <a href="#coding-lab">Coding</a>
+        <a href="#dsa-practice">DSA</a>
+        <a href="#pathfinder">Pathway</a>
+        <a href="#startup-opportunities">Startup</a>
+        <a href="#refreshment">Refreshment</a>
+        <a href="#plans">Plans</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
@@ -2179,7 +2188,8 @@
         <p class="wanda-settings-note" id="wanda-settings-note" role="status">Free keyless mode tries open community AI endpoints (Pollinations, then the AI Horde volunteer network) and can be busy or slow. For instant, reliable answers, paste a free key from Google AI Studio, Groq or OpenRouter — it stays in this browser and is sent only to that provider. Wanda always answers DataForge questions from her built-in knowledge, even offline.</p>
       </div>
       <div class="wanda-foot">
-        <label for="wanda-online"><input type="checkbox" id="wanda-online" checked /> Use online AI for general questions</label>
+        <label for="wanda-online"><input type="checkbox" id="wanda-online" checked /> Online AI se normal chat</label>
+        <label for="wanda-voice"><input type="checkbox" id="wanda-voice" /> Wanda ki awaaz (Hindi)</label>
         <span class="wanda-foot-actions">
           <button type="button" id="wanda-settings-toggle" aria-expanded="false" aria-controls="wanda-settings">AI settings</button>
           <button type="button" id="wanda-clear">Clear chat</button>
@@ -4739,6 +4749,48 @@
         if (box) box.scrollTop = box.scrollHeight;
       }
 
+      /* Wanda ki Hindi awaaz: browser ki Hindi voice chuno, text saaf karo,
+         lambe jawab tukdo me bolo. Awaaz band karte hi bolna ruk jata hai. */
+      var wandaVoiceOn = false;
+      function wandaCleanSpeech(html) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = html;
+        var text = tmp.textContent || "";
+        text = text.replace(/https?:\/\/\S+/g, " ")
+          .replace(/[*#>`~|]/g, " ")
+          .replace(/[\u2600-\u27BF\uFE0F]/g, " ")
+          .replace(/\bDataForge\b/gi, "Data Forge")
+          .replace(/\bAI\b/g, "A I")
+          .replace(/\bDSA\b/g, "D S A")
+          .replace(/\s+/g, " ").trim();
+        var hindi = { main: "मैं", hu: "हूँ", hai: "है", aapki: "आपकी", aapka: "आपका", sathi: "साथी", aur: "और", bhi: "भी", nahi: "नहीं", karo: "करो", batao: "बताओ", aaj: "आज", abhi: "अभी", lekin: "लेकिन", seekho: "सीखो", accha: "अच्छा", theek: "ठीक", dost: "दोस्त", namaste: "नमस्ते", shukriya: "शुक्रिया" };
+        return text.replace(/[A-Za-z]+/g, function (w) { return hindi[w.toLowerCase()] || w; });
+      }
+      function wandaSpeak(html) {
+        if (!wandaVoiceOn || !("speechSynthesis" in window)) return;
+        var text = wandaCleanSpeech(html);
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        var voices = window.speechSynthesis.getVoices() || [];
+        var voice = voices.filter(function (v) { return /^hi/i.test(v.lang || ""); })
+          .sort(function (a, b) { return (/hi-IN/i.test(b.lang) ? 1 : 0) - (/hi-IN/i.test(a.lang) ? 1 : 0); })[0] || null;
+        var parts = text.match(/[^.!?।]+[.!?।]?/g) || [text];
+        var chunk = "";
+        var speakPart = function (part) {
+          var u = new SpeechSynthesisUtterance(part.trim());
+          u.lang = "hi-IN";
+          if (voice) u.voice = voice;
+          u.rate = 0.95;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        };
+        parts.forEach(function (part) {
+          if ((chunk + part).length > 180 && chunk) { speakPart(chunk); chunk = part; }
+          else chunk += part;
+        });
+        if (chunk.trim()) speakPart(chunk);
+      }
+
       function wandaAddMessage(role, html) {
         var box = $("#wanda-messages");
         var div = document.createElement("div");
@@ -4746,6 +4798,7 @@
         div.innerHTML = html;
         box.appendChild(div);
         wandaScroll();
+        if (role === "bot") wandaSpeak(html);
         return div;
       }
 
@@ -4853,7 +4906,7 @@
       }
 
       function wandaWelcome() {
-        wandaAddMessage("bot", "<p>Hi, I'm <strong>Wanda</strong> — your DataForge AI helper. Ask me about engineering fields, real-world problems, coding resources, DSA practice, study pathways, plans or startup validation. I answer from DataForge's own content first and can use online AI for general questions.</p>");
+        wandaAddMessage("bot", "<p>Hi, I'm <strong>Wanda</strong> — your DataForge AI helper. Ask me about engineering fields, real-world problems, coding resources, DSA practice, study pathways, plans or startup validation. Internet ho to main online AI se normal baatcheet karti hu; internet na ho to apne DataForge gyaan se jawab dungi.</p>");
         wandaSetSuggestions(wandaDefaultSuggestions());
       }
 
@@ -4874,7 +4927,10 @@
         wandaSetBusy(true);
         wandaTypingOn();
 
-        var local = wandaLocalAnswer(text);
+        /* Site-action sawal (competitor tab kholna) hamesha local; baaki
+           normal chat internet ho to online AI se, warna offline gyaan se. */
+        var isSiteAction = /(competitor|comparison).{0,24}(table|tab)|show.{0,24}(competitor|comparison)s?|open.{0,24}(competitor|comparison)/i.test(text);
+        var local = isSiteAction ? wandaLocalAnswer(text) : null;
         if (local) {
           wandaDelay(260).then(function () {
             wandaTypingOff();
@@ -4887,7 +4943,7 @@
           return;
         }
 
-        if (wandaOnlineEnabled()) {
+        if (wandaOnlineEnabled() && navigator.onLine !== false) {
           wandaAskAI(text).then(function (res) {
             wandaTypingOff();
             var reply = (res && res.reply) || "";
@@ -4899,7 +4955,7 @@
             wandaSetBusy(false);
           }).catch(function (err) {
             wandaTypingOff();
-            var fb = wandaSiteSearchAnswer(text);
+            var fb = wandaLocalAnswer(text) || wandaSiteSearchAnswer(text);
             wandaAddMessage("bot", fb.html + '<span class="wanda-small">' + wandaAiFallbackNotice(err) + '</span>');
             wandaSetSuggestions(fb.suggestions);
             wandaHistory.push({ role: "user", content: text });
@@ -4910,8 +4966,9 @@
 
         wandaDelay(220).then(function () {
           wandaTypingOff();
-          var fb = wandaSiteSearchAnswer(text);
-          wandaAddMessage("bot", fb.html);
+          var offLocal = wandaLocalAnswer(text);
+          var fb = offLocal || wandaSiteSearchAnswer(text);
+          wandaAddMessage("bot", fb.html + '<span class="wanda-small">Internet nahi hai, isliye ye jawab mere offline DataForge gyaan se hai. Internet judte hi normal online chat chalegi.</span>');
           wandaSetSuggestions(fb.suggestions);
           wandaHistory.push({ role: "user", content: text });
           wandaSetBusy(false);
@@ -4989,6 +5046,14 @@
           wandaSend(chip.getAttribute("data-wanda-suggest"));
         });
         $("#wanda-clear").addEventListener("click", wandaReset);
+        var voiceBox = $("#wanda-voice");
+        if (voiceBox) {
+          voiceBox.addEventListener("change", function (e) {
+            wandaVoiceOn = !!e.target.checked;
+            if (!wandaVoiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+            if (wandaVoiceOn && "speechSynthesis" in window) window.speechSynthesis.getVoices();
+          });
+        }
         $("#wanda-online").addEventListener("change", function (e) {
           try { window.localStorage.setItem(WANDA_ONLINE_KEY, e.target.checked ? "1" : "0"); } catch (err) { /* ignore */ }
         });
@@ -5077,7 +5142,7 @@
       function initSectionSlides() {
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
         if (!sections.length) return;
-        var labels = { top: "Home", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Pricing" };
+        var labels = { top: "Home", "field-lab": "Field Lab", "coding-lab": "Coding", "dsa-practice": "DSA", pathfinder: "Pathway", "people-perspective": "Perspective", refreshment: "Refreshment", "startup-opportunities": "Startup", plans: "Plans" };
         var current = 0;
         document.body.classList.add("pager-on");
         var dotsBox = $("#slide-dots");
@@ -5090,6 +5155,11 @@
             sec.classList.toggle("slide-active", i === current);
             sec.classList.toggle("from-left", !!fromLeft && i === current);
             if (i === current) sec.removeAttribute("aria-hidden"); else sec.setAttribute("aria-hidden", "true");
+          });
+          document.querySelectorAll(".main-nav a").forEach(function (a) {
+            var active = a.getAttribute("href") === "#" + sections[current].id;
+            a.classList.toggle("nav-active", active);
+            if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
           });
           dotsBox.querySelectorAll(".slide-dot").forEach(function (d, i) {
             d.setAttribute("aria-current", i === current ? "true" : "false");

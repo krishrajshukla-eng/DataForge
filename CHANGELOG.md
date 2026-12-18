@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### Wanda online chat, Hindi awaaz, website nav saaf
+- **Wanda online-first**: internet ho to app (Firebase AI) aur website (free provider cascade) dono par normal baatcheet online AI se, itihaas ke saath; internet na ho ya online busy ho to offline gyaan imaandar note ke saath. Sawaal ka text log nahi hota.
+- **Wanda Hindi awaaz**: app me hi-IN voice chunav, raftaar 0.95 pitch 1.05, Roman Hindi Devanagari me badal kar, markdown/emoji saaf, lambe jawab tukdo me. Website par speechSynthesis Hindi awaaz toggle ke saath.
+- **Website nav**: nakli group-label hata kar seedhe chalne wale link, Pricing ki jagah Plans, jis section me ho wo nav me dark, header halka, khali jagah kam.
+
 ### Sliding sections, Refreshment fix
 - **Web sliding pages**: ek samay par ek section slide ki tarah dikhta hai — nav click, aage-peeche button, dots, keyboard teer, hash link. Lambi listing scroll khatam. Reveal-hide hata diya jisse lambe section (Refreshment) adrishya reh jate the.
 - **App Refreshment pager**: Legends / Mind Chill / Playlist ungli se slide hote hain, tab aur dots sync rehte hain. Bottom tab ka naam Peace se Refreshment.
