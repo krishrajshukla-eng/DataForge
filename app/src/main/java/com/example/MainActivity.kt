@@ -541,7 +541,7 @@ private fun DataForgeMainShell(
                             }
                             Text(
                                 text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
-                                else "${currentTab.label} Studio • $zoomPercent%",
+                                else "${currentTab.label} • dost ke saath seekho • $zoomPercent%",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                             )

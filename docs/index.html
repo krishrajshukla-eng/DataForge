@@ -1793,6 +1793,15 @@
     .avatar-pair-card.light .avatar-speech { background: var(--warm); color: var(--ink); border: 1px solid var(--line-strong); }
     .avatar-close { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
     .hero-avatar-pair { margin: 0 0 18px; }
+
+    /* Human-made feel: kagaz jaisi garam satah, haath ke note jaisi chhoti khaasiyat */
+    body { background-image: radial-gradient(rgba(184,92,56,.045) 1px, transparent 1px); background-size: 22px 22px; }
+    .human-note { transform: rotate(-.35deg); box-shadow: 3px 4px 0 rgba(184,92,56,.18); }
+    .legend-card:nth-child(3n+1) { transform: rotate(-.25deg); }
+    .legend-card:nth-child(3n+2) { transform: rotate(.2deg); }
+    .legend-card:hover, .human-note:hover { transform: rotate(0); }
+    .section-title { letter-spacing: -.015em; }
+    @media (prefers-reduced-motion: reduce) { .legend-card, .human-note { transform: none; } }
     /* DF logo halki chamak */
     .brand-mark, .welcome-logo { animation: df-logo-blink 1.8s ease-in-out infinite; }
     @keyframes df-logo-blink { 0%,100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(184,92,56,0)); } 50% { opacity: .68; filter: drop-shadow(0 0 7px rgba(184,92,56,.55)); } }
@@ -1949,7 +1958,7 @@
             <a class="btn-primary btn-download-hero" href="#field-lab">Start with Field Lab</a>
             <a class="btn-ghost" href="#pathfinder">See Career Pathway</a>
             <p id="time-greeting" style="font-weight:700;"></p>
-            <div class="human-note"><strong>Namaste dost 👋</strong> Ye DataForge ek student engineer ne apne jaise students ke liye banaya hai — raat bhar jaag kar, chai pee kar, galtiyon se seekh kar. Yahan har cheez kaam ki hai, dikhawa nahi. — Krishraj</div>
+            <div class="human-note"><strong>Namaste dost, chai pi li? ☕</strong> Ye DataForge ek student engineer ne apne jaise students ke liye banaya hai — raat bhar jaag kar, chai pee kar, galtiyon se seekh kar. Yahan har cheez kaam ki hai, dikhawa nahi. — Krishraj</div>
             <div class="hero-stats">
               <div class="hero-stat"><strong>100</strong>DSA problem</div>
               <div class="hero-stat"><strong>56</strong>AI agent guide</div>
