@@ -4,6 +4,13 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.4] - 2026-12-18
+
+- **Bot checker pakka — "I am not a robot" + sum**: Welcome par Explore dabane se seedha andar nahi; pehle tick aur jod-ghata sum ki jaanch, phir Explore. Login aur register dono par wahi jaanch (pehle sirf register par thi), Google sign-in par bhi. Bahut tez jawab (900ms se kam) bot jaisi gati maana jata hai, galat jawab par naya sum, 3 galti par 30 second ki rukawat jo dugni hoti jati hai. Web + app dono. Imaandari se: ye casual bots rokti hai, asal suraksha Firebase App Check aur Firestore rules hai.
+- **Field Lab khali jagah bhari**: card ki unchai barabar, beech ki khali jagah me kshetra se sambandhit drawing sajawat (Civil 🏗️🌉, Mechanical ⚙️, Electrical ⚡ aadi), page bhara lage, Dark me bhi saaf.
+- **Avatar jodi sthir**: first page par ladka-ladki aakar gayab nahi honge; purani band-pasand saaf, band button sirf isi baar ke liye chhupata hai, agle visit par dost phir dikhenge.
+- **Har section me topic drawing sajawat**: college 🎓, job 💼, business 📈, automation 🤖, finance 💹, news 📰 jaise sambandhit original emoji drishya har section me, khali jagah bhari, halki float harkat, reduced-motion par sthir. Koi copy tasveer nahi, copyright surakshit. Web + app.
+
 ## [1.6.3] - 2026-12-18
 
 - **100 sawal ka daava asal**: GATE questions 31 se badh kar 50 (19 naye DataForge original drill, explanation ke saath). App me coding 50 + GATE 50 + topic quiz 24 = kul 124 practice sawal. Website par 100 DSA starter problems pehle se asal hain. Test joda jo kul ginti 100 se upar pakki karta hai.

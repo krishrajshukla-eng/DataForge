@@ -99,10 +99,25 @@ fun AuthScreen(
     // Simple on-device math check: a UX speed bump against casual automation only.
     // It is NOT server-verified security; real bot protection is Firebase App Check
     // with enforcement enabled in the Firebase console (see PRIVACY.md / README).
-    var challengeSeed by remember { mutableIntStateOf(Random.nextInt(1000, 9999)) }
-    val numA = remember(challengeSeed) { (challengeSeed % 8) + 2 }
-    val numB = remember(challengeSeed) { ((challengeSeed / 7) % 8) + 3 }
-    val expectedSum = numA + numB
+    var challengeSeed by remember { mutableIntStateOf(Random.nextInt(1000, 99999)) }
+    val numA = remember(challengeSeed) { (challengeSeed % 9) + 3 }
+    val numB = remember(challengeSeed) { ((challengeSeed / 7) % 8) + 2 }
+    val isMinus = remember(challengeSeed) { challengeSeed % 2 == 0 }
+    val bigA = maxOf(numA, numB)
+    val smallB = minOf(numA, numB)
+    val expectedSum = if (isMinus) bigA - smallB else numA + numB
+    val sumLabel = if (isMinus) "$bigA − $smallB" else "$numA + $numB"
+    // Galat koshish par rukawat: 3 galti = 30 second, phir dugni.
+    var botFails by remember { mutableIntStateOf(0) }
+    var lockedUntilMs by remember { mutableLongStateOf(0L) }
+    var lockLeftSec by remember { mutableIntStateOf(0) }
+    LaunchedEffect(lockedUntilMs) {
+        while (System.currentTimeMillis() < lockedUntilMs) {
+            lockLeftSec = ((lockedUntilMs - System.currentTimeMillis() + 999) / 1000).toInt()
+            kotlinx.coroutines.delay(500)
+        }
+        lockLeftSec = 0
+    }
     var robotCheckboxChecked by remember { mutableStateOf(false) }
     var challengeInput by remember(challengeSeed) { mutableStateOf("") }
     var humanVerified by remember { mutableStateOf(false) }
@@ -110,7 +125,7 @@ fun AuthScreen(
     var challengeIssuedAt by remember(challengeSeed) { mutableLongStateOf(System.currentTimeMillis()) }
 
     fun regenerateChallenge() {
-        challengeSeed = Random.nextInt(1000, 9999)
+        challengeSeed = Random.nextInt(1000, 99999)
         robotCheckboxChecked = false
         humanVerified = false
         botError = null
@@ -262,12 +277,12 @@ fun AuthScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Column {
                                     Text(
-                                        text = if (humanVerified) "Math check passed" else "Quick math check",
+                                        text = if (humanVerified) "I am not a robot ✓" else "I am not a robot",
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                         color = if (humanVerified) TrackDaAccent else SlateTextPrimary
                                     )
                                     Text(
-                                        text = "Slows casual bots. Real protection: Firebase App Check",
+                                        text = "Tick karo aur sum solve karo. Asal suraksha: Firebase App Check",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = SlateTextSecondary
                                     )
@@ -293,7 +308,7 @@ fun AuthScreen(
                                         challengeInput = it.filter { ch -> ch.isDigit() }.take(3)
                                         botError = null
                                     },
-                                    label = { Text("Solve: $numA + $numB = ?") },
+                                    label = { Text("Sum: $sumLabel = ?") },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     colors = OutlinedTextFieldDefaults.colors(
@@ -309,18 +324,30 @@ fun AuthScreen(
                                 OutlinedButton(
                                     onClick = {
                                         val elapsed = System.currentTimeMillis() - challengeIssuedAt
-                                        if (elapsed < 400L) {
-                                            botError = "Automated speed detected. Please solve normally."
-                                            regenerateChallenge()
-                                        } else if (challengeInput.trim().toIntOrNull() == expectedSum) {
-                                            humanVerified = true
-                                            botError = null
-                                            errorMessage = null
-                                        } else {
-                                            botError = "Incorrect answer. New challenge generated."
-                                            regenerateChallenge()
+                                        when {
+                                            lockLeftSec > 0 ->
+                                                botError = "Ruko, $lockLeftSec second baki hain."
+                                            elapsed < 900L -> {
+                                                botFails++
+                                                botError = "Bahut tez jawab — bot jaisi gati lagi. ($botFails/3)"
+                                                if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
+                                                regenerateChallenge()
+                                            }
+                                            challengeInput.trim().toIntOrNull() == expectedSum -> {
+                                                humanVerified = true
+                                                botFails = 0
+                                                botError = null
+                                                errorMessage = null
+                                            }
+                                            else -> {
+                                                botFails++
+                                                botError = "Sum ka jawab galat hai. Naya sum diya hai. ($botFails/3)"
+                                                if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
+                                                regenerateChallenge()
+                                            }
                                         }
                                     },
+                                    enabled = lockLeftSec == 0,
                                     modifier = Modifier
                                         .height(50.dp)
                                         .testTag("verify_human_button")
@@ -350,13 +377,20 @@ fun AuthScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Human interaction confirmed. Google Sign-In unlocked.",
+                                    text = "Bot jaanch poori — swagat hai! Sign-in khul gaya.",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TrackDaAccent
                                 )
                             }
                         }
 
+                        if (lockLeftSec > 0) {
+                            Text(
+                                text = "⏳ Bahut galat koshish ho gayi. $lockLeftSec second ruko, phir naya sum milega.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = TrackResearchAccent
+                            )
+                        }
                         if (botError != null) {
                             Text(
                                 text = botError!!,
@@ -392,7 +426,7 @@ fun AuthScreen(
                     onClick = {
                         if (!humanVerified) {
                             robotCheckboxChecked = true
-                            errorMessage = "Solve $numA + $numB above and tap Verify to unlock Google Sign-In."
+                            errorMessage = "Upar \u201cI am not a robot\u201d tick karo, sum $sumLabel solve karke Verify dabao."
                             return@Button
                         }
                         errorMessage = null
@@ -440,7 +474,7 @@ fun AuthScreen(
                         )
                     } else {
                         Text(
-                            text = if (humanVerified) "Sign in with Google" else "Verify Human & Sign in with Google",
+                            text = if (humanVerified) "Sign in with Google" else "Bot jaanch karke Google sign-in",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                     }
@@ -457,7 +491,7 @@ fun AuthScreen(
                 OutlinedButton(
                     onClick = {
                         when {
-                            !humanVerified -> errorMessage = "Pehle upar quick math check poora karo."
+                            !humanVerified -> errorMessage = "Pehle upar bot jaanch poora karo — tick aur sum."
                             regName.trim().length < 2 -> errorMessage = "Apna naam likho."
                             !regEmail.contains("@") -> errorMessage = "Sahi email likho."
                             regPassword.length < 6 -> errorMessage = "Password kam se kam 6 akshar ka rakho."
