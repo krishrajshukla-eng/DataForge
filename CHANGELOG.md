@@ -4,7 +4,19 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
-- DataForge naam ke paas news-channel jaisa LIVE nishan: halka blink, reduced-motion par sthir. Web header aur app top bar dono me.
+## [1.6.2] - 2026-12-18
+
+- **Wanda neeli, theme pasand yaad**: Wanda button laal se neela web + app dono me. App me Light, Dark, Eye Comfort (aur System) Theme Setting se badlein, pasand phone me save rehti hai, app band karke kholne par bhi wahi theme.
+- **Three-dots menu profile se alag**: aadmi (profile) icon par sirf profile khulta hai; three-dots par Settings, General, App History, Specification (version/device), Modification (kya badla), Logo aur Theme Setting (Dark/Light/Eye Comfort/System) khulta hai.
+- **Coding aur GATE asal me badhe**: app me coding challenges 22 se badh kar 50 (28 naye DataForge original, apne shabdo me, hint + reference solution + test rules ke saath) aur GATE questions 5 se badh kar 31 (26 naye original drill, CS + DA subjects, explanation ke saath). Jitna daava utna asal — Practice tab par ginti apne aap asal sankhya dikhati hai.
+- **Avatar sirf website par**: ladka-ladki avatar jodi Android app se hata di. Website ke upar wale hisse me original student ladka-ladki, laptop ke saath dost jaise, robot nahi; kisi tasveer/cartoon/brand ki copy nahi. App saaf aur halka.
+- **Duniya bhar ke Legend, desh ke saath**: kul 51 Legend — Bharat ke Ratan Tata, J.R.D. Tata, Narayana Murthy, Azim Premji, Sabeer Bhatia, Vinod Khosla aadi ke saath Canada, Japan, America, France, China, Britain, Finland, Netherlands, Poland, Greece aadi ke science/tech contributors; har card par desh saaf, seekh apne shabdo me, nakli quote nahi, legal photo ya monogram.
+- **Wanda bhasha chune**: Hinglish, Hindi, English — likhna aur bolna dono, web + app, pasand yaad rehti hai.
+- **Kagazi taiyaari**: PPT, research paper, report, patent aur publish ke liye saaf dastavej `docs/startup/PPT-Research-Patent-Ready.md`, imaandari se, jhootha daava nahi.
+- **Wanda asal AI agent jaise**: online pehle, ek provider fail ho to doosra/model phir koshish, baat-cheet yaad, sahi Hindi; offline gyaan se asal jawab, "online nahi mil raha" baar-baar nahi, sirf ek baar imaandari se.
+- **Humanised roop web + app**: garam kagaz jaisi satah, haath ke note jaisi halki tedhi khaasiyat, founder ki kahani, dost jaisi bhasha; har jagah ek jaisa AI wala roop nahi.
+- **App ke rang human-made jaise**: neon cyan/baijani chamak hata kar garam kagaz, gehara teal, terracotta aur olive rang; Dark, Light aur Eye Comfort teeno me saaf contrast, santulit professional roop.
+- DataForge naam ke paas news-channel jaisa LIVE nishan aur DF logo ki halki chamak/blink: reduced-motion par sthir. Web header/welcome aur app top bar/welcome dono me.
 
 ## [1.6.1] - 2026-12-18
 

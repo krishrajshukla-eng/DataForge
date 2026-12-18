@@ -76,8 +76,9 @@ import com.example.data.model.AiChatMessage
 import java.util.Locale
 
 /** Wanda's own red identity colour (original mark, no borrowed imagery). */
-val WandaRed = Color(0xFFC62828)
-private val WandaRedSoft = Color(0xFFFFEBEE)
+// Wanda ka rang neela (user ki pasand) — naam purana, rang naya
+val WandaRed = Color(0xFF1D4ED8)
+private val WandaRedSoft = Color(0xFFE3ECFD)
 
 private val WANDA_QUICK_PROMPTS = listOf(
     "Mera roadmap banao",
@@ -136,6 +137,7 @@ fun WandaScreen(
     val context = LocalContext.current
     var draft by rememberSaveable { mutableStateOf("") }
     var voiceOn by rememberSaveable { mutableStateOf(true) }
+    var wandaLang by rememberSaveable { mutableStateOf("hinglish") }
     var isListening by remember { mutableStateOf(false) }
     var micNote by remember { mutableStateOf<String?>(null) }
     var greeted by rememberSaveable { mutableStateOf(false) }
@@ -161,7 +163,7 @@ fun WandaScreen(
         // wo bhi na mile to Indian English. Raftaar/pitch swabhavik rakho.
         val hindiVoice = runCatching {
             tts.voices
-                ?.filter { it.locale.language == "hi" }
+                ?.filter { it.locale.language == if (wandaLang == "english") "en" else "hi" }
                 ?.sortedWith(
                     compareBy(
                         { if (it.locale.country == "IN") 0 else 1 },
@@ -173,7 +175,7 @@ fun WandaScreen(
         if (hindiVoice != null) {
             tts.voice = hindiVoice
         } else {
-            val result = tts.setLanguage(Locale("hi", "IN"))
+            val result = tts.setLanguage(Locale(if (wandaLang == "english") "en" else "hi", "IN"))
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                 tts.setLanguage(Locale("en", "IN"))
             }
@@ -379,13 +381,26 @@ fun WandaScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Bhasha:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
+                    AssistChip(
+                        onClick = { wandaLang = code },
+                        label = { Text(if (wandaLang == code) "✓ $label" else label) }
+                    )
+                }
+            }
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(WANDA_QUICK_PROMPTS) { prompt ->
                     AssistChip(
-                        onClick = { if (!isLoading) onSendMessage(prompt) },
+                        onClick = { if (!isLoading) onSendMessage("[lang:$wandaLang] " + prompt) },
                         label = { Text(prompt, style = MaterialTheme.typography.labelSmall) }
                     )
                 }
@@ -488,7 +503,7 @@ fun WandaScreen(
                             val textToSend = draft.trim()
                             if (textToSend.isNotEmpty() && !isLoading) {
                                 draft = ""
-                                onSendMessage(textToSend)
+                                onSendMessage("[lang:$wandaLang] " + textToSend)
                             }
                         },
                         enabled = draft.isNotBlank() && !isLoading,

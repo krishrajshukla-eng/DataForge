@@ -30,6 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -153,6 +158,45 @@ fun LiveBadge(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.ExtraBold,
             color = Color.White
+        )
+    }
+}
+
+/** DF logo ki halki chamak: dheere alpha badalta hai, reduced-motion par sthir. */
+@Composable
+fun rememberLogoBlinkAlpha(): Float {
+    val reducedMotion = rememberReducedMotion()
+    val transition = rememberInfiniteTransition(label = "dfLogoBlink")
+    val alpha by transition.animateFloat(
+        initialValue = 1f,
+        targetValue = if (reducedMotion) 1f else 0.68f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "dfLogoAlpha"
+    )
+    return alpha
+}
+
+/** Chhota DF logo nishan jo halka blink karta hai. */
+@Composable
+fun DfLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
+    val alpha = rememberLogoBlinkAlpha()
+    Box(
+        modifier = modifier
+            .size(size)
+            .graphicsLayer { this.alpha = alpha }
+            .clip(RoundedCornerShape(9.dp))
+            .background(MaterialTheme.colorScheme.primary)
+            .semantics { contentDescription = "DataForge DF logo" },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "DF",
+            color = MaterialTheme.colorScheme.onPrimary,
+            fontWeight = FontWeight.Black,
+            fontSize = 13.sp
         )
     }
 }

@@ -202,7 +202,7 @@ fun LearnScreen(
                         title = "Ask AI Sathi",
                         subtitle = "Instant study & code help",
                         icon = Icons.Rounded.AutoAwesome,
-                        accent = Color(0xFFA78BFA),
+                        accent = Color(0xFF7A5C7E),
                         onClick = onQuickOpenAiSathi,
                         testTag = "quick_tile_ai_sathi",
                         modifier = Modifier.weight(1f)
@@ -371,7 +371,7 @@ private fun LearnHeroCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         color = Color(0xFF0F172A),
-        border = BorderStroke(1.dp, Color(0xFF223047))
+        border = BorderStroke(1.dp, Color(0xFF6E5F4E))
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Image(
@@ -430,7 +430,7 @@ private fun LearnHeroCard(
                         .height(8.dp)
                         .clip(RoundedCornerShape(50)),
                     color = CyanPrimaryDark,
-                    trackColor = Color(0xFF1E293B)
+                    trackColor = Color(0xFF4A3D30)
                 )
             }
         }

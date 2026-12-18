@@ -228,6 +228,12 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                         }
                         Text(legend.name, style = MaterialTheme.typography.titleMedium)
                         Text(
+                            "Desh: " + legend.country,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
                             legend.category,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.tertiary,

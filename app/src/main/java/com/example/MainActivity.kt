@@ -19,11 +19,11 @@ import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.rememberBreathingScale
 import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
-import com.example.ui.components.AvatarPairCard
 import com.example.ui.components.LegendCreditText
 import com.example.ui.components.LegendPhoto
+import com.example.ui.components.DfLogoMark
 import com.example.ui.components.LiveBadge
-import com.example.ui.components.avatarPairMessage
+import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
@@ -84,7 +84,10 @@ import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material.icons.outlined.ZoomOut
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -109,7 +112,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -194,8 +196,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            var themeMode by rememberSaveable { mutableStateOf("dark") } // dark | light | eye
-            val isDarkTheme = themeMode == "dark"
+            val themePrefs = remember { getSharedPreferences("df_settings", Context.MODE_PRIVATE) }
+            var themeMode by rememberSaveable {
+                mutableStateOf(themePrefs.getString("theme_mode", "dark") ?: "dark")
+            } // dark | light | eye | system — pasand yaad rehti hai
+            val setThemeMode: (String) -> Unit = { mode ->
+                themeMode = mode
+                themePrefs.edit().putString("theme_mode", mode).apply()
+            }
+            val systemDark = isSystemInDarkTheme()
+            val isDarkTheme = themeMode == "dark" || (themeMode == "system" && systemDark)
             var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
 
             val baseDensity = LocalDensity.current
@@ -218,7 +228,9 @@ class MainActivity : ComponentActivity() {
                             onZoomIn = { zoomScale = (zoomScale + 0.1f).coerceAtMost(MAX_ZOOM) },
                             onZoomOut = { zoomScale = (zoomScale - 0.1f).coerceAtLeast(MIN_ZOOM) },
                             onResetZoom = { zoomScale = 1.0f },
-                            onToggleTheme = { themeMode = when (themeMode) { "dark" -> "light"; "light" -> "eye"; else -> "dark" } }
+                            onToggleTheme = { setThemeMode(when (themeMode) { "dark" -> "light"; "light" -> "eye"; "eye" -> "system"; else -> "dark" }) },
+                            themeMode = themeMode,
+                            onThemeChange = setThemeMode
                         )
                     }
                 }
@@ -229,6 +241,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun AppNavigation(
+    themeMode: String,
+    onThemeChange: (String) -> Unit,
     isDarkTheme: Boolean,
     zoomScale: Float,
     onZoomIn: () -> Unit,
@@ -279,6 +293,8 @@ private fun AppNavigation(
                 onZoomOut = onZoomOut,
                 onResetZoom = onResetZoom,
                 onToggleTheme = onToggleTheme,
+                themeMode = themeMode,
+                onThemeChange = onThemeChange,
                 welcomeLang = welcomeLang
             )
         }
@@ -298,6 +314,8 @@ private fun DataForgeMainShell(
     onZoomOut: () -> Unit,
     onResetZoom: () -> Unit,
     onToggleTheme: () -> Unit,
+    themeMode: String = "dark",
+    onThemeChange: (String) -> Unit = {},
     welcomeLang: String = "hinglish"
 ) {
     val context = LocalContext.current
@@ -367,18 +385,11 @@ private fun DataForgeMainShell(
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showThreeDotsMenu by remember { mutableStateOf(false) }
+    var settingsSection by remember { mutableStateOf<String?>(null) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
     var isWideScreenDevice by remember { mutableStateOf(false) }
-    var avatarDismissed by rememberSaveable { mutableStateOf(false) }
-    var avatarMinutes by rememberSaveable { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
-        val startedAt = System.currentTimeMillis()
-        while (true) {
-            avatarMinutes = (System.currentTimeMillis() - startedAt) / 60000L
-            kotlinx.coroutines.delay(60000L)
-        }
-    }
 
     val profile = (profileState as? UiState.Success)?.data
     val zoomPercent = (zoomScale * 100f).roundToInt()
@@ -540,6 +551,8 @@ private fun DataForgeMainShell(
                     title = {
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
+                                DfLogoMark()
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = "DataForge",
                                     style = MaterialTheme.typography.titleLarge
@@ -549,7 +562,7 @@ private fun DataForgeMainShell(
                             }
                             Text(
                                 text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
-                                else "${currentTab.label} Studio • $zoomPercent%",
+                                else "${currentTab.label} • dost ke saath seekho • $zoomPercent%",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                             )
@@ -595,17 +608,37 @@ private fun DataForgeMainShell(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Person,
-                                contentDescription = "Account, theme and zoom settings"
+                                contentDescription = "Mera profile"
                             )
                         }
-                        IconButton(
-                            onClick = { showProfileDialog = true },
-                            modifier = Modifier.testTag("account_three_dots_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.MoreVert,
-                                contentDescription = "Mera profile menu"
-                            )
+                        Box {
+                            IconButton(
+                                onClick = { showThreeDotsMenu = true },
+                                modifier = Modifier.testTag("account_three_dots_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.MoreVert,
+                                    contentDescription = "Settings menu"
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showThreeDotsMenu,
+                                onDismissRequest = { showThreeDotsMenu = false }
+                            ) {
+                                listOf(
+                                    "Settings", "General", "App History", "Specification",
+                                    "Modification", "Logo", "Theme Setting"
+                                ).forEach { item ->
+                                    DropdownMenuItem(
+                                        text = { Text(item) },
+                                        onClick = {
+                                            showThreeDotsMenu = false
+                                            settingsSection = item
+                                        },
+                                        modifier = Modifier.testTag("three_dots_" + item.lowercase().replace(" ", "_"))
+                                    )
+                                }
+                            }
                         }
                     }
                 )
@@ -821,22 +854,120 @@ private fun DataForgeMainShell(
                 }
                 }
             }
-            if (!effectiveOwnerMode && !avatarDismissed) {
-                AvatarPairCard(
-                    message = avatarPairMessage(
-                        minutes = avatarMinutes,
-                        lang = welcomeLang,
-                        name = (profile?.displayName ?: userDisplayName).substringBefore(" ")
-                    ),
-                    onClose = { avatarDismissed = true },
-                    compact = true,
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(start = 12.dp, bottom = 12.dp)
-                        .widthIn(max = 270.dp)
-                )
-            }
         }
+    }
+
+    val currentSettingsSection = settingsSection
+    if (currentSettingsSection != null) {
+        AlertDialog(
+            onDismissRequest = { settingsSection = null },
+            title = { Text(currentSettingsSection) },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    when (currentSettingsSection) {
+                        "Theme Setting" -> {
+                            Text("Apne hisaab se theme chuno. Pasand yaad rahegi.")
+                            listOf(
+                                "dark" to "Dark — raat / kam roshni",
+                                "light" to "Light — din / kagaz jaisa",
+                                "eye" to "Eye Comfort — aankh ke liye naram",
+                                "system" to "System — phone ke hisaab se"
+                            ).forEach { (mode, label) ->
+                                OutlinedButton(
+                                    onClick = { onThemeChange(mode) },
+                                    modifier = Modifier.fillMaxWidth().testTag("theme_option_" + mode)
+                                ) {
+                                    Text((if (themeMode == mode) "✓ " else "") + label)
+                                }
+                            }
+                        }
+                        "Specification" -> {
+                            Text("App: DataForge")
+                            Text("Version: 1.6.2 (10)")
+                            Text("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
+                            Text("Android: " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")")
+                            Text("Package: com.aistudio.dataforge.qrxmvd")
+                            Text("Sections: Learn, Practice, Career, Refreshment, Plans, AI Helper, News, Hackathon, Help & Feedback")
+                            Text("Coding challenges: " + (CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size + NotebookAndChallengeCatalog.challenges.size))
+                            Text("GATE questions: " + CareerAndWellnessCatalog.gateQuestions.size)
+                        }
+                        "App History" -> {
+                            Text("Tumhari padhai ka hisaab, isi account ka:")
+                            Text("Modules pure: " + (profile?.completedTopicIds?.size ?: 0) + "/" + CurriculumCatalog.topics.size)
+                            Text("Problems solve: " + (profile?.solvedChallengeIds?.size ?: 0))
+                            Text("Quiz koshish: " + ((quizAttemptsState as? UiState.Success)?.data?.size ?: 0))
+                            Text("XP: " + (profile?.xp ?: 0))
+                            Text(
+                                "AI sawal ka text history me nahi rakha jata.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showProgressReport = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Progress Report kholo") }
+                        }
+                        "Modification" -> {
+                            Text("Version 1.6.2 me kya badla:")
+                            Text("• Avatar sirf website par, app saaf aur halka")
+                            Text("• App ke garam, human-made rang; DF logo blink + LIVE nishan")
+                            Text("• 51 Legend desh ke saath; coding 50, GATE 31")
+                            Text("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi")
+                            Text("• Three-dots Settings menu profile se alag")
+                        }
+                        "Logo" -> {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                DfLogoMark(size = 56.dp)
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("DataForge", style = MaterialTheme.typography.titleLarge)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        LiveBadge()
+                                    }
+                                    Text("Legend Organizational Unit")
+                                    Text("Developed and Designed by Krishraj Shukla")
+                                }
+                            }
+                        }
+                        "General" -> {
+                            Text("Bhasha: Wanda me Hinglish, Hindi ya English chun sakte ho.")
+                            Text("Zoom abhi: " + zoomPercent + "%")
+                            OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
+                                Text("Zoom 100% karo")
+                            }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showHelpDialog = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Help & Feedback") }
+                        }
+                        else -> {
+                            Text("Theme, zoom aur madad — sab yahin se.")
+                            OutlinedButton(
+                                onClick = { settingsSection = "Theme Setting" },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Theme Setting") }
+                            OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
+                                Text("Zoom 100% karo (abhi " + zoomPercent + "%)")
+                            }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showHelpDialog = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Help & Feedback") }
+                            OutlinedButton(
+                                onClick = { settingsSection = null; showDeleteDataDialog = true },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Delete My Data") }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { settingsSection = null }) { Text("Band karo") }
+            }
+        )
     }
 
     if (showProfileDialog) {
@@ -1191,7 +1322,7 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(999.dp))
                     .background(
-                        if (selected) androidx.compose.ui.graphics.Color(0xFF14532D)
+                        if (selected) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.surfaceContainerLow
                     )
                     .selectable(selected = selected, role = Role.Tab) { onSelect(tab) }
@@ -1207,7 +1338,7 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
                         contentDescription = tab.label,
                         modifier = Modifier.size(17.dp),
-                        tint = if (selected) androidx.compose.ui.graphics.Color.White
+                        tint = if (selected) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
@@ -1215,7 +1346,7 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                         ),
-                        color = if (selected) androidx.compose.ui.graphics.Color.White
+                        color = if (selected) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1
                     )
@@ -1461,19 +1592,16 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
     )
     val legends = welcomeIds.mapNotNull { id -> RefreshmentCatalog.legends.firstOrNull { it.id == id } }
     var index by rememberSaveable { mutableIntStateOf(0) }
-    var avatarDismissed by rememberSaveable { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) {
             kotlinx.coroutines.delay(2200)
             if (legends.isNotEmpty()) index = (index + 1) % legends.size
         }
     }
-    val colors = listOf(
-        androidx.compose.ui.graphics.Color(0xFF4ADE80),
-        androidx.compose.ui.graphics.Color(0xFF38BDF8),
-        androidx.compose.ui.graphics.Color(0xFFE2E8F0),
-        androidx.compose.ui.graphics.Color(0xFFFB923C)
-    )
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val colors = listOf(primaryColor, secondaryColor, tertiaryColor, secondaryColor)
     val legend = legends.getOrNull(index)
 
     @Composable
@@ -1483,37 +1611,44 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            val logoAlpha = rememberLogoBlinkAlpha()
             Text(
                 "DF",
                 style = MaterialTheme.typography.displayLarge,
                 color = colors[index % colors.size],
-                fontWeight = FontWeight.Black
+                fontWeight = FontWeight.Black,
+                modifier = Modifier.graphicsLayer { alpha = logoAlpha }
             )
             Spacer(modifier = Modifier.height(12.dp))
             if (stage == 0) {
-                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
+                val greeting = when (lang) {
+                    "english" -> "Welcome, friend — learn a little every day, go far."
+                    "hindi" -> "स्वागत है दोस्त — रोज़ थोड़ा सीखो, बहुत आगे जाओ।"
+                    else -> "Aaiye dost — roz thoda seekho, rukna nahi hai, bahut aage jana hai."
+                }
                 Text(
-                    avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
+                    greeting,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = androidx.compose.ui.graphics.Color(0xFFFB923C),
+                    color = MaterialTheme.colorScheme.secondary,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                Text("Bhasha / Language", style = MaterialTheme.typography.labelLarge, color = androidx.compose.ui.graphics.Color.White)
+                Text("Bhasha / Language", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
                         val selected = lang == code
                         OutlinedButton(
                             onClick = { onLangChange(code) },
                             colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = if (selected) androidx.compose.ui.graphics.Color(0xFF14532D)
-                                    else androidx.compose.ui.graphics.Color(0xFF111827),
-                                contentColor = androidx.compose.ui.graphics.Color.White
+                                containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surface,
+                                contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                             ),
                             border = BorderStroke(
                                 2.dp,
-                                if (selected) androidx.compose.ui.graphics.Color(0xFF4ADE80)
-                                else androidx.compose.ui.graphics.Color(0xFFCBD5E1)
+                                if (selected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.outline
                             )
                         ) { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
                     }
@@ -1521,13 +1656,13 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                 Text(
                     "Engineer ne engineer ke liye banaya hai",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = androidx.compose.ui.graphics.Color(0xFFE2E8F0)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 if (legend != null) {
                     Surface(
                         shape = RoundedCornerShape(24.dp),
-                        color = androidx.compose.ui.graphics.Color(0xFF111827),
+                        color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, colors[index % colors.size])
                     ) {
                         Column(
@@ -1536,11 +1671,11 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             LegendPhoto(legend = legend, sizeDp = 104)
-                            Text(legend.name, style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White, textAlign = TextAlign.Center)
-                            Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFFE2E8F0), textAlign = TextAlign.Center)
+                            Text(legend.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
+                            Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                             LegendCreditText(
                                 legend = legend,
-                                color = androidx.compose.ui.graphics.Color(0xFFBFDBFE)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -1552,7 +1687,7 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
                 Text(
                     "Explore dabane par bot protection jaanch shuru hogi — quick math check aur App Check, imaandari se.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = androidx.compose.ui.graphics.Color(0xFFCBD5E1),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
             } else {
@@ -1580,46 +1715,15 @@ private fun WelcomeScreen(stage: Int, lang: String, onLangChange: (String) -> Un
             Text(
                 "Developed and Designed by Krishraj Shukla — ek student engineer, tumhaare jaise doston ke liye ☕",
                 style = MaterialTheme.typography.bodySmall,
-                color = androidx.compose.ui.graphics.Color(0xFFE2E8F0),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
         }
     }
 
-    Surface(modifier = Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFF070B14)) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            if (maxWidth >= 760.dp) {
-                Row(
-                    modifier = Modifier.fillMaxSize().padding(20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    WelcomeContent(modifier = Modifier.weight(1.25f))
-                    if (!avatarDismissed) {
-                        AvatarPairCard(
-                            message = avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
-                            onClose = { avatarDismissed = true },
-                            modifier = Modifier.widthIn(min = 280.dp, max = 330.dp)
-                        )
-                    }
-                }
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    WelcomeContent(modifier = Modifier.fillMaxWidth(), scrollable = false)
-                    if (!avatarDismissed) {
-                        AvatarPairCard(
-                            message = avatarPairMessage(minutes = 0L, lang = lang, name = "boss"),
-                            onClose = { avatarDismissed = true },
-                            compact = true,
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)
-                        )
-                    }
-                }
-            }
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            WelcomeContent(modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth())
         }
     }
 }

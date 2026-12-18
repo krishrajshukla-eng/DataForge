@@ -359,8 +359,17 @@ class DataForgeViewModel(
 
     // --- WANDA HELPER ---
 
+    private var wandaOfflineNoticeShown = false
+
     fun sendWandaMessage(rawText: String) {
-        val trimmed = rawText.trim().take(1000)
+        val langTag = Regex("^\\[lang:(hinglish|hindi|english)]\\s*").find(rawText.trim())
+        val wandaLang = langTag?.groupValues?.get(1) ?: "hinglish"
+        val langInstruction = when (wandaLang) {
+            "hindi" -> "Jawab Devanagari Hindi me do. "
+            "english" -> "Reply in simple English. "
+            else -> "Jawab Roman Hindi (Hinglish) me do, aasan English shabd mila sakte ho. "
+        }
+        val trimmed = rawText.trim().removePrefix(langTag?.value ?: "").take(1000)
         if (trimmed.isEmpty() || _wandaLoading.value) return
         val historySnapshot = _wandaMessages.value.map { it.isUser to it.text }
         _wandaMessages.value = _wandaMessages.value +
@@ -370,11 +379,25 @@ class DataForgeViewModel(
 
         viewModelScope.launch {
             try {
-                val reply = aiService.streamWandaReply(
-                    historyPairs = historySnapshot,
-                    userMessage = trimmed,
-                    onChunk = { partial -> _wandaStreamingText.value = partial }
-                ).trim()
+                var reply = ""
+                var lastError: Exception? = null
+                // Online pehle, ek baar phir koshish — turant haar nahi.
+                for (attempt in 0..1) {
+                    try {
+                        reply = aiService.streamWandaReply(
+                            historyPairs = historySnapshot,
+                            userMessage = langInstruction + trimmed,
+                            onChunk = { partial -> _wandaStreamingText.value = partial }
+                        ).trim()
+                        if (reply.isNotEmpty()) break
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        lastError = e
+                        if (attempt == 0) kotlinx.coroutines.delay(1200)
+                    }
+                }
+                if (reply.isEmpty() && lastError != null) throw lastError!!
                 val finalReply = reply.ifEmpty { WandaLocalKnowledge.answer(trimmed) }
                 _wandaMessages.value = _wandaMessages.value +
                     AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = finalReply)
@@ -386,8 +409,10 @@ class DataForgeViewModel(
                 _wandaMessages.value = _wandaMessages.value + AiChatMessage(
                     id = UUID.randomUUID().toString(),
                     isUser = false,
-                    text = "Online AI abhi nahi mil raha, lekin main yahin se madad karti hu. " +
-                        WandaLocalKnowledge.answer(trimmed)
+                    text = (if (wandaOfflineNoticeShown) "" else {
+                        wandaOfflineNoticeShown = true
+                        "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu. "
+                    }) + WandaLocalKnowledge.answer(trimmed)
                 )
             } finally {
                 _wandaStreamingText.value = null

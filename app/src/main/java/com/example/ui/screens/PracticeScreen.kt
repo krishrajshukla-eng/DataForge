@@ -96,11 +96,11 @@ private enum class StatusFilter(val label: String) {
 private fun platformAccentColor(platform: ProblemPlatform): Color = when (platform) {
     ProblemPlatform.LEETCODE -> TrackDeAccent
     ProblemPlatform.HACKERRANK -> TrackDaAccent
-    ProblemPlatform.GEEKSFORGEEKS -> Color(0xFF22C55E)
-    ProblemPlatform.CODEFORCES -> Color(0xFF38BDF8)
-    ProblemPlatform.CODECHEF -> Color(0xFFFB923C)
-    ProblemPlatform.INTERVIEWBIT -> Color(0xFF2DD4BF)
-    ProblemPlatform.KAGGLE -> Color(0xFFA78BFA)
+    ProblemPlatform.GEEKSFORGEEKS -> Color(0xFF3E7C4F)
+    ProblemPlatform.CODEFORCES -> Color(0xFF2E6E8E)
+    ProblemPlatform.CODECHEF -> Color(0xFFB85C38)
+    ProblemPlatform.INTERVIEWBIT -> Color(0xFF2E7D6B)
+    ProblemPlatform.KAGGLE -> Color(0xFF7A5C7E)
     ProblemPlatform.DATAFORGE -> TrackDsAccent
 }
 
@@ -624,7 +624,7 @@ fun PracticeScreen(
                             focusedContainerColor = CodeSurfaceBg,
                             unfocusedContainerColor = CodeSurfaceBg,
                             focusedBorderColor = accent,
-                            unfocusedBorderColor = Color(0xFF1E293B),
+                            unfocusedBorderColor = Color(0xFF8A7967),
                             cursorColor = accent
                         )
                     )
