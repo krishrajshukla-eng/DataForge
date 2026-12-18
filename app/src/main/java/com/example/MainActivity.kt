@@ -122,6 +122,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -150,7 +151,6 @@ import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.ResearchFeedScreen
 import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
-import com.example.ui.screens.WandaMark
 import com.example.ui.screens.WandaRed
 import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
@@ -1406,7 +1406,7 @@ private fun WandaFab(onClick: () -> Unit) {
         interactionSource = interaction,
         containerColor = WandaRed,
         contentColor = androidx.compose.ui.graphics.Color.White,
-        icon = { WandaMark(modifier = Modifier.size(26.dp)) },
+        icon = { Text("🕵️‍♀️", fontSize = 22.sp) },
         text = { Text("Wanda") },
         modifier = Modifier
             .graphicsLayer {
