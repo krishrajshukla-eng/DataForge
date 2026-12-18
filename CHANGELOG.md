@@ -9,7 +9,7 @@ All notable changes to **DataForge** are documented in this file.
 - **Contrast sudhaar**: Dark/Light/Eye Comfort teeno me header, nav, filter chip, card text, button aur language select saaf dikhta hai. Bhasha/Language box safed-par-safed wala dosh khatam.
 - **Legend legal photo**: Welcome + Refreshment me 14 Legend ki legal photo credit/license/source ke saath (Wikimedia Commons/GODL/public domain/CC). C.V. Raman aur Soichiro Honda ki pakki duniya-bhar legal photo nahi mili, isliye monogram + kaaran imaandari se. Photo load na ho to monogram fallback.
 - **Avatar ladka-ladki jodi**: original tech-dress avatar dost khaali jagah me, aate hi welcome, naam lekar "RUKNA NHI H, AAPKO BHOT AAGE JANA H", 45 minute chai, 1 ghanta rukna nahi, 2 ghante "Aaj mood me ho boss, aag laga doge" — beech me apne shabdo ke motivational thoughts, band karne ka option, chuni bhasha.
-- **Vibe Coding + nayi languages**: Learn me AI ke saath code karna, prompt likhna, code jaanchna, galti sudharna, advanced banna; Rust, Go, Kotlin, TypeScript, SQL Advanced official guide + practice link ke saath, web + app.
+- **Vibe Coding + nayi languages**: Learn me AI ke saath code karna, prompt likhna, code jaanchna, galti sudharna, advanced banna; Rust, Go, Kotlin, TypeScript, SQL Advanced, ML, Data Science, DSA — har topic ka ek jaisa roop Official Guide, Video, Practice, web + app.
 - **Certificate/profile**: Mera Profile aur Plans me saaf likha hai certificate ke liye profile share karein, naam/progress certificate par aayega, Premium/Pro ke saath, self-progress certificate degree nahi.
 
 ## [1.6.0] - 2026-12-18

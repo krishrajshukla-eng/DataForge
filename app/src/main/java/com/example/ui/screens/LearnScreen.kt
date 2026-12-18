@@ -292,8 +292,8 @@ fun LearnScreen(
                     }
                     item {
                         SectionHeader(
-                            title = "Nayi languages — official guide + practice",
-                            subtitle = "Rust, Go, Kotlin, TypeScript, SQL Advanced — legal official source hi"
+                            title = "Har topic ek jaisa: Guide, Video, Practice",
+                            subtitle = "SQL, ML, Data Science, DSA aur nayi languages — legal official source hi"
                         )
                     }
                     items(NEW_LANGUAGES, key = { it.name }) { lang ->
@@ -610,6 +610,7 @@ private data class LanguageGuide(
     val name: String,
     val why: String,
     val guideUrl: String,
+    val videoUrl: String,
     val practiceUrl: String
 )
 
@@ -621,13 +622,20 @@ private val VIBE_CODING_STEPS = listOf(
 )
 
 private val NEW_LANGUAGES = listOf(
-    LanguageGuide("Rust", "Ownership, borrowing, error handling — tez aur surakshit system code.", "https://doc.rust-lang.org/book/", "https://github.com/rust-lang/rustlings"),
-    LanguageGuide("Go", "Backend, API aur cloud tools — saaf bhasha, tez compile.", "https://go.dev/learn/", "https://go.dev/tour/"),
-    LanguageGuide("Kotlin", "Android aur backend — null safety, coroutines, Compose ki neev.", "https://kotlinlang.org/docs/home.html", "https://play.kotlinlang.org/"),
-    LanguageGuide("TypeScript", "JavaScript me type suraksha — bade project me galti pehle pakdo.", "https://www.typescriptlang.org/docs/handbook/intro.html", "https://www.typescriptlang.org/play"),
-    LanguageGuide("SQL Advanced", "Join, index, transaction, window function — data kaam ke liye.", "https://www.postgresql.org/docs/current/tutorial.html", "https://sqlbolt.com/")
+    LanguageGuide("Python", "Data, automation aur ML ki neev.", "https://docs.python.org/3/tutorial/", "https://www.youtube.com/results?search_query=Python+beginner+course+freeCodeCamp", "https://www.hackerrank.com/domains/python"),
+    LanguageGuide("JavaScript", "Web ka dil — browser aur Node dono.", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "https://www.youtube.com/results?search_query=JavaScript+beginner+course+The+Net+Ninja", "https://www.hackerrank.com/domains/javascript"),
+    LanguageGuide("TypeScript", "JavaScript me type suraksha — bade project me galti pehle pakdo.", "https://www.typescriptlang.org/docs/handbook/intro.html", "https://www.youtube.com/results?search_query=TypeScript+beginner+course+freeCodeCamp", "https://www.typescriptlang.org/play"),
+    LanguageGuide("Java", "Backend aur Android ki purani majboot neev.", "https://dev.java/learn/", "https://www.youtube.com/results?search_query=Java+beginner+course+freeCodeCamp", "https://www.hackerrank.com/domains/java"),
+    LanguageGuide("Kotlin", "Android aur backend — null safety, coroutines, Compose ki neev.", "https://kotlinlang.org/docs/home.html", "https://www.youtube.com/results?search_query=Kotlin+beginner+course+Android+freeCodeCamp", "https://play.kotlinlang.org/"),
+    LanguageGuide("C++", "DSA aur system code ke liye tez bhasha.", "https://www.learncpp.com/", "https://www.youtube.com/results?search_query=C%2B%2B+beginner+course+freeCodeCamp", "https://www.hackerrank.com/domains/cpp"),
+    LanguageGuide("Rust", "Ownership, borrowing, error handling — tez aur surakshit system code.", "https://doc.rust-lang.org/book/", "https://www.youtube.com/results?search_query=Rust+beginner+course+freeCodeCamp", "https://github.com/rust-lang/rustlings"),
+    LanguageGuide("Go", "Backend, API aur cloud tools — saaf bhasha, tez compile.", "https://go.dev/learn/", "https://www.youtube.com/results?search_query=Go+Golang+beginner+course+freeCodeCamp", "https://go.dev/tour/"),
+    LanguageGuide("SQL Advanced", "Join, index, transaction, window function — data kaam ke liye.", "https://www.postgresql.org/docs/current/tutorial.html", "https://www.youtube.com/results?search_query=advanced+SQL+window+functions+index+tutorial", "https://sqlbolt.com/"),
+    LanguageGuide("ML", "Model, training, evaluation — Google ML crash course se shuru karo.", "https://developers.google.com/machine-learning/crash-course", "https://www.youtube.com/results?search_query=machine+learning+course+freeCodeCamp", "https://www.kaggle.com/learn"),
+    LanguageGuide("Data Science", "Pandas se data saaf karna, groupby, merge aur chart banana.", "https://pandas.pydata.org/docs/user_guide/index.html", "https://www.youtube.com/results?search_query=data+science+python+pandas+course+freeCodeCamp", "https://www.kaggle.com/learn/pandas"),
+    LanguageGuide("DSA", "Array, tree, graph, sorting — interview ki neev.", "https://www.geeksforgeeks.org/data-structures/", "https://www.youtube.com/results?search_query=data+structures+algorithms+course+freeCodeCamp", "https://leetcode.com/problemset/"),
+    LanguageGuide("HTML & CSS", "Accessible, semantic web page aur styling.", "https://developer.mozilla.org/en-US/docs/Learn_web_development", "https://www.youtube.com/results?search_query=HTML+CSS+beginner+project+freeCodeCamp", "https://www.frontendmentor.io/challenges")
 )
-
 @Composable
 private fun VibeInfoCard(title: String, body: String) {
     Surface(
@@ -659,7 +667,8 @@ private fun LanguageCard(lang: LanguageGuide) {
             Text(lang.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(lang.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { open(lang.guideUrl) }, modifier = Modifier.weight(1f)) { Text("Official guide") }
+                Button(onClick = { open(lang.guideUrl) }, modifier = Modifier.weight(1f)) { Text("Guide") }
+                OutlinedButton(onClick = { open(lang.videoUrl) }, modifier = Modifier.weight(1f)) { Text("Video") }
                 OutlinedButton(onClick = { open(lang.practiceUrl) }, modifier = Modifier.weight(1f)) { Text("Practice") }
             }
         }
