@@ -209,7 +209,7 @@ fun AuthScreen(
                             color = SlateTextPrimary
                         )
                         Text(
-                            text = "DS • Data Engineering • Analytics • AI Sathi",
+                            text = "DS • Data Engineering • Analytics • Wanda",
                             style = MaterialTheme.typography.labelMedium,
                             color = CyanPrimaryDark
                         )
@@ -225,7 +225,7 @@ fun AuthScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Offline quizzes, LeetCode & HackerRank drills, GATE CS/DA prep, AI Sathi mentorship, Career & Recruiter lab, and live research frontiers.",
+                    text = "Offline quizzes, LeetCode & HackerRank drills, GATE CS/DA prep, Wanda mentorship, Career & Recruiter lab, and live research frontiers.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = SlateTextSecondary
                 )
@@ -558,7 +558,7 @@ fun AuthScreen(
                 AuthFeatureHighlight(
                     icon = Icons.Rounded.AutoAwesome,
                     tint = TrackDaAccent,
-                    title = "AI Sathi + Candidate & Recruiter Interviews",
+                    title = "Wanda + Candidate & Recruiter Interviews",
                     subtitle = "24/7 mentor chat plus capability evaluation across industrial sectors."
                 )
                 Spacer(modifier = Modifier.height(10.dp))

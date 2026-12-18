@@ -71,6 +71,8 @@ import com.example.data.model.InteractiveNotebook
 import com.example.data.model.LearningTrack
 import com.example.data.model.UserProfile
 import com.example.ui.components.AccentPill
+import com.example.ui.components.DailyChallengeCard
+import com.example.ui.components.EngineerJourneyCard
 import com.example.ui.components.MetricBadgeTile
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.SlidingSectionPager
@@ -129,6 +131,10 @@ fun LearnScreen(
                 dailyMinutes = profile?.dailyMinutes?.toInt() ?: 45
             )
         }
+
+        item { EngineerJourneyCard() }
+
+        item { DailyChallengeCard() }
 
         item {
             Row(
@@ -203,12 +209,12 @@ fun LearnScreen(
                         modifier = Modifier.weight(1f)
                     )
                     QuickActionTile(
-                        title = "Ask AI Sathi",
-                        subtitle = "Instant study & code help",
+                        title = "Wanda se poochho",
+                        subtitle = "Padhai, code aur career madad",
                         icon = Icons.Rounded.AutoAwesome,
                         accent = Color(0xFF7A5C7E),
                         onClick = onQuickOpenAiSathi,
-                        testTag = "quick_tile_ai_sathi",
+                        testTag = "quick_tile_wanda",
                         modifier = Modifier.weight(1f)
                     )
                 }

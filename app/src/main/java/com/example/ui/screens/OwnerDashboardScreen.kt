@@ -130,7 +130,7 @@ private val ECOSYSTEM_LAYERS = listOf(
         badge = "AI TIER",
         accent = TrackResearchAccent,
         components = listOf(
-            "Firebase AI Logic (No exposed client API keys) powering AI Sathi & Interview Evaluator",
+            "Firebase AI Logic (No exposed client API keys) powering Wanda & Interview Evaluator",
             "Primary Model (gemini-4-hydrogen) + Automatic Failover (gemini-3.5-flash-lite)",
             "Streaming Token Responses with Strict Timeout & Cancellation Guards"
         ),

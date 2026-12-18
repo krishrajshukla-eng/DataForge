@@ -4,6 +4,21 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.9] - 2026-12-18
+
+- **XP ek hi baar**: topic ya challenge dobara complete karne par XP har tap par badh jata tha — progress nakli ho sakta tha. Ab Firestore transaction asal sthiti padh kar sirf pehli baar XP deta hai; roadmap milestone on/off ghumane se bhi XP nahi badhega. Niyam `XpAwardPolicy` me hai aur unit test se bandha hai.
+- **9 section saare dikhenge**: website upar ki patti me aakhri section (Hackathon kata hua, Help & Feedback scroll ke peeche) chhup jate the. Ab badi aur beech wali screen par patti do pankti me lapet jati hai, saare 9 naam poore dikhte hain; chhote phone par ek pankti slide hoti hai aur jis section me ho wo khud saamne aa jata hai.
+- **Wanda par halki seema**: do sawal ke beech 1.5 second ka antar aur sawal 1000 akshar tak — muft AI seva par bojh kam, user ko saaf Hindi sandesh, jawab ki gati waisi hi.
+- **Engineer wali feel — original journey painting**: School → College → Pehli Job → Apna Business → Growth ki painting web par SVG aur app me Canvas se, bilkul apni banayi hui, koi copy tasveer nahi. Raaste ki bindiyaan chalti hain, suraj ki kirnein dheere ghoomti hain, jhanda/briefcase halka hilta hai — overload nahi, reduced-motion par sab sthir.
+- **Dusri learning website se tulna, kami poori**: `docs/startup/Competitor-Comparison.md` me Khan Academy, freeCodeCamp, Codecademy, Coursera, LeetCode, GeeksforGeeks, Unstop, Duolingo se tulna — unme kya achha, hamare me kya kami, aur apne tareeke se kya sudhara. Copy kuch nahi.
+- **Aaj ka lakshya + asal streak**: roz ek chhota asal kaam (14 lakshya, tareekh se tay), ho jaye to nishan, lagan ka asal ank web (browser) aur app (phone) dono par. Nakli streak nahi.
+- **Poori site khoj**: "Kya seekhna hai?" dabba — python, gate, job, news likho, seedha wahi section khule. 12 pravishti.
+- **Daava sachha kiya**: hero me "Top 100 khabar" hata kar asal "15 taaza khabar" likha.
+- **AI Sathi hata diya, ek hi AI dost Wanda**: jaanch me mila AI Sathi aur Wanda ek hi Firebase AI peeche se chalte the, par Sathi ke paas offline jawab nahi tha — token/App Check atke to Sathi toota lagta tha. Token activate karna Firebase console ka kaam hai, code se nahi hota, aur bina Play Store ke Play Integrity pakka nahi. Isliye toota button rakhne ke bajaye AI Sathi hata diya: Learn wala button ab seedha Wanda kholta hai, jo online na chale to apne DataForge gyaan se jawab deti hai. Login parde par bhi naam Wanda kar diya.
+- **Formal aur bharosemand roop (GPT Luna ki genuine baatein)**: payment ke shabd formal — "Upgrade to Premium — ₹199/month (UPI)", saaf angrezi payment note, Free/Premium/Pro ki tulna table, FAQ, refund aur cancel ki saaf jaankari, Privacy/Terms/Contact ke link saamne. Side scroll band (page kabhi aade nahi ghumta), Wanda chat chhoti screen par halki (78dvh se zyada nahi). Nakli testimonial bilkul nahi.
+- **Asal Demo hissa**: "DEMO — namuna data, asal user ka nahi" saaf likha hai. 4 kadam me app kaise kaam karta hai aur namuna Progress Report (Python/SQL/DSA/Interview bar, sitaare) dikhaya hai, saath me Field Lab/Practice/Plans ke seedhe link. App me Hackathon Demo pehle se hai.
+- **Development queue likhi**: `docs/startup/Development-Queue.md` me bacha hua kaam kram se — asal phone/Google test, App Check enforce, asal student tester, naam/trademark, Cloudflare Worker, Razorpay/server premium, content badhana. Kuch chhupa nahi, nakli daava nahi.
+
 ## [1.6.8] - 2026-12-18
 
 - **Production jaanch aur pakki rating**: har symbol/button/section/slide ki jaanch web + app (252 id, 0 duplicate, 0 toota link, 9 section), nakli daave saaf kiye, aur `docs/startup/Production-Rating-Rubric.md` me pakka mapdand likha taaki koi bhi agent jaanche to rating ek jaisi aaye — usool (free/open-source, legal hi, copy nahi, user pehle, web-app barabar, humanised) ke saath. Pakke mapdand se rating 7.5/10, badhne ke raaste saaf likhe hain.
