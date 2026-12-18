@@ -134,6 +134,23 @@
       white-space: nowrap;
     }
 
+    /* LIVE nishan: news channel jaisa halka blink, aankh na thake */
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #c62828; color: #fff;
+      font-family: var(--font-sans); font-size: 0.62rem; font-weight: 800;
+      letter-spacing: 0.08em; line-height: 1;
+      padding: 4px 7px; border-radius: 999px;
+    }
+    .live-badge::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: #fff; animation: live-blink 1.6s ease-in-out infinite;
+    }
+    @keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .live-badge::before { animation: none; }
+    }
+
     .brand-mark {
       display: grid;
       place-items: center;
@@ -1874,6 +1891,7 @@
       <a class="brand" href="#top" aria-label="DataForge home">
         <img class="brand-mark" src="logo.svg" alt="" width="34" height="34" />
         <span>DataForge</span>
+        <span class="live-badge" aria-label="Live">LIVE</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#field-lab" data-nav-group="learn">Learn</a>

@@ -22,6 +22,7 @@ import com.example.ui.components.rememberReducedMotion
 import com.example.ui.components.AvatarPairCard
 import com.example.ui.components.LegendCreditText
 import com.example.ui.components.LegendPhoto
+import com.example.ui.components.LiveBadge
 import com.example.ui.components.avatarPairMessage
 import com.example.ui.screens.HackathonDemoScreen
 import androidx.compose.foundation.background
@@ -538,10 +539,14 @@ private fun DataForgeMainShell(
                 TopAppBar(
                     title = {
                         Column {
-                            Text(
-                                text = "DataForge",
-                                style = MaterialTheme.typography.titleLarge
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = "DataForge",
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                LiveBadge()
+                            }
                             Text(
                                 text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
                                 else "${currentTab.label} Studio • $zoomPercent%",

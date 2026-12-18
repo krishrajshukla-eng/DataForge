@@ -2,6 +2,10 @@
 
 All notable changes to **DataForge** are documented in this file.
 
+## [Unreleased]
+
+- DataForge naam ke paas news-channel jaisa LIVE nishan: halka blink, reduced-motion par sthir. Web header aur app top bar dono me.
+
 ## [1.6.1] - 2026-12-18
 
 ### 9 section, contrast, Legend photo, avatar dost
