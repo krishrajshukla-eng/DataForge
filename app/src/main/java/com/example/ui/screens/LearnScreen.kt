@@ -209,12 +209,12 @@ fun LearnScreen(
                         modifier = Modifier.weight(1f)
                     )
                     QuickActionTile(
-                        title = "Ask AI Sathi",
-                        subtitle = "Instant study & code help",
+                        title = "Wanda se poochho",
+                        subtitle = "Padhai, code aur career madad",
                         icon = Icons.Rounded.AutoAwesome,
                         accent = Color(0xFF7A5C7E),
                         onClick = onQuickOpenAiSathi,
-                        testTag = "quick_tile_ai_sathi",
+                        testTag = "quick_tile_wanda",
                         modifier = Modifier.weight(1f)
                     )
                 }

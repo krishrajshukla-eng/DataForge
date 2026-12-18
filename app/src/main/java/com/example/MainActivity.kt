@@ -144,7 +144,6 @@ import com.example.data.firebase.dataForgeFirestore
 import com.example.data.firebase.configureAppCheck
 import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
-import com.example.ui.screens.AiSathiScreen
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
@@ -353,10 +352,6 @@ private fun DataForgeMainShell(
     val notebookMentorState by viewModel.notebookMentorState.collectAsStateWithLifecycle()
     val roadmapGenState by viewModel.roadmapGenState.collectAsStateWithLifecycle()
     val interviewEvalState by viewModel.interviewEvalState.collectAsStateWithLifecycle()
-    val sathiMessages by viewModel.sathiMessages.collectAsStateWithLifecycle()
-    val sathiStreamingText by viewModel.sathiStreamingText.collectAsStateWithLifecycle()
-    val sathiLoading by viewModel.sathiLoading.collectAsStateWithLifecycle()
-    val sathiError by viewModel.sathiError.collectAsStateWithLifecycle()
     val wandaMessages by viewModel.wandaMessages.collectAsStateWithLifecycle()
     val wandaStreamingText by viewModel.wandaStreamingText.collectAsStateWithLifecycle()
     val wandaLoading by viewModel.wandaLoading.collectAsStateWithLifecycle()
@@ -379,7 +374,6 @@ private fun DataForgeMainShell(
     var activeTopicId by rememberSaveable { mutableStateOf<String?>(null) }
     var activeNotebookId by rememberSaveable { mutableStateOf<String?>(null) }
     var showPortfoliosLibrary by rememberSaveable { mutableStateOf(false) }
-    var showAiSathi by rememberSaveable { mutableStateOf(false) }
     var showWanda by rememberSaveable { mutableStateOf(false) }
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
@@ -442,23 +436,6 @@ private fun DataForgeMainShell(
                     currentTab = MainTab.PRACTICE
                 }
             }
-        )
-        return
-    }
-
-    if (showAiSathi) {
-        BackHandler { showAiSathi = false }
-        AiSathiScreen(
-            messages = sathiMessages,
-            streamingText = sathiStreamingText,
-            isLoading = sathiLoading,
-            errorMessage = sathiError,
-            onSendMessage = { msg ->
-                viewModel.logUserActivity("AI_SATHI")
-                viewModel.sendSathiMessage(msg)
-            },
-            onClearChat = { viewModel.clearSathiChat() },
-            onBack = { showAiSathi = false }
         )
         return
     }
@@ -739,8 +716,10 @@ private fun DataForgeMainShell(
                                             onQuickOpenCareer = { currentTab = MainTab.CAREER },
                                             onQuickOpenPeace = { currentTab = MainTab.WELLNESS },
                                             onQuickOpenAiSathi = {
-                                                viewModel.logUserActivity("AI_SATHI")
-                                                showAiSathi = true
+                                                // AI Sathi hata diya: ek hi AI dost Wanda hai,
+                                                // online na chale to offline gyaan se jawab deti hai.
+                                                viewModel.logUserActivity("WANDA")
+                                                showWanda = true
                                             },
                                             modifier = Modifier.weight(1f)
                                         )

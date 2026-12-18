@@ -14,6 +14,7 @@ All notable changes to **DataForge** are documented in this file.
 - **Aaj ka lakshya + asal streak**: roz ek chhota asal kaam (14 lakshya, tareekh se tay), ho jaye to nishan, lagan ka asal ank web (browser) aur app (phone) dono par. Nakli streak nahi.
 - **Poori site khoj**: "Kya seekhna hai?" dabba — python, gate, job, news likho, seedha wahi section khule. 12 pravishti.
 - **Daava sachha kiya**: hero me "Top 100 khabar" hata kar asal "15 taaza khabar" likha.
+- **AI Sathi hata diya, ek hi AI dost Wanda**: jaanch me mila AI Sathi aur Wanda ek hi Firebase AI peeche se chalte the, par Sathi ke paas offline jawab nahi tha — token/App Check atke to Sathi toota lagta tha. Token activate karna Firebase console ka kaam hai, code se nahi hota, aur bina Play Store ke Play Integrity pakka nahi. Isliye toota button rakhne ke bajaye AI Sathi hata diya: Learn wala button ab seedha Wanda kholta hai, jo online na chale to apne DataForge gyaan se jawab deti hai. Login parde par bhi naam Wanda kar diya.
 - **Development queue likhi**: `docs/startup/Development-Queue.md` me bacha hua kaam kram se — asal phone/Google test, App Check enforce, asal student tester, naam/trademark, Cloudflare Worker, Razorpay/server premium, content badhana. Kuch chhupa nahi, nakli daava nahi.
 
 ## [1.6.8] - 2026-12-18
