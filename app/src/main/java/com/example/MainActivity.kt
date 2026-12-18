@@ -852,6 +852,37 @@ private fun DataForgeMainShell(
                         },
                         modifier = Modifier.fillMaxWidth().testTag("share_profile_button")
                     ) { Text("Profile share karo") }
+                    // Meri bheji khabar — Verified / Unverified nishan ke saath, sirf khud ko
+                    var myNewsText by rememberSaveable { mutableStateOf("Meri bheji khabar load ho rahi hai…") }
+                    androidx.compose.runtime.LaunchedEffect(Unit) {
+                        val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+                        myNewsText = if (uid == null) {
+                            "Sign in karne par tumhari bheji khabar yahan Verified / Jaanch me nishan ke saath dikhegi."
+                        } else {
+                            runCatching {
+                                val docs = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                    .collection("news_submissions")
+                                    .whereEqualTo("userId", uid).limit(20).get()
+                                    .let { task ->
+                                        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+                                            task.addOnSuccessListener { cont.resume(it) {} }
+                                                .addOnFailureListener { cont.resumeWith(Result.failure(it)) }
+                                        }
+                                    }.documents
+                                if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. Career > AI Helper & News se bhejo."
+                                else docs.joinToString("\n") { d ->
+                                    val badge = when (d.getString("status")) {
+                                        "approved" -> "✅ Verified — site par gayi"
+                                        "rejected" -> "❌ Asweekar — " + (d.getString("reviewNote") ?: "source pakka nahi laga")
+                                        else -> "⏳ Unverified — jaanch me hai"
+                                    }
+                                    badge + "\n" + d.getString("headline").orEmpty()
+                                }
+                            }.getOrElse { "Bheji khabar nahi khuli — internet ya rules publish jaancho." }
+                        }
+                    }
+                    Text("Meri bheji khabar", style = MaterialTheme.typography.titleSmall)
+                    Text(myNewsText, style = MaterialTheme.typography.bodySmall)
                     Text(
                         "Share me email, password ya AI sawal kabhi nahi jata. Bina tumhare dabaye kuch share nahi hota.",
                         style = MaterialTheme.typography.bodySmall,

@@ -59,6 +59,8 @@ import com.example.data.catalog.AiHelperCatalog
 import com.example.data.catalog.CareerAndWellnessCatalog
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
@@ -486,6 +488,7 @@ fun CareerHubScreen(
                     )
                 }
                 item { LiveNewsSection(openUrl = openUrl) }
+                item { NewsSubmitSection() }
             }
 
             3 -> {
@@ -964,5 +967,89 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                 OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text("Aage") }
             }
         }
+    }
+}
+
+
+@Composable
+private fun NewsSubmitSection() {
+    var headline by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("AI Launch") }
+    var sourceUrl by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+    var status by remember { mutableStateOf("") }
+    var sending by remember { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionHeader(
+            title = "Khabar bhejo — jaanch ke baad hi site par",
+            subtitle = "Bina official source link wali khabar approve nahi hoti"
+        )
+        OutlinedTextField(
+            value = headline, onValueChange = { headline = it },
+            label = { Text("Headline apne shabdo me") },
+            modifier = Modifier.fillMaxWidth().testTag("news_submit_headline"), singleLine = true
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(listOf("AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance")) { cat ->
+                FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(cat) })
+            }
+        }
+        OutlinedTextField(
+            value = sourceUrl, onValueChange = { sourceUrl = it },
+            label = { Text("Official source link (https)") },
+            modifier = Modifier.fillMaxWidth().testTag("news_submit_source"), singleLine = true
+        )
+        OutlinedTextField(
+            value = description, onValueChange = { description = it },
+            label = { Text("Chhota varnan (2-3 line)") },
+            modifier = Modifier.fillMaxWidth().testTag("news_submit_desc")
+        )
+        Button(
+            onClick = {
+                val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+                when {
+                    uid == null -> status = "Pehle sign in karo, tabhi khabar jaanch ki kataar me jayegi."
+                    headline.trim().length < 8 -> status = "Headline thodi saaf likho."
+                    !sourceUrl.trim().startsWith("https://") -> status = "Official source ka https link lazmi hai."
+                    sending -> Unit
+                    else -> {
+                        sending = true
+                        status = "Bhej rahe hain…"
+                        scope.launch {
+                            val result = runCatching {
+                                val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                // Spam seema: ek user ki pending khabar 5 se zyada nahi
+                                val pending = db.collection("news_submissions")
+                                    .whereEqualTo("userId", uid)
+                                    .whereEqualTo("status", "pending")
+                                    .get().await()
+                                check(pending.size() < 5) { "Tumhari 5 khabar pehle se jaanch me hain, pehle unka faisla ho jaye." }
+                                db.collection("news_submissions").add(
+                                    mapOf(
+                                        "userId" to uid,
+                                        "headline" to headline.trim().take(160),
+                                        "category" to category,
+                                        "sourceUrl" to sourceUrl.trim().take(500),
+                                        "description" to description.trim().take(500),
+                                        "status" to "pending",
+                                        "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                                    )
+                                ).await()
+                            }
+                            sending = false
+                            status = result.fold(
+                                onSuccess = { "Khabar jaanch ki kataar me chali gayi. Profile me Verified / Jaanch me hai ka nishan dikhega." },
+                                onFailure = { it.message ?: "Khabar nahi gayi, internet jaanch kar phir bhejo." }
+                            )
+                            if (result.isSuccess) { headline = ""; sourceUrl = ""; description = "" }
+                        }
+                    }
+                }
+            },
+            enabled = !sending,
+            modifier = Modifier.fillMaxWidth().testTag("news_submit_button")
+        ) { Text("Jaanch ke liye bhejo") }
+        if (status.isNotBlank()) Text(status, style = MaterialTheme.typography.bodySmall)
     }
 }

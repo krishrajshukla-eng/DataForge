@@ -4,6 +4,12 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+### User khabar, jaanch, owner user list
+- **Khabar bhejo**: user headline, shreni, official source link aur varnan bhej sakta hai. Khabar seedha site par nahi jati, jaanch kataar me rehti hai; bina source approve nahi; ek user ki pending seema 5.
+- **Owner jaanch**: Owner section me kataar, approve par Verified, asweekar par kaaran. Profile me apni khabar Verified/Unverified nishan ke saath, sirf khud ko aur owner ko.
+- **Owner user list**: section wise 1st, 2nd user, click par usi ki detail — visit, section, progress, bheji khabar. AI sawal/private jankari nahi.
+- Firestore rules: news_submissions suraksha, owner ko progress padhne ki anumati. Console me rules publish owner karega.
+
 ### AI Helper, News, Profile card
 - **AI Helper**: 56 AI agents ka brief web + app, shreni (coding, padhai, likhna, tasveer, video, awaaz, research, data), khoj/filter, pagination, official link, keemat imaandari se.
 - **News**: top 100 khabar official RSS sroto se (Economic Times, India Today, BBC, Livemint, Gadgets 360, PIB, IEEE Spectrum, Google AI Blog) — headline, srot, tareekh, official link; khabar copy nahi. Shreni: AI Launch, Trading, Business, Technology, Engineering, Finance. Web par site bante samay taaza, app me khulte hi taaza.

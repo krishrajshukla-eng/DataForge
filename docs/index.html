@@ -2033,6 +2033,26 @@
         <p class="subnote" id="news-status" aria-live="polite">Khabar load ho rahi hai…</p>
         <div class="card-grid" id="news-grid"></div>
         <nav class="pagination" aria-label="News pages"><button type="button" class="page-btn" id="news-prev">Previous</button><span id="news-pageinfo"></span><button type="button" class="page-btn" id="news-next">Next</button></nav>
+        <div class="tool-card" style="margin-top:18px;">
+          <h3>Khabar bhejo — jaanch ke baad hi site par</h3>
+          <p class="subnote">Headline, shreni aur official source link bhejo. Bina source link wali khabar approve nahi hoti. Bheji khabar seedha site par nahi jati, pehle jaanch ki kataar me rehti hai; sahi nikli tabhi dikhegi. App se bhejne par tumhare profile me Verified / Jaanch me hai ka nishan dikhta hai.</p>
+          <form id="news-submit-form" novalidate>
+            <label for="news-headline">Headline</label>
+            <input class="field-input" id="news-headline" type="text" maxlength="160" placeholder="Khabar ki headline apne shabdo me" />
+            <label for="news-cat">Shreni</label>
+            <select class="field-input" id="news-cat">
+              <option>AI Launch</option><option>Trading</option><option>Business</option>
+              <option>Technology</option><option>Engineering</option><option>Finance</option>
+            </select>
+            <label for="news-source">Official source link (https)</label>
+            <input class="field-input" id="news-source" type="url" placeholder="https://…" />
+            <label for="news-desc">Chhota varnan</label>
+            <textarea class="field-input" id="news-desc" rows="3" maxlength="500" placeholder="2-3 line me kya hua"></textarea>
+            <div class="modal-actions"><button type="submit" class="btn-primary">Jaanch ke liye bhejo</button></div>
+            <p class="status-msg" id="news-submit-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
       </div>
     </section>
 
@@ -5429,6 +5449,23 @@
           (d.goal ? "<p>Lakshya: " + esc(d.goal) + "</p>" : "");
         try { localStorage.setItem("df-profile", JSON.stringify({ name: $("#prof-name").value, headline: $("#prof-headline").value, skills: $("#prof-skills").value, goal: $("#prof-goal").value, project: $("#prof-project").value })); } catch (e) {}
       }
+
+      function initNewsSubmit() {
+        var form = $("#news-submit-form");
+        if (!form) return;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var headline = $("#news-headline").value.trim();
+          var source = $("#news-source").value.trim();
+          var status = $("#news-submit-status");
+          if (headline.length < 8) { status.textContent = "Headline thodi saaf likho (kam se kam 8 akshar)."; return; }
+          if (!/^https:\/\/.+/.test(source)) { status.textContent = "Official source ka https link lazmi hai — bina source khabar approve nahi hoti."; return; }
+          var subject = encodeURIComponent("DataForge Khabar Jaanch: " + headline);
+          var body = encodeURIComponent("Shreni: " + $("#news-cat").value + "\nHeadline: " + headline + "\nSource: " + source + "\nVarnan: " + $("#news-desc").value.trim());
+          window.location.href = "mailto:live79584@gmail.com?subject=" + subject + "&body=" + body;
+          status.textContent = "Tumhara email app khul raha hai — wahan se bhejo. Khabar jaanch ke baad hi site par aayegi.";
+        });
+      }
       function initProfile() {
         try {
           var saved = JSON.parse(localStorage.getItem("df-profile") || "{}");
@@ -5487,6 +5524,7 @@
       }
       initAiHelper();
       initNews();
+      initNewsSubmit();
       initProfile();
       initSectionSlides();
     })();
