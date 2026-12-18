@@ -34,6 +34,19 @@ fun dataForgeFirestore(context: Context): FirebaseFirestore =
         context.applicationContext.getString(R.string.firestore_database_id)
     )
 
+/**
+ * XP ek hi baar milne ka niyam (shudh tark, test yogya):
+ * jo cheez pehle se poori hai, use dobara poora karne par XP nahi badhega.
+ * Pehle arrayUnion ke saath har tap par xp increment ho jata tha.
+ */
+object XpAwardPolicy {
+    fun xpForNewCompletion(alreadyCompleted: Boolean, xpGain: Long): Long =
+        if (alreadyCompleted) 0L else xpGain.coerceAtLeast(0L)
+
+    fun xpForRoadmapToggle(wasCompleted: Boolean, nowCompleted: Boolean, xpGain: Long = 30L): Long =
+        if (!wasCompleted && nowCompleted) xpGain.coerceAtLeast(0L) else 0L
+}
+
 class DataForgeRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
@@ -141,13 +154,19 @@ class DataForgeRepository(
             require(topicId.isNotBlank())
             val ref = db.collection("users").document(uid)
             docPath = ref.path
-            ref.update(
-                mapOf(
+            db.runTransaction { tx ->
+                val snap = tx.get(ref)
+                @Suppress("UNCHECKED_CAST")
+                val done = (snap.get("completedTopicIds") as? List<String>).orEmpty()
+                val award = XpAwardPolicy.xpForNewCompletion(topicId in done, xpGain)
+                val updates = mutableMapOf<String, Any>(
                     "completedTopicIds" to FieldValue.arrayUnion(topicId),
-                    "xp" to FieldValue.increment(xpGain.coerceAtLeast(0L)),
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
-            ).await()
+                if (award > 0L) updates["xp"] = FieldValue.increment(award)
+                tx.update(ref, updates)
+                null
+            }.await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
@@ -164,13 +183,19 @@ class DataForgeRepository(
             require(challengeId.isNotBlank())
             val ref = db.collection("users").document(uid)
             docPath = ref.path
-            ref.update(
-                mapOf(
+            db.runTransaction { tx ->
+                val snap = tx.get(ref)
+                @Suppress("UNCHECKED_CAST")
+                val done = (snap.get("solvedChallengeIds") as? List<String>).orEmpty()
+                val award = XpAwardPolicy.xpForNewCompletion(challengeId in done, xpGain)
+                val updates = mutableMapOf<String, Any>(
                     "solvedChallengeIds" to FieldValue.arrayUnion(challengeId),
-                    "xp" to FieldValue.increment(xpGain.coerceAtLeast(0L)),
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
-            ).await()
+                if (award > 0L) updates["xp"] = FieldValue.increment(award)
+                tx.update(ref, updates)
+                null
+            }.await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
@@ -396,24 +421,29 @@ class DataForgeRepository(
             val itemRef = db.collection("users").document(uid)
                 .collection("roadmap_items").document(itemId)
             docPath = itemRef.path
-            val batch = db.batch()
-            batch.update(
-                itemRef,
-                mapOf(
-                    "completed" to completed,
-                    "updatedAt" to FieldValue.serverTimestamp()
-                )
-            )
-            if (completed) {
-                batch.update(
-                    db.collection("users").document(uid),
+            val userRef = db.collection("users").document(uid)
+            db.runTransaction { tx ->
+                val wasCompleted = tx.get(itemRef).getBoolean("completed") == true
+                tx.update(
+                    itemRef,
                     mapOf(
-                        "xp" to FieldValue.increment(30L),
+                        "completed" to completed,
                         "updatedAt" to FieldValue.serverTimestamp()
                     )
                 )
-            }
-            batch.commit().await()
+                // XP sirf adhoora -> poora hone par; on/off ghumane se XP nahi badhega.
+                val award = XpAwardPolicy.xpForRoadmapToggle(wasCompleted, completed)
+                if (award > 0L) {
+                    tx.update(
+                        userRef,
+                        mapOf(
+                            "xp" to FieldValue.increment(award),
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
+                    )
+                }
+                null
+            }.await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
@@ -640,18 +670,25 @@ class DataForgeRepository(
             require(challengeId.isNotBlank())
             val ref = db.collection("users").document(uid)
             docPath = ref.path
-            val updates = mutableMapOf<String, Any>(
-                "solvedChallengeIds" to if (currentlySolved) {
-                    FieldValue.arrayRemove(challengeId)
-                } else {
-                    FieldValue.arrayUnion(challengeId)
-                },
-                "updatedAt" to FieldValue.serverTimestamp()
-            )
-            if (!currentlySolved && xpGain > 0L) {
-                updates["xp"] = FieldValue.increment(xpGain)
-            }
-            ref.update(updates).await()
+            db.runTransaction { tx ->
+                val snap = tx.get(ref)
+                @Suppress("UNCHECKED_CAST")
+                val done = (snap.get("solvedChallengeIds") as? List<String>).orEmpty()
+                val updates = mutableMapOf<String, Any>(
+                    "solvedChallengeIds" to if (currentlySolved) {
+                        FieldValue.arrayRemove(challengeId)
+                    } else {
+                        FieldValue.arrayUnion(challengeId)
+                    },
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                // Asal sthiti document se padho: pehle se solved hai to XP dobara nahi.
+                val award = if (currentlySolved) 0L
+                    else XpAwardPolicy.xpForNewCompletion(challengeId in done, xpGain)
+                if (award > 0L) updates["xp"] = FieldValue.increment(award)
+                tx.update(ref, updates)
+                null
+            }.await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e

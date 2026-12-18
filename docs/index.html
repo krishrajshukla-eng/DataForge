@@ -1565,11 +1565,10 @@
       .main-nav {
         order: 3;
         flex: 1 0 100%;
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        overflow: visible;
         padding-bottom: 2px;
-        scrollbar-width: thin;
       }
       .main-nav a { white-space: nowrap; }
       .coach-btn { margin-left: auto; }
@@ -1741,8 +1740,15 @@
     /* ===== Contrast + 9-section nav + avatar pair (2026-12-18) ===== */
     .site-header { background: var(--header-bg); color: var(--ink); border-bottom: 1px solid var(--line-strong); }
     .brand, .brand span { color: var(--ink); }
-    .main-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; padding: 2px; }
-    .main-nav a { color: var(--chip-text); white-space: nowrap; border: 1px solid transparent; }
+    /* 9 section saare dikhne chahiye: badi screen par do pankti me lapet lo,
+       kata hua naam ya scroll ke peeche chhupa section nahi. Sirf chhote
+       phone par ek pankti slide hoti hai aur active section khud dikh jata hai. */
+    .main-nav { flex-wrap: wrap; overflow: visible; justify-content: center; padding: 2px; row-gap: 2px; }
+    .main-nav a { color: var(--chip-text); white-space: nowrap; border: 1px solid transparent; padding: 7px 9px; font-size: 0.79rem; }
+    @media (max-width: 640px) {
+      .main-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; scroll-snap-type: x proximity; }
+      .main-nav a { scroll-snap-align: start; }
+    }
     .main-nav a:hover { background: var(--warm); color: var(--ink); border-color: var(--line-strong); }
     .main-nav a.nav-active { background: var(--nav-active-bg); color: var(--nav-active-text); border-color: var(--nav-active-bg); font-weight: 800; }
     .signin-btn { color: var(--ink); border-color: var(--line-strong); background: var(--chip-bg); }
@@ -2850,7 +2856,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.8</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.9</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5858,9 +5864,16 @@
         wandaWelcome();
       }
 
+      var wandaLastSendAt = 0;
       function wandaSend(text) {
-        text = String(text || "").trim();
+        text = String(text || "").trim().slice(0, 1000);
         if (!text || wandaBusy) return;
+        var nowMs = Date.now();
+        if (nowMs - wandaLastSendAt < 1500) {
+          wandaAddMessage("bot", "<p>Ek pal rukho boss, main pichhla jawab taiyaar kar rahi hu. Phir bhej dena.</p>");
+          return;
+        }
+        wandaLastSendAt = nowMs;
         var input = $("#wanda-input");
         input.value = "";
         wandaAddMessage("user", esc(text));
@@ -6109,6 +6122,7 @@
           document.querySelectorAll(".main-nav a").forEach(function (a) {
             var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
+            if (active && window.innerWidth <= 640 && a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "center" });
             if (active) { a.setAttribute("aria-current", "page"); if (a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
           });
           dotsBox.querySelectorAll(".slide-dot").forEach(function (d, i) {

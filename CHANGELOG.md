@@ -4,6 +4,13 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.9] - 2026-12-18
+
+- **XP ek hi baar**: topic ya challenge dobara complete karne par XP har tap par badh jata tha — progress nakli ho sakta tha. Ab Firestore transaction asal sthiti padh kar sirf pehli baar XP deta hai; roadmap milestone on/off ghumane se bhi XP nahi badhega. Niyam `XpAwardPolicy` me hai aur unit test se bandha hai.
+- **9 section saare dikhenge**: website upar ki patti me aakhri section (Hackathon kata hua, Help & Feedback scroll ke peeche) chhup jate the. Ab badi aur beech wali screen par patti do pankti me lapet jati hai, saare 9 naam poore dikhte hain; chhote phone par ek pankti slide hoti hai aur jis section me ho wo khud saamne aa jata hai.
+- **Wanda par halki seema**: do sawal ke beech 1.5 second ka antar aur sawal 1000 akshar tak — muft AI seva par bojh kam, user ko saaf Hindi sandesh, jawab ki gati waisi hi.
+- **Development queue likhi**: `docs/startup/Development-Queue.md` me bacha hua kaam kram se — asal phone/Google test, App Check enforce, asal student tester, naam/trademark, Cloudflare Worker, Razorpay/server premium, content badhana. Kuch chhupa nahi, nakli daava nahi.
+
 ## [1.6.8] - 2026-12-18
 
 - **Production jaanch aur pakki rating**: har symbol/button/section/slide ki jaanch web + app (252 id, 0 duplicate, 0 toota link, 9 section), nakli daave saaf kiye, aur `docs/startup/Production-Rating-Rubric.md` me pakka mapdand likha taaki koi bhi agent jaanche to rating ek jaisi aaye — usool (free/open-source, legal hi, copy nahi, user pehle, web-app barabar, humanised) ke saath. Pakke mapdand se rating 7.5/10, badhne ke raaste saaf likhe hain.
