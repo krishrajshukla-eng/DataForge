@@ -5685,14 +5685,16 @@
         }
         return v;
       }
-      function wandaLangInstruction() {
-        var l = wandaLang();
+      function wandaLangInstruction(text) {
+        /* Sawal Devanagari/Roman Hindi me ho to wahi bhasha selector se upar. */
+        var detected = text ? wandaDetectLang(text) : null;
+        var l = (detected === "hindi" || detected === "hinglish") ? detected : wandaLang();
         if (l === "hindi") return " Jawab Devanagari Hindi me do.";
         if (l === "english") return " Reply in simple English.";
         return " Jawab Roman Hindi (Hinglish) me do, aasan English shabd mila sakte ho.";
       }
       function wandaChatMessages(text) {
-        var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT + wandaLangInstruction() }];
+        var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT + wandaLangInstruction(text) }];
         wandaHistory.slice(-4).forEach(function (m) { messages.push({ role: m.role, content: m.content }); });
         messages.push({ role: "user", content: text });
         return messages;
@@ -5700,7 +5702,7 @@
 
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
-        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable." + wandaLangInstruction();
+        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable." + wandaLangInstruction(text);
         var hist = wandaHistory.slice(-4).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
         var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
