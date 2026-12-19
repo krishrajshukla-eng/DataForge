@@ -424,6 +424,17 @@ internal object EnDict1 {
         "Paid, trial uplabdh" to "Paid, trial available",
         "Apne AI agent banana aur chalana, kaam dekar PR ya report lena" to "Building and running your own AI agents, handing over work for a PR or report",
         "Jab coding kaam agent ko dekar review ke liye PR chahiye" to "When you want to hand coding work to an agent and get a PR for review",
-        "Free credit + Paid" to "Free credit + Paid"
+        "Free credit + Paid" to "Free credit + Paid",
+        "Jawab kab milega? Aam taur par 2–3 kaam wale din me jawab dene ki koshish karte hain. Ye pakka vaada nahi hai — chhoti team hai, par har sandesh padha jata hai." to "When will I get a reply? We usually try to reply within 2–3 working days. That is not a firm promise — we are a small team, but every message is read.",
+        "Sawaal khojo" to "Search questions",
+        "Premium kaise milega? Plans section me UPI bhugtan ki jaanch ke baad Premium sakriya hota hai; core learning hamesha free hai." to "How do I get Premium? Premium is activated after UPI payment verification from the Plans section; core learning remains free.",
+        "Certificate kaise milega? Pehle apna profile share karo taaki naam aur progress certificate par aaye." to "How do I get the certificate? Share your profile first so your name and progress appear on the certificate.",
+        "Wanda jawab nahi de rahi? Internet ho to Wanda online jawab deti hai, warna app ke andar ke gyaan se." to "Wanda is not answering? With internet Wanda answers online, otherwise from the knowledge inside the app.",
+        "Koi sawaal nahi mila — neeche form se poochh lo." to "No question matched — ask using the form below.",
+        "Apni baat likho" to "Write your message",
+        "Kya hua, kahan hua aur kis device par — itna likho to sudhaar tez hoga. Password ya OTP kabhi mat bhejo." to "Write what happened, where, and on which device — that makes the fix faster. Never send a password or OTP.",
+        "Apni baat thodi aur saaf likho — kam se kam 10 akshar." to "Please write a little more clearly — at least 10 characters.",
+        "Email app khul gaya — wahan Send dabana hai, tabhi sandesh jayega. Jawab aam taur par 2–3 kaam wale din me dene ki koshish karte hain." to "Your email app has opened — press Send there, only then will the message go. We usually try to reply within 2–3 working days.",
+        "Koi email app nahi mila. Kripya Help & Feedback par email karo: live79584@gmail.com" to "No email app was found. Please email Help & Feedback: live79584@gmail.com"
     )
 }

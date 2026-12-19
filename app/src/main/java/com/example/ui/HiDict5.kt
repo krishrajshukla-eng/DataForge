@@ -285,6 +285,17 @@ internal object HiDict5 {
         ,
         "Ruko, %1\$s second baki hain." to "रुकिए, %1\$s second बाकी हैं।",
         "Incorrect answer. A new sum has been generated. (%1\$s/3)" to "गलत जवाब। नया जोड़ दिया गया है। (%1\$s/3)",
-        "⏳ Bahut galat koshish ho gayi. %1\$s second ruko, phir naya sum milega." to "⏳ बहुत गलत कोशिश हो गई। %1\$s second रुकिए, फिर नया जोड़ मिलेगा।"
+        "⏳ Bahut galat koshish ho gayi. %1\$s second ruko, phir naya sum milega." to "⏳ बहुत गलत कोशिश हो गई। %1\$s second रुकिए, फिर नया जोड़ मिलेगा।",
+        "Jawab kab milega? Aam taur par 2–3 kaam wale din me jawab dene ki koshish karte hain. Ye pakka vaada nahi hai — chhoti team hai, par har sandesh padha jata hai." to "जवाब कब मिलेगा? आम तौर पर 2–3 काम वाले दिन में जवाब देने की कोशिश करते हैं। यह पक्का वादा नहीं है — छोटी team है, पर हर संदेश पढ़ा जाता है।",
+        "Sawaal khojo" to "सवाल खोजिए",
+        "Premium kaise milega? Plans section me UPI bhugtan ki jaanch ke baad Premium sakriya hota hai; core learning hamesha free hai." to "Premium कैसे मिलेगा? Plans अनुभाग में UPI भुगतान की जाँच के बाद Premium सक्रिय होता है; मुख्य सीख हमेशा मुफ़्त है।",
+        "Certificate kaise milega? Pehle apna profile share karo taaki naam aur progress certificate par aaye." to "Certificate कैसे मिलेगा? पहले अपना profile साझा कीजिए ताकि नाम और प्रगति certificate पर आए।",
+        "Wanda jawab nahi de rahi? Internet ho to Wanda online jawab deti hai, warna app ke andar ke gyaan se." to "Wanda जवाब नहीं दे रही? Internet हो तो Wanda online जवाब देती है, वरना app के अंदर के ज्ञान से।",
+        "Koi sawaal nahi mila — neeche form se poochh lo." to "कोई सवाल नहीं मिला — नीचे form से पूछ लीजिए।",
+        "Apni baat likho" to "अपनी बात लिखिए",
+        "Kya hua, kahan hua aur kis device par — itna likho to sudhaar tez hoga. Password ya OTP kabhi mat bhejo." to "क्या हुआ, कहाँ हुआ और किस device पर — इतना लिखिए तो सुधार तेज़ होगा। Password या OTP कभी मत भेजिए।",
+        "Apni baat thodi aur saaf likho — kam se kam 10 akshar." to "अपनी बात थोड़ी और साफ़ लिखिए — कम से कम 10 अक्षर।",
+        "Email app khul gaya — wahan Send dabana hai, tabhi sandesh jayega. Jawab aam taur par 2–3 kaam wale din me dene ki koshish karte hain." to "Email app खुल गया — वहाँ Send दबाना है, तभी संदेश जाएगा। जवाब आम तौर पर 2–3 काम वाले दिन में देने की कोशिश करते हैं।",
+        "Koi email app nahi mila. Kripya Help & Feedback par email karo: live79584@gmail.com" to "कोई email app नहीं मिला। कृपया सहायता और प्रतिक्रिया पर email कीजिए: live79584@gmail.com"
     )
 }
