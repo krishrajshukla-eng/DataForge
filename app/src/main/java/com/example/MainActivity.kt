@@ -1842,14 +1842,14 @@ private fun EqualLearnTab(
 @Composable
 private fun WandaFab(themeMode: String = "light", onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
-    val pulse = rememberBreathingScale(enabled = true)
+    val pulse = rememberBreathingScale(enabled = false)
     val press = rememberPressScale(interaction)
     ExtendedFloatingActionButton(
         onClick = onClick,
         interactionSource = interaction,
         containerColor = com.example.ui.screens.wandaColorFor(themeMode),
         contentColor = androidx.compose.ui.graphics.Color.White,
-        icon = { Text(tr("🕵️‍♀️"), fontSize = 22.sp) },
+        icon = { Text(tr("🕵️‍♀️"), fontSize = 18.sp) },
         text = { Text(tr("Wanda")) },
         modifier = Modifier
             .graphicsLayer {

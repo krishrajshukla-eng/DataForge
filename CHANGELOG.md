@@ -6,6 +6,7 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [1.9.4] - 2026-12-19
 
+- **Opensky review sudhaar**: hero text halka (chhota, kam bhaari), Sign in aur Download button prominent (Download bhara hua, Sign in moti kinari ke saath), hero me asal user review ki saaf patti (jaanch ke baad hi review dikhta hai, nakli testimonial nahi — phone par poori chaudaai me), LIVE badge ab "LIVE NEWS" hai taaki maksad saaf ho (roz taaza khabar official srot se), aur Ask Wanda button chhota/halka kiya taaki dhyaan na kheenche (app me pulse band).
 - **Phone sajawat sahi ki**: desktop mode hatane par phone me sab ek dusre par chadh raha tha. Web par phone header ab teen saaf pankti me hai — pehli me DhiTekhne + LIVE left aur three-dot sabse upar-dahine kone par, dusri me Sign in aur Download barabar size me, teesri me 8 section ek line me slide hote hue (pehla section kat-ta nahi). Wanda neeche-dahine kone par saaf rehti hai, uska panel phone ki chaudaai me fit hota hai aur footer uske peeche nahi chhupta. App me chhoti screen par top bar compact (logo/naam chhota, three-dot ki jagah surakshit), section patti left se slide hoti hai taaki pehle section katein nahi, aur Wanda button ke peeche content nahi chhupta.
 
 
