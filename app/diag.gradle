@@ -1,0 +1,11 @@
+// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
+tasks.matching { it.name in ["compileDebugKotlin", "compileDebugUnitTestKotlin", "testDebugUnitTest", "lintDebug", "lintAnalyzeDebug"] }.configureEach {
+    doFirst { println("::error::TASK_START " + path) }
+    doLast { println("::error::TASK_OK " + path) }
+}
+tasks.withType(Test).configureEach {
+    testLogging { events "failed"; exceptionFormat "full"; showStandardStreams true }
+    afterSuite { desc, result ->
+        if (!desc.parent) println("::error::TESTS total=" + result.testCount + " failed=" + result.failedTestCount)
+    }
+}
