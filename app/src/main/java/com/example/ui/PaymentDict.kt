@@ -67,7 +67,14 @@ internal object PaymentDict {
         "GATE CS/DA test, DPP aur taiyaari update." to "GATE CS/DA test, DPP aur taiyaari update.",
         "CodeChef ke course, practice path aur contest update — official group." to "CodeChef ke course, practice path aur contest update — official group.",
         "Hackathon aur developer event ki khabar, khaaskar Bharat me." to "Hackathon aur developer event ki khabar, khaaskar Bharat me.",
-        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."
+        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do.",
+        "Payment page alag hai" to "The payment page is separate",
+        "Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta." to "Choose a plan and click — a separate payment page will open. The coupon, payment method and QR appear only on that payment page; no QR is shown on the Plans page.",
+        "Premium payment page kholo" to "Open the Premium payment page",
+        "Pro payment page kholo" to "Open the Pro payment page",
+        "Payment page" to "Payment page",
+        "Plans par wapas" to "Back to Plans",
+        "Ye alag payment page hai. Coupon yahi lagega aur QR sirf yahi dikhega — Bhugtan karo dabane par 10 minute ke liye." to "This is the separate payment page. The coupon is applied here and the QR appears only here — for 10 minutes after you press Pay now.",
     )
     val hindi: Map<String, String> = mapOf(
         "Apna payment interface — coupon ke baad yahan se bhugtan chuno" to "अपना payment interface — coupon के बाद यहाँ से भुगतान चुनिए",
@@ -132,6 +139,13 @@ internal object PaymentDict {
         "GATE CS/DA test, DPP aur taiyaari update." to "GATE CS/DA test, DPP aur taiyaari update.",
         "CodeChef ke course, practice path aur contest update — official group." to "CodeChef ke course, practice path aur contest update — official group.",
         "Hackathon aur developer event ki khabar, khaaskar Bharat me." to "Hackathon aur developer event ki khabar, khaaskar Bharat me.",
-        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."
+        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do.",
+        "Payment page alag hai" to "Payment page अलग है",
+        "Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta." to "Plan चुनिए और click कीजिए — अलग payment page खुलेगा। Coupon, भुगतान का तरीका और QR सिर्फ़ उसी payment page पर दिखेंगे; Plans page पर QR नहीं दिखता।",
+        "Premium payment page kholo" to "Premium payment page खोलिए",
+        "Pro payment page kholo" to "Pro payment page खोलिए",
+        "Payment page" to "Payment page",
+        "Plans par wapas" to "Plans पर वापस",
+        "Ye alag payment page hai. Coupon yahi lagega aur QR sirf yahi dikhega — Bhugtan karo dabane par 10 minute ke liye." to "यह अलग payment page है। Coupon यहीं लगेगा और QR सिर्फ़ यहीं दिखेगा — भुगतान कीजिए दबाने पर 10 minute के लिए।",
     )
 }

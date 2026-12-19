@@ -4,6 +4,11 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-19
+
+- **Payment page alag (web + app)**: Plans page par ab coupon/payment/QR nahi dikhte. Plan chuno aur click karo — alag payment page khulta hai; coupon, bhugtan ka tareeka, 10-minute QR aur transaction ID jama karna sirf usi payment page par hai. Payment page band karne par QR bhi band ho jata hai. Keemat, coupon chhoot (₹149/₹399), UPI rakam aur Razorpay DEMO pehle jaise hi hain.
+
+
 ## [2.0.0] - 2026-12-19
 
 - **Ek baar me login (web + app)**: web par Google sign-in ab har device par pehle popup se khulta hai (phone par redirect pehle tha, wahi atak raha tha); Firebase taiyaar hone se pehle click karo to click yaad rehta hai aur taiyaar hote hi login apne aap aage badhta hai — doosra click nahi lagta. Profile save fail ho jaye to bhi asal login nahi rukta. Web par password reset bhi joda. **Owner ka ek kadam baki hai: Firebase Authentication ke authorized domains me `dhitekhne.pages.dev` jodna hoga, warna us domain par Google login Firebase rokega — code se ye setting nahi badalti.**
