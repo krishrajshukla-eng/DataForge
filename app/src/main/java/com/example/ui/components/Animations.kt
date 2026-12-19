@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
@@ -190,14 +191,14 @@ fun DtLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
         modifier = modifier
             .size(size)
             .graphicsLayer { this.alpha = alpha }
-            .clip(RoundedCornerShape(9.dp))
-            .background(MaterialTheme.colorScheme.primary)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF0B4FD6), Color(0xFF38BDF8))))
             .semantics { contentDescription = tr("DhiTekhne DT logo") },
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = tr("DT"),
-            color = MaterialTheme.colorScheme.onPrimary,
+            color = Color.White,
             fontWeight = FontWeight.Black,
             fontSize = 13.sp
         )
