@@ -7,7 +7,7 @@ assignees: krishrajshukla-eng
 ---
 
 ## Feature Summary
-Describe the feature or learning content you would like to add to DataForge.
+Describe the feature or learning content you would like to add to DhiTekhne.
 
 ## Target Section
 - [ ] Learn (Curriculum / Notebooks / Roadmap)

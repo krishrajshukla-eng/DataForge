@@ -1,4 +1,4 @@
-# DataForge — Development Queue (bacha hua kaam, kram se)
+# DhiTekhne — Development Queue (bacha hua kaam, kram se)
 
 Ye queue isliye likhi hai taaki kuch bhool na jaye aur koi nakli daava na ho.
 Usool har kaam par: free/open-source hi, legal hi push, copy/plagiarism bilkul nahi,
@@ -7,7 +7,7 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 
 ## Pehle ye (saboot wale kaam — rating yahi se badhegi)
 
-1. **Asal phone test (v1.6.9)**: ek-parda Welcome, Google G chinh, bot checker turant,
+1. **Asal phone test (v1.8.0)**: ek-parda Welcome, Google G chinh, bot checker turant,
    9 section, News trending, Wanda gati/bhasha/awaaz, theme teeno, three-dots Settings,
    coding 50 / GATE 50, Owner login, profile/History. Jo toote, wahi pehle sahi ho.
 2. **Website Google login asal test**: popup aur redirect dono raaste, register, unique
@@ -22,9 +22,11 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 
 ## Phir ye (production majbooti)
 
-5. **Naam aur trademark faisla**: DataForge naam bheed wala hai. Naya naam chunein to
-   web/GitHub/Play Store/domain/trademark jaanch pehle, phir repo/app/Firebase/release
-   naam badalne ki poori yojana. Tab tak naam DataForge hi rahega.
+5. **Naam tay, trademark jaanch baki**: 2026-12-19 ko naam **DhiTekhne** tay hua
+   (Sanskrit Dhi + Greek Techne; purana naam DataForge bheed wala tha). Web jaanch me
+   is naam ka koi app/company nahi mila, par ye trademark ka pakka daava nahi hai —
+   IP India par asal trademark jaanch aur Play Store/domain jaanch abhi baki hai.
+   Repo aur download file ka naam abhi DataForge hi hai taaki purane link na tootein.
 6. **Cloudflare Worker deploy**: code repo `worker/` me taiyaar hai. Deploy owner ke
    Cloudflare account se hoga, Gemini key owner khud secret me dalega — key kabhi chat
    ya repo me nahi. Phir Worker URL website proxy + CSP me jod kar Wanda/premium-request
@@ -47,7 +49,7 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 12. README saaf aur halka: screenshot, demo, architecture tasveer, feature checklist —
     bina badha-chadha daava.
 13. Hindi/Hinglish shabdon ka vistaar, accessibility jaanch (contentDescription, contrast).
-14. Store listing taiyaari (Play Store data-safety, privacy) — naam faisle ke baad.
+14. Store listing taiyaari (Play Store data-safety, privacy) — DhiTekhne naam se, trademark jaanch ke baad.
 15. PPT / research paper / report / patent / publish: owner ke kehne par agle saal,
     taiyaari document `PPT-Research-Patent-Ready.md` me hai. Bina asal user ankde ke
     koi number nahi likha jayega.

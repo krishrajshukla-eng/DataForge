@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">DataForge</string>
+    <string name="app_name">DhiTekhne</string>
     <string name="tagline">From Learning to Engineering</string>
     <string name="sign_in">Sign in</string>
     <string name="download_app">Download app</string>
     <string name="refreshment">Refreshment</string>
     <string name="my_progress_report">Meri Progress Report</string>
     <string name="delete_my_data">Delete My Data</string>
-    <string name="wanda_greeting">Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu.</string>
+    <string name="wanda_greeting">Hello, main Wanda, aapki DhiTekhne sathi, aapke career ka bojh halka karne aayi hu.</string>
 </resources>

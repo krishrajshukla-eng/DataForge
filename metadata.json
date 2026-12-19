@@ -1,5 +1,5 @@
 {
-  "name": "DataForge",
+  "name": "DhiTekhne",
   "description": "Data science, engineering, and analytics learning platform with offline quizzes, interactive Python notebooks, daily coding challenges, AI-personalized study roadmaps, project portfolios, and a community research feed.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

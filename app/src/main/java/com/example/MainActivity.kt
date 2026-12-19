@@ -21,7 +21,7 @@ import com.example.ui.components.rememberPressScale
 import com.example.ui.components.rememberReducedMotion
 import com.example.ui.components.LegendCreditText
 import com.example.ui.components.LegendPhoto
-import com.example.ui.components.DfLogoMark
+import com.example.ui.components.DtLogoMark
 import com.example.ui.components.LiveBadge
 import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
@@ -530,10 +530,10 @@ private fun DataForgeMainShell(
                     title = {
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                DfLogoMark()
+                                DtLogoMark()
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "DataForge",
+                                    text = "DhiTekhne",
                                     style = MaterialTheme.typography.titleLarge
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -541,7 +541,7 @@ private fun DataForgeMainShell(
                             }
                             Text(
                                 text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
-                                else "${currentTab.label} • DataForge • $zoomPercent%",
+                                else "${currentTab.label} • DhiTekhne • $zoomPercent%",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                             )
@@ -870,8 +870,8 @@ private fun DataForgeMainShell(
                             }
                         }
                         "Specification" -> {
-                            Text("App: DataForge")
-                            Text("Version: 1.6.3 (11)")
+                            Text("App: DhiTekhne")
+                            Text("Version: 1.8.0 (21)")
                             Text("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
                             Text("Android: " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")")
                             Text("Package: com.aistudio.dataforge.qrxmvd")
@@ -895,23 +895,26 @@ private fun DataForgeMainShell(
                             ) { Text("Progress Report kholo") }
                         }
                         "Modification" -> {
-                            Text("Version 1.6.3 me kya badla:")
-                            Text("• Avatar sirf website par, app saaf aur halka")
-                            Text("• App ke garam, human-made rang; DF logo blink + LIVE nishan")
-                            Text("• 51 Legend desh ke saath; coding 50, GATE 50, quiz 24 — kul 124 sawal")
+                            Text("Version 1.8.0 me kya badla:")
+                            Text("• App ka naya naam DhiTekhne — Sanskrit Dhi (buddhi) + Greek Techne (kala aur kaushal)")
+                            Text("• Hindi Marg (raasta), Japanese Kaizen (roz sudhaar), French Lumière (roshni) — naam ki poori kahani")
+                            Text("• Naya DT logo, wahi garam human-made rang; LIVE nishan")
+                            Text("• Download file ka naam abhi DataForge-Android.apk hi hai, taaki purane link na tootein")
                             Text("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi")
                             Text("• Three-dots Settings menu profile se alag")
                         }
                         "Logo" -> {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                DfLogoMark(size = 56.dp)
+                                DtLogoMark(size = 56.dp)
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("DataForge", style = MaterialTheme.typography.titleLarge)
+                                        Text("DhiTekhne", style = MaterialTheme.typography.titleLarge)
                                         Spacer(modifier = Modifier.width(8.dp))
                                         LiveBadge()
                                     }
+                                    Text("Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf")
+                                    Text("Kaizen: Aaj ka lakshya, roz thoda sudhaar. Lumière: logo ka roshni bindu aur Wanda ki madad.")
                                     Text("Legend Organizational Unit")
                                     Text("Developed and Designed by Krishraj Shukla")
                                 }
@@ -1040,7 +1043,7 @@ private fun DataForgeMainShell(
                                 if (profProject.isNotBlank()) appendLine("Project: $profProject")
                                 if (profGoal.isNotBlank()) appendLine("Lakshya: $profGoal")
                                 appendLine("Certificate ke liye ye profile share kiya hai — naam/progress certificate par aayega (Premium/Pro Plans).")
-                                append("DataForge par seekh raha hu — From Learning to Engineering")
+                                append("DhiTekhne par seekh raha hu — From Learning to Engineering")
                             }
                             val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                                 type = "text/plain"
@@ -1246,7 +1249,7 @@ private fun DataForgeMainShell(
                             helpContext.startActivity(
                                 android.content.Intent(
                                     android.content.Intent.ACTION_SENDTO,
-                                    android.net.Uri.parse("mailto:live79584@gmail.com?subject=DataForge%20Feedback")
+                                    android.net.Uri.parse("mailto:live79584@gmail.com?subject=DhiTekhne%20Feedback")
                                 )
                             )
                         }
@@ -1356,7 +1359,7 @@ private fun PlansSection(
     var payTxn by rememberSaveable { mutableStateOf("") }
     fun openUpi(amount: Int, planName: String) {
         payPlan = planName
-        val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DataForge%20" + planName.substringBefore(" "))
+        val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DhiTekhne%20" + planName.substringBefore(" "))
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: Exception) {
@@ -1445,7 +1448,7 @@ private fun PlansSection(
                 Text("Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedButton(onClick = {
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(ClipData.newPlainText("DataForge UPI", "shuklakrishraj@nyes"))
+                    cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", "shuklakrishraj@nyes"))
                     Toast.makeText(context, "UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA.", Toast.LENGTH_LONG).show()
                 }, modifier = Modifier.fillMaxWidth()) { Text("Copy UPI ID") }
                 OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text("Plan") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -1462,8 +1465,8 @@ private fun PlansSection(
                     if (!payEmail.contains("@") || payTxn.trim().length < 6) {
                         Toast.makeText(context, "Sahi email aur transaction ID likho.", Toast.LENGTH_LONG).show()
                     } else {
-                        val subject = Uri.encode("DataForge " + payPlan + " activation — transaction " + payTxn.trim())
-                        val bodyText = Uri.encode("Namaste,\n\nMaine DataForge " + payPlan + " ke liye UPI payment kiya hai.\nMera email: " + payEmail.trim() + "\nUPI transaction / UTR ID: " + payTxn.trim() + "\n\nKripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.")
+                        val subject = Uri.encode("DhiTekhne " + payPlan + " activation — transaction " + payTxn.trim())
+                        val bodyText = Uri.encode("Namaste,\n\nMaine DhiTekhne " + payPlan + " ke liye UPI payment kiya hai.\nMera email: " + payEmail.trim() + "\nUPI transaction / UTR ID: " + payTxn.trim() + "\n\nKripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.")
                         try {
                             context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:krishrajshukla@gmail.com?subject=" + subject + "&body=" + bodyText)))
                         } catch (e: Exception) {
@@ -1518,7 +1521,7 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
                     context.startActivity(
                         android.content.Intent(
                             android.content.Intent.ACTION_SENDTO,
-                            android.net.Uri.parse("mailto:live79584@gmail.com?subject=DataForge%20Feedback")
+                            android.net.Uri.parse("mailto:live79584@gmail.com?subject=DhiTekhne%20Feedback")
                         )
                     )
                 }
@@ -1719,19 +1722,26 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
         ) {
             val logoAlpha = rememberLogoBlinkAlpha()
             Text(
-                "DF",
+                "DT",
                 style = MaterialTheme.typography.displayLarge,
                 color = colors[index % colors.size],
                 fontWeight = FontWeight.Black,
                 modifier = Modifier.graphicsLayer { alpha = logoAlpha }
             )
             Spacer(modifier = Modifier.height(8.dp))
-                Text("Welcome to DataForge", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
+                Text("Welcome to DhiTekhne", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
                 Text(
                     "Welcome to Legend Organizational Unit",
                     style = MaterialTheme.typography.titleLarge,
                     color = colors[0],
                     fontWeight = FontWeight.Black,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    "Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors[3],
+                    fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
@@ -1745,11 +1755,11 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                 val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
                 val greeting = when (lang) {
                     "english" -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
-                        ". Welcome to DataForge, where consistent daily effort builds a career. Let us take today's first step."
+                        ". Welcome to DhiTekhne, where consistent daily effort builds a career. Let us take today's first step."
                     "hindi" -> (if (hour < 12) "सुप्रभात" else if (hour < 17) "शुभ दोपहर" else "शुभ संध्या") +
-                        "। DataForge में आपका स्वागत है — जहाँ रोज़ की निरंतर मेहनत करियर बनाती है। आइए, आज का पहला कदम लेते हैं।"
+                        "। DhiTekhne में आपका स्वागत है — जहाँ रोज़ की निरंतर मेहनत करियर बनाती है। आइए, आज का पहला कदम लेते हैं।"
                     else -> (if (hour < 12) "Good morning" else if (hour < 17) "Good afternoon" else "Good evening") +
-                        ". DataForge me aapka swagat hai — jahan roz ki nirantar mehnat career banati hai. Aaiye, aaj ka pehla kadam lete hain."
+                        ". DhiTekhne me aapka swagat hai — jahan roz ki nirantar mehnat career banati hai. Aaiye, aaj ka pehla kadam lete hain."
                 }
                 Text(
                     greeting,

@@ -49,7 +49,7 @@ function parseFeed(xml, cat, source) {
 async function fetchText(url, ms) {
   const res = await fetch(url, {
     headers: {
-      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 DataForge",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 DhiTekhne",
       accept: "application/rss+xml, application/xml, text/xml, */*",
     },
     signal: AbortSignal.timeout(ms),

@@ -162,7 +162,7 @@ fun LiveBadge(modifier: Modifier = Modifier) {
     }
 }
 
-/** DF logo ki halki chamak: dheere alpha badalta hai, reduced-motion par sthir. */
+/** DT logo ki halki chamak: dheere alpha badalta hai, reduced-motion par sthir. */
 @Composable
 fun rememberLogoBlinkAlpha(): Float {
     val reducedMotion = rememberReducedMotion()
@@ -179,9 +179,9 @@ fun rememberLogoBlinkAlpha(): Float {
     return alpha
 }
 
-/** Chhota DF logo nishan jo halka blink karta hai. */
+/** Chhota DT logo nishan jo halka blink karta hai. */
 @Composable
-fun DfLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
+fun DtLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
     val alpha = rememberLogoBlinkAlpha()
     Box(
         modifier = modifier
@@ -189,11 +189,11 @@ fun DfLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
             .graphicsLayer { this.alpha = alpha }
             .clip(RoundedCornerShape(9.dp))
             .background(MaterialTheme.colorScheme.primary)
-            .semantics { contentDescription = "DataForge DF logo" },
+            .semantics { contentDescription = "DhiTekhne DT logo" },
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "DF",
+            text = "DT",
             color = MaterialTheme.colorScheme.onPrimary,
             fontWeight = FontWeight.Black,
             fontSize = 13.sp

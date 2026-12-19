@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug or unexpected behavior in DataForge
+about: Report a bug or unexpected behavior in DhiTekhne
 title: "[BUG] "
 labels: bug
 assignees: krishrajshukla-eng
