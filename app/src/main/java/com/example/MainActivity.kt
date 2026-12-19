@@ -877,9 +877,9 @@ private fun DataForgeMainShell(
                         }
                         "App History" -> {
                             Text("Your learning progress on this account:")
-                            Text("Modules pure: " + (profile?.completedTopicIds?.size ?: 0) + "/" + CurriculumCatalog.topics.size)
-                            Text("Problems solve: " + (profile?.solvedChallengeIds?.size ?: 0))
-                            Text("Quiz koshish: " + ((quizAttemptsState as? UiState.Success)?.data?.size ?: 0))
+                            Text("Modules completed: " + (profile?.completedTopicIds?.size ?: 0) + "/" + CurriculumCatalog.topics.size)
+                            Text("Problems solved: " + (profile?.solvedChallengeIds?.size ?: 0))
+                            Text("Quiz attempts: " + ((quizAttemptsState as? UiState.Success)?.data?.size ?: 0))
                             Text("XP: " + (profile?.xp ?: 0))
                             Text(
                                 "AI sawal ka text history me nahi rakha jata.",
@@ -914,8 +914,8 @@ private fun DataForgeMainShell(
                             }
                         }
                         "General" -> {
-                            Text("Bhasha: Wanda me Hinglish, Hindi ya English chun sakte ho.")
-                            Text("Zoom abhi: " + zoomPercent + "%")
+                            Text("Language: choose English, Hinglish or भाषा in Wanda.")
+                            Text("Current zoom: " + zoomPercent + "%")
                             OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
                                 Text("Reset zoom to 100%")
                             }
@@ -1393,7 +1393,7 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Payment ke baad transaction ID bhejo", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Submit your transaction ID after payment", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit your email and transaction / UTR ID here; activation is issued by email after verification. This is a manual UPI process, not an automated checkout.",
                     style = MaterialTheme.typography.bodyMedium,
@@ -1404,7 +1404,7 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
                 OutlinedButton(onClick = {
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     cm.setPrimaryClip(ClipData.newPlainText("DataForge UPI", "shuklakrishraj@nyes"))
-                    Toast.makeText(context, "UPI ID copy ho gayi. Naam KRISHRAJ SHUKLA jaanch kar bhejo.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA.", Toast.LENGTH_LONG).show()
                 }, modifier = Modifier.fillMaxWidth()) { Text("Copy UPI ID") }
                 OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text("Plan") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text("Your email (activation code will be sent here)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -1421,7 +1421,7 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
                             Toast.makeText(context, "No email app found. Please contact us via Help & Feedback.", Toast.LENGTH_LONG).show()
                         }
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Owner ko email bhejo") }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Email the owner") }
             }
         }
         Surface(

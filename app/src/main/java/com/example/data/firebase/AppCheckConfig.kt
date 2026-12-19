@@ -31,6 +31,12 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                     .commit()
                 Log.d(TAG, "App Check debug secret configured successfully.")
             } else {
+                Log.w(TAG, "No debug token found in Intent extra.")
+            }
+
+            installDebugAppCheckProvider()
+            Log.d(TAG, "DebugAppCheckProviderFactory installed.")
+        } else {
             // Release: abhi koi App Check provider register nahi hai (Play
             // Integrity Play Store ke baad, reCAPTCHA key Android app ke liye
             // console me register nahi). Galat provider lagane se har jagah
