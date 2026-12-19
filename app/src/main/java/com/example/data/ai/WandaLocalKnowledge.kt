@@ -153,7 +153,7 @@ object WandaLocalKnowledge {
                 "Core learning hamesha free hai. Premium ₹199/month aur Pro ₹499/month Plans section se UPI se hota hai. " +
                     "Sign in karke payment ke baad transaction / UTR ID bhejo: 72 ghante ka provisional access " +
                     "turant account par shuru hoga, jaanch approve hone par poora 30 din sakriya hoga. " +
-                    "Premium tools website par account se khulte hain; app me account status dikhta hai."
+                    "Premium tools website par account se khulte hain; app me account status dikhta hai. Naye grahak ko activation code nahi chahiye."
             containsAny(q, "roadmap", "shuru", "start", "kaise seekhu", "study plan", "padhai plan") ->
                 "Chhota plan rakho: pehle ek track chuno (Data Science, Data Engineering ya Analyst), " +
                     "phir roz ek topic aur ek coding problem. Home screen ke Roadmap section me " +
