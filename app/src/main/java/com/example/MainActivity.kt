@@ -397,6 +397,9 @@ private fun DhiTekhneMainShell(
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showDotsMenu by remember { mutableStateOf(false) }
+    var showLangDialog by remember { mutableStateOf(false) }
+    var showZoomDialog by remember { mutableStateOf(false) }
     var settingsSection by remember { mutableStateOf<String?>(null) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
@@ -531,6 +534,39 @@ private fun DhiTekhneMainShell(
 
         LaunchedEffect(currentUserId) {
             viewModel.logSessionVisit()
+            // Active login device record: naam + platform + last seen, sirf khud ke account me
+            runCatching {
+                val androidId = android.provider.Settings.Secure.getString(
+                    context.contentResolver, android.provider.Settings.Secure.ANDROID_ID
+                ).orEmpty()
+                val deviceId = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(androidId.toByteArray())
+                    .joinToString("") { "%02x".format(it) }.take(32)
+                val deviceName = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim().take(80)
+                val ref = dhiTekhneFirestore(context)
+                    .collection("users").document(currentUserId)
+                    .collection("devices").document(deviceId)
+                val snap = ref.get().await()
+                if (!snap.exists()) {
+                    ref.set(
+                        mapOf(
+                            "userId" to currentUserId,
+                            "deviceName" to deviceName,
+                            "platform" to "Android app",
+                            "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp(),
+                            "lastSeenAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                        )
+                    ).await()
+                } else {
+                    ref.update(
+                        mapOf(
+                            "deviceName" to deviceName,
+                            "platform" to "Android app",
+                            "lastSeenAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                        )
+                    ).await()
+                }
+            }
         }
 
         LaunchedEffect(currentTab, effectiveOwnerMode) {
@@ -578,14 +614,51 @@ private fun DhiTekhneMainShell(
                                 )
                             }
                         }
-                        IconButton(
-                            onClick = { showProfileDialog = true },
-                            modifier = Modifier.testTag("profile_menu_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Person,
-                                contentDescription = tr("Mera profile")
-                            )
+                        Box {
+                            IconButton(
+                                onClick = { showDotsMenu = true },
+                                modifier = Modifier.testTag("three_dots_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.MoreVert,
+                                    contentDescription = tr("Menu")
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showDotsMenu,
+                                onDismissRequest = { showDotsMenu = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(tr("👤 Profile")) },
+                                    onClick = { showDotsMenu = false; showProfileDialog = true },
+                                    modifier = Modifier.testTag("dots_profile")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(tr("⚙️ Settings")) },
+                                    onClick = { showDotsMenu = false; settingsSection = "Settings" },
+                                    modifier = Modifier.testTag("dots_settings")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(tr("🌐 Language / भाषा")) },
+                                    onClick = { showDotsMenu = false; showLangDialog = true },
+                                    modifier = Modifier.testTag("dots_language")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(tr("🔍 Zoom")) },
+                                    onClick = { showDotsMenu = false; showZoomDialog = true },
+                                    modifier = Modifier.testTag("dots_zoom")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(tr("🎨 Theme")) },
+                                    onClick = { showDotsMenu = false; settingsSection = "Theme Setting" },
+                                    modifier = Modifier.testTag("dots_theme")
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(tr("🆘 Help & Feedback")) },
+                                    onClick = { showDotsMenu = false; showHelpDialog = true },
+                                    modifier = Modifier.testTag("dots_help")
+                                )
+                            }
                         }
                     }
                 )
@@ -810,6 +883,53 @@ private fun DhiTekhneMainShell(
         }
     }
 
+    if (showLangDialog) {
+        AlertDialog(
+            onDismissRequest = { showLangDialog = false },
+            title = { Text(tr("🌐 Language / भाषा")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
+                        OutlinedButton(
+                            onClick = { onLangChange(code); showLangDialog = false },
+                            modifier = Modifier.fillMaxWidth().testTag("dots_lang_" + code)
+                        ) { Text((if (L10n.lang == code) "✓ " else "") + label) }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLangDialog = false }) { Text(tr("Close")) }
+            }
+        )
+    }
+    if (showZoomDialog) {
+        AlertDialog(
+            onDismissRequest = { showZoomDialog = false },
+            title = { Text(trf("🔍 Zoom %1\$s%%", zoomPercent)) },
+            text = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onZoomOut,
+                        enabled = zoomScale > MIN_ZOOM + 0.01f,
+                        modifier = Modifier.weight(1f).testTag("dots_zoom_out")
+                    ) { Text("−") }
+                    OutlinedButton(
+                        onClick = onResetZoom,
+                        modifier = Modifier.weight(1f).testTag("dots_zoom_reset")
+                    ) { Text("100%") }
+                    OutlinedButton(
+                        onClick = onZoomIn,
+                        enabled = zoomScale < MAX_ZOOM - 0.01f,
+                        modifier = Modifier.weight(1f).testTag("dots_zoom_in")
+                    ) { Text("+") }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showZoomDialog = false }) { Text(tr("Close")) }
+            }
+        )
+    }
+
     val currentSettingsSection = settingsSection
     if (currentSettingsSection != null) {
         AlertDialog(
@@ -1032,6 +1152,40 @@ private fun DhiTekhneMainShell(
                                 .testTag("profile_settings_" + item.lowercase().replace(" ", "_"))
                         ) { Text(tr(item)) }
                     }
+                    Text(tr("Active login devices"), style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        tr("Jis device par ye account login hai, wo yahan device naam ke saath dikhta hai. Sirf tumhe dikhta hai."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    var devicesText by rememberSaveable { mutableStateOf("Device list load ho rahi hai…") }
+                    androidx.compose.runtime.LaunchedEffect(Unit) {
+                        devicesText = runCatching {
+                            val androidId = android.provider.Settings.Secure.getString(
+                                context.contentResolver, android.provider.Settings.Secure.ANDROID_ID
+                            ).orEmpty()
+                            val myDeviceId = java.security.MessageDigest.getInstance("SHA-256")
+                                .digest(androidId.toByteArray())
+                                .joinToString("") { "%02x".format(it) }.take(32)
+                            val docs = dhiTekhneFirestore(context)
+                                .collection("users").document(currentUserId)
+                                .collection("devices")
+                                .orderBy("lastSeenAt", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                                .limit(20).get().await().documents
+                            if (docs.isEmpty()) "Abhi koi device record nahi hai."
+                            else {
+                                val fmt = java.text.SimpleDateFormat("dd MMM, hh:mm a", java.util.Locale.ENGLISH)
+                                docs.joinToString("\n") { d ->
+                                    val seen = d.getTimestamp("lastSeenAt")?.toDate()
+                                    "📱 " + d.getString("deviceName").orEmpty() +
+                                        " · " + d.getString("platform").orEmpty() +
+                                        (if (d.id == myDeviceId) " · Ye device" else "") +
+                                        (if (seen != null) " · Last seen: " + fmt.format(seen) else "")
+                                }
+                            }
+                        }.getOrElse { "Device list abhi nahi khuli — nayi Firestore rules publish hone ke baad dikhegi." }
+                    }
+                    Text(devicesText, style = MaterialTheme.typography.bodySmall)
                     // Professional profile card (Naukri/LinkedIn jaisa) — user bhare, wahi share ho
                     val profContext = androidx.compose.ui.platform.LocalContext.current
                     val profPrefs = androidx.compose.runtime.remember {

@@ -229,6 +229,10 @@
     }
     .download-btn { min-height: 40px; align-items: center; }
     .zoom-controls { display: inline-flex; gap: 4px; }
+    .dots-wrap { position: relative; }
+    .dots-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.22); padding: 6px; z-index: 80; }
+    .dots-menu button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-size: 0.92rem; text-align: left; cursor: pointer; }
+    .dots-menu button:hover { background: var(--warm); }
     .zoom-btn { padding: 8px 10px; min-width: 36px; justify-content: center; }
     img { max-width: 100%; height: auto; }
     .legend-card img { aspect-ratio: 1; }
@@ -2053,7 +2057,17 @@
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest" rel="noopener">⬇ Download app</a>
-        <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
+        <span class="dots-wrap">
+          <button type="button" class="signin-btn" id="account-dots" aria-haspopup="menu" aria-expanded="false" aria-controls="dots-menu" aria-label="Menu">⋮</button>
+          <span class="dots-menu" id="dots-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-dots="profile">👤 Profile</button>
+            <button type="button" role="menuitem" data-dots="settings">⚙️ Settings</button>
+            <button type="button" role="menuitem" data-dots="language">🌐 Language / भाषा</button>
+            <button type="button" role="menuitem" data-dots="zoom">🔍 Zoom</button>
+            <button type="button" role="menuitem" data-dots="theme">🎨 Theme</button>
+            <button type="button" role="menuitem" data-dots="help">🆘 Help &amp; Feedback</button>
+          </span>
+        </span>
       </div>
     </div>
   </header>
@@ -2997,6 +3011,9 @@
           <button type="button" class="signin-btn zoom-btn" id="zoom-in" aria-label="Zoom in, page bada karo">+</button>
         </span>
       </div>
+      <h3>Active login devices</h3>
+      <p class="subnote">Jis device par ye account login hai, wo yahan device naam ke saath dikhta hai. Sirf tumhe dikhta hai. Ye list un devices ki hai jahan is feature ke baad account khula hai.</p>
+      <div class="tool-card" id="devices-list"><p class="subnote">Login ke baad yahan device list dikhegi.</p></div>
       <p class="subnote">Naukri/LinkedIn jaisa professional card. Jo bharoge wahi share hoga — email, password ya AI sawal kabhi share me nahi jata. Bina tumhare dabaye kuch share nahi hota.</p>
       <p class="subnote"><strong>Certificate ke liye profile share karein:</strong> Plans me Premium/Pro lene ke baad certificate par yahi naam aur tumhari progress aayegi. Certificate self-progress ka saboot hai, degree nahi.</p>
       <label for="prof-name">Naam</label><input class="field-input" id="prof-name" type="text" placeholder="Tumhara naam" />
@@ -7528,7 +7545,27 @@
         ["prof-name", "prof-headline", "prof-skills", "prof-goal", "prof-project"].forEach(function (id) {
           document.getElementById(id).addEventListener("input", renderProfile);
         });
-        $("#account-dots").addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
+        var dotsMenu = $("#dots-menu"), dotsBtn = $("#account-dots");
+        function closeDots() { dotsMenu.hidden = true; dotsBtn.setAttribute("aria-expanded", "false"); }
+        dotsBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          dotsMenu.hidden = !dotsMenu.hidden;
+          dotsBtn.setAttribute("aria-expanded", String(!dotsMenu.hidden));
+        });
+        document.addEventListener("click", function (e) { if (!dotsMenu.hidden && !dotsMenu.contains(e.target)) closeDots(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDots(); });
+        dotsMenu.querySelectorAll("[data-dots]").forEach(function (item) {
+          item.addEventListener("click", function () {
+            closeDots();
+            var what = item.getAttribute("data-dots");
+            if (what === "help") { location.hash = "#help-feedback"; return; }
+            $("#account-modal").hidden = false; renderProfile();
+            var target = what === "language" ? $("#account-lang-select")
+              : what === "theme" ? $("#theme-toggle")
+              : what === "zoom" ? $("#zoom-in") : null;
+            if (target) { target.scrollIntoView({ block: "center" }); target.focus(); }
+          });
+        });
         var certProfileBtn = $("#cert-open-profile");
         if (certProfileBtn) certProfileBtn.addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
         $("#account-close").addEventListener("click", function () { $("#account-modal").hidden = true; });
@@ -8103,7 +8140,51 @@
         await batch.commit();
         return eligible ? "provisional" : "pending";
       };
+      function webDeviceId() {
+        var id = "";
+        try { id = localStorage.getItem("df-device-id") || ""; } catch (e) {}
+        if (!id) {
+          id = "web-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          try { localStorage.setItem("df-device-id", id); } catch (e) {}
+        }
+        return id;
+      }
+      function webDeviceName() {
+        var ua = navigator.userAgent || "";
+        var os = /Android/i.test(ua) ? "Android" : /iPhone|iPad/i.test(ua) ? "iPhone/iPad" : /Windows/i.test(ua) ? "Windows" : /Mac/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "Device";
+        var br = /Edg/i.test(ua) ? "Edge" : /Chrome/i.test(ua) ? "Chrome" : /Firefox/i.test(ua) ? "Firefox" : /Safari/i.test(ua) ? "Safari" : "Browser";
+        return (os + " · " + br).slice(0, 80);
+      }
+      async function registerAndListDevices(user) {
+        var box = $id("devices-list");
+        if (!user) { if (box) box.innerHTML = "<p class=\"subnote\">Login ke baad yahan device list dikhegi.</p>"; return; }
+        try {
+          var myId = webDeviceId();
+          var ref = fsMod.doc(db, "users", user.uid, "devices", myId);
+          var snap = await fsMod.getDoc(ref);
+          if (!snap.exists()) {
+            await fsMod.setDoc(ref, { userId: user.uid, deviceName: webDeviceName(), platform: "Web", createdAt: fsMod.serverTimestamp(), lastSeenAt: fsMod.serverTimestamp() });
+          } else {
+            await fsMod.updateDoc(ref, { deviceName: webDeviceName(), platform: "Web", lastSeenAt: fsMod.serverTimestamp() });
+          }
+          var q = fsMod.query(fsMod.collection(db, "users", user.uid, "devices"), fsMod.orderBy("lastSeenAt", "desc"), fsMod.limit(20));
+          var list = await fsMod.getDocs(q);
+          if (!box) return;
+          box.innerHTML = "";
+          if (list.empty) { box.innerHTML = "<p class=\"subnote\">Abhi koi device record nahi hai.</p>"; return; }
+          list.forEach(function (d) {
+            var v = d.data() || {};
+            var when = v.lastSeenAt && v.lastSeenAt.toDate ? v.lastSeenAt.toDate().toLocaleString() : "";
+            var row = document.createElement("p");
+            row.textContent = "📱 " + (v.deviceName || "Device") + " · " + (v.platform || "") + (d.id === myId ? " · Ye device" : "") + (when ? " · Last seen: " + when : "");
+            box.appendChild(row);
+          });
+        } catch (e) {
+          if (box) box.innerHTML = "<p class=\"subnote\">Device list abhi nahi khuli — nayi Firestore rules publish hone ke baad dikhegi.</p>";
+        }
+      }
       authMod.onAuthStateChanged(auth, (user) => {
+        registerAndListDevices(user);
         watchEntitlement(user);
         refreshOwnReview(user);
         const btn = $id("signin-open");

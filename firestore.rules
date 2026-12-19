@@ -85,6 +85,14 @@ service cloud.firestore {
              data.updatedAt is timestamp && data.updatedAt <= request.time;
     }
 
+    function isValidDevice(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 80 &&
+             data.platform in ['Android app', 'Web'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.lastSeenAt is timestamp && data.lastSeenAt <= request.time;
+    }
+
     function isValidRoadmapItem(data) {
       return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
              data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
@@ -437,6 +445,28 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Active login devices: sirf khud ka account apne device likh/dekh sakta hai.
+      match /devices/{deviceId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(deviceId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) && isValidId(deviceId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'deviceName', 'platform', 'createdAt', 'lastSeenAt']) &&
+                         incoming().keys().hasOnly(['userId', 'deviceName', 'platform', 'createdAt', 'lastSeenAt']) &&
+                         isValidDevice(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) && isValidId(deviceId) &&
+                         isValidDevice(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['deviceName', 'platform', 'lastSeenAt']);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(deviceId);
+      }
 
       match /roadmap_items/{itemId} {
         allow get: if isOwner(userId) && isValidId(userId) && isValidId(itemId);
