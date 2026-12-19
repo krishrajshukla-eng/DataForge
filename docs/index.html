@@ -3342,7 +3342,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.7.2</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.9.9</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -6059,6 +6059,22 @@
           if (dl === "hinglish") return { html: "<p><strong>GATE ki taiyaari</strong> aise shuru kijiye:</p><ul><li>Pehle apna paper aur syllabus pakka karo — official jaankari <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>GATE ki official website</a> se hi lo.</li><li>Roz 2 subject padho: ek mazboot, ek kamzor; saath me pichhle saal ke sawal (PYQ) lagao.</li><li>Har hafte ek mock test do aur galti ki wajah likho — yahi sabse tez sudhaar hai.</li><li>DhiTekhne app me GATE CS/DA ke abhyaas sawal milte hain; website ke Practice hisse se bhi shuru kar sakte ho.</li></ul>", suggestions: ["GATE ke liye study plan banao", "DSA ke array sawal dikhao", "Tum kya kar sakti ho?"] };
           return { html: "<p>Start <strong>GATE preparation</strong> like this:</p><ul><li>Fix your paper and syllabus first — take official details only from the <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>official GATE website</a>.</li><li>Study 2 subjects daily: one strong, one weak, with previous-year questions (PYQs).</li><li>Take one mock test every week and write down why each mistake happened.</li><li>The DhiTekhne app has GATE CS/DA drills; the website Practice section helps too.</li></ul>", suggestions: ["Plan for AI/ML at 6 hours", "Show DSA problems on arrays", "What can you do?"] };
         }
+        if (/(पायथन|\bpython\b)/.test(t) && /(used for|use of|what is|kya hai|kis kaam|kahan use|किस काम|क्या है|कहाँ उपयोग)/.test(t)) {
+          return { html: wandaPick(
+            "<p><strong>Python</strong> is a simple, popular programming language used for data science and AI/ML, websites and APIs, automation and scripting, and everyday problem-solving. Beginners like it because its code reads almost like plain English.</p><p>To start, run a tiny first program, then learn variables, if-else, loops and functions. Curated free resources are in the <a href='#coding-lab'>Coding Library</a>.</p>",
+            "<p><strong>पायथन</strong> एक सरल और लोकप्रिय programming भाषा है। इसका उपयोग डेटा साइंस और AI/ML, website और API, automation (दोहराए जाने वाले काम अपने आप करना) और रोज़ की समस्याएँ हल करने में होता है। शुरुआती छात्रों को यह इसलिए आसान लगती है क्योंकि इसका code लगभग साधारण भाषा जैसा पढ़ा जाता है।</p><p>शुरुआत के लिए पहला छोटा प्रोग्राम चलाइए, फिर variables, if-else, loops और functions सीखिए। चुने हुए मुफ़्त संसाधन <a href='#coding-lab'>Coding Library</a> में हैं।</p>",
+            "<p><strong>Python</strong> ek simple aur popular programming language hai. Iska use data science aur AI/ML, website aur API, automation (dohraye jaane wale kaam apne aap karna) aur roz ki problems solve karne me hota hai. Beginners ko ye isliye aasan lagti hai kyunki iska code lagbhag plain language jaisa padha jata hai.</p><p>Shuruaat ke liye pehla chhota program chalaiye, phir variables, if-else, loops aur functions seekhiye. Chune hue free resources <a href='#coding-lab'>Coding Library</a> me hain.</p>"),
+            suggestions: wandaLocalSuggestions("coding") };
+        }
+        if (/(data science|डेटा साइंस|data scientist)/.test(t)) {
+          var dsGreet = /(कैसी हैं|कैसे हैं|how are you|kaise ho|kaisi ho)/.test(t)
+            ? wandaPick("I'm doing well, thank you! ", "मैं ठीक हूँ, धन्यवाद! ", "Main theek hu, shukriya! ") : "";
+          return { html: "<p>" + dsGreet + wandaPick(
+            "<strong>Data Science</strong> means learning from data: collecting and cleaning it, finding patterns, and building models that predict or decide. A good order to learn: Python first, then statistics basics, then pandas/NumPy for data handling, then SQL, and finally machine learning with small projects at every step.</p><p>Start with Python from the <a href='#coding-lab'>Coding Library</a>, and use the <a href='#pathfinder'>Pathway Builder</a> for an AI/ML plan matched to your weekly hours.</p>",
+            "<strong>डेटा साइंस</strong> का मतलब है डेटा से सीखना: डेटा इकट्ठा और साफ़ करना, उसमें pattern खोजना, और ऐसे model बनाना जो अनुमान या निर्णय में मदद करें। सीखने का सही क्रम: पहले Python, फिर statistics की मूल बातें, फिर डेटा संभालने के लिए pandas/NumPy, फिर SQL, और अंत में छोटे project के साथ machine learning।</p><p><a href='#coding-lab'>Coding Library</a> से Python शुरू कीजिए, और अपने साप्ताहिक घंटों के हिसाब से AI/ML योजना के लिए <a href='#pathfinder'>Pathway Builder</a> देखिए।</p>",
+            "<strong>Data Science</strong> ka matlab hai data se seekhna: data ikattha aur saaf karna, usme pattern dhoondhna, aur aise model banana jo anumaan ya faisle me madad karein. Seekhne ka sahi kram: pehle Python, phir statistics ki mool baatein, phir data sambhalne ke liye pandas/NumPy, phir SQL, aur ant me chhote project ke saath machine learning.</p><p><a href='#coding-lab'>Coding Library</a> se Python shuru kijiye, aur apne hafte ke ghanto ke hisaab se AI/ML plan ke liye <a href='#pathfinder'>Pathway Builder</a> dekhiye.</p>"),
+            suggestions: wandaLocalSuggestions("coding") };
+        }
         if (/(पायथन|\bpython\b)/.test(t) && dl !== "english") {
           if (dl === "hindi") return { html: "<p><strong>पायथन सीखने का पहला कदम</strong>: अपने कंप्यूटर या फ़ोन पर पायथन चलाकर पहला छोटा प्रोग्राम लिखो — नाम पूछकर नमस्ते बोलने वाला। फिर इसी क्रम में आगे बढ़ो: variables, if-else, loops, functions, और रोज़ एक छोटा अभ्यास।</p><p>DhiTekhne के <a href='#coding-lab'>Coding Library</a> हिस्से में पायथन के चुने हुए मुफ़्त संसाधन दिए हैं — वहीं से शुरुआत करो, और अटक जाओ तो मुझसे पूछो।</p>", suggestions: ["Python के सबसे अच्छे resources", "DSA के array सवाल दिखाओ", "तुम क्या कर सकती हो?"] };
           return { html: "<p><strong>Python seekhne ka pehla kadam</strong>: apne computer ya phone par Python chalakar pehla chhota program likho — naam poochhkar namaste bolne wala. Phir isi kram me aage badho: variables, if-else, loops, functions, aur roz ek chhota abhyaas.</p><p>DhiTekhne ke <a href='#coding-lab'>Coding Library</a> hisse me Python ke chune hue muft sansadhan diye hain — wahin se shuruaat karo, atko to mujhse poochho.</p>", suggestions: ["Python ke sabse achhe resources", "DSA ke array sawal dikhao", "Tum kya kar sakti ho?"] };
@@ -6701,13 +6717,35 @@
          maujood ho to wahi dikhao — user ko garbled jawab nahi. */
       function wandaCleanReply(reply) {
         var r = String(reply || "");
-        r = r.split(/<\|im_end\|>|<\|im_start\|>|<\/?assistant>|<\/?user>|\n\s*(user|assistant|system)\s*:/i)[0];
-        return r.replace(/<\|[^|]+\|>/g, "").trim();
+        /* Role-marker leak: chhota online model kabhi beech me akela
+           "assistant"/"user"/"system" jod deta hai (colon ke bina bhi,
+           2026-12-19 live jaanch). Wahi se kaat do — uske aage ka hissa
+           nakli dusra jawab hota hai, asal jawab nahi. */
+        r = r.split(/<\|im_end\|>|<\|im_start\|>|<\/?assistant>|<\/?user>|(?:^|\n|\s)(?:user|assistant|system)\s*[:：]|(?:[.!?।…]\s+)(?:assistant|user|system)(?=\s)/i)[0];
+        r = r.replace(/<\|[^|]+\|>/g, "").replace(/\s*\|+\s*$/, "").trim();
+        /* Kata hua jawab: lamba jawab bina vaakya-poora kiye khatm ho to
+           aakhiri poore vaakya tak rakho, aadha shabd user ko mat dikhao. */
+        if (r.length > 200 && !/[.!?।…:;)\]"'”’]$/.test(r)) {
+          var cut = Math.max(r.lastIndexOf("।"), r.lastIndexOf("."), r.lastIndexOf("!"), r.lastIndexOf("?"));
+          if (cut >= 120) r = r.slice(0, cut + 1).trim();
+        }
+        return r;
       }
       function wandaReplyAcceptable(reply) {
+        /* Asal jawab me role-marker leak ho to bacha hua tukda bhi mat
+           dikhao — woh aksar sawal ka jawab hota hi nahi; pakka local
+           jawab usse behtar hai. */
+        if (/<\|im_(?:start|end)\|>|<\/?(?:assistant|user)>|(?:^|\n|\s)(?:user|assistant|system)\s*[:：]|(?:[.!?।…]\s+)(?:assistant|user|system)(?=\s)/i.test(String(reply || ""))) return false;
         var r = wandaCleanReply(reply);
         if (r.length < 25) return false;
+        if (/\uFFFD/.test(r)) return false; /* toota akshar */
         var want = wandaLang();
+        /* Hindi/Hinglish jawab me akela angrezi "assistant" shabd leak hai,
+           asal jawab nahi — aisa jawab rok kar pakka local jawab do. */
+        if (want !== "english" && /\bassistant\b/i.test(r)) return false;
+        if (/(?:^|\n)\s*(?:user|assistant|system)\b/i.test(r)) return false;
+        /* Ant me aadhi list ("4. प्रतिय") = kata jawab, qabool nahi. */
+        if (/\n\s*\d+[.)]\s*\S{1,14}$/.test(r) && !/[.!?।…]$/.test(r)) return false;
         var deva = (r.match(/[\u0900-\u097F]/g) || []).length;
         if (want === "hindi") return deva >= 10;
         if (want === "english") return deva < 10 && wandaDetectLang(r) !== "hinglish";
@@ -6749,7 +6787,7 @@
             wandaTypingOff();
             var reply = wandaCleanReply((res && res.reply) || "");
             if (!wandaReplyAcceptable(reply)) {
-              var goodLocal = wandaLocalAnswer(text);
+              var goodLocal = wandaLocalAnswer(text) || wandaSiteSearchAnswer(text);
               if (goodLocal) {
                 wandaAddMessage("bot", goodLocal.html);
                 wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());
