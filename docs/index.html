@@ -228,6 +228,8 @@
       flex-shrink: 0;
     }
     .download-btn { min-height: 40px; align-items: center; }
+    .zoom-controls { display: inline-flex; gap: 4px; }
+    .zoom-btn { padding: 8px 10px; min-width: 36px; justify-content: center; }
     img { max-width: 100%; height: auto; }
     .legend-card img { aspect-ratio: 1; }
     .signin-btn {
@@ -2044,6 +2046,11 @@
         <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Light</button>
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest" rel="noopener">⬇ Download app</a>
+        <span class="zoom-controls" role="group" aria-label="Page zoom">
+          <button type="button" class="signin-btn zoom-btn" id="zoom-out" aria-label="Zoom out, page chhota karo">−</button>
+          <button type="button" class="signin-btn zoom-btn" id="zoom-fit" aria-label="Page ek baar me fit karo">Fit</button>
+          <button type="button" class="signin-btn zoom-btn" id="zoom-in" aria-label="Zoom in, page bada karo">+</button>
+        </span>
         <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
       </div>
     </div>
@@ -7028,6 +7035,18 @@
           this.textContent = next === "eye" ? "Eye Comfort" : next === "dark" ? "Dark" : "Light";
         });
         $("#theme-toggle").textContent = saved === "eye" ? "Eye Comfort" : saved === "dark" ? "Dark" : "Light";
+        // Bada-chhota / Fit: page apne hisaab se zoom, pasand yaad rahe
+        var zoomLevel = 1;
+        try { zoomLevel = parseFloat(localStorage.getItem("dhitekhne-zoom")) || 1; } catch (e) {}
+        function applyZoom() {
+          zoomLevel = Math.min(1.5, Math.max(0.7, Math.round(zoomLevel * 100) / 100));
+          document.body.style.zoom = zoomLevel;
+          try { localStorage.setItem("dhitekhne-zoom", String(zoomLevel)); } catch (e) {}
+        }
+        $("#zoom-in").addEventListener("click", function () { zoomLevel += 0.1; applyZoom(); });
+        $("#zoom-out").addEventListener("click", function () { zoomLevel -= 0.1; applyZoom(); });
+        $("#zoom-fit").addEventListener("click", function () { zoomLevel = 1; applyZoom(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        applyZoom();
         var welcomeIds = ["kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan"];
         var welcomeLines = { kalam: "Sapne, mehnat aur rocket vigyaan", aryabhata: "Ganit aur khagol ki neev", ada_lovelace: "Pehli programmer ki soch", turing: "Computer ki neev", marie_curie: "Shodh me lagan", ramanujan: "Ganit ki pratibha" };
         var legends = welcomeIds.map(function (id) { return LEGENDS.find(function (l) { return l.id === id; }); }).filter(Boolean);
