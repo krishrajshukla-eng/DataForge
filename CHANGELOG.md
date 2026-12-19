@@ -7,6 +7,7 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 ## [1.9.3] - 2026-12-19
 
 - **Header sajawat (screenshot hisaab se)**: Help & Feedback upar wali section patti se hataya kyunki wo three-dot list me hai hi — ab bache 8 section (Learn se Hackathon) beech me centralised ek hi line me hain, web + app dono par. DhiTekhne naam LIVE badge ke saath thoda bada karke aur left rakha. Sign in aur Download button ka size ek jaisa kiya. Three-dot sabse upar-dahine kone (endpoint) par hai — jaise Wanda neeche-dahine kone par rehti hai, waise hi three-dot upar. Help & Feedback section khud band nahi hua, three-dot se khulta hai.
+- **Opensky review sudhaar**: form ke aas paas khaali jagah bhari (jawab-samay, bhejne se pehle ki salah, review-jaanch card), Sign in/Download halke taaki dhyaan na kheenchein, form validation (kam se kam 10 akshar) aur saaf confirmation, review section Help me upar dikhta hai, chhota halka text bada aur saaf, sirf asal testimonial (nakli nahi), jawab aam taur par 2–3 kaam wale din (pakka vaada nahi), FAQ search, aur LIVE badge header me saaf bada — web + app, teeno bhasha me.
 
 ## [1.9.2] - 2026-12-19
 

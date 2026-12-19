@@ -1708,19 +1708,73 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
         )
         Text(tr("Contact Us: live79584@gmail.com"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
         Text(
-            tr("Frequently asked: Premium is activated after UPI payment verification from the Plans section; core learning remains free. Share your profile first so your name and progress appear on the certificate. Wanda answers online when internet is available and from built-in knowledge otherwise."),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            tr("Jawab kab milega? Aam taur par 2–3 kaam wale din me jawab dene ki koshish karte hain. Ye pakka vaada nahi hai — chhoti team hai, par har sandesh padha jata hai."),
+            style = MaterialTheme.typography.bodyLarge
         )
+        // Review upar dikhe — sirf asal user ka, jaanch ke baad; nakli nahi
+        ReviewsSection()
+        var faqQuery by rememberSaveable { mutableStateOf("") }
+        OutlinedTextField(
+            value = faqQuery,
+            onValueChange = { faqQuery = it },
+            label = { Text(tr("Sawaal khojo")) },
+            modifier = Modifier.fillMaxWidth().testTag("help_faq_search"),
+            singleLine = true
+        )
+        val faqs = listOf(
+            tr("Premium kaise milega? Plans section me UPI bhugtan ki jaanch ke baad Premium sakriya hota hai; core learning hamesha free hai."),
+            tr("Certificate kaise milega? Pehle apna profile share karo taaki naam aur progress certificate par aaye."),
+            tr("Wanda jawab nahi de rahi? Internet ho to Wanda online jawab deti hai, warna app ke andar ke gyaan se.")
+        )
+        val shownFaqs = faqs.filter { faqQuery.isBlank() || it.contains(faqQuery.trim(), ignoreCase = true) }
+        if (shownFaqs.isEmpty()) {
+            Text(tr("Koi sawaal nahi mila — neeche form se poochh lo."), style = MaterialTheme.typography.bodyLarge)
+        }
+        shownFaqs.forEach { faq ->
+            Text(faq, style = MaterialTheme.typography.bodyLarge)
+        }
+        var helpMessage by rememberSaveable { mutableStateOf("") }
+        var helpStatus by rememberSaveable { mutableStateOf("") }
+        var helpError by rememberSaveable { mutableStateOf(false) }
+        OutlinedTextField(
+            value = helpMessage,
+            onValueChange = { helpMessage = it },
+            label = { Text(tr("Apni baat likho")) },
+            supportingText = { Text(tr("Kya hua, kahan hua aur kis device par — itna likho to sudhaar tez hoga. Password ya OTP kabhi mat bhejo.")) },
+            isError = helpError,
+            modifier = Modifier.fillMaxWidth().testTag("help_message_input"),
+            minLines = 3
+        )
+        if (helpStatus.isNotEmpty()) {
+            Text(
+                tr(helpStatus),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = if (helpError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+            )
+        }
         Button(
             onClick = {
-                runCatching {
-                    context.startActivity(
-                        android.content.Intent(
-                            android.content.Intent.ACTION_SENDTO,
-                            android.net.Uri.parse("mailto:live79584@gmail.com?subject=DhiTekhne%20Feedback")
+                if (helpMessage.trim().length < 10) {
+                    helpError = true
+                    helpStatus = "Apni baat thodi aur saaf likho — kam se kam 10 akshar."
+                } else {
+                    helpError = false
+                    val body = android.net.Uri.encode(helpMessage.trim())
+                    val opened = runCatching {
+                        context.startActivity(
+                            android.content.Intent(
+                                android.content.Intent.ACTION_SENDTO,
+                                android.net.Uri.parse("mailto:live79584@gmail.com?subject=DhiTekhne%20Feedback&body=" + body)
+                            )
                         )
-                    )
+                    }.isSuccess
+                    helpStatus = if (opened) {
+                        "Email app khul gaya — wahan Send dabana hai, tabhi sandesh jayega. Jawab aam taur par 2–3 kaam wale din me dene ki koshish karte hain."
+                    } else {
+                        "Koi email app nahi mila. Kripya Help & Feedback par email karo: live79584@gmail.com"
+                    }
+                    helpError = !opened
                 }
             },
             modifier = Modifier.fillMaxWidth().testTag("help_section_email_button")
@@ -1736,7 +1790,6 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
                 )
             }
         }, modifier = Modifier.fillMaxWidth()) { Text(tr("Connect on LinkedIn — Krishraj Shukla")) }
-        ReviewsSection()
     }
 }
 
