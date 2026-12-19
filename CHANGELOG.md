@@ -4,6 +4,11 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-19
+
+- **Header ek line me**: beech wala Fit button hataya (zoom ke − aur + button rahe, pasand yaad rehti hai). Help & Feedback ab dusri pankti me nahi jaata — Learn se Help & Feedback tak 9 section ek hi line me hain, phir Light, Sign in, Download, −, + aur last me three-dot. Header poori chaudaai leta hai taaki left-right khaali jagah kaam aaye; chhoti screen par line slide hoti hai, wrap nahi hoti.
+- **Language option andar bhi dikhe**: shuru (Welcome) ke alawa ab web header aur app ke top bar me translator (🌐) button hamesha dikhta hai — English / Hinglish / भाषा ek tap me badlo, pasand yaad rehti hai aur Wanda samet poori site/app par laagu hoti hai. Login ke baad three-dot menu me bhi Language option hai (web profile menu aur app three-dot menu dono me).
+
 ## [1.9.0] - 2026-12-19
 
 - **AI Helper 91 agents**: Lovable, Bolt, v0, Claude Code, Muse, Google AI Studio, JetBrains AI Assistant, Grok, Microsoft Copilot, Google Lens, DeepL, Rytr, Sudowrite, Canva AI, Krea AI, Recraft, Figma AI, HeyGen, Synthesia, Luma Dream Machine, Google Veo, Speechify, Adobe Podcast, SciSpace, Connected Papers, ResearchRabbit, Otter.ai, Akkio, Google Colab apna DhiTekhne Wanda, Muse Noor, MonstarX, OpenAI, Omni aur Rush jode — har ek ka kaam, kab istemal karein, keemat (free/paid) aur official link, web + app dono par, teeno bhasha me. Claude ki detail bhi badhai (lambe document/code, likhna, analysis, coding).

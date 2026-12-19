@@ -398,6 +398,7 @@ private fun DhiTekhneMainShell(
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showThreeDotsMenu by remember { mutableStateOf(false) }
+    var showLangMenu by remember { mutableStateOf(false) }
     var settingsSection by remember { mutableStateOf<String?>(null) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
@@ -599,6 +600,33 @@ private fun DhiTekhneMainShell(
                                 )
                             }
                         }
+                        // Translator: bhasha andar bhi hamesha dikhe, ek tap me badle
+                        Box {
+                            IconButton(
+                                onClick = { showLangMenu = true },
+                                modifier = Modifier.testTag("language_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Public,
+                                    contentDescription = tr("Language / भाषा")
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showLangMenu,
+                                onDismissRequest = { showLangMenu = false }
+                            ) {
+                                listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
+                                    DropdownMenuItem(
+                                        text = { Text((if (L10n.lang == code) "✓ " else "") + label) },
+                                        onClick = {
+                                            showLangMenu = false
+                                            onLangChange(code)
+                                        },
+                                        modifier = Modifier.testTag("lang_menu_" + code)
+                                    )
+                                }
+                            }
+                        }
                         IconButton(
                             onClick = { showProfileDialog = true },
                             modifier = Modifier.testTag("profile_menu_button")
@@ -633,6 +661,22 @@ private fun DhiTekhneMainShell(
                                             settingsSection = item
                                         },
                                         modifier = Modifier.testTag("three_dots_" + item.lowercase().replace(" ", "_"))
+                                    )
+                                }
+                                DropdownMenuItem(
+                                    text = { Text(tr("🌐 Language / भाषा")) },
+                                    onClick = {},
+                                    enabled = false,
+                                    modifier = Modifier.testTag("three_dots_language")
+                                )
+                                listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
+                                    DropdownMenuItem(
+                                        text = { Text((if (L10n.lang == code) "✓ " else "") + label) },
+                                        onClick = {
+                                            showThreeDotsMenu = false
+                                            onLangChange(code)
+                                        },
+                                        modifier = Modifier.testTag("three_dots_lang_" + code)
                                     )
                                 }
                             }
