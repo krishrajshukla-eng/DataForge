@@ -1668,6 +1668,8 @@
 .auth-tabs button { min-height:44px; }
 .bot-check.is-passed { border-color:#1c7c4d; background:#eefaf2; }
 .bot-check .bot-refresh { margin-left:auto; border:0; background:transparent; font:inherit; font-weight:700; color:var(--brand,#1d6fb8); cursor:pointer; padding:6px; }
+.payment-modal-card { max-width:780px; }
+.payment-entry { border:1.5px solid var(--line-strong); border-radius:16px; padding:16px; margin:14px 0; }
 .pay-session { border:2px solid var(--brand,#1d6fb8); border-radius:18px; padding:16px; margin:14px 0; background:var(--card,#fff); }
 .pay-session[hidden] { display:none; }
 .pay-session-head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
@@ -2926,109 +2928,14 @@
 
         <div class="premium-tools" id="premium-tools">
           <h3 class="subhead" style="margin-top:0;">Premium tools — activate after UPI payment</h3>
-          <p class="subnote"><strong>Step 1 — Payment:</strong> Pehle coupon (ho to), phir plan aur tareeka chuno, phir <strong>Bhugtan karo</strong> dabao. Tabhi chuni rakam wala QR <strong>10 minute</strong> ke liye sakriya hoga — QR har samay nahi dikhta. <strong>Bhugtan se pehle naam jaanch lena — KRISHRAJ SHUKLA dikhna chahiye.</strong></p>
-          <div class="gateway-steps" aria-label="Payment steps"><span>1 · Plan + coupon</span><span>2 · Bhugtan karo → 10-minute QR</span><span>3 · Transaction ID jama karo</span></div>
-          <div class="coupon-box" style="border:1.5px dashed var(--line-strong);border-radius:16px;padding:16px;margin:14px 0;">
-            <h4 class="subhead" style="margin-top:0;font-size:1.05rem;">Coupon code hai? Bhugtan se pehle yahan lagao</h4>
-            <p class="subnote">Demo video wala coupon lagane par Premium ₹199 ki jagah ₹149 aur Pro ₹499 ki jagah ₹399 lagega — UPI button me kam rakam bhari milegi. Galat code par keemat nahi badlegi.</p>
-            <div class="tool-grid">
-              <div>
-                <label for="coupon-code">Coupon code</label>
-                <input class="field-input" id="coupon-code" type="text" autocomplete="off" placeholder="Video me mila coupon code" />
-              </div>
-              <div style="align-self:end;">
-                <button type="button" class="btn-primary" id="coupon-apply">Coupon lagao</button>
-                <button type="button" class="btn-ghost" id="coupon-remove" hidden>Coupon hatao</button>
-              </div>
-            </div>
-            <p class="status-msg" id="coupon-status" role="status" aria-live="polite"></p>
-          </div>
-
-          <div class="coupon-box" id="own-checkout" style="border:1.5px solid var(--line-strong);border-radius:16px;padding:16px;margin:14px 0;">
-            <h4 class="subhead" style="margin-top:0;font-size:1.05rem;">Apna payment interface — coupon ke baad yahan se bhugtan chuno</h4>
-            <p class="subnote">Pehle upar coupon lagao, phir plan aur bhugtan ka tareeka chuno. <strong>UPI asal hai</strong> aur tumhare UPI app me khulta hai. <strong>Card aur Netbanking abhi Razorpay DEMO hai</strong> — asal paisa nahi lagega, card ki jaankari yahan kabhi mat likho, aur demo se Premium sakriya nahi hoga. Asal card/netbanking Razorpay account judne ke baad surakshit Razorpay page par hoga.</p>
-            <div class="tool-grid">
-              <div>
-                <label for="checkout-plan">Plan chuno</label>
-                <select class="field-input" id="checkout-plan">
-                  <option value="PREMIUM">Premium</option>
-                  <option value="PRO">Pro</option>
-                </select>
-              </div>
-              <div>
-                <label for="checkout-method">Bhugtan ka tareeka</label>
-                <select class="field-input" id="checkout-method">
-                  <option value="UPI">UPI (asal)</option>
-                  <option value="CARD">Card — Razorpay DEMO</option>
-                  <option value="NETBANKING">Netbanking — Razorpay DEMO</option>
-                </select>
-              </div>
-            </div>
-            <p class="subnote" id="checkout-summary" role="status" aria-live="polite"></p>
+          <div class="payment-entry" id="payment-entry">
+            <h4 class="subhead" style="margin-top:0;font-size:1.05rem;">Payment page alag hai</h4>
+            <p class="subnote">Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta.</p>
             <div class="modal-actions">
-              <button type="button" class="btn-primary" id="checkout-pay">Bhugtan karo</button>
-              <a class="btn-ghost" id="checkout-notify" href="mailto:krishrajshukla@gmail.com">Purchase ki jaankari owner ko email karo</a>
-            </div>
-            <div id="razorpay-demo" hidden style="border:1.5px dashed var(--line-strong);border-radius:16px;padding:16px;margin-top:12px;">
-              <p class="subnote"><strong>RAZORPAY DEMO — asal bhugtan nahi hai.</strong> Ye sirf dikhawa hai ki asal Razorpay page kaisa dikhega. Yahan card number, CVV ya bank password kabhi mat likho. Demo safal hone par bhi Premium sakriya nahi hoga aur koi paisa nahi katega.</p>
-              <p class="subnote" id="razorpay-demo-summary"></p>
-              <div class="modal-actions">
-                <button type="button" class="btn-primary" id="razorpay-demo-pay">DEMO bhugtan safal dikhao</button>
-                <button type="button" class="btn-ghost" id="razorpay-demo-close">Band karo</button>
-              </div>
-              <p class="status-msg" id="razorpay-demo-status" role="status" aria-live="polite"></p>
+              <button type="button" class="btn-primary" data-open-payment="PREMIUM">Premium payment page kholo</button>
+              <button type="button" class="btn-primary" data-open-payment="PRO">Pro payment page kholo</button>
             </div>
           </div>
-          <div class="pay-session" id="pay-session" hidden>
-            <div class="pay-session-head">
-              <strong id="pay-session-title">QR sakriya hai</strong>
-              <span class="pay-countdown" id="pay-countdown" role="timer" aria-live="polite">10:00</span>
-            </div>
-            <p class="subnote" id="pay-session-note">Is QR me chuni rakam pehle se band hai. 10 minute ke andar scan karke bhugtan karo.</p>
-            <div class="pay-panel" style="margin:8px 0;">
-              <figure class="pay-qr">
-                <canvas id="pay-qr-canvas" width="392" height="392" role="img" aria-label="UPI QR code"></canvas>
-                <figcaption id="pay-qr-caption">Naam jaancho: KRISHRAJ SHUKLA</figcaption>
-              </figure>
-              <div>
-                <p class="subnote" style="margin-top:0;"><strong>Phone par:</strong> neeche wala button UPI app kholega, rakam bhari milegi.<br/><strong>Laptop par:</strong> phone se QR scan karo — rakam QR me band hai, khud bharne ki zaroorat nahi.</p>
-                <p class="subnote"><strong>UPI ID:</strong> <span style="font-family:monospace;font-size:1.05rem;font-weight:700;user-select:all;">shuklakrishraj@nyes</span></p>
-                <div class="modal-actions">
-                  <a class="btn-primary" id="pay-session-upi" href="#">UPI app me bhugtan karo</a>
-                  <button type="button" class="btn-ghost" id="copy-upi">Copy UPI ID</button>
-                  <button type="button" class="btn-ghost" id="pay-session-close">QR band karo</button>
-                </div>
-                <p class="status-msg" id="copy-upi-status" role="status" aria-live="polite"></p>
-              </div>
-            </div>
-          </div>
-          <p class="status-msg" id="pay-session-status" role="status" aria-live="polite"></p>
-          <h4 class="subhead" style="font-size:1.05rem;">Step 2: Sign in karke transaction ID jama karo — access account par turant shuru</h4>
-          <form id="premium-activate-form" novalidate>
-            <div class="tool-grid">
-              <div>
-                <label for="premium-plan">Plan</label>
-                <select class="field-input" id="premium-plan">
-                  <option value="Premium ₹199/month">Premium — ₹199/month</option>
-                  <option value="Pro ₹499/month">Pro — ₹499/month</option>
-                </select>
-              </div>
-              <div>
-                <label for="premium-email">Your account email (sign in wala)</label>
-                <input class="field-input" id="premium-email" type="email" autocomplete="email" placeholder="you@example.com" />
-              </div>
-              <div>
-                <label for="premium-txn">UPI transaction ID</label>
-                <input class="field-input" id="premium-txn" type="text" autocomplete="off" placeholder="Payment ke baad mila transaction / UTR ID" />
-              </div>
-            </div>
-            <p class="form-error" id="premium-form-error" role="alert" hidden></p>
-            <div class="modal-actions">
-              <button type="submit" class="btn-primary" id="premium-send">Submit transaction ID — activate on my account</button>
-            </div>
-            <p class="status-msg" id="premium-form-status" role="status" aria-live="polite"></p>
-          </form>
-
           <div class="tool-grid">
             <div>
               <label for="premium-code">Purana activation code (sirf legacy website unlock ke liye)</label>
@@ -3207,6 +3114,120 @@
   </main>
 
   <!-- ================= SIGN-IN MODAL ================= -->
+  <div class="modal-backdrop" id="payment-modal" hidden>
+    <div class="modal-card payment-modal-card" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+      <button type="button" class="modal-close" id="payment-close" aria-label="Payment page band karo">✕</button>
+      <h2 id="payment-title">Payment page</h2>
+      <p class="subnote">Ye alag payment page hai. Coupon yahi lagega aur QR sirf yahi dikhega — Bhugtan karo dabane par 10 minute ke liye.</p>
+          <p class="subnote"><strong>Step 1 — Payment:</strong> Pehle coupon (ho to), phir plan aur tareeka chuno, phir <strong>Bhugtan karo</strong> dabao. Tabhi chuni rakam wala QR <strong>10 minute</strong> ke liye sakriya hoga — QR har samay nahi dikhta. <strong>Bhugtan se pehle naam jaanch lena — KRISHRAJ SHUKLA dikhna chahiye.</strong></p>
+          <div class="gateway-steps" aria-label="Payment steps"><span>1 · Plan + coupon</span><span>2 · Bhugtan karo → 10-minute QR</span><span>3 · Transaction ID jama karo</span></div>
+          <div class="coupon-box" style="border:1.5px dashed var(--line-strong);border-radius:16px;padding:16px;margin:14px 0;">
+            <h4 class="subhead" style="margin-top:0;font-size:1.05rem;">Coupon code hai? Bhugtan se pehle yahan lagao</h4>
+            <p class="subnote">Demo video wala coupon lagane par Premium ₹199 ki jagah ₹149 aur Pro ₹499 ki jagah ₹399 lagega — UPI button me kam rakam bhari milegi. Galat code par keemat nahi badlegi.</p>
+            <div class="tool-grid">
+              <div>
+                <label for="coupon-code">Coupon code</label>
+                <input class="field-input" id="coupon-code" type="text" autocomplete="off" placeholder="Video me mila coupon code" />
+              </div>
+              <div style="align-self:end;">
+                <button type="button" class="btn-primary" id="coupon-apply">Coupon lagao</button>
+                <button type="button" class="btn-ghost" id="coupon-remove" hidden>Coupon hatao</button>
+              </div>
+            </div>
+            <p class="status-msg" id="coupon-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="coupon-box" id="own-checkout" style="border:1.5px solid var(--line-strong);border-radius:16px;padding:16px;margin:14px 0;">
+            <h4 class="subhead" style="margin-top:0;font-size:1.05rem;">Apna payment interface — coupon ke baad yahan se bhugtan chuno</h4>
+            <p class="subnote">Pehle upar coupon lagao, phir plan aur bhugtan ka tareeka chuno. <strong>UPI asal hai</strong> aur tumhare UPI app me khulta hai. <strong>Card aur Netbanking abhi Razorpay DEMO hai</strong> — asal paisa nahi lagega, card ki jaankari yahan kabhi mat likho, aur demo se Premium sakriya nahi hoga. Asal card/netbanking Razorpay account judne ke baad surakshit Razorpay page par hoga.</p>
+            <div class="tool-grid">
+              <div>
+                <label for="checkout-plan">Plan chuno</label>
+                <select class="field-input" id="checkout-plan">
+                  <option value="PREMIUM">Premium</option>
+                  <option value="PRO">Pro</option>
+                </select>
+              </div>
+              <div>
+                <label for="checkout-method">Bhugtan ka tareeka</label>
+                <select class="field-input" id="checkout-method">
+                  <option value="UPI">UPI (asal)</option>
+                  <option value="CARD">Card — Razorpay DEMO</option>
+                  <option value="NETBANKING">Netbanking — Razorpay DEMO</option>
+                </select>
+              </div>
+            </div>
+            <p class="subnote" id="checkout-summary" role="status" aria-live="polite"></p>
+            <div class="modal-actions">
+              <button type="button" class="btn-primary" id="checkout-pay">Bhugtan karo</button>
+              <a class="btn-ghost" id="checkout-notify" href="mailto:krishrajshukla@gmail.com">Purchase ki jaankari owner ko email karo</a>
+            </div>
+            <div id="razorpay-demo" hidden style="border:1.5px dashed var(--line-strong);border-radius:16px;padding:16px;margin-top:12px;">
+              <p class="subnote"><strong>RAZORPAY DEMO — asal bhugtan nahi hai.</strong> Ye sirf dikhawa hai ki asal Razorpay page kaisa dikhega. Yahan card number, CVV ya bank password kabhi mat likho. Demo safal hone par bhi Premium sakriya nahi hoga aur koi paisa nahi katega.</p>
+              <p class="subnote" id="razorpay-demo-summary"></p>
+              <div class="modal-actions">
+                <button type="button" class="btn-primary" id="razorpay-demo-pay">DEMO bhugtan safal dikhao</button>
+                <button type="button" class="btn-ghost" id="razorpay-demo-close">Band karo</button>
+              </div>
+              <p class="status-msg" id="razorpay-demo-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="pay-session" id="pay-session" hidden>
+            <div class="pay-session-head">
+              <strong id="pay-session-title">QR sakriya hai</strong>
+              <span class="pay-countdown" id="pay-countdown" role="timer" aria-live="polite">10:00</span>
+            </div>
+            <p class="subnote" id="pay-session-note">Is QR me chuni rakam pehle se band hai. 10 minute ke andar scan karke bhugtan karo.</p>
+            <div class="pay-panel" style="margin:8px 0;">
+              <figure class="pay-qr">
+                <canvas id="pay-qr-canvas" width="392" height="392" role="img" aria-label="UPI QR code"></canvas>
+                <figcaption id="pay-qr-caption">Naam jaancho: KRISHRAJ SHUKLA</figcaption>
+              </figure>
+              <div>
+                <p class="subnote" style="margin-top:0;"><strong>Phone par:</strong> neeche wala button UPI app kholega, rakam bhari milegi.<br/><strong>Laptop par:</strong> phone se QR scan karo — rakam QR me band hai, khud bharne ki zaroorat nahi.</p>
+                <p class="subnote"><strong>UPI ID:</strong> <span style="font-family:monospace;font-size:1.05rem;font-weight:700;user-select:all;">shuklakrishraj@nyes</span></p>
+                <div class="modal-actions">
+                  <a class="btn-primary" id="pay-session-upi" href="#">UPI app me bhugtan karo</a>
+                  <button type="button" class="btn-ghost" id="copy-upi">Copy UPI ID</button>
+                  <button type="button" class="btn-ghost" id="pay-session-close">QR band karo</button>
+                </div>
+                <p class="status-msg" id="copy-upi-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+          <p class="status-msg" id="pay-session-status" role="status" aria-live="polite"></p>
+          <h4 class="subhead" style="font-size:1.05rem;">Step 2: Sign in karke transaction ID jama karo — access account par turant shuru</h4>
+          <form id="premium-activate-form" novalidate>
+            <div class="tool-grid">
+              <div>
+                <label for="premium-plan">Plan</label>
+                <select class="field-input" id="premium-plan">
+                  <option value="Premium ₹199/month">Premium — ₹199/month</option>
+                  <option value="Pro ₹499/month">Pro — ₹499/month</option>
+                </select>
+              </div>
+              <div>
+                <label for="premium-email">Your account email (sign in wala)</label>
+                <input class="field-input" id="premium-email" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="premium-txn">UPI transaction ID</label>
+                <input class="field-input" id="premium-txn" type="text" autocomplete="off" placeholder="Payment ke baad mila transaction / UTR ID" />
+              </div>
+            </div>
+            <p class="form-error" id="premium-form-error" role="alert" hidden></p>
+            <div class="modal-actions">
+              <button type="submit" class="btn-primary" id="premium-send">Submit transaction ID — activate on my account</button>
+            </div>
+            <p class="status-msg" id="premium-form-status" role="status" aria-live="polite"></p>
+          </form>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="payment-back">Plans par wapas</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="signin-modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
       <button type="button" class="modal-close" id="signin-close" aria-label="Close sign-in panel">✕</button>
@@ -3402,7 +3423,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.9.9</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5198,11 +5219,7 @@
       $("#plans-grid").addEventListener("click", function (e) {
         var pay = e.target.closest("[data-checkout-plan]");
         if (pay) {
-          var chosen = pay.getAttribute("data-checkout-plan");
-          var checkoutSel = $("#checkout-plan");
-          if (checkoutSel) { checkoutSel.value = chosen; checkoutSel.dispatchEvent(new Event("change")); }
-          var tools = $("#own-checkout");
-          if (tools) tools.scrollIntoView({ behavior: "smooth", block: "center" });
+          openPaymentPage(pay.getAttribute("data-checkout-plan"));
           return;
         }
         var btn = e.target.closest("button[data-plan]");
@@ -5812,7 +5829,37 @@
           notify.href = "mailto:krishrajshukla@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
         }
       }
+      /* Alag payment page: Plans par click karne ke baad hi khulta hai,
+         QR sirf isi page par dikhta hai. Band karne par QR bhi band. */
+      var paymentLastFocus = null;
+      function openPaymentPage(plan) {
+        var checkoutSel = $("#checkout-plan");
+        if (plan && checkoutSel && checkoutSel.value !== plan) {
+          checkoutSel.value = plan;
+          checkoutSel.dispatchEvent(new Event("change"));
+        }
+        paymentLastFocus = document.activeElement;
+        $("#payment-modal").hidden = false;
+        refreshCheckoutSummary();
+        var closeBtn = $("#payment-close");
+        if (closeBtn) closeBtn.focus();
+      }
+      function closePaymentPage() {
+        stopPaySession("");
+        $("#payment-modal").hidden = true;
+        if (paymentLastFocus && paymentLastFocus.focus) paymentLastFocus.focus();
+      }
       function initPremium() {
+        document.querySelectorAll("[data-open-payment]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openPaymentPage(btn.getAttribute("data-open-payment")); });
+        });
+        var paymentClose = $("#payment-close"), paymentBack = $("#payment-back"), paymentModal = $("#payment-modal");
+        if (paymentClose) paymentClose.addEventListener("click", closePaymentPage);
+        if (paymentBack) paymentBack.addEventListener("click", closePaymentPage);
+        if (paymentModal) paymentModal.addEventListener("click", function (e) { if (e.target === this) closePaymentPage(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && paymentModal && !paymentModal.hidden) closePaymentPage();
+        });
         var couponApply = $("#coupon-apply"), couponRemove = $("#coupon-remove"), couponInput = $("#coupon-code");
         if (couponApply) couponApply.addEventListener("click", function () {
           var code = (couponInput.value || "").trim().toUpperCase().replace(/[\s-]/g, "");
@@ -7920,6 +7967,17 @@
         "Upgrade to Pro — ₹399/month (UPI)": ["Upgrade to Pro — ₹399/month (UPI)", "Pro पर जाएँ — ₹399/महीना (UPI)"],
         "Premium — ₹149/month": ["Premium — ₹149/month", "Premium — ₹149/महीना"],
         "Pro — ₹399/month": ["Pro — ₹399/month", "Pro — ₹399/महीना"]
+      });
+      /* Alag payment page strings (2026-12-19). */
+      Object.assign(DF_TR, {
+        "Payment page alag hai": ["The payment page is separate", "Payment page अलग है"],
+        "Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta.": ["Choose a plan and click — a separate payment page will open. The coupon, payment method and QR appear only on that payment page; no QR is shown on the Plans page.", "Plan चुनिए और click कीजिए — अलग payment page खुलेगा। Coupon, भुगतान का तरीका और QR सिर्फ़ उसी payment page पर दिखेंगे; Plans page पर QR नहीं दिखता।"],
+        "Premium payment page kholo": ["Open the Premium payment page", "Premium payment page खोलिए"],
+        "Pro payment page kholo": ["Open the Pro payment page", "Pro payment page खोलिए"],
+        "Payment page": ["Payment page", "Payment page"],
+        "Payment page band karo": ["Close the payment page", "Payment page बंद कीजिए"],
+        "Ye alag payment page hai. Coupon yahi lagega aur QR sirf yahi dikhega — Bhugtan karo dabane par 10 minute ke liye.": ["This is the separate payment page. The coupon is applied here and the QR appears only here — for 10 minutes after you press Pay now.", "यह अलग payment page है। Coupon यहीं लगेगा और QR सिर्फ़ यहीं दिखेगा — भुगतान कीजिए दबाने पर 10 minute के लिए।"],
+        "Plans par wapas": ["Back to Plans", "Plans पर वापस"]
       });
       /* Jude hue (number/naam wale) vakyaon ke pattern: [regex, english, hindi].
          Dono function (match, tr) lete hain; tr(s) dictionary se anuvaad

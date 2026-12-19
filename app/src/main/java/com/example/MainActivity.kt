@@ -1737,6 +1737,9 @@ private fun PlansSection(
     // sakriya nahi hota.
     var checkoutPlan by rememberSaveable { mutableStateOf("Premium") }
     var checkoutMethod by rememberSaveable { mutableStateOf("UPI") }
+    // Payment page alag hai: Plans par click karne ke baad hi khulta hai,
+    // coupon/QR sirf wahi dikhte hain. Band karne par QR bhi band.
+    var showPaymentPage by rememberSaveable { mutableStateOf(false) }
     var showRazorpayDemo by rememberSaveable { mutableStateOf(false) }
     var demoMessage by rememberSaveable { mutableStateOf("") }
     // Apna gateway: QR baar-baar nahi dikhta. "Bhugtan karo" dabane par hi
@@ -1776,6 +1779,7 @@ private fun PlansSection(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        if (!showPaymentPage) {
         Text(tr("Plans"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(
             tr("Core learning hamesha free hai. Premium/Pro me planner, analytics, offline pack aur certificate jaise saboot wale tools milte hain."),
@@ -1813,6 +1817,73 @@ private fun PlansSection(
                 }
             }
         }
+        Surface(
+            modifier = Modifier.fillMaxWidth().testTag("payment_entry"),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Payment page alag hai"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    tr("Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta."),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Button(onClick = { checkoutPlan = "Premium"; checkoutMethod = "UPI"; showPaymentPage = true }, modifier = Modifier.fillMaxWidth().testTag("open_payment_page")) { Text(tr("Premium payment page kholo")) }
+                OutlinedButton(onClick = { checkoutPlan = "Pro"; checkoutMethod = "UPI"; showPaymentPage = true }, modifier = Modifier.fillMaxWidth()) { Text(tr("Pro payment page kholo")) }
+            }
+        }
+        listOf(
+            Triple("Free ₹0", "Learn, Practice, Career, Refreshment, AI Helper, News, Hackathon aur Help — core learning free.", "Hamesha free"),
+            Triple(if (couponApplied) "Premium ₹149/month" else "Premium ₹199/month", "Weekly planner, DSA analytics, offline pack and Progress Certificate.", "Share your profile for the certificate"),
+            Triple(if (couponApplied) "Pro ₹399" else "Pro ₹499", "Premium sab kuch + Field Lab deep playbooks aur evaluation checklist.", "Gehri engineering soch ke liye")
+        ).forEach { (title, body, note) ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(tr(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr(body), style = MaterialTheme.typography.bodyMedium)
+                    Text(tr(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                    if (title.startsWith("Premium")) {
+                        Button(onClick = { checkoutPlan = "Premium"; checkoutMethod = "UPI"; showPaymentPage = true }, modifier = Modifier.fillMaxWidth().testTag("open_payment_premium")) { Text(tr("Premium payment page kholo")) }
+                    }
+                    if (title.startsWith("Pro")) {
+                        Button(onClick = { checkoutPlan = "Pro"; checkoutMethod = "UPI"; showPaymentPage = true }, modifier = Modifier.fillMaxWidth().testTag("open_payment_pro")) { Text(tr("Pro payment page kholo")) }
+                    }
+                }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Certificate kaise milega?"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    tr("1) Complete and share your profile. 2) Choose Premium or Pro, pay by UPI and submit the transaction ID: provisional access starts on your account immediately, and the full month is activated after payment verification. 3) The certificate carries your name and progress. It is a self-progress certificate, not a university or company degree."),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Button(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) { Text(tr("Mera Profile kholo")) }
+                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth()) { Text(tr("Payment me madad chahiye? Help & Feedback")) }
+            }
+        }
+        }
+        if (showPaymentPage) {
+        OutlinedButton(onClick = { stopPaySession(""); showPaymentPage = false }, modifier = Modifier.testTag("payment_back")) { Text(tr("Plans par wapas")) }
+        Text(tr("Payment page"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(
+            tr("Ye alag payment page hai. Coupon yahi lagega aur QR sirf yahi dikhega — Bhugtan karo dabane par 10 minute ke liye."),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
@@ -2015,30 +2086,6 @@ private fun PlansSection(
                 }
             }
         }
-        listOf(
-            Triple("Free ₹0", "Learn, Practice, Career, Refreshment, AI Helper, News, Hackathon aur Help — core learning free.", "Hamesha free"),
-            Triple(if (couponApplied) "Premium ₹149/month" else "Premium ₹199/month", "Weekly planner, DSA analytics, offline pack and Progress Certificate.", "Share your profile for the certificate"),
-            Triple(if (couponApplied) "Pro ₹399" else "Pro ₹499", "Premium sab kuch + Field Lab deep playbooks aur evaluation checklist.", "Gehri engineering soch ke liye")
-        ).forEach { (title, body, note) ->
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-            ) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(tr(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(tr(body), style = MaterialTheme.typography.bodyMedium)
-                    Text(tr(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
-                    if (title.startsWith("Premium")) {
-                        Button(onClick = { stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = "Premium"; checkoutMethod = "UPI" }, modifier = Modifier.fillMaxWidth()) { Text(tr("Premium chuno — upar Bhugtan karo dabao")) }
-                    }
-                    if (title.startsWith("Pro")) {
-                        Button(onClick = { stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = "Pro"; checkoutMethod = "UPI" }, modifier = Modifier.fillMaxWidth()) { Text(tr("Pro chuno — upar Bhugtan karo dabao")) }
-                    }
-                }
-            }
-        }
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
@@ -2048,7 +2095,7 @@ private fun PlansSection(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Submit your transaction ID after payment"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    tr("Upar Bhugtan karo dabane par chuni rakam ka QR sirf 10 minute ke liye sakriya hota hai; UPI app me bhi wahi rakam bhari milti hai. Please verify the payee name before paying: KRISHRAJ SHUKLA. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
+                    tr("Isi payment page par Bhugtan karo dabane par chuni rakam ka QR sirf 10 minute ke liye sakriya hota hai; UPI app me bhi wahi rakam bhari milti hai. Please verify the payee name before paying: KRISHRAJ SHUKLA. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -2078,22 +2125,6 @@ private fun PlansSection(
                 }, modifier = Modifier.fillMaxWidth()) { Text(tr("Email support instead")) }
             }
         }
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-        ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("Certificate kaise milega?"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(
-                    tr("1) Complete and share your profile. 2) Choose Premium or Pro, pay by UPI and submit the transaction ID: provisional access starts on your account immediately, and the full month is activated after payment verification. 3) The certificate carries your name and progress. It is a self-progress certificate, not a university or company degree."),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Button(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) { Text(tr("Mera Profile kholo")) }
-                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth()) { Text(tr("Payment me madad chahiye? Help & Feedback")) }
-            }
         }
     }
 }
