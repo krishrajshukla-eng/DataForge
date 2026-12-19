@@ -144,6 +144,7 @@ fun LiveBadge(modifier: Modifier = Modifier) {
     )
     Row(
         modifier = modifier
+            .semantics { contentDescription = tr("Live news: roz taaza khabar official srot se") }
             .clip(RoundedCornerShape(50))
             .background(Color(0xFFC62828))
             .padding(horizontal = 7.dp, vertical = 3.dp),
@@ -156,7 +157,7 @@ fun LiveBadge(modifier: Modifier = Modifier) {
                 .background(Color.White.copy(alpha = dotAlpha))
         )
         Text(
-            text = tr(" LIVE"),
+            text = tr(" LIVE NEWS"),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.ExtraBold,
             color = Color.White
