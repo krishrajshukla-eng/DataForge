@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -79,7 +82,7 @@ fun TopicDetailScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = topic.title,
+                        text = tr(topic.title),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1
                     )
@@ -91,7 +94,7 @@ fun TopicDetailScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back to curriculum"
+                            contentDescription = tr("Back to curriculum")
                         )
                     }
                 }
@@ -113,7 +116,7 @@ fun TopicDetailScreen(
                         shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
                         modifier = Modifier.testTag("tab_lesson_notes")
                     ) {
-                        Text("Lesson Notes")
+                        Text(tr("Lesson Notes"))
                     }
                     SegmentedButton(
                         selected = activeTab == 1,
@@ -121,7 +124,7 @@ fun TopicDetailScreen(
                         shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                         modifier = Modifier.testTag("tab_offline_quiz")
                     ) {
-                        Text("Offline Quiz (${topic.quizQuestions.size}Q)")
+                        Text(trf("Offline Quiz (%1$sQ)", topic.quizQuestions.size))
                     }
                 }
             }
@@ -144,7 +147,7 @@ fun TopicDetailScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Key Concepts",
+                                text = tr("Key Concepts"),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -170,13 +173,13 @@ fun TopicDetailScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Core Playbook",
+                                text = tr("Core Playbook"),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = topic.lessonMarkdown,
+                                text = tr(topic.lessonMarkdown),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -211,13 +214,13 @@ fun TopicDetailScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Short-Time Micro-Study Idea",
+                                    text = tr("Short-Time Micro-Study Idea"),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = TrackDeAccent
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = topic.microStudyTip,
+                                    text = tr(topic.microStudyTip),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -240,7 +243,7 @@ fun TopicDetailScreen(
                         ) {
                             Icon(Icons.Rounded.Quiz, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Take Quiz")
+                            Text(tr("Take Quiz"))
                         }
                         Button(
                             onClick = onMarkCompleted,
@@ -252,7 +255,7 @@ fun TopicDetailScreen(
                         ) {
                             Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(if (isCompleted) "Completed" else "Complete +50 XP")
+                            Text(tr(if (isCompleted) "Completed" else "Complete +50 XP"))
                         }
                     }
                 }
@@ -278,12 +281,12 @@ fun TopicDetailScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "100% Offline Quiz Mode",
+                                    text = tr("100% Offline Quiz Mode"),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Grades immediately on-device and syncs your score to your progress tracker.",
+                                    text = tr("Grades immediately on-device and syncs your score to your progress tracker."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -303,13 +306,13 @@ fun TopicDetailScreen(
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Text(
-                                    text = "Question ${qIndex + 1} of ${topic.quizQuestions.size}",
+                                    text = trf("Question %1$s of %2$s", qIndex + 1, topic.quizQuestions.size),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = accent
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = question.prompt,
+                                    text = tr(question.prompt),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -354,7 +357,7 @@ fun TopicDetailScreen(
                                             )
                                             Spacer(modifier = Modifier.width(10.dp))
                                             Text(
-                                                text = optionText,
+                                                text = tr(optionText),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = MaterialTheme.colorScheme.onSurface,
                                                 modifier = Modifier.weight(1f)
@@ -362,14 +365,14 @@ fun TopicDetailScreen(
                                             if (quizSubmitted && isCorrectOption) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.CheckCircle,
-                                                    contentDescription = "Correct",
+                                                    contentDescription = tr("Correct"),
                                                     tint = TrackDaAccent,
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             } else if (quizSubmitted && isSelected && !isCorrectOption) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Cancel,
-                                                    contentDescription = "Incorrect",
+                                                    contentDescription = tr("Incorrect"),
                                                     tint = TrackResearchAccent,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -381,7 +384,7 @@ fun TopicDetailScreen(
                                 if (quizSubmitted) {
                                     Spacer(modifier = Modifier.height(10.dp))
                                     Text(
-                                        text = "Why: ${question.explanation}",
+                                        text = trf("Why: %1$s", tr(question.explanation)),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -408,14 +411,14 @@ fun TopicDetailScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Score: $pct% ($correctCount / ${topic.quizQuestions.size})",
+                                    text = trf("Score: %1$s%% (%2$s / %3$s)", pct, correctCount, topic.quizQuestions.size),
                                     style = MaterialTheme.typography.headlineSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = if (pct >= 67) "Strong mastery! Score synced and XP awarded."
-                                    else "Review the explanations above and retry to lock in mastery.",
+                                    text = tr(if (pct >= 67) "Strong mastery! Score synced and XP awarded."
+                                    else "Review the explanations above and retry to lock in mastery."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -429,7 +432,7 @@ fun TopicDetailScreen(
                                 ) {
                                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Retry Quiz")
+                                    Text(tr("Retry Quiz"))
                                 }
                             }
                         }
@@ -452,8 +455,8 @@ fun TopicDetailScreen(
                                 .testTag("submit_quiz_button")
                         ) {
                             Text(
-                                if (allAnswered) "Grade Offline Quiz & Sync Score"
-                                else "Answer all ${topic.quizQuestions.size} questions to submit"
+                                tr(if (allAnswered) "Grade Offline Quiz & Sync Score"
+                                else trf("Answer all %1$s questions to submit", topic.quizQuestions.size))
                             )
                         }
                     }

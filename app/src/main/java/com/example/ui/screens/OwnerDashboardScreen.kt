@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -215,15 +218,15 @@ fun OwnerDashboardScreen(
                             onClick = onSwitchToUserMode,
                             modifier = Modifier.testTag("owner_switch_user_mode_button")
                         ) {
-                            Text("User Mode")
+                            Text(tr("User Mode"))
                         }
                     }
                     Text(
-                        text = "Ecosystem Command & Activity Tree",
+                        text = tr("Ecosystem Command & Activity Tree"),
                         style = MaterialTheme.typography.headlineSmall
                     )
                     Text(
-                        text = "Owner: $userEmail • Auto-refresh every ${scaleConfig.autoRefreshMinutes}m (next in $countdownLabel)",
+                        text = trf("Owner: %1$s • Auto-refresh every %2$sm (next in %3$s)", userEmail, scaleConfig.autoRefreshMinutes, countdownLabel),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -240,7 +243,7 @@ fun OwnerDashboardScreen(
                     shape = SegmentedButtonDefaults.itemShape(0, 3),
                     modifier = Modifier.testTag("owner_tab_tree")
                 ) {
-                    Text("Activity Tree")
+                    Text(tr("Activity Tree"))
                 }
                 SegmentedButton(
                     selected = ownerSubTab == 1,
@@ -248,7 +251,7 @@ fun OwnerDashboardScreen(
                     shape = SegmentedButtonDefaults.itemShape(1, 3),
                     modifier = Modifier.testTag("owner_tab_health")
                 ) {
-                    Text("Health & Arch")
+                    Text(tr("Health & Arch"))
                 }
                 SegmentedButton(
                     selected = ownerSubTab == 2,
@@ -256,7 +259,7 @@ fun OwnerDashboardScreen(
                     shape = SegmentedButtonDefaults.itemShape(2, 3),
                     modifier = Modifier.testTag("owner_tab_scale")
                 ) {
-                    Text("5000+ Scale")
+                    Text(tr("5000+ Scale"))
                 }
             }
         }
@@ -298,37 +301,37 @@ fun OwnerDashboardScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Capacity Meter (Firebase Spark free)", style = MaterialTheme.typography.titleMedium)
-                            Text("Aaj ke analytics writes (andaaz): $writesToday / 20,000 ($writePct%)", style = MaterialTheme.typography.bodySmall)
+                            Text(tr("Capacity Meter (Firebase Spark free)"), style = MaterialTheme.typography.titleMedium)
+                            Text(trf("Aaj ke analytics writes (andaaz): %1$s / 20,000 (%2$s%%)", writesToday, writePct), style = MaterialTheme.typography.bodySmall)
                             LinearProgressIndicator(progress = { writePct / 100f }, modifier = Modifier.fillMaxWidth())
-                            Text("Aaj ke reads (andaaz): $readsToday / 50,000 ($readPct%)", style = MaterialTheme.typography.bodySmall)
+                            Text(trf("Aaj ke reads (andaaz): %1$s / 50,000 (%2$s%%)", readsToday, readPct), style = MaterialTheme.typography.bodySmall)
                             LinearProgressIndicator(progress = { readPct / 100f }, modifier = Modifier.fillMaxWidth())
                             if (writePct >= 90 || readPct >= 90) {
-                                Text("Chetaavni: free limit paas hai — naya bojh rokna ya plan badalna pad sakta hai.", color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
+                                Text(tr("Chetaavni: free limit paas hai — naya bojh rokna ya plan badalna pad sakta hai."), color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
                             } else if (writePct >= 70 || readPct >= 70) {
-                                Text("Dhyaan do: free limit ka 70% paar ho gaya hai.", color = TrackDeAccent, style = MaterialTheme.typography.bodySmall)
+                                Text(tr("Dhyaan do: free limit ka 70% paar ho gaya hai."), color = TrackDeAccent, style = MaterialTheme.typography.bodySmall)
                             } else {
-                                Text("Bojh abhi free limit ke andar hai. Ye andaaz sirf analytics se hai, asal ginati Firebase console me dikhti hai.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(tr("Bojh abhi free limit ke andar hai. Ye andaaz sirf analytics se hai, asal ginati Firebase console me dikhti hai."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             HorizontalDivider()
-                            Text("Premium Activation (UPI jaanch ke baad)", style = MaterialTheme.typography.titleMedium)
-                            Text("Pehle UPI bhugtan apne bank/UPI app me jaancho, phir code bana kar grahak ko email karo. Code website ke Plans section me chalega.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tr("Premium Activation (UPI jaanch ke baad)"), style = MaterialTheme.typography.titleMedium)
+                            Text(tr("Pehle UPI bhugtan apne bank/UPI app me jaancho, phir code bana kar grahak ko email karo. Code website ke Plans section me chalega."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                FilterChip(selected = premiumPlan == "PREM", onClick = { premiumPlan = "PREM" }, label = { Text("Premium ₹199") })
-                                FilterChip(selected = premiumPlan == "PRO", onClick = { premiumPlan = "PRO" }, label = { Text("Pro ₹499") })
+                                FilterChip(selected = premiumPlan == "PREM", onClick = { premiumPlan = "PREM" }, label = { Text(tr("Premium ₹199")) })
+                                FilterChip(selected = premiumPlan == "PRO", onClick = { premiumPlan = "PRO" }, label = { Text(tr("Pro ₹499")) })
                             }
                             Button(onClick = {
                                 val chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
                                 activationCode = "DF-" + premiumPlan + "-" + (1..6).map { chars.random() }.joinToString("")
                             }, modifier = Modifier.fillMaxWidth().testTag("owner_generate_activation_code")) {
-                                Text("Activation code banao")
+                                Text(tr("Activation code banao"))
                             }
                             if (activationCode.isNotEmpty()) {
-                                Text(activationCode, style = MaterialTheme.typography.titleLarge.copy(fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.Bold), color = TrackDsAccent)
-                                Text("Is code ko grahak ke email par bhejo. Har grahak ke liye naya code banao.", style = MaterialTheme.typography.bodySmall)
+                                Text(tr(activationCode), style = MaterialTheme.typography.titleLarge.copy(fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.Bold), color = TrackDsAccent)
+                                Text(tr("Is code ko grahak ke email par bhejo. Har grahak ke liye naya code banao."), style = MaterialTheme.typography.bodySmall)
                             }
                             HorizontalDivider()
-                            Text("Privacy seema: yahan user ki email, samay, section aur progress sirf verified owner ko dikhta hai. Password aur AI sawal ka text owner ko bhi kabhi nahi dikhta.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tr("Privacy seema: yahan user ki email, samay, section aur progress sirf verified owner ko dikhta hai. Password aur AI sawal ka text owner ko bhi kabhi nahi dikhta."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -354,18 +357,18 @@ fun OwnerDashboardScreen(
                                 Icon(Icons.Rounded.AccountTree, contentDescription = null, tint = TrackDsAccent)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "App Reach Tree (Where Users Navigate)",
+                                    text = tr("App Reach Tree (Where Users Navigate)"),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                             }
                             Text(
-                                text = "DhiTekhne Root ($uniqueVisitors users • ${activities.size} events • $activeThreads research threads)",
+                                text = trf("DhiTekhne Root (%1$s users • %2$s events • %3$s research threads)", uniqueVisitors, activities.size, activeThreads),
                                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
                                 color = TrackDsAccent
                             )
                             if (sectionCounts.isEmpty()) {
                                 Text(
-                                    text = "└── Waiting for user navigation events...",
+                                    text = tr("└── Waiting for user navigation events..."),
                                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -374,7 +377,7 @@ fun OwnerDashboardScreen(
                                     val branch = if (idx == sectionCounts.lastIndex) "└──" else "├──"
                                     val (eventCount, userCount) = counts
                                     Text(
-                                        text = "$branch [$sec]  $userCount user(s) • $eventCount interaction(s)",
+                                        text = trf("%1$s [%2$s]  %3$s user(s) • %4$s interaction(s)", branch, tr(sec), userCount, eventCount),
                                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -408,7 +411,7 @@ fun OwnerDashboardScreen(
                     if (userIds.isEmpty()) {
                         item {
                             Text(
-                                text = "No visitor sessions logged yet.",
+                                text = tr("No visitor sessions logged yet."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -419,7 +422,7 @@ fun OwnerDashboardScreen(
                             val userActs = activities.filter { it.userId == uid }
                             val latestVisit = userVisits.firstOrNull()
                             // Privacy: analytics no longer store names or device details.
-                            val displayName = "Learner ${uid.takeLast(4)}"
+                            val displayName = trf("Learner %1$s", uid.takeLast(4))
                             val track = LearningTrack.fromRaw(latestVisit?.track).label
                             val isExpanded = expandedUsers[uid] ?: true
 
@@ -465,7 +468,7 @@ fun OwnerDashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 AccentPill(
-                                    text = "HEALTH: ${healthReport.status}",
+                                    text = trf("HEALTH: %1$s", tr(healthReport.status)),
                                     accentColor = healthColor,
                                     icon = Icons.Rounded.HealthAndSafety
                                 )
@@ -476,7 +479,7 @@ fun OwnerDashboardScreen(
                                 )
                             }
                             Text(
-                                text = healthReport.diagnosticNote,
+                                text = tr(healthReport.diagnosticNote),
                                 style = MaterialTheme.typography.bodySmall
                             )
                             HorizontalDivider()
@@ -485,12 +488,12 @@ fun OwnerDashboardScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "Last Check: $lastCheckedText",
+                                    text = trf("Last Check: %1$s", lastCheckedText),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
-                                    text = "Next Auto-Refresh: $countdownLabel",
+                                    text = trf("Next Auto-Refresh: %1$s", countdownLabel),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = TrackDsAccent
                                 )
@@ -515,7 +518,7 @@ fun OwnerDashboardScreen(
                             ) {
                                 Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Run Live Health Probe Now")
+                                Text(tr("Run Live Health Probe Now"))
                             }
                         }
                     }
@@ -543,7 +546,7 @@ fun OwnerDashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = layer.layerName,
+                                    text = tr(layer.layerName),
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                     modifier = Modifier.weight(1f)
                                 )
@@ -560,7 +563,7 @@ fun OwnerDashboardScreen(
                                             .size(14.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text(comp, style = MaterialTheme.typography.bodySmall)
+                                    Text(tr(comp), style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             Surface(
@@ -569,7 +572,7 @@ fun OwnerDashboardScreen(
                                 color = layer.accent.copy(alpha = 0.08f)
                             ) {
                                 Text(
-                                    text = "Scale Guarantee: ${layer.scaleGuarantee}",
+                                    text = trf("Scale Guarantee: %1$s", tr(layer.scaleGuarantee)),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = layer.accent,
                                     modifier = Modifier.padding(10.dp)
@@ -598,40 +601,40 @@ fun OwnerDashboardScreen(
                                 icon = Icons.Rounded.Speed
                             )
                             Text(
-                                text = "Tune concurrency capacity, bounded listener pagination, 5-minute health refresh cadence, and bot protection settings synced across the ecosystem.",
+                                text = tr("Tune concurrency capacity, bounded listener pagination, 5-minute health refresh cadence, and bot protection settings synced across the ecosystem."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
-                            Text("Target Concurrent Users Capacity", style = MaterialTheme.typography.labelLarge)
+                            Text(tr("Target Concurrent Users Capacity"), style = MaterialTheme.typography.labelLarge)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(listOf(5000L, 10000L, 25000L, 50000L)) { cap ->
                                     FilterChip(
                                         selected = targetUsers == cap,
                                         onClick = { targetUsers = cap },
-                                        label = { Text("${cap}+ Users") }
+                                        label = { Text(trf("%1$s+ Users", cap)) }
                                     )
                                 }
                             }
 
-                            Text("Health & Telemetry Auto-Refresh Interval", style = MaterialTheme.typography.labelLarge)
+                            Text(tr("Health & Telemetry Auto-Refresh Interval"), style = MaterialTheme.typography.labelLarge)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(listOf(1L, 5L, 10L, 15L)) { mins ->
                                     FilterChip(
                                         selected = refreshMins == mins,
                                         onClick = { refreshMins = mins },
-                                        label = { Text("Every ${mins} min") }
+                                        label = { Text(trf("Every %1$s min", mins)) }
                                     )
                                 }
                             }
 
-                            Text("Bounded Query Page Size (Prevents Over-Reads at Scale)", style = MaterialTheme.typography.labelLarge)
+                            Text(tr("Bounded Query Page Size (Prevents Over-Reads at Scale)"), style = MaterialTheme.typography.labelLarge)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(listOf(50L, 100L, 200L, 300L)) { sz ->
                                     FilterChip(
                                         selected = pageSize == sz,
                                         onClick = { pageSize = sz },
-                                        label = { Text("$sz docs/query") }
+                                        label = { Text(trf("%1$s docs/query", sz)) }
                                     )
                                 }
                             }
@@ -644,9 +647,9 @@ fun OwnerDashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("Bot Protection ('I'm not a robot' + App Check)", style = MaterialTheme.typography.titleSmall)
+                                    Text(tr("Bot Protection ('I'm not a robot' + App Check)"), style = MaterialTheme.typography.titleSmall)
                                     Text(
-                                        "App Check attestation status flag. Real enforcement is switched on in Firebase console; the in-app math check is only a speed bump, not security.",
+                                        tr("App Check attestation status flag. Real enforcement is switched on in Firebase console; the in-app math check is only a speed bump, not security."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -663,9 +666,9 @@ fun OwnerDashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("Offline Persistence Cache", style = MaterialTheme.typography.titleSmall)
+                                    Text(tr("Offline Persistence Cache"), style = MaterialTheme.typography.titleSmall)
                                     Text(
-                                        "Serves local quizzes, catalogs & cached snapshots to protect cloud read quotas at 5,000+ load.",
+                                        tr("Serves local quizzes, catalogs & cached snapshots to protect cloud read quotas at 5,000+ load."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -693,7 +696,7 @@ fun OwnerDashboardScreen(
                             ) {
                                 Icon(Icons.Rounded.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Save 5,000+ Scale Profile to Cloud")
+                                Text(tr("Save 5,000+ Scale Profile to Cloud"))
                             }
                         }
                     }
@@ -734,9 +737,9 @@ private fun UserActivityTreeCard(
                     Icon(Icons.Rounded.Person, contentDescription = null, tint = TrackDsAccent, modifier = Modifier.size(22.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
-                        Text(displayName, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                        Text(tr(displayName), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
                         Text(
-                            text = "$track • $visitCount session(s) • ${activities.size} events",
+                            text = trf("%1$s • %2$s session(s) • %3$s events", tr(track), visitCount, activities.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -744,7 +747,7 @@ private fun UserActivityTreeCard(
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = if (expanded) "Collapse branch" else "Expand branch"
+                    contentDescription = if (expanded) tr("Collapse branch") else tr("Expand branch")
                 )
             }
 
@@ -752,7 +755,7 @@ private fun UserActivityTreeCard(
                 HorizontalDivider()
                 if (groupedBySection.isEmpty()) {
                     Text(
-                        text = "└── Entered App (no sub-section actions yet)",
+                        text = tr("└── Entered App (no sub-section actions yet)"),
                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -763,7 +766,7 @@ private fun UserActivityTreeCard(
                         val secPrefix = if (isLastSec) "└──" else "├──"
                         val childIndent = if (isLastSec) "    " else "│   "
                         Text(
-                            text = "$secPrefix $section (${secActs.size})",
+                            text = trf("%1$s %2$s (%3$s)", secPrefix, tr(section), secActs.size),
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontFamily = JetBrainsMonoFamily,
                                 fontWeight = FontWeight.Bold
@@ -777,7 +780,7 @@ private fun UserActivityTreeCard(
                                 SimpleDateFormat("hh:mm a", Locale.getDefault()).format(it)
                             } ?: "now"
                             Text(
-                                text = "$childIndent$leafPrefix Used ${act.section} ($timeStr)",
+                                text = trf("%1$s%2$s Used %3$s (%4$s)", childIndent, leafPrefix, tr(act.section), timeStr),
                                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -804,13 +807,13 @@ private fun OwnerKpiCard(
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
-                text = value,
+                text = tr(value),
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                 color = accent
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = label,
+                text = tr(label),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -862,7 +865,7 @@ private fun OwnerPremiumQueue() {
         if (list == null) {
             CircularProgressIndicator(modifier = Modifier.size(22.dp))
         } else if (list.isEmpty()) {
-            Text("Abhi koi premium request nahi hai.", style = MaterialTheme.typography.bodySmall)
+            Text(tr("Abhi koi premium request nahi hai."), style = MaterialTheme.typography.bodySmall)
         } else {
             list.forEach { item ->
                 Surface(
@@ -877,13 +880,13 @@ private fun OwnerPremiumQueue() {
                             "rejected" -> "❌ Asweekar — bhugtan pakka nahi"
                             else -> "⏳ Jaanch me hai — provisional access chal raha hai"
                         }
-                        Text(badge, style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
-                        Text(item.plan + " · ₹" + item.amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                        Text(item.email, style = MaterialTheme.typography.bodySmall)
-                        Text("Transaction / UTR ID: " + item.id, style = MaterialTheme.typography.bodySmall)
+                        Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
+                        Text(item.plan + tr(" · ₹") + item.amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(tr(item.email), style = MaterialTheme.typography.bodySmall)
+                        Text(tr("Transaction / UTR ID: ") + item.id, style = MaterialTheme.typography.bodySmall)
                         if (item.createdAtMs > 0L) {
                             Text(
-                                SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(item.createdAtMs)),
+                                tr(SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(item.createdAtMs))),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -929,7 +932,7 @@ private fun OwnerPremiumQueue() {
                                         }.onSuccess { message = "Approve ho gaya — grahak ke account par poora mahina sakriya hai."; load() }
                                             .onFailure { message = "Approve nahi hua. Rules publish jaancho." }
                                     }
-                                }) { Text("Bhugtan mila — Approve") }
+                                }) { Text(tr("Bhugtan mila — Approve")) }
                                 OutlinedButton(onClick = {
                                     scope.launch {
                                         runCatching {
@@ -961,14 +964,14 @@ private fun OwnerPremiumQueue() {
                                         }.onSuccess { message = "Asweekar kar diya — provisional access band ho gaya."; load() }
                                             .onFailure { message = "Asweekar nahi hua. Rules publish jaancho." }
                                     }
-                                }) { Text("Asweekar") }
+                                }) { Text(tr("Asweekar")) }
                             }
                         }
                     }
                 }
             }
         }
-        if (message.isNotBlank()) Text(message, style = MaterialTheme.typography.bodySmall)
+        if (message.isNotBlank()) Text(tr(message), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -1012,7 +1015,7 @@ private fun OwnerNewsQueue() {
         if (list == null) {
             CircularProgressIndicator(modifier = Modifier.size(22.dp))
         } else if (list.isEmpty()) {
-            Text("Abhi koi khabar jaanch me nahi hai.", style = MaterialTheme.typography.bodySmall)
+            Text(tr("Abhi koi khabar jaanch me nahi hai."), style = MaterialTheme.typography.bodySmall)
         } else {
             list.forEach { item ->
                 Surface(
@@ -1027,11 +1030,11 @@ private fun OwnerNewsQueue() {
                             "rejected" -> "❌ Asweekar — site par nahi gayi"
                             else -> "⏳ Unverified — jaanch me hai"
                         }
-                        Text(badge, style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
-                        Text(item.headline, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                        Text("${item.category} · Learner ${item.userId.takeLast(4)}", style = MaterialTheme.typography.bodySmall)
-                        if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall)
-                        Text(item.sourceUrl, style = MaterialTheme.typography.bodySmall, color = TrackDsAccent)
+                        Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
+                        Text(tr(item.headline), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(trf("%1$s · Learner %2$s", tr(item.category), item.userId.takeLast(4)), style = MaterialTheme.typography.bodySmall)
+                        if (item.description.isNotBlank()) Text(tr(item.description), style = MaterialTheme.typography.bodySmall)
+                        Text(tr(item.sourceUrl), style = MaterialTheme.typography.bodySmall, color = TrackDsAccent)
                         if (item.status == "pending") {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = {
@@ -1041,9 +1044,9 @@ private fun OwnerNewsQueue() {
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "approved", "reviewNote" to "Source jaanch ke baad approve")).await()
                                         }.onSuccess { message = "Approve ho gayi — ab Verified hai."; load() }
-                                            .onFailure { message = "Approve nahi hua: ${it.message}" }
+                                            .onFailure { message = trf("Approve nahi hua: %1$s", it.message ?: "") }
                                     }
-                                }) { Text("Approve") }
+                                }) { Text(tr("Approve")) }
                                 OutlinedButton(onClick = {
                                     scope.launch {
                                         runCatching {
@@ -1051,16 +1054,16 @@ private fun OwnerNewsQueue() {
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "rejected", "reviewNote" to "Source pakka nahi laga")).await()
                                         }.onSuccess { message = "Asweekar kar di."; load() }
-                                            .onFailure { message = "Asweekar nahi hua: ${it.message}" }
+                                            .onFailure { message = trf("Asweekar nahi hua: %1$s", it.message ?: "") }
                                     }
-                                }) { Text("Asweekar") }
+                                }) { Text(tr("Asweekar")) }
                             }
                         }
                     }
                 }
             }
         }
-        if (message.isNotBlank()) Text(message, style = MaterialTheme.typography.bodySmall)
+        if (message.isNotBlank()) Text(tr(message), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -1099,14 +1102,14 @@ private fun OwnerUserList(
         )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(sections) { sec ->
-                FilterChip(selected = sectionFilter == sec, onClick = { sectionFilter = sec }, label = { Text(sec) })
+                FilterChip(selected = sectionFilter == sec, onClick = { sectionFilter = sec }, label = { Text(tr(sec)) })
             }
         }
         if (profileNote.isNotBlank()) {
-            Text(profileNote, style = MaterialTheme.typography.bodySmall, color = TrackDeAccent)
+            Text(tr(profileNote), style = MaterialTheme.typography.bodySmall, color = TrackDeAccent)
         }
         if (userIds.isEmpty()) {
-            Text("Is section me abhi koi user nahi aaya.", style = MaterialTheme.typography.bodySmall)
+            Text(tr("Is section me abhi koi user nahi aaya."), style = MaterialTheme.typography.bodySmall)
         }
         userIds.forEachIndexed { index, uid ->
             val userActs = activities.filter { it.userId == uid }
@@ -1127,15 +1130,15 @@ private fun OwnerUserList(
                         SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(Date(it))
                     } ?: "—"
                     Text(
-                        "${index + 1}. ${prof?.first?.ifBlank { null } ?: "Learner ${uid.takeLast(4)}"}",
+                        trf("%1$s. %2$s", index + 1, prof?.first?.ifBlank { null } ?: trf("Learner %1$s", uid.takeLast(4))),
                         style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold
                     )
                     Text(
-                        "Email: ${prof?.second?.ifBlank { null } ?: "abhi save nahi (user ke agle login par aa jayegi)"}",
+                        trf("Email: %1$s", prof?.second?.ifBlank { null } ?: tr("abhi save nahi (user ke agle login par aa jayegi)")),
                         style = MaterialTheme.typography.bodySmall, color = TrackDsAccent
                     )
                     Text(
-                        "Aakhri baar aaya: $lastSeenText · ${userVisits.size} visit · ${userActs.size} activity · section: ${userActs.map { it.section }.distinct().joinToString(", ").ifBlank { "—" }}",
+                        trf("Aakhri baar aaya: %1$s · %2$s visit · %3$s activity · section: %4$s", lastSeenText, userVisits.size, userActs.size, userActs.map { tr(it.section) }.distinct().joinToString(", ").ifBlank { "—" }),
                         style = MaterialTheme.typography.bodySmall
                     )
                     if (selectedUser == uid) {
@@ -1147,7 +1150,7 @@ private fun OwnerUserList(
                                     val xp = d.getLong("xp") ?: 0
                                     val modules = (d.get("completedTopicIds") as? List<*>)?.size ?: 0
                                     val solved = (d.get("solvedChallengeIds") as? List<*>)?.size ?: 0
-                                    "Progress: XP $xp · Modules $modules · Problems solve $solved"
+                                    trf("Progress: XP %1$s · Modules %2$s · Problems solve %3$s", xp, modules, solved)
                                 } else "Progress abhi save nahi hai."
                             }.getOrElse { "Progress nahi khula — rules publish jaancho." }
                             newsText = runCatching {
@@ -1165,21 +1168,21 @@ private fun OwnerUserList(
                             }.getOrElse { "Bheji khabar nahi khuli." }
                         }
                         val latest = userActs.maxByOrNull { it.createdAt?.toDate()?.time ?: 0L }
-                        Text("Aakhri activity: ${latest?.section ?: "—"}", style = MaterialTheme.typography.bodySmall)
+                        Text(trf("Aakhri activity: %1$s", latest?.section?.let { tr(it) } ?: "—"), style = MaterialTheme.typography.bodySmall)
                         userActs.sortedByDescending { it.createdAt?.toDate()?.time ?: 0L }.take(10).forEach { act ->
                             val t = act.createdAt?.toDate()?.let {
                                 SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(it)
                             } ?: "—"
-                            Text("• $t — ${act.section} section me gaya", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(trf("• %1$s — %2$s section me gaya", t, tr(act.section)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         userVisits.sortedByDescending { it.visitedAt?.toDate()?.time ?: 0L }.take(5).forEach { v ->
                             val t = v.visitedAt?.toDate()?.let {
                                 SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(it)
                             } ?: "—"
-                            Text("• $t — app khola (${v.track})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(trf("• %1$s — app khola (%2$s)", t, tr(v.track)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        if (progressText.isNotBlank()) Text(progressText, style = MaterialTheme.typography.bodySmall)
-                        if (newsText.isNotBlank()) Text(newsText, style = MaterialTheme.typography.bodySmall)
+                        if (progressText.isNotBlank()) Text(tr(progressText), style = MaterialTheme.typography.bodySmall)
+                        if (newsText.isNotBlank()) Text(tr(newsText), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

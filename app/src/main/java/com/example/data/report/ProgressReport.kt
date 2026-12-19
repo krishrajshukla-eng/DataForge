@@ -2,6 +2,8 @@ package com.example.data.report
 
 import com.example.data.model.InterviewReport
 import com.example.data.model.QuizAttempt
+import com.example.ui.tr
+import com.example.ui.trf
 import kotlin.math.roundToInt
 
 /** Ek topic ka hisaab: kitne sahi, kitne kul. */
@@ -82,14 +84,18 @@ data class ProgressReport(
             .maxWithOrNull(compareBy({ it.accuracyPercent }, { it.total }))
 
     fun starExplanationHindi(): String {
-        if (!hasData) return "Pehla quiz ya interview do, phir star milenge."
+        if (!hasData) return tr("Pehla quiz ya interview do, phir star milenge.")
         val performance = performancePercent ?: 0
-        val base = "Performance $performance% hai " +
-            "(quiz accuracy 70% + interview average 30%). " +
-            "85%+ par 5 star, 70%+ par 4, 55%+ par 3, 40%+ par 2 star milte hain."
+        val base = trf(
+            "Performance %1$s%% hai (quiz accuracy 70%% + interview average 30%%). " +
+                "85%%+ par 5 star, 70%%+ par 4, 55%%+ par 3, 40%%+ par 2 star milte hain.",
+            performance
+        )
         return if (performance >= 85 && totalAttempts < 5) {
-            "$base 5 star ke liye kul 5 attempts chahiye, abhi $totalAttempts hue hain — " +
-                "thodi aur practice karo, 5 star pakka!"
+            base + trf(
+                " 5 star ke liye kul 5 attempts chahiye, abhi %1$s hue hain — thodi aur practice karo, 5 star pakka!",
+                totalAttempts
+            )
         } else {
             base
         }
@@ -99,19 +105,19 @@ data class ProgressReport(
     fun shareText(): String {
         val starLine = "⭐".repeat(stars) + "☆".repeat(5 - stars)
         val lines = mutableListOf(
-            "Meri DhiTekhne Progress Report",
-            "Star rating: $starLine ($stars/5)"
+            tr("Meri DhiTekhne Progress Report"),
+            trf("Star rating: %1$s (%2$s/5)", starLine, stars)
         )
         quizAccuracyPercent?.let {
-            lines += "Quiz accuracy: $it% ($totalCorrect/$totalQuestions sahi, $quizAttempts attempts)"
+            lines += trf("Quiz accuracy: %1$s%% (%2$s/%3$s sahi, %4$s attempts)", it, totalCorrect, totalQuestions, quizAttempts)
         }
         interviewAverage?.let {
-            lines += "Interview average: $it/100 ($interviewCount interviews)"
+            lines += trf("Interview average: %1$s/100 (%2$s interviews)", it, interviewCount)
         }
         strongestTopic?.let {
-            lines += "Sabse mazboot topic: ${it.topicTitle} (${it.accuracyPercent}%)"
+            lines += trf("Sabse mazboot topic: %1$s (%2$s%%)", tr(it.topicTitle), it.accuracyPercent)
         }
-        lines += "DhiTekhne par seekh raha hu — career ka bojh halka ho raha hai!"
+        lines += tr("DhiTekhne par seekh raha hu — career ka bojh halka ho raha hai!")
         return lines.joinToString("\n")
     }
 

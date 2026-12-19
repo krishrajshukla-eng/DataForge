@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -90,7 +92,7 @@ fun AiSathiScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "Back"
+                                contentDescription = tr("Back")
                             )
                         }
                     }
@@ -106,11 +108,11 @@ fun AiSathiScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = "AI Sathi",
+                                text = tr("AI Sathi"),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                             )
                             Text(
-                                text = "24/7 Study, GATE, DSA & Career Companion",
+                                text = tr("24/7 Study, GATE, DSA & Career Companion"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -125,7 +127,7 @@ fun AiSathiScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "New AI Sathi chat"
+                            contentDescription = tr("New AI Sathi chat")
                         )
                     }
                 }
@@ -144,7 +146,7 @@ fun AiSathiScreen(
                 items(SATHI_QUICK_PROMPTS) { prompt ->
                     AssistChip(
                         onClick = { if (!isLoading) onSendMessage(prompt) },
-                        label = { Text(prompt, style = MaterialTheme.typography.labelSmall) }
+                        label = { Text(tr(prompt), style = MaterialTheme.typography.labelSmall) }
                     )
                 }
             }
@@ -181,7 +183,7 @@ fun AiSathiScreen(
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
-                                        text = "AI Sathi is thinking...",
+                                        text = tr("AI Sathi is thinking..."),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -200,7 +202,7 @@ fun AiSathiScreen(
                             border = BorderStroke(1.dp, TrackResearchAccent.copy(alpha = 0.4f))
                         ) {
                             Text(
-                                text = errorMessage,
+                                text = tr(errorMessage),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TrackResearchAccent,
                                 modifier = Modifier.padding(12.dp)
@@ -225,7 +227,7 @@ fun AiSathiScreen(
                     OutlinedTextField(
                         value = draft,
                         onValueChange = { draft = it },
-                        placeholder = { Text("Ask AI Sathi any question...") },
+                        placeholder = { Text(tr("Ask AI Sathi any question...")) },
                         modifier = Modifier
                             .weight(1f)
                             .testTag("sathi_input_field"),
@@ -247,7 +249,7 @@ fun AiSathiScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Send,
-                            contentDescription = "Send to AI Sathi",
+                            contentDescription = tr("Send to AI Sathi"),
                             tint = if (draft.isNotBlank() && !isLoading) TrackDsAccent else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -284,13 +286,13 @@ private fun ChatBubble(
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = if (isUser) "You" else "AI Sathi",
+                    text = tr(if (isUser) "You" else "AI Sathi"),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = if (isUser) TrackDsAccent else TrackDaAccent
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = text,
+                    text = tr(text),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )

@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.tr
+
 import android.provider.Settings
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -154,7 +156,7 @@ fun LiveBadge(modifier: Modifier = Modifier) {
                 .background(Color.White.copy(alpha = dotAlpha))
         )
         Text(
-            text = " LIVE",
+            text = tr(" LIVE"),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.ExtraBold,
             color = Color.White
@@ -189,11 +191,11 @@ fun DtLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
             .graphicsLayer { this.alpha = alpha }
             .clip(RoundedCornerShape(9.dp))
             .background(MaterialTheme.colorScheme.primary)
-            .semantics { contentDescription = "DhiTekhne DT logo" },
+            .semantics { contentDescription = tr("DhiTekhne DT logo") },
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "DT",
+            text = tr("DT"),
             color = MaterialTheme.colorScheme.onPrimary,
             fontWeight = FontWeight.Black,
             fontSize = 13.sp

@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -262,7 +265,7 @@ fun LearnScreen(
                     FilterChip(
                         selected = selectedTrack == track,
                         onClick = { selectedTrack = track },
-                        label = { Text(track.label) },
+                        label = { Text(tr(track.label)) },
                         modifier = Modifier.testTag("track_filter_${track.name.lowercase()}")
                     )
                 }
@@ -280,15 +283,15 @@ fun LearnScreen(
                     onClick = { if (trackIndex > 0) selectedTrack = trackFilters[trackIndex - 1] },
                     enabled = trackIndex > 0,
                     modifier = Modifier.testTag("track_slide_prev")
-                ) { Text("← Peeche") }
+                ) { Text(tr("← Peeche")) }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "${selectedTrack.label} · ${trackIndex + 1} / ${trackFilters.size}",
+                        text = trf("%1$s · %2$s / %3$s", tr(selectedTrack.label), trackIndex + 1, trackFilters.size),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = trackFilters.indices.joinToString(" ") { if (it == trackIndex) "●" else "○" },
+                        text = tr(trackFilters.indices.joinToString(" ") { if (it == trackIndex) "●" else "○" }),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -299,7 +302,7 @@ fun LearnScreen(
                     },
                     enabled = trackIndex < trackFilters.lastIndex,
                     modifier = Modifier.testTag("track_slide_next")
-                ) { Text("Aage →") }
+                ) { Text(tr("Aage →")) }
             }
         }
 
@@ -333,7 +336,7 @@ fun LearnScreen(
                     item {
                         SectionHeader(
                             title = "🤖 AI/ML Hub — hamara main perspective",
-                            subtitle = "Career raaste, project ideas aur pakke resources — box bhara hua, boss"
+                            subtitle = "Career raaste, project ideas aur pakke resources — box bhara hua"
                         )
                     }
                     items(AI_ML_CAREERS, key = { it.first }) { (title, body) -> VibeInfoCard(title = title, body = body) }
@@ -387,20 +390,20 @@ private fun QuickActionTile(
             ) {
                 Icon(
                     imageVector = icon,
-                    contentDescription = title,
+                    contentDescription = tr(title),
                     tint = accent,
                     modifier = Modifier.size(22.dp)
                 )
             }
             Text(
-                text = title,
+                text = tr(title),
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = subtitle,
+                text = tr(subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
@@ -427,7 +430,7 @@ private fun LearnHeroCard(
         Box(modifier = Modifier.fillMaxWidth()) {
             Image(
                 painter = painterResource(id = R.drawable.img_hero_dataforge_1797012789558),
-                contentDescription = "DhiTekhne learning banner",
+                contentDescription = tr("DhiTekhne learning banner"),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize()
             )
@@ -456,20 +459,20 @@ private fun LearnHeroCard(
                         icon = Icons.Rounded.OfflinePin
                     )
                     Text(
-                        text = "${dailyMinutes}m / day goal",
+                        text = trf("%1$sm / day goal", dailyMinutes),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFCBD5E1)
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Welcome back, ${displayName.substringBefore(" ")}",
+                    text = trf("Welcome back, %1$s", displayName.substringBefore(" ")),
                     style = MaterialTheme.typography.headlineSmall,
                     color = Color(0xFFF8FAFC)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "$completedCount of $totalTopics core modules mastered across DS, DE & Analytics",
+                    text = trf("%1$s of %2$s core modules mastered across DS, DE & Analytics", completedCount, totalTopics),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFFCBD5E1)
                 )
@@ -515,14 +518,14 @@ private fun NotebookPreviewCard(
                     icon = Icons.Rounded.Terminal
                 )
                 Text(
-                    text = "${notebook.cells.size} cells",
+                    text = trf("%1$s cells", notebook.cells.size),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = notebook.title,
+                text = tr(notebook.title),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -530,7 +533,7 @@ private fun NotebookPreviewCard(
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = notebook.summary,
+                text = tr(notebook.summary),
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -540,13 +543,13 @@ private fun NotebookPreviewCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.Rounded.PlayCircle,
-                    contentDescription = "Launch notebook",
+                    contentDescription = tr("Launch notebook"),
                     tint = accent,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Launch Interactive Notebook",
+                    text = tr("Launch Interactive Notebook"),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = accent
                 )
@@ -588,7 +591,7 @@ private fun TopicCard(
                 if (isCompleted) {
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = "Completed",
+                        contentDescription = tr("Completed"),
                         tint = TrackDaAccent,
                         modifier = Modifier.size(22.dp)
                     )
@@ -596,13 +599,13 @@ private fun TopicCard(
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = topic.title,
+                text = tr(topic.title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = topic.subtitle,
+                text = tr(topic.subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -625,7 +628,7 @@ private fun TopicCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "${topic.estimatedMinutes} min",
+                            text = trf("%1$s min", topic.estimatedMinutes),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -639,7 +642,7 @@ private fun TopicCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "${topic.quizQuestions.size}Q Offline Quiz",
+                            text = trf("%1$sQ Offline Quiz", topic.quizQuestions.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = accent
                         )
@@ -647,7 +650,7 @@ private fun TopicCard(
                 }
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = "Open topic",
+                    contentDescription = tr("Open topic"),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
@@ -735,8 +738,8 @@ private fun VibeInfoCard(title: String, body: String) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(tr(body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -754,12 +757,12 @@ private fun LanguageCard(lang: LanguageGuide) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(lang.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(lang.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(lang.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(tr(lang.why), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { open(lang.guideUrl) }, modifier = Modifier.weight(1f)) { Text("Guide") }
-                OutlinedButton(onClick = { open(lang.videoUrl) }, modifier = Modifier.weight(1f)) { Text("Video") }
-                OutlinedButton(onClick = { open(lang.practiceUrl) }, modifier = Modifier.weight(1f)) { Text("Practice") }
+                Button(onClick = { open(lang.guideUrl) }, modifier = Modifier.weight(1f)) { Text(tr("Guide")) }
+                OutlinedButton(onClick = { open(lang.videoUrl) }, modifier = Modifier.weight(1f)) { Text(tr("Video")) }
+                OutlinedButton(onClick = { open(lang.practiceUrl) }, modifier = Modifier.weight(1f)) { Text(tr("Practice")) }
             }
         }
     }

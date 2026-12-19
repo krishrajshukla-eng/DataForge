@@ -19,7 +19,7 @@ object AiHelperCatalog {
     AiAgent("Cursor", "Coding", "AI-first code editor", "Jab poore project me badlav karna ho", "Free tier + Paid", "https://cursor.com"),
     AiAgent("Windsurf", "Coding", "AI code editor, agent flow", "Jab editor ke andar agent chahiye", "Free tier + Paid", "https://windsurf.com"),
     AiAgent("Replit Agent", "Coding", "Browser me app banana aur chalana", "Jab bina setup chhota app banana ho", "Free tier + Paid", "https://replit.com"),
-    AiAgent("Devin", "Coding", "Sofware kaam ke liye agent", "Jab team ke coding kaam agent ko dene hon", "Paid", "https://devin.ai"),
+    AiAgent("Devin", "Coding", "Software kaam ke liye agent", "Jab team ke coding kaam agent ko dene hon", "Paid", "https://devin.ai"),
     AiAgent("Tabnine", "Coding", "Code completion, privacy par zor", "Jab company code ki privacy mahatvapurn ho", "Free tier + Paid", "https://www.tabnine.com"),
     AiAgent("Amazon Q Developer", "Coding", "AWS aur code me madad", "Jab AWS par kaam ho", "Free tier + Paid", "https://aws.amazon.com/q/developer/"),
     AiAgent("Aider", "Coding", "Terminal se code badlav, open source", "Jab git repo me terminal se kaam ho", "Free, apni API key lag sakti hai", "https://aider.chat"),

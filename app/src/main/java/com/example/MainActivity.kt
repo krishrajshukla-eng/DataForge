@@ -1,5 +1,9 @@
 package com.example
 
+import com.example.ui.L10n
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.os.Bundle
 import android.widget.Toast
 import android.net.Uri
@@ -195,8 +199,19 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
 
+        // Bhasha ki pasand pehli screen se pehle laagu karo, taaki Welcome
+        // bhi wahi bhasha dikhaye jo pichhli baar chuni gayi thi.
+        L10n.setLang(
+            getSharedPreferences("df_settings", Context.MODE_PRIVATE)
+                .getString("app_lang", "hinglish") ?: "hinglish"
+        )
+
         setContent {
             val themePrefs = remember { getSharedPreferences("df_settings", Context.MODE_PRIVATE) }
+            val setLang: (String) -> Unit = { code ->
+                L10n.setLang(code)
+                themePrefs.edit().putString("app_lang", code).apply()
+            }
             var themeMode by rememberSaveable {
                 mutableStateOf(themePrefs.getString("theme_mode", "dark") ?: "dark")
             } // dark | light | eye | system — pasand yaad rehti hai
@@ -230,7 +245,8 @@ class MainActivity : ComponentActivity() {
                             onResetZoom = { zoomScale = 1.0f },
                             onToggleTheme = { setThemeMode(when (themeMode) { "dark" -> "light"; "light" -> "eye"; "eye" -> "system"; else -> "dark" }) },
                             themeMode = themeMode,
-                            onThemeChange = setThemeMode
+                            onThemeChange = setThemeMode,
+                            onLangChange = setLang
                         )
                     }
                 }
@@ -248,7 +264,8 @@ private fun AppNavigation(
     onZoomIn: () -> Unit,
     onZoomOut: () -> Unit,
     onResetZoom: () -> Unit,
-    onToggleTheme: () -> Unit
+    onToggleTheme: () -> Unit,
+    onLangChange: (String) -> Unit
 ) {
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
 
@@ -261,12 +278,12 @@ private fun AppNavigation(
     }
 
     var welcomeDone by rememberSaveable { mutableStateOf(false) }
-    var welcomeLang by rememberSaveable { mutableStateOf("hinglish") }
     if (!welcomeDone) {
         // Ek hi Welcome parda: swagat, Legend, bot jaanch aur Explore sab ek saath.
+        // Bhasha L10n se aati hai — yahan badalna poore app par laagu hota hai.
         WelcomeScreen(
-            lang = welcomeLang,
-            onLangChange = { welcomeLang = it },
+            lang = L10n.lang,
+            onLangChange = onLangChange,
             onStart = { welcomeDone = true }
         )
         return
@@ -293,7 +310,7 @@ private fun AppNavigation(
                 onToggleTheme = onToggleTheme,
                 themeMode = themeMode,
                 onThemeChange = onThemeChange,
-                welcomeLang = welcomeLang
+                onLangChange = onLangChange
             )
         }
     }
@@ -314,7 +331,7 @@ private fun DataForgeMainShell(
     onToggleTheme: () -> Unit,
     themeMode: String = "dark",
     onThemeChange: (String) -> Unit = {},
-    welcomeLang: String = "hinglish"
+    onLangChange: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -361,7 +378,7 @@ private fun DataForgeMainShell(
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(snackbarMessage) {
         if (!snackbarMessage.isNullOrBlank()) {
-            snackbarHostState.showSnackbar(snackbarMessage!!)
+            snackbarHostState.showSnackbar(tr(snackbarMessage!!))
             viewModel.clearSnackbar()
         }
     }
@@ -413,7 +430,7 @@ private fun DataForgeMainShell(
             onClearChat = { viewModel.clearWandaChat() },
             onBack = { showWanda = false },
             themeMode = themeMode,
-            initialLang = welcomeLang
+            onLangChange = onLangChange
         )
         return
     }
@@ -486,10 +503,10 @@ private fun DataForgeMainShell(
                             onClick = { showPortfoliosLibrary = false },
                             modifier = Modifier.testTag("library_back_button")
                         ) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Back"))
                         }
                     },
-                    title = { Text("Portfolios, GitHub & Books") }
+                    title = { Text(tr("Portfolios, GitHub & Books")) }
                 )
             }
         ) { inner ->
@@ -533,15 +550,15 @@ private fun DataForgeMainShell(
                                 DtLogoMark()
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "DhiTekhne",
+                                    text = tr("DhiTekhne"),
                                     style = MaterialTheme.typography.titleLarge
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 LiveBadge()
                             }
                             Text(
-                                text = if (effectiveOwnerMode) "Owner Mode • $zoomPercent%"
-                                else "${currentTab.label} • DhiTekhne • $zoomPercent%",
+                                text = if (effectiveOwnerMode) trf("Owner Mode • %1$s%%", zoomPercent)
+                                else trf("%1$s • DhiTekhne • %2$s%%", tr(currentTab.label), zoomPercent),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                             )
@@ -555,7 +572,7 @@ private fun DataForgeMainShell(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ZoomOut,
-                                contentDescription = "Zoom out"
+                                contentDescription = tr("Zoom out")
                             )
                         }
                         IconButton(
@@ -565,7 +582,7 @@ private fun DataForgeMainShell(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ZoomIn,
-                                contentDescription = "Zoom in"
+                                contentDescription = tr("Zoom in")
                             )
                         }
                         // STRICT OWNER VISIBILITY: Only rendered when signed in as verified krishrajshukla@gmail.com
@@ -576,7 +593,7 @@ private fun DataForgeMainShell(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.AdminPanelSettings,
-                                    contentDescription = if (effectiveOwnerMode) "Switch to User Mode" else "Switch to Owner Mode",
+                                    contentDescription = if (effectiveOwnerMode) tr("Switch to User Mode") else tr("Switch to Owner Mode"),
                                     tint = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
                                 )
                             }
@@ -587,7 +604,7 @@ private fun DataForgeMainShell(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Person,
-                                contentDescription = "Mera profile"
+                                contentDescription = tr("Mera profile")
                             )
                         }
                         Box {
@@ -597,7 +614,7 @@ private fun DataForgeMainShell(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.MoreVert,
-                                    contentDescription = "Settings menu"
+                                    contentDescription = tr("Settings menu")
                                 )
                             }
                             DropdownMenu(
@@ -609,7 +626,7 @@ private fun DataForgeMainShell(
                                     "Modification", "Logo", "Theme Setting"
                                 ).forEach { item ->
                                     DropdownMenuItem(
-                                        text = { Text(item) },
+                                        text = { Text(tr(item)) },
                                         onClick = {
                                             showThreeDotsMenu = false
                                             settingsSection = item
@@ -846,7 +863,7 @@ private fun DataForgeMainShell(
     if (currentSettingsSection != null) {
         AlertDialog(
             onDismissRequest = { settingsSection = null },
-            title = { Text(currentSettingsSection) },
+            title = { Text(tr(currentSettingsSection)) },
             text = {
                 Column(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -854,7 +871,7 @@ private fun DataForgeMainShell(
                 ) {
                     when (currentSettingsSection) {
                         "Theme Setting" -> {
-                            Text("Apne hisaab se theme chuno. Pasand yaad rahegi.")
+                            Text(tr("Apne hisaab se theme chuno. Pasand yaad rahegi."))
                             listOf(
                                 "dark" to "Dark — raat / kam roshni",
                                 "light" to "Light — din / kagaz jaisa",
@@ -865,43 +882,44 @@ private fun DataForgeMainShell(
                                     onClick = { onThemeChange(mode) },
                                     modifier = Modifier.fillMaxWidth().testTag("theme_option_" + mode)
                                 ) {
-                                    Text((if (themeMode == mode) "✓ " else "") + label)
+                                    Text((if (themeMode == mode) "✓ " else "") + tr(label))
                                 }
                             }
                         }
                         "Specification" -> {
-                            Text("App: DhiTekhne")
-                            Text("Version: 1.8.0 (21)")
-                            Text("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
-                            Text("Android: " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")")
-                            Text("Package: com.aistudio.dataforge.qrxmvd")
-                            Text("Sections: Learn, Practice, Career, Refreshment, Plans, AI Helper, News, Hackathon, Help & Feedback")
-                            Text("Coding challenges: " + (CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size + NotebookAndChallengeCatalog.challenges.size))
-                            Text("GATE questions: " + CareerAndWellnessCatalog.gateQuestions.size)
+                            Text(tr("App: DhiTekhne"))
+                            Text(tr("Version: 1.9.0 (22)"))
+                            Text(tr("Device: ") + android.os.Build.MANUFACTURER + tr(" ") + android.os.Build.MODEL)
+                            Text(tr("Android: ") + android.os.Build.VERSION.RELEASE + tr(" (API ") + android.os.Build.VERSION.SDK_INT + tr(")"))
+                            Text(tr("Package: com.aistudio.dataforge.qrxmvd"))
+                            Text(tr("Sections: Learn, Practice, Career, Refreshment, Plans, AI Helper, News, Hackathon, Help & Feedback"))
+                            Text(tr("Coding challenges: ") + (CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size + NotebookAndChallengeCatalog.challenges.size))
+                            Text(tr("GATE questions: ") + CareerAndWellnessCatalog.gateQuestions.size)
                         }
                         "App History" -> {
-                            Text("Your learning progress on this account:")
-                            Text("Modules completed: " + (profile?.completedTopicIds?.size ?: 0) + "/" + CurriculumCatalog.topics.size)
-                            Text("Problems solved: " + (profile?.solvedChallengeIds?.size ?: 0))
-                            Text("Quiz attempts: " + ((quizAttemptsState as? UiState.Success)?.data?.size ?: 0))
-                            Text("XP: " + (profile?.xp ?: 0))
+                            Text(tr("Your learning progress on this account:"))
+                            Text(tr("Modules completed: ") + (profile?.completedTopicIds?.size ?: 0) + tr("/") + CurriculumCatalog.topics.size)
+                            Text(tr("Problems solved: ") + (profile?.solvedChallengeIds?.size ?: 0))
+                            Text(tr("Quiz attempts: ") + ((quizAttemptsState as? UiState.Success)?.data?.size ?: 0))
+                            Text(tr("XP: ") + (profile?.xp ?: 0))
                             Text(
-                                "AI sawal ka text history me nahi rakha jata.",
+                                tr("AI sawal ka text history me nahi rakha jata."),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             OutlinedButton(
                                 onClick = { settingsSection = null; showProgressReport = true },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("Progress Report kholo") }
+                            ) { Text(tr("Progress Report kholo")) }
                         }
                         "Modification" -> {
-                            Text("Version 1.8.0 me kya badla:")
-                            Text("• App ka naya naam DhiTekhne — Sanskrit Dhi (buddhi) + Greek Techne (kala aur kaushal)")
-                            Text("• Hindi Marg (raasta), Japanese Kaizen (roz sudhaar), French Lumière (roshni) — naam ki poori kahani")
-                            Text("• Naya DT logo, wahi garam human-made rang; LIVE nishan")
-                            Text("• Download file ka naam abhi DataForge-Android.apk hi hai, taaki purane link na tootein")
-                            Text("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi")
-                            Text("• Three-dots Settings menu profile se alag")
+                            Text(tr("Version 1.9.0 me kya badla:"))
+                            Text(tr("• App ka naya naam DhiTekhne — Sanskrit Dhi (buddhi) + Greek Techne (kala aur kaushal)"))
+                            Text(tr("• Hindi Marg (raasta), Japanese Kaizen (roz sudhaar), French Lumière (roshni) — naam ki poori kahani"))
+                            Text(tr("• Naya DT logo, wahi garam human-made rang; LIVE nishan"))
+                            Text(tr("• Download file ka naam ab DhiTekhne-Android.apk hai, repo ka naam bhi DhiTekhne"))
+                            Text(tr("• Poora anuvaad: English chuno to poora English, भाषा chuno to poori Hindi, Hinglish professional"))
+                            Text(tr("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi"))
+                            Text(tr("• Three-dots Settings menu profile se alag"))
                         }
                         "Logo" -> {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -909,51 +927,62 @@ private fun DataForgeMainShell(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("DhiTekhne", style = MaterialTheme.typography.titleLarge)
+                                        Text(tr("DhiTekhne"), style = MaterialTheme.typography.titleLarge)
                                         Spacer(modifier = Modifier.width(8.dp))
                                         LiveBadge()
                                     }
-                                    Text("Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf")
-                                    Text("Kaizen: Aaj ka lakshya, roz thoda sudhaar. Lumière: logo ka roshni bindu aur Wanda ki madad.")
-                                    Text("Legend Organizational Unit")
-                                    Text("Developed and Designed by Krishraj Shukla")
+                                    Text(tr("Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf"))
+                                    Text(tr("Kaizen: Aaj ka lakshya, roz thoda sudhaar. Lumière: logo ka roshni bindu aur Wanda ki madad."))
+                                    Text(tr("Legend Organizational Unit"))
+                                    Text(tr("Developed and Designed by Krishraj Shukla"))
                                 }
                             }
                         }
                         "General" -> {
-                            Text("Language: choose English, Hinglish or भाषा in Wanda.")
-                            Text("Current zoom: " + zoomPercent + "%")
+                            Text(tr("Language / भाषा"))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
+                                    OutlinedButton(
+                                        onClick = { onLangChange(code) },
+                                        modifier = Modifier.testTag("lang_option_" + code)
+                                    ) {
+                                        Text((if (L10n.lang == code) "✓ " else "") + label)
+                                    }
+                                }
+                            }
+                            Text(tr("Bhasha poore app par laagu hoti hai aur yaad rehti hai."))
+                            Text(tr("Current zoom: ") + zoomPercent + tr("%"))
                             OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
-                                Text("Reset zoom to 100%")
+                                Text(tr("Reset zoom to 100%"))
                             }
                             OutlinedButton(
                                 onClick = { settingsSection = null; showHelpDialog = true },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("Help & Feedback") }
+                            ) { Text(tr("Help & Feedback")) }
                         }
                         else -> {
-                            Text("Theme, zoom aur madad — sab yahin se.")
+                            Text(tr("Theme, zoom aur madad — sab yahin se."))
                             OutlinedButton(
                                 onClick = { settingsSection = "Theme Setting" },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("Theme Setting") }
+                            ) { Text(tr("Theme Setting")) }
                             OutlinedButton(onClick = onResetZoom, modifier = Modifier.fillMaxWidth()) {
-                                Text("Reset zoom to 100% (currently " + zoomPercent + "%)")
+                                Text(tr("Reset zoom to 100% (currently ") + zoomPercent + tr("%)"))
                             }
                             OutlinedButton(
                                 onClick = { settingsSection = null; showHelpDialog = true },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("Help & Feedback") }
+                            ) { Text(tr("Help & Feedback")) }
                             OutlinedButton(
                                 onClick = { settingsSection = null; showDeleteDataDialog = true },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("Delete My Data") }
+                            ) { Text(tr("Delete My Data")) }
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { settingsSection = null }) { Text("Close") }
+                TextButton(onClick = { settingsSection = null }) { Text(tr("Close")) }
             }
         )
     }
@@ -963,16 +992,16 @@ private fun DataForgeMainShell(
             CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size
         AlertDialog(
             onDismissRequest = { showProfileDialog = false },
-            title = { Text("Account & Display") },
+            title = { Text(tr("Account & Display")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = profile?.displayName ?: userDisplayName,
+                        text = tr(profile?.displayName ?: userDisplayName),
                         style = MaterialTheme.typography.titleMedium
                     )
                     if (userEmail.isNotBlank()) {
                         Text(
-                            text = userEmail,
+                            text = tr(userEmail),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -990,7 +1019,7 @@ private fun DataForgeMainShell(
                         }
                     )
                     Text(
-                        text = "Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} • Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems",
+                        text = trf("Modules: %1$s/%2$s • Problems Solved: %3$s/%4$s", profile?.completedTopicIds?.size ?: 0, CurriculumCatalog.topics.size, profile?.solvedChallengeIds?.size ?: 0, totalProblems),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1003,34 +1032,34 @@ private fun DataForgeMainShell(
                     var profSkills by rememberSaveable { mutableStateOf(profPrefs.getString("skills", "") ?: "") }
                     var profGoal by rememberSaveable { mutableStateOf(profPrefs.getString("goal", "") ?: "") }
                     var profProject by rememberSaveable { mutableStateOf(profPrefs.getString("project", "") ?: "") }
-                    Text("Mera Profile Card", style = MaterialTheme.typography.titleSmall)
+                    Text(tr("Mera Profile Card"), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Share your profile for the certificate. After upgrading to Premium or Pro, the certificate will carry this name and your verified progress. It certifies self-progress; it is not a degree.",
+                        tr("Share your profile for the certificate. After upgrading to Premium or Pro, the certificate will carry this name and your verified progress. It certifies self-progress; it is not a degree."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedTextField(
                         value = profHeadline,
                         onValueChange = { profHeadline = it; profPrefs.edit().putString("headline", it).apply() },
-                        label = { Text("Headline — jaise Data Science Student") },
+                        label = { Text(tr("Headline — jaise Data Science Student")) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true
                     )
                     OutlinedTextField(
                         value = profSkills,
                         onValueChange = { profSkills = it; profPrefs.edit().putString("skills", it).apply() },
-                        label = { Text("Skills — Python, SQL, DSA") },
+                        label = { Text(tr("Skills — Python, SQL, DSA")) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true
                     )
                     OutlinedTextField(
                         value = profProject,
                         onValueChange = { profProject = it; profPrefs.edit().putString("project", it).apply() },
-                        label = { Text("Sabse achha project") },
+                        label = { Text(tr("Sabse achha project")) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true
                     )
                     OutlinedTextField(
                         value = profGoal,
                         onValueChange = { profGoal = it; profPrefs.edit().putString("goal", it).apply() },
-                        label = { Text("Career lakshya") },
+                        label = { Text(tr("Career lakshya")) },
                         modifier = Modifier.fillMaxWidth(), singleLine = true
                     )
                     OutlinedButton(
@@ -1038,12 +1067,12 @@ private fun DataForgeMainShell(
                             val shareText = buildString {
                                 appendLine(profile?.displayName ?: userDisplayName)
                                 appendLine(profHeadline)
-                                appendLine("XP: ${profile?.xp ?: 0} · Modules: ${profile?.completedTopicIds?.size ?: 0}/${CurriculumCatalog.topics.size} · Problems Solved: ${profile?.solvedChallengeIds?.size ?: 0}/$totalProblems")
-                                if (profSkills.isNotBlank()) appendLine("Skills: $profSkills")
-                                if (profProject.isNotBlank()) appendLine("Project: $profProject")
-                                if (profGoal.isNotBlank()) appendLine("Lakshya: $profGoal")
-                                appendLine("Certificate ke liye ye profile share kiya hai — naam/progress certificate par aayega (Premium/Pro Plans).")
-                                append("DhiTekhne par seekh raha hu — From Learning to Engineering")
+                                appendLine(trf("XP: %1$s · Modules: %2$s/%3$s · Problems Solved: %4$s/%5$s", profile?.xp ?: 0, profile?.completedTopicIds?.size ?: 0, CurriculumCatalog.topics.size, profile?.solvedChallengeIds?.size ?: 0, totalProblems))
+                                if (profSkills.isNotBlank()) appendLine(trf("Skills: %1$s", profSkills))
+                                if (profProject.isNotBlank()) appendLine(trf("Project: %1$s", profProject))
+                                if (profGoal.isNotBlank()) appendLine(trf("Lakshya: %1$s", profGoal))
+                                appendLine(tr("Certificate ke liye ye profile share kiya hai — naam/progress certificate par aayega (Premium/Pro Plans)."))
+                                append(tr("DhiTekhne par seekh raha hu — From Learning to Engineering"))
                             }
                             val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                                 type = "text/plain"
@@ -1051,12 +1080,12 @@ private fun DataForgeMainShell(
                             }
                             runCatching {
                                 profContext.startActivity(
-                                    android.content.Intent.createChooser(sendIntent, "Share profile")
+                                    android.content.Intent.createChooser(sendIntent, tr("Share profile"))
                                 )
                             }
                         },
                         modifier = Modifier.fillMaxWidth().testTag("share_profile_button")
-                    ) { Text("Share profile") }
+                    ) { Text(tr("Share profile")) }
                     // Meri bheji khabar — Verified / Unverified nishan ke saath, sirf khud ko
                     var myNewsText by rememberSaveable { mutableStateOf("Meri bheji khabar load ho rahi hai…") }
                     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -1080,8 +1109,8 @@ private fun DataForgeMainShell(
                             }.getOrElse { "Bheji khabar nahi khuli — internet ya rules publish jaancho." }
                         }
                     }
-                    Text("Meri bheji khabar", style = MaterialTheme.typography.titleSmall)
-                    Text(myNewsText, style = MaterialTheme.typography.bodySmall)
+                    Text(tr("Meri bheji khabar"), style = MaterialTheme.typography.titleSmall)
+                    Text(tr(myNewsText), style = MaterialTheme.typography.bodySmall)
                     var historyText by rememberSaveable { mutableStateOf("History load ho rahi hai…") }
                     androidx.compose.runtime.LaunchedEffect(Unit) {
                         val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
@@ -1117,15 +1146,15 @@ private fun DataForgeMainShell(
                             }.getOrElse { "History nahi khuli — internet ya rules publish jaancho." }
                         }
                     }
-                    Text("Meri History", style = MaterialTheme.typography.titleSmall)
+                    Text(tr("Meri History"), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Jo tumne app me kiya, samay ke saath. AI sawal ka text history me nahi rakha jata.",
+                        tr("Jo tumne app me kiya, samay ke saath. AI sawal ka text history me nahi rakha jata."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Text(historyText, style = MaterialTheme.typography.bodySmall)
+                    Text(tr(historyText), style = MaterialTheme.typography.bodySmall)
                     Text(
-                        "Email, password and AI questions are never included in a share. Nothing is shared without your action.",
+                        tr("Email, password and AI questions are never included in a share. Nothing is shared without your action."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1144,13 +1173,13 @@ private fun DataForgeMainShell(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text(if (isDarkTheme) "Light / Eye Comfort" else "Dark / Eye Comfort")
+                            Text(tr(if (isDarkTheme) "Light / Eye Comfort" else "Dark / Eye Comfort"))
                         }
                         OutlinedButton(
                             onClick = onResetZoom,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Zoom $zoomPercent%")
+                            Text(trf("Zoom %1$s%%", zoomPercent))
                         }
                     }
                     // STRICT OWNER VISIBILITY: Only shown when signed in with verified krishrajshukla@gmail.com
@@ -1164,7 +1193,7 @@ private fun DataForgeMainShell(
                         ) {
                             Icon(Icons.Outlined.AdminPanelSettings, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(if (effectiveOwnerMode) "Switch to User Mode" else "Open Owner Mode")
+                            Text(tr(if (effectiveOwnerMode) "Switch to User Mode" else "Open Owner Mode"))
                         }
                     }
                     Button(
@@ -1174,25 +1203,25 @@ private fun DataForgeMainShell(
                         },
                         modifier = Modifier.fillMaxWidth().testTag("open_progress_report_button")
                     ) {
-                        Text("⭐ Meri Progress Report")
+                        Text(tr("⭐ Meri Progress Report"))
                     }
                     OutlinedButton(
                         onClick = { showProfileDialog = false; showHackathonDemo = true },
                         modifier = Modifier.fillMaxWidth().testTag("hackathon_demo_button")
                     ) {
-                        Text("Hackathon Demo (2 min, offline)")
+                        Text(tr("Hackathon Demo (2 min, offline)"))
                     }
                     OutlinedButton(
                         onClick = { showProfileDialog = false; currentTab = MainTab.PLANS },
                         modifier = Modifier.fillMaxWidth().testTag("open_plans_button")
                     ) {
-                        Text("Plans aur Certificate dekho")
+                        Text(tr("Plans aur Certificate dekho"))
                     }
                     OutlinedButton(
                         onClick = { showProfileDialog = false; showHelpDialog = true },
                         modifier = Modifier.fillMaxWidth().testTag("help_feedback_button")
                     ) {
-                        Text("Help & Feedback")
+                        Text(tr("Help & Feedback"))
                     }
                     OutlinedButton(
                         onClick = {
@@ -1201,7 +1230,7 @@ private fun DataForgeMainShell(
                         },
                         modifier = Modifier.fillMaxWidth().testTag("delete_my_data_button")
                     ) {
-                        Text("Delete My Data")
+                        Text(tr("Delete My Data"))
                     }
                 }
             },
@@ -1215,12 +1244,12 @@ private fun DataForgeMainShell(
                 ) {
                     Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Sign Out")
+                    Text(tr("Sign Out"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showProfileDialog = false }) {
-                    Text("Close")
+                    Text(tr("Close"))
                 }
             }
         )
@@ -1230,13 +1259,13 @@ private fun DataForgeMainShell(
         val helpContext = androidx.compose.ui.platform.LocalContext.current
         AlertDialog(
             onDismissRequest = { showHelpDialog = false },
-            title = { Text("Help & Feedback") },
+            title = { Text(tr("Help & Feedback")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Found an issue or have a suggestion? Email our support team and we will review it. No GitHub account is needed.")
-                    Text("Contact Us: live79584@gmail.com", style = MaterialTheme.typography.bodyMedium)
+                    Text(tr("Found an issue or have a suggestion? Email our support team and we will review it. No GitHub account is needed."))
+                    Text(tr("Contact Us: live79584@gmail.com"), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "Aam sawaal: Premium Plans section se UPI ke baad activate hota hai, core learning free hai. Wanda internet ho to online chat karti hai, na ho to offline gyaan se jawab deti hai.",
+                        tr("Aam sawaal: Premium Plans section se UPI ke baad activate hota hai, core learning free hai. Wanda internet ho to online chat karti hai, na ho to offline gyaan se jawab deti hai."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1255,10 +1284,10 @@ private fun DataForgeMainShell(
                         }
                     },
                     modifier = Modifier.testTag("help_email_button")
-                ) { Text("Email bhejo") }
+                ) { Text(tr("Email bhejo")) }
             },
             dismissButton = {
-                TextButton(onClick = { showHelpDialog = false }) { Text("Close") }
+                TextButton(onClick = { showHelpDialog = false }) { Text(tr("Close")) }
             }
         )
     }
@@ -1266,13 +1295,13 @@ private fun DataForgeMainShell(
     if (showDeleteDataDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDataDialog = false },
-            title = { Text("Delete my data?") },
+            title = { Text(tr("Delete my data?")) },
             text = {
                 Text(
-                    "This permanently deletes your profile, XP, quiz attempts, roadmap, " +
-                        "interview reports and activity logs, then signs you out. " +
-                        "Public research posts you published will remain; see PRIVACY.md. " +
-                        "This cannot be undone."
+                    tr("This permanently deletes your profile, XP, quiz attempts, roadmap, ") +
+                        tr("interview reports and activity logs, then signs you out. ") +
+                        tr("Public research posts you published will remain; see PRIVACY.md. ") +
+                        tr("This cannot be undone.")
                 )
             },
             confirmButton = {
@@ -1284,10 +1313,10 @@ private fun DataForgeMainShell(
                         }
                     },
                     modifier = Modifier.testTag("confirm_delete_my_data_button")
-                ) { Text("Delete permanently") }
+                ) { Text(tr("Delete permanently")) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDataDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showDeleteDataDialog = false }) { Text(tr("Cancel")) }
             }
         )
     }
@@ -1324,13 +1353,13 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                 ) {
                     Icon(
                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                        contentDescription = tab.label,
+                        contentDescription = tr(tab.label),
                         modifier = Modifier.size(17.dp),
                         tint = if (selected) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = tab.label,
+                        text = tr(tab.label),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                         ),
@@ -1363,16 +1392,16 @@ private fun PlansSection(
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: Exception) {
-            Toast.makeText(context, "No UPI app found. Please scan the QR code on the website or copy the UPI ID.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, tr("No UPI app found. Please scan the QR code on the website or copy the UPI ID."), Toast.LENGTH_LONG).show()
         }
     }
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text("Plans", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(tr("Plans"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(
-            "Core learning hamesha free hai. Premium/Pro me planner, analytics, offline pack aur certificate jaise saboot wale tools milte hain.",
+            tr("Core learning hamesha free hai. Premium/Pro me planner, analytics, offline pack aur certificate jaise saboot wale tools milte hain."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1390,7 +1419,7 @@ private fun PlansSection(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        when {
+                        tr(when {
                             live && entitlement.status == "active" ->
                                 "Your account: " + entitlement.plan + " is active" + if (expiryText.isNotBlank()) " until " + expiryText + "." else "."
                             live ->
@@ -1400,7 +1429,7 @@ private fun PlansSection(
                                 "Your account: the last payment could not be verified. Please check the transaction ID or contact Help & Feedback."
                             else ->
                                 "Your account: " + entitlement.plan + " access has ended. You may renew from the plans below; core learning remains free."
-                        },
+                        }),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -1419,14 +1448,14 @@ private fun PlansSection(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(body, style = MaterialTheme.typography.bodyMedium)
-                    Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                    Text(tr(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr(body), style = MaterialTheme.typography.bodyMedium)
+                    Text(tr(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                     if (title.startsWith("Premium")) {
-                        Button(onClick = { openUpi(199, "Premium ₹199") }, modifier = Modifier.fillMaxWidth()) { Text("UPI se Premium ₹199 bhejo") }
+                        Button(onClick = { openUpi(199, "Premium ₹199") }, modifier = Modifier.fillMaxWidth()) { Text(tr("UPI se Premium ₹199 bhejo")) }
                     }
                     if (title.startsWith("Pro")) {
-                        Button(onClick = { openUpi(499, "Pro ₹499") }, modifier = Modifier.fillMaxWidth()) { Text("UPI se Pro ₹499 bhejo") }
+                        Button(onClick = { openUpi(499, "Pro ₹499") }, modifier = Modifier.fillMaxWidth()) { Text(tr("UPI se Pro ₹499 bhejo")) }
                     }
                 }
             }
@@ -1438,42 +1467,42 @@ private fun PlansSection(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Submit your transaction ID after payment", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(tr("Submit your transaction ID after payment"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout.",
+                    tr("The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Text("UPI ID: shuklakrishraj@nyes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("UPI ID: shuklakrishraj@nyes"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(tr("Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedButton(onClick = {
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", "shuklakrishraj@nyes"))
-                    Toast.makeText(context, "UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA.", Toast.LENGTH_LONG).show()
-                }, modifier = Modifier.fillMaxWidth()) { Text("Copy UPI ID") }
-                OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text("Plan") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text("Your account email") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                OutlinedTextField(value = payTxn, onValueChange = { payTxn = it }, label = { Text("UPI transaction / UTR ID") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    Toast.makeText(context, tr("UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA."), Toast.LENGTH_LONG).show()
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Copy UPI ID")) }
+                OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text(tr("Plan")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text(tr("Your account email")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = payTxn, onValueChange = { payTxn = it }, label = { Text(tr("UPI transaction / UTR ID")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Button(onClick = {
                     if (!com.example.data.firebase.PremiumPolicy.isValidTransactionId(payTxn)) {
-                        Toast.makeText(context, "Please enter a valid UPI transaction / UTR ID.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, tr("Please enter a valid UPI transaction / UTR ID."), Toast.LENGTH_LONG).show()
                     } else {
                         onSubmitPremium(if (payPlan.startsWith("Pro")) "PRO" else "PREMIUM", payTxn)
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Submit transaction ID — activate on my account") }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Submit transaction ID — activate on my account")) }
                 OutlinedButton(onClick = {
                     if (!payEmail.contains("@") || payTxn.trim().length < 6) {
-                        Toast.makeText(context, "Sahi email aur transaction ID likho.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, tr("Sahi email aur transaction ID likho."), Toast.LENGTH_LONG).show()
                     } else {
-                        val subject = Uri.encode("DhiTekhne " + payPlan + " activation — transaction " + payTxn.trim())
-                        val bodyText = Uri.encode("Namaste,\n\nMaine DhiTekhne " + payPlan + " ke liye UPI payment kiya hai.\nMera email: " + payEmail.trim() + "\nUPI transaction / UTR ID: " + payTxn.trim() + "\n\nKripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.")
+                        val subject = Uri.encode(trf("DhiTekhne %1$s activation — transaction %2$s", payPlan, payTxn.trim()))
+                        val bodyText = Uri.encode(trf("Namaste,\n\nMaine DhiTekhne %1$s ke liye UPI payment kiya hai.\nMera email: %2$s\nUPI transaction / UTR ID: %3$s\n\nKripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.", payPlan, payEmail.trim(), payTxn.trim()))
                         try {
                             context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:krishrajshukla@gmail.com?subject=" + subject + "&body=" + bodyText)))
                         } catch (e: Exception) {
-                            Toast.makeText(context, "No email app found. Please contact us via Help & Feedback.", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, tr("No email app found. Please contact us via Help & Feedback."), Toast.LENGTH_LONG).show()
                         }
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Email support instead") }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Email support instead")) }
             }
         }
         Surface(
@@ -1483,14 +1512,14 @@ private fun PlansSection(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Certificate kaise milega?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(tr("Certificate kaise milega?"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "1) Complete and share your profile. 2) Choose Premium or Pro, pay by UPI and submit the transaction ID: provisional access starts on your account immediately, and the full month is activated after payment verification. 3) The certificate carries your name and progress. It is a self-progress certificate, not a university or company degree.",
+                    tr("1) Complete and share your profile. 2) Choose Premium or Pro, pay by UPI and submit the transaction ID: provisional access starts on your account immediately, and the full month is activated after payment verification. 3) The certificate carries your name and progress. It is a self-progress certificate, not a university or company degree."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Button(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) { Text("Mera Profile kholo") }
-                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth()) { Text("Payment me madad chahiye? Help & Feedback") }
+                Button(onClick = onOpenProfile, modifier = Modifier.fillMaxWidth()) { Text(tr("Mera Profile kholo")) }
+                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth()) { Text(tr("Payment me madad chahiye? Help & Feedback")) }
             }
         }
     }
@@ -1503,15 +1532,15 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text("Help & Feedback", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(tr("Help & Feedback"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(
-            "Found an issue or have a suggestion? Email our support team and we will review it. No GitHub account is needed.",
+            tr("Found an issue or have a suggestion? Email our support team and we will review it. No GitHub account is needed."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Text("Contact Us: live79584@gmail.com", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+        Text(tr("Contact Us: live79584@gmail.com"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
         Text(
-            "Frequently asked: Premium is activated after UPI payment verification from the Plans section; core learning remains free. Share your profile first so your name and progress appear on the certificate. Wanda answers online when internet is available and from built-in knowledge otherwise.",
+            tr("Frequently asked: Premium is activated after UPI payment verification from the Plans section; core learning remains free. Share your profile first so your name and progress appear on the certificate. Wanda answers online when internet is available and from built-in knowledge otherwise."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1527,8 +1556,8 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
                 }
             },
             modifier = Modifier.fillMaxWidth().testTag("help_section_email_button")
-        ) { Text("Email bhejo") }
-        OutlinedButton(onClick = onOpenPlans, modifier = Modifier.fillMaxWidth()) { Text("Plans dekho") }
+        ) { Text(tr("Email bhejo")) }
+        OutlinedButton(onClick = onOpenPlans, modifier = Modifier.fillMaxWidth()) { Text(tr("Plans dekho")) }
         OutlinedButton(onClick = {
             runCatching {
                 context.startActivity(
@@ -1538,7 +1567,7 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
                     )
                 )
             }
-        }, modifier = Modifier.fillMaxWidth()) { Text("Connect on LinkedIn — Krishraj Shukla") }
+        }, modifier = Modifier.fillMaxWidth()) { Text(tr("Connect on LinkedIn — Krishraj Shukla")) }
     }
 }
 
@@ -1562,7 +1591,7 @@ private fun EqualLearnTab(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = label,
+            text = tr(label),
             style = MaterialTheme.typography.labelLarge.copy(
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
             ),
@@ -1585,8 +1614,8 @@ private fun WandaFab(themeMode: String = "light", onClick: () -> Unit) {
         interactionSource = interaction,
         containerColor = com.example.ui.screens.wandaColorFor(themeMode),
         contentColor = androidx.compose.ui.graphics.Color.White,
-        icon = { Text("🕵️‍♀️", fontSize = 22.sp) },
-        text = { Text("Wanda") },
+        icon = { Text(tr("🕵️‍♀️"), fontSize = 22.sp) },
+        text = { Text(tr("Wanda")) },
         modifier = Modifier
             .graphicsLayer {
                 val combined = pulse * press
@@ -1655,7 +1684,7 @@ private fun TopicDecorStrip(currentTab: MainTab) {
         scene.forEachIndexed { i, emoji ->
             val lift = if (i % 2 == 0) bob.value else 1f - bob.value
             Text(
-                emoji,
+                tr(emoji),
                 fontSize = if (i == 2) 30.sp else 23.sp,
                 modifier = Modifier.graphicsLayer {
                     translationY = -lift * 7f
@@ -1722,30 +1751,30 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
         ) {
             val logoAlpha = rememberLogoBlinkAlpha()
             Text(
-                "DT",
+                tr("DT"),
                 style = MaterialTheme.typography.displayLarge,
                 color = colors[index % colors.size],
                 fontWeight = FontWeight.Black,
                 modifier = Modifier.graphicsLayer { alpha = logoAlpha }
             )
             Spacer(modifier = Modifier.height(8.dp))
-                Text("Welcome to DhiTekhne", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
+                Text(tr("Welcome to DhiTekhne"), style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
                 Text(
-                    "Welcome to Legend Organizational Unit",
+                    tr("Welcome to Legend Organizational Unit"),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors[0],
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    "Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf",
+                    tr("Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf"),
                     style = MaterialTheme.typography.titleMedium,
                     color = colors[3],
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    "The Web Platform Designed for Engineers",
+                    tr("The Web Platform Designed for Engineers"),
                     style = MaterialTheme.typography.titleMedium,
                     color = colors[3],
                     fontWeight = FontWeight.Bold,
@@ -1762,13 +1791,13 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                         ". DhiTekhne me aapka swagat hai — jahan roz ki nirantar mehnat career banati hai. Aaiye, aaj ka pehla kadam lete hain."
                 }
                 Text(
-                    greeting,
+                    tr(greeting),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                Text("Language / भाषा", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(tr("Language / भाषा"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
                         val selected = lang == code
@@ -1784,11 +1813,11 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                 if (selected) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.outline
                             )
-                        ) { Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
+                        ) { Text(tr(label), fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
                     }
                 }
                 Text(
-                    "Designed by engineers, for engineers",
+                    tr("Designed by engineers, for engineers"),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1805,8 +1834,8 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             LegendPhoto(legend = legend, sizeDp = 84)
-                            Text(legend.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
-                            Text(welcomeLines[legend.id] ?: legend.field, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                            Text(tr(legend.name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
+                            Text(tr(welcomeLines[legend.id] ?: legend.field), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                             LegendCreditText(
                                 legend = legend,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1816,7 +1845,7 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                 }
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    "Please confirm you are human and solve the short sum to continue.",
+                    tr("Please confirm you are human and solve the short sum to continue."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -1841,13 +1870,13 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                     modifier = Modifier.testTag("welcome_not_robot_tick")
                                 )
                                 Text(
-                                    "I am not a robot",
+                                    tr("I am not a robot"),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.weight(1f))
-                                Text("🛡️", fontSize = 24.sp)
+                                Text(tr("🛡️"), fontSize = 24.sp)
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1858,7 +1887,7 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                         // Sahi jawab + tick = turant aage, alag click ka intezaar nahi.
                                         if (botTick && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
                                     },
-                                    label = { Text("Sum: $botLabel = ?") },
+                                    label = { Text(trf("Sum: %1$s = ?", botLabel)) },
                                     singleLine = true,
                                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                                         keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
@@ -1868,12 +1897,12 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                 Button(
                                     onClick = {
                                         when {
-                                            botLockLeft > 0 -> botMsg = "Ruko, $botLockLeft second baki hain."
+                                            botLockLeft > 0 -> botMsg = trf("Ruko, %1$s second baki hain.", botLockLeft)
                                             !botTick -> botMsg = "Please tick \u201cI am not a robot\u201d first."
                                             botInput.trim().toIntOrNull() == botAnswer -> onStart()
                                             else -> {
                                                 botFails++
-                                                botMsg = "Incorrect answer. A new sum has been generated. ($botFails/3)"
+                                                botMsg = trf("Incorrect answer. A new sum has been generated. (%1$s/3)", botFails)
                                                 if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
                                             }
@@ -1881,23 +1910,23 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                     },
                                     enabled = botLockLeft == 0,
                                     modifier = Modifier.height(52.dp).testTag("welcome_start_button")
-                                ) { Text("Explore Now") }
+                                ) { Text(tr("Explore Now")) }
                             }
                             if (botLockLeft > 0) {
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    "⏳ Bahut galat koshish ho gayi. $botLockLeft second ruko, phir naya sum milega.",
+                                    trf("⏳ Bahut galat koshish ho gayi. %1$s second ruko, phir naya sum milega.", botLockLeft),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.error
                                 )
                             }
                             if (botMsg != null) {
                                 Spacer(modifier = Modifier.height(6.dp))
-                                Text(botMsg!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                                Text(tr(botMsg!!), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                             }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                "This check deters automated access. Account security is enforced by Firebase Authentication and Firestore rules.",
+                                tr("This check deters automated access. Account security is enforced by Firebase Authentication and Firestore rules."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1906,7 +1935,7 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                 }
             Spacer(modifier = Modifier.height(18.dp))
             Text(
-                "Developed and designed by Krishraj Shukla",
+                tr("Developed and designed by Krishraj Shukla"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

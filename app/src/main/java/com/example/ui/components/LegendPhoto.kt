@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +32,7 @@ fun LegendPhoto(legend: LegendCard, sizeDp: Int = 64, modifier: Modifier = Modif
     if (legend.photoUrl != null && !failed) {
         AsyncImage(
             model = legend.photoUrl,
-            contentDescription = legend.name,
+            contentDescription = tr(legend.name),
             modifier = modifier.size(sizeDp.dp).clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentScale = ContentScale.Crop,
@@ -51,7 +53,7 @@ fun LegendPhoto(legend: LegendCard, sizeDp: Int = 64, modifier: Modifier = Modif
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = legend.initials,
+                    text = tr(legend.initials),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -72,7 +74,7 @@ fun LegendCreditText(legend: LegendCard, modifier: Modifier = Modifier, color: C
     if (lines.isNotEmpty()) {
         Column(modifier = modifier) {
             lines.forEach { line ->
-                Text(text = line, style = MaterialTheme.typography.labelSmall, color = color)
+                Text(text = tr(line), style = MaterialTheme.typography.labelSmall, color = color)
             }
         }
     }

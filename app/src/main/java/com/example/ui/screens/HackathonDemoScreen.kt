@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -113,11 +116,11 @@ fun HackathonDemoScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Hackathon Demo • ${step + 1}/${demoSteps.size}",
+                    text = trf("Hackathon Demo • %1$s/%2$s", step + 1, demoSteps.size),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
                 IconButton(onClick = onClose, modifier = Modifier.testTag("demo_close_button")) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Demo band karo")
+                    Icon(Icons.Rounded.Close, contentDescription = tr("Demo band karo"))
                 }
             }
 
@@ -146,19 +149,19 @@ fun HackathonDemoScreen(
                         modifier = Modifier.padding(24.dp),
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
-                        Text(text = item.emoji, style = MaterialTheme.typography.displayMedium)
+                        Text(text = tr(item.emoji), style = MaterialTheme.typography.displayMedium)
                         Text(
-                            text = item.title,
+                            text = tr(item.title),
                             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
                         )
-                        Text(text = item.body, style = MaterialTheme.typography.bodyLarge)
+                        Text(text = tr(item.body), style = MaterialTheme.typography.bodyLarge)
                         Spacer(modifier = Modifier.weight(1f))
                         Surface(
                             shape = RoundedCornerShape(14.dp),
                             color = MaterialTheme.colorScheme.primaryContainer
                         ) {
                             Text(
-                                text = item.judgeLine,
+                                text = tr(item.judgeLine),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                 modifier = Modifier.padding(14.dp)
                             )
@@ -197,28 +200,28 @@ fun HackathonDemoScreen(
                 ) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.size(6.dp))
-                    Text("Peeche")
+                    Text(tr("Peeche"))
                 }
                 if (isLast) {
                     Button(
                         onClick = onOpenWanda,
                         modifier = Modifier.weight(1f).testTag("demo_open_wanda_button")
                     ) {
-                        Text("Wanda se milo")
+                        Text(tr("Wanda se milo"))
                     }
                 } else {
                     Button(
                         onClick = { step++ },
                         modifier = Modifier.weight(1f).testTag("demo_next_button")
                     ) {
-                        Text("Aage")
+                        Text(tr("Aage"))
                         Spacer(modifier = Modifier.size(6.dp))
                         Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
                 }
             }
             Text(
-                text = "Ye demo offline chalta hai, koi data save nahi hota.",
+                text = tr("Ye demo offline chalta hai, koi data save nahi hota."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

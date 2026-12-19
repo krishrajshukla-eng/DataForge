@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.core.RepeatMode
@@ -110,17 +113,17 @@ fun WellnessMotivationScreen(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(text = "Refreshment", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(text = tr("Refreshment"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                text = "Thak gaye ho? Saans lo, legend se seekho. Ungli se slide karo ya upar ke tab dabao.",
+                text = tr("Thak gaye ho? Saans lo, legend se seekho. Ungli se slide karo ya upar ke tab dabao."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(10.dp))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.testTag("refreshment_tab_legends")) { Text("Legends") }
-                SegmentedButton(selected = activeTab == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.testTag("refreshment_tab_mind_chill")) { Text("Mind Chill") }
-                SegmentedButton(selected = activeTab == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.testTag("refreshment_tab_playlist")) { Text("Playlist") }
+                SegmentedButton(selected = activeTab == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, shape = SegmentedButtonDefaults.itemShape(0, 3), modifier = Modifier.testTag("refreshment_tab_legends")) { Text(tr("Legends")) }
+                SegmentedButton(selected = activeTab == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, shape = SegmentedButtonDefaults.itemShape(1, 3), modifier = Modifier.testTag("refreshment_tab_mind_chill")) { Text(tr("Mind Chill")) }
+                SegmentedButton(selected = activeTab == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, shape = SegmentedButtonDefaults.itemShape(2, 3), modifier = Modifier.testTag("refreshment_tab_playlist")) { Text(tr("Playlist")) }
             }
             Spacer(Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
@@ -152,7 +155,7 @@ fun WellnessMotivationScreen(
                         item {
                             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 RefreshmentCatalog.categories.forEach { category ->
-                                    FilterChip(selected = selectedCategory == category, onClick = { selectedCategory = category }, label = { Text(category) }, modifier = Modifier.testTag("legend_category_$category"))
+                                    FilterChip(selected = selectedCategory == category, onClick = { selectedCategory = category }, label = { Text(tr(category)) }, modifier = Modifier.testTag("legend_category_$category"))
                                 }
                             }
                         }
@@ -226,28 +229,28 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                                 icon = Icons.Rounded.AutoAwesome
                             )
                         }
-                        Text(legend.name, style = MaterialTheme.typography.titleMedium)
+                        Text(tr(legend.name), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Desh: " + legend.country,
+                            trf("Desh: %1$s", tr(legend.country)),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.ExtraBold
                         )
                         Text(
-                            legend.category,
+                            tr(legend.category),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            legend.field,
+                            tr(legend.field),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.secondary,
                             fontWeight = FontWeight.Bold
                         )
                         LegendCreditText(legend = legend)
                         Text(
-                            "Seekh dekhne ke liye card par tap karo",
+                            tr("Seekh dekhne ke liye card par tap karo"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -261,18 +264,18 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        legend.name,
+                        tr(legend.name),
                         style = MaterialTheme.typography.titleSmall,
                         color = TrackDeAccent
                     )
-                    Text(legend.seekh, style = MaterialTheme.typography.bodyMedium)
+                    Text(tr(legend.seekh), style = MaterialTheme.typography.bodyMedium)
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(10.dp),
                         color = TrackDsAccent.copy(alpha = 0.10f)
                     ) {
                         Text(
-                            text = "Aaj ka action: ${legend.aajKaAction}",
+                            text = trf("Aaj ka action: %1$s", tr(legend.aajKaAction)),
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(10.dp)
                         )
@@ -304,9 +307,9 @@ private fun BreathingCard() {
 
     val phaseLabel = when {
         !running -> "Start dabao, 4-4-4 saans shuru karo"
-        secondInCycle < 4 -> "Saans andar lo (${4 - secondInCycle})"
-        secondInCycle < 8 -> "Roko, shaant raho (${8 - secondInCycle})"
-        else -> "Saans bahar chhodo (${12 - secondInCycle})"
+        secondInCycle < 4 -> trf("Saans andar lo (%1$s)", 4 - secondInCycle)
+        secondInCycle < 8 -> trf("Roko, shaant raho (%1$s)", 8 - secondInCycle)
+        else -> trf("Saans bahar chhodo (%1$s)", 12 - secondInCycle)
     }
     val targetScale = when {
         !running -> 0.85f
@@ -334,7 +337,7 @@ private fun BreathingCard() {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                "4-4-4 Breathing",
+                tr("4-4-4 Breathing"),
                 style = MaterialTheme.typography.titleMedium,
                 color = TrackDaAccent
             )
@@ -352,18 +355,18 @@ private fun BreathingCard() {
             ) {
                 Icon(
                     imageVector = Icons.Rounded.SelfImprovement,
-                    contentDescription = "Saans ka sanket",
+                    contentDescription = tr("Saans ka sanket"),
                     tint = Color.White,
                     modifier = Modifier.size(38.dp)
                 )
             }
             Text(
-                phaseLabel,
+                tr(phaseLabel),
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
             )
             if (rounds > 0) {
                 Text(
-                    "Poore round: $rounds",
+                    trf("Poore round: %1$s", rounds),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -381,7 +384,7 @@ private fun BreathingCard() {
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (running) "Roko" else "Start karo")
+                Text(tr(if (running) "Roko" else "Start karo"))
             }
         }
     }
@@ -399,10 +402,10 @@ private fun EyeRuleCard() {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text("20-20-20 Aankhon ka niyam", style = MaterialTheme.typography.titleMedium)
+            Text(tr("20-20-20 Aankhon ka niyam"), style = MaterialTheme.typography.titleMedium)
             Text(
-                "Har 20 minute screen ke baad, 20 feet door ki cheez ko 20 second dekho. " +
-                    "Aankhein thakegi nahi, dhyaan bhi taaza rahega.",
+                tr("Har 20 minute screen ke baad, 20 feet door ki cheez ko 20 second dekho. ") +
+                    tr("Aankhein thakegi nahi, dhyaan bhi taaza rahega."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -428,10 +431,10 @@ private fun StretchCard() {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Gardan-Kandha Stretch", style = MaterialTheme.typography.titleMedium)
+            Text(tr("Gardan-Kandha Stretch"), style = MaterialTheme.typography.titleMedium)
             steps.forEachIndexed { index, step ->
                 Text(
-                    "${index + 1}. $step",
+                    trf("%1$s. %2$s", index + 1, tr(step)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -460,10 +463,10 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(category.title, style = MaterialTheme.typography.titleSmall)
+                Text(tr(category.title), style = MaterialTheme.typography.titleSmall)
             }
             Text(
-                category.description,
+                tr(category.description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -479,7 +482,7 @@ private fun PlaylistCard(category: PlaylistCategory, onOpen: () -> Unit) {
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("YouTube par suno (bahar khulega)")
+                Text(tr("YouTube par suno (bahar khulega)"))
             }
         }
     }

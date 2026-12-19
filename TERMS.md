@@ -48,7 +48,7 @@ DhiTekhne ek practical engineering aur career-learning platform hai — college 
 ## 8. Badlaav aur sampark
 
 - Ye shartein samay ke saath badal sakti hain; bada badlaav website/README me bataya jayega.
-- Feedback, galti ya shikayat: [GitHub Issues](https://github.com/krishrajshukla-eng/DataForge/issues) par issue kholo.
+- Feedback, galti ya shikayat: [GitHub Issues](https://github.com/krishrajshukla-eng/DhiTekhne/issues) par issue kholo.
 - Project maintainer: Krish Raj Shukla ([@krishrajshukla-eng](https://github.com/krishrajshukla-eng)).
 
 _Bharat ke kanoon ke adheen. Ye dastavej saral jaankari ke liye hai, kanooni salah nahi._

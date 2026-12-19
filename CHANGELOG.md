@@ -4,6 +4,11 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-19
+
+- **Poora anuvaad, web + app**: bahar English chuno to andar poora professional English, Hinglish chuno to Hinglish (professional English shabd jahan sahi — Premium, Dashboard, Sign in), aur भाषा chuno to poori Hindi Devanagari me. Website par 1,532-entry dictionary + dynamic content (section, filter, modal, Wanda sujhav) bhi bhasha ke saath badalta hai; app me L10n system (2,174 dictionary keys) Welcome, Wanda aur Settings teeno jagah se sync hai aur pasand yaad rehti hai. DhiTekhne, Wanda, vyaktiyon ke naam, code aur takneeki naam (Python, GATE, DSA, UPI, Firebase) asal roop me rehte hain. News ki asal headline source ki bhasha me rehti hai, uske label chuni bhasha me. Imaandari: app ke 8 curriculum lesson ke lambe prose aur code examples abhi asal roop me hain.
+- **Repo, website aur download file ka naam bhi DhiTekhne**: GitHub repository `krishrajshukla-eng/DhiTekhne`, website `https://krishrajshukla-eng.github.io/DhiTekhne/`, download file `DhiTekhne-Android.apk`. Saare link (website, README, Privacy, Terms, prerender, workflow naam) naye naam par hain. Package ID aur saved-data keys wahi hain, isliye login/progress surakshit; andar ke class naam user ko dikhai nahi dete, ve nahi badle. Purana naam sirf itihaas (changelog, naam-kahani) me bacha hai.
+
 ## [1.8.0] - 2026-12-19
 
 - **Naya naam DhiTekhne**: app aur website ka naam DataForge se badal kar **DhiTekhne** rakha — Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (kala aur kaushal), saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni). Tagline: *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Naya DT logo (web, app icon, README) aur naam ki kahani website ke hero, README aur app ke Logo/Welcome hisse me.
