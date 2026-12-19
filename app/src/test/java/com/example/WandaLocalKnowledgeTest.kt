@@ -27,6 +27,23 @@ class WandaLocalKnowledgeTest {
     }
 
     @Test
+    fun howAreYou_getsDirectFriendlyReplyInChosenLanguage() {
+        assertTrue(WandaLocalKnowledge.answer("how are you", "english").contains("doing well"))
+        assertTrue(WandaLocalKnowledge.answer("kya haal hai", "hinglish").contains("theek hu"))
+        assertTrue(WandaLocalKnowledge.answer("क्या हाल है", "hindi").contains("ठीक हूँ"))
+        // Lecture nahi: padhai ka gyaan nahi ghusna chahiye
+        assertTrue(!WandaLocalKnowledge.answer("how are you", "english").contains("Roadmap"))
+    }
+
+    @Test
+    fun languageChoice_changesStudyAnswerLanguage() {
+        assertTrue(WandaLocalKnowledge.answer("GATE preparation", "english").contains("mock test"))
+        assertTrue(WandaLocalKnowledge.answer("GATE ki taiyaari", "hindi").contains("mock test"))
+        assertTrue(WandaLocalKnowledge.greeting("english").contains("How are you"))
+        assertTrue(WandaLocalKnowledge.greeting("hindi").contains("आप कैसे हैं"))
+    }
+
+    @Test
     fun sqlQuestion_getsSqlAnswer() {
         assertTrue(WandaLocalKnowledge.answer("SQL database samjhao").contains("SQL"))
     }

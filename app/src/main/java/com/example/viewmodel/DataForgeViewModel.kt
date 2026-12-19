@@ -365,9 +365,9 @@ class DataForgeViewModel(
         val langTag = Regex("^\\[lang:(hinglish|hindi|english)]\\s*").find(rawText.trim())
         val wandaLang = langTag?.groupValues?.get(1) ?: "hinglish"
         val langInstruction = when (wandaLang) {
-            "hindi" -> "Jawab Devanagari Hindi me do. "
-            "english" -> "Reply in simple English. "
-            else -> "Jawab Roman Hindi (Hinglish) me do, aasan English shabd mila sakte ho. "
+            "hindi" -> "LANGUAGE RULE (highest priority, overrides history and question language): reply ONLY in Devanagari Hindi script. Sawal: "
+            "english" -> "LANGUAGE RULE (highest priority, overrides history and question language): reply ONLY in simple English. Question: "
+            else -> "LANGUAGE RULE (highest priority, overrides history and question language): reply ONLY in Roman Hindi (Hinglish). Sawal: "
         }
         val trimmed = rawText.trim().removePrefix(langTag?.value ?: "").take(1000)
         if (trimmed.isEmpty() || _wandaLoading.value) return
@@ -375,6 +375,12 @@ class DataForgeViewModel(
         _wandaMessages.value = _wandaMessages.value +
             AiChatMessage(id = UUID.randomUUID().toString(), isUser = true, text = trimmed)
         _wandaStreamingText.value = null
+        val casual = WandaLocalKnowledge.casualAnswer(trimmed, wandaLang)
+        if (casual != null) {
+            _wandaMessages.value = _wandaMessages.value +
+                AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = casual)
+            return
+        }
         _wandaLoading.value = true
 
         viewModelScope.launch {
@@ -398,7 +404,7 @@ class DataForgeViewModel(
                     }
                 }
                 if (reply.isEmpty() && lastError != null) throw lastError!!
-                val finalReply = reply.ifEmpty { WandaLocalKnowledge.answer(trimmed) }
+                val finalReply = reply.ifEmpty { WandaLocalKnowledge.answer(trimmed, wandaLang) }
                 _wandaMessages.value = _wandaMessages.value +
                     AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = finalReply)
             } catch (e: CancellationException) {
@@ -411,8 +417,12 @@ class DataForgeViewModel(
                     isUser = false,
                     text = (if (wandaOfflineNoticeShown) "" else {
                         wandaOfflineNoticeShown = true
-                        "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu. "
-                    }) + WandaLocalKnowledge.answer(trimmed)
+                        when (wandaLang) {
+                            "english" -> "Honestly: right now I am answering from my own DataForge knowledge. "
+                            "hindi" -> "सच कहूँ तो: अभी मैं अपने DataForge ज्ञान से जवाब दे रही हूँ। "
+                            else -> "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu. "
+                        }
+                    }) + WandaLocalKnowledge.answer(trimmed, wandaLang)
                 )
             } finally {
                 _wandaStreamingText.value = null
