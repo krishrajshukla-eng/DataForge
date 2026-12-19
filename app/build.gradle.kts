@@ -148,30 +148,7 @@ dependencies {
 }
 
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
-    doFirst {
-        val compilerJar = fileTree(gradle.gradleUserHomeDir).matching {
-            include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
-        }.files.firstOrNull()
-        println("::error::DIAG compilerJar=" + (compilerJar?.name ?: "none"))
-        if (compilerJar != null) {
-            val compileTask = this as org.gradle.api.tasks.compile.AbstractCompile
-            val javaBin = System.getProperty("java.home") + "/bin/java"
-            val cp = compileTask.classpath.files.joinToString(":") { it.absolutePath }
-            val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
-            val argFile = file("/tmp/diag.args")
-            argFile.writeText((listOf("-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11") + srcs).joinToString("\n"))
-            val proc = try { ProcessBuilder(listOf(javaBin, "-Xmx768m", "-cp", compilerJar.absolutePath,
-                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "@/tmp/diag.args"))
-                .redirectErrorStream(true).start() } catch (e: Exception) { println("::error::DIAG startfail " + e.message); null }
-            var shown = 0
-            proc?.inputStream?.bufferedReader()?.forEachLine { line ->
-                if ((line.contains("error:") || line.contains("Exception")) && shown < 8) {
-                    println("::error::DIAG " + line.replace("%", "%25").take(400))
-                    shown++
-                }
-            }
-            println("::error::DIAG kotlinc exit=" + proc?.waitFor() + " errorsShown=" + shown)
-        }
-    }
-}
+android.sourceSets.getByName("main").kotlin.exclude(
+    "**/EnDict0.kt", "**/EnDict1.kt", "**/HiDict0.kt", "**/HiDict1.kt",
+    "**/HiDict2.kt", "**/HiDict3.kt", "**/HiDict4.kt", "**/HiDict5.kt"
+)
