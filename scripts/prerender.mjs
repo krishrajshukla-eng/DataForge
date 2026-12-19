@@ -34,21 +34,63 @@ function decodeEntities(t) {
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/<[^>]+>/g, "").trim();
 }
-async function fetchNews() {
-  const items = [];
-  await Promise.all(FEEDS.map(async ([cat, source, url]) => {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function parseFeed(xml, cat, source) {
+  const out = [];
+  const blocks = String(xml || "").split(/<item[\s>]/).slice(1, 16);
+  for (const b of blocks) {
+    const title = decodeEntities((b.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+    const link = decodeEntities((b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+    const date = decodeEntities((b.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").slice(0, 25);
+    if (title && link.startsWith("http")) out.push({ cat, source, title, url: link, date });
+  }
+  return out;
+}
+async function fetchText(url, ms) {
+  const res = await fetch(url, {
+    headers: {
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 DhiTekhne",
+      accept: "application/rss+xml, application/xml, text/xml, */*",
+    },
+    signal: AbortSignal.timeout(ms),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.text();
+}
+// One feed, several chances: direct, direct again after a pause, then the
+// same free CORS proxy the live page uses. A single blocked/timed-out
+// attempt on the build runner must not empty a whole category (2026-12-19:
+// only Google AI Blog + BBC World got through, 4 categories went to 0).
+async function fetchFeed(cat, source, url) {
+  const attempts = [
+    () => fetchText(url, 20000),
+    async () => { await sleep(2000); return fetchText(url, 20000); },
+    () => fetchText("https://api.allorigins.win/raw?url=" + encodeURIComponent(url), 25000),
+    async () => {
+      const body = await fetchText("https://api.allorigins.win/get?url=" + encodeURIComponent(url), 25000);
+      return JSON.parse(body).contents || "";
+    },
+  ];
+  for (let i = 0; i < attempts.length; i++) {
     try {
-      const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 DhiTekhne" }, signal: AbortSignal.timeout(15000) });
-      if (!res.ok) { console.warn("feed failed", source, res.status); return; }
-      const xml = await res.text();
-      const blocks = xml.split(/<item[\s>]/).slice(1, 16);
-      for (const b of blocks) {
-        const title = decodeEntities((b.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
-        const link = decodeEntities((b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
-        const date = decodeEntities((b.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "").slice(0, 25);
-        if (title && link.startsWith("http")) items.push({ cat, source, title, url: link, date });
-      }
-    } catch (e) { console.warn("feed error", source, String(e)); }
+      const items = parseFeed(await attempts[i](), cat, source);
+      if (items.length) return items;
+      console.warn("feed empty", source, "attempt", i + 1);
+    } catch (e) { console.warn("feed attempt failed", source, i + 1, String(e)); }
+  }
+  console.warn("feed gave up", source);
+  return [];
+}
+async function fetchNews() {
+  // Small concurrency: 12 parallel hits (3x BBC, 3x Economic Times) invite
+  // rate-limiting from the build runner's datacenter IP.
+  const items = [];
+  const queue = [...FEEDS];
+  await Promise.all([0, 1, 2].map(async () => {
+    while (queue.length) {
+      const [cat, source, url] = queue.shift();
+      items.push(...await fetchFeed(cat, source, url));
+    }
   }));
   // Dedupe by title, then pick round-robin across categories so a
   // high-volume feed cannot push a whole category (e.g. Engineering)
@@ -73,8 +115,23 @@ async function fetchNews() {
 }
 const news = await fetchNews();
 console.log("News headlines fetched:", news.length);
+const catCounts = {};
+for (const n of news) catCounts[n.cat] = (catCounts[n.cat] || 0) + 1;
+console.log("News per category:", catCounts);
+const allCats = [...new Set(FEEDS.map(([cat]) => cat))];
+const emptyCats = allCats.filter((cat) => !catCounts[cat]);
+// Quality gate: a badly degraded fetch must not replace the last good
+// deployment. Failing here keeps the previous Pages deployment live
+// instead of publishing empty categories; the next push/manual deploy
+// retries the feeds.
+if (news.length < 50 || emptyCats.length >= 2) {
+  console.error("News quality gate failed:", news.length, "headlines, empty categories:", emptyCats.join(", ") || "none");
+  process.exit(1);
+}
 html = html.replace('<script type="application/json" id="news-data">[]</script>',
   '<script type="application/json" id="news-data">' + JSON.stringify(news).replace(/</g, "\\u003c") + "</" + "script>");
+// Hero stat must show the real embedded count, never a hardcoded number.
+html = html.replace(/(<strong id="news-stat">)[^<]*(<\/strong>)/, "$1" + news.length + "$2");
 const dom = new JSDOM(html, {
   runScripts: "dangerously",
   pretendToBeVisual: true,
