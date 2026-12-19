@@ -148,7 +148,7 @@ dependencies {
 }
 
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-tasks.configureEach {
-    doFirst { println("::notice::TASK_START ${path}") }
-    doLast { println("::notice::TASK_OK ${path}") }
+tasks.matching { it.name in setOf("compileDebugKotlin", "compileDebugUnitTestKotlin", "testDebugUnitTest", "lintDebug", "lintAnalyzeDebug", "kspDebugKotlin") }.configureEach {
+    doFirst { println("::error::TASK_START ${path}") }
+    doLast { println("::error::TASK_OK ${path}") }
 }
