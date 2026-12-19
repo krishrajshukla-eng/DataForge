@@ -924,7 +924,7 @@ class DataForgeRepository(
                 appCheckActive = true,
                 botProtectionActive = botProtectionActive,
                 checkedAtMillis = System.currentTimeMillis(),
-                diagnosticNote = "Cloud probe fallback (${e.localizedMessage ?: "offline"}): Local offline quizzes & cache active"
+                diagnosticNote = "Cloud jaanch abhi nahi hui: Local offline quizzes & cache active"
             )
         }
     }

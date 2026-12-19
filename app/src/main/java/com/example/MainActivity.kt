@@ -411,7 +411,8 @@ private fun DataForgeMainShell(
             onSendMessage = { msg -> viewModel.sendWandaMessage(msg) },
             onClearChat = { viewModel.clearWandaChat() },
             onBack = { showWanda = false },
-            themeMode = themeMode
+            themeMode = themeMode,
+            initialLang = welcomeLang
         )
         return
     }
@@ -1698,9 +1699,9 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                Text("Bhasha / Language", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text("Language / भाषा", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
+                    listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
                         val selected = lang == code
                         OutlinedButton(
                             onClick = { onLangChange(code) },
@@ -1764,7 +1765,10 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(
                                     checked = botTick,
-                                    onCheckedChange = { botTick = it; botMsg = null },
+                                    onCheckedChange = {
+                                        botTick = it; botMsg = null
+                                        if (it && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
+                                    },
                                     modifier = Modifier.testTag("welcome_not_robot_tick")
                                 )
                                 Text(
@@ -1783,9 +1787,7 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                     onValueChange = {
                                         botInput = it.filter { ch -> ch.isDigit() }.take(3); botMsg = null
                                         // Sahi jawab + tick = turant aage, alag click ka intezaar nahi.
-                                        if (botTick && botInput.trim().toIntOrNull() == botAnswer &&
-                                            System.currentTimeMillis() - botIssuedAt >= 350L && botLockLeft == 0
-                                        ) onStart()
+                                        if (botTick && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
                                     },
                                     label = { Text("Sum: $botLabel = ?") },
                                     singleLine = true,
@@ -1796,12 +1798,9 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                 )
                                 Button(
                                     onClick = {
-                                        val elapsed = System.currentTimeMillis() - botIssuedAt
                                         when {
                                             botLockLeft > 0 -> botMsg = "Ruko, $botLockLeft second baki hain."
                                             !botTick -> botMsg = "Pehle \u201cI am not a robot\u201d par tick karo."
-                                            elapsed < 350L ->
-                                                botMsg = "Ek pal ruk kar phir Explore Now dabao — jawab wahi rahega."
                                             botInput.trim().toIntOrNull() == botAnswer -> onStart()
                                             else -> {
                                                 botFails++

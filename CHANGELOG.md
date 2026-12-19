@@ -4,6 +4,14 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-19
+
+- **Wanda extra reply band**: bhasha badalne par alag confirmation, fallback wali extra line aur dohre tap par "ek pal rukho" wala jawab hata diya. Jawab chhota, sirf jo poochha wahi. Web + app.
+- **Google login pehli baar me**: website par phone par seedha Google page (redirect) khulta hai, popup ruke to khud redirect; app me khud khulne wali Google sheet manual click se takrati thi, wo band ki.
+- **Bot protector ek baar me**: pehla sum wahi jo dikh raha hai, tick baad me lagao ya sum baad me likho — jaanch turant poori, dusra click nahi. Web + app.
+- **Bhasha har jagah ek**: English chuna to site ke mukhya shabd aur Wanda English me, Hinglish chuna to Hinglish, aur Hindi wala chunav ab "भाषा" Devanagari me dikhta hai. Welcome aur Wanda ka chunav aapas me jude hain.
+- **Firebase token invalid band**: release app me apanjikrit App Check provider invalid token de raha tha, wo hata diya (Play Integrity Play Store ke baad). Raw token/Firebase error ab user ko kabhi nahi dikhta, saaf Hindi sandesh aata hai.
+
 ## [1.7.0] - 2026-12-19
 
 - **Wanda seedha jawab**: "how are you / kya haal hai / क्या हाल है" par ab Wanda dost jaisa chhota seedha jawab deti hai, padhai ka lecture nahi. Jo poochha wahi pehle; padhai ka sawal ho tabhi padhai. Web + app.

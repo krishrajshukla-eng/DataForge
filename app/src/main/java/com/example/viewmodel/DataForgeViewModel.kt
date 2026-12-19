@@ -42,6 +42,18 @@ import java.util.UUID
 private const val TAG = "DataForgeVM"
 private const val STOP_TIMEOUT_MS = 5000L
 
+/** Raw Firebase/token error user ko kabhi mat dikhao — saaf Hindi me batao. */
+private fun friendlyError(e: Throwable?, fallback: String): String {
+    val m = e?.message.orEmpty().lowercase()
+    return when {
+        "token" in m || "app check" in m || "unauthenticated" in m ->
+            "Suraksha jaanch atki hai. App band karke dobara kholo, phir login karo — data surakshit hai."
+        "permission" in m -> "Data save nahi hua — suraksha niyam ne roka. Thodi der baad phir koshish karo."
+        "network" in m || "unavailable" in m -> "Internet ki dikkat hai. Connection jaanch karke phir koshish karo."
+        else -> fallback
+    }
+}
+
 sealed interface AiTextState {
     data object Idle : AiTextState
     data object Loading : AiTextState
@@ -238,7 +250,7 @@ class DataForgeViewModel(
                 _snackbarMessage.value = "Ecosystem scale config saved (${maxConcurrentUsersTarget}+ users, ${autoRefreshMinutes}m refresh)"
                 refreshHealthProbe()
             }.onFailure { err ->
-                _snackbarMessage.value = err.localizedMessage ?: "Failed to update scale config."
+                _snackbarMessage.value = friendlyError(err, "Failed to update scale config.")
             }
         }
     }
@@ -336,7 +348,7 @@ class DataForgeViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "AI Sathi error", e)
-                _sathiError.value = e.localizedMessage ?: "AI Sathi could not respond right now."
+                _sathiError.value = friendlyError(e, "AI Sathi could not respond right now.")
             } finally {
                 _sathiStreamingText.value = null
                 _sathiLoading.value = false
@@ -492,7 +504,7 @@ class DataForgeViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "Interview evaluation failed", e)
                 _interviewEvalState.value = InterviewEvalUiState.Error(
-                    e.localizedMessage ?: "Interview evaluation failed."
+                    friendlyError(e, "Interview evaluation failed.")
                 )
             }
         }
@@ -504,7 +516,7 @@ class DataForgeViewModel(
         viewModelScope.launch {
             repository.markTopicCompleted(topicId)
                 .onSuccess { _snackbarMessage.value = "Topic completed! +50 XP synced" }
-                .onFailure { _snackbarMessage.value = it.localizedMessage ?: "Saved locally; sync pending." }
+                .onFailure { _snackbarMessage.value = friendlyError(it, "Saved locally; sync pending.") }
         }
     }
 
@@ -522,7 +534,7 @@ class DataForgeViewModel(
                     _snackbarMessage.value = "Quiz recorded: $pct% ($correctCount/$totalQuestions)"
                 }
                 .onFailure {
-                    _snackbarMessage.value = it.localizedMessage ?: "Quiz scored offline; sync pending."
+                    _snackbarMessage.value = friendlyError(it, "Quiz scored offline; sync pending.")
                 }
         }
     }
@@ -533,7 +545,7 @@ class DataForgeViewModel(
         viewModelScope.launch {
             repository.markChallengeSolved(challengeId, xpReward.toLong())
                 .onSuccess { _snackbarMessage.value = "Challenge solved! +$xpReward XP" }
-                .onFailure { _snackbarMessage.value = it.localizedMessage ?: "Could not save challenge progress." }
+                .onFailure { _snackbarMessage.value = friendlyError(it, "Could not save challenge progress.") }
         }
     }
 
@@ -550,7 +562,7 @@ class DataForgeViewModel(
                     "Marked problem as Solved! +$xpReward XP"
                 }
             }.onFailure { err ->
-                _snackbarMessage.value = err.localizedMessage ?: "Could not update problem status."
+                _snackbarMessage.value = friendlyError(err, "Could not update problem status.")
             }
         }
     }
@@ -584,7 +596,7 @@ class DataForgeViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "Code review failed", e)
                 _codeReviewState.value = AiTextState.Error(
-                    e.localizedMessage ?: "AI code review failed."
+                    friendlyError(e, "AI code review failed.")
                 )
             }
         }
@@ -621,7 +633,7 @@ class DataForgeViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "Notebook mentor failed", e)
                 _notebookMentorState.value = AiTextState.Error(
-                    e.localizedMessage ?: "Failed to fetch notebook insight."
+                    friendlyError(e, "Failed to fetch notebook insight.")
                 )
             }
         }
@@ -654,7 +666,7 @@ class DataForgeViewModel(
                     }
                     .onFailure { err ->
                         _roadmapGenState.value = RoadmapGenState.Error(
-                            err.localizedMessage ?: "Failed to save roadmap to cloud."
+                            friendlyError(err, "Failed to save roadmap to cloud.")
                         )
                     }
             } catch (e: TimeoutCancellationException) {
@@ -665,7 +677,7 @@ class DataForgeViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "Roadmap generation failed", e)
                 _roadmapGenState.value = RoadmapGenState.Error(
-                    e.localizedMessage ?: "Failed to generate personalized study plan."
+                    friendlyError(e, "Failed to generate personalized study plan.")
                 )
             }
         }
@@ -693,7 +705,7 @@ class DataForgeViewModel(
             ).onSuccess {
                 _snackbarMessage.value = "Added study block to roadmap"
             }.onFailure { err ->
-                _snackbarMessage.value = err.localizedMessage ?: "Could not add roadmap item."
+                _snackbarMessage.value = friendlyError(err, "Could not add roadmap item.")
             }
         }
     }
@@ -705,7 +717,7 @@ class DataForgeViewModel(
                     if (completed) _snackbarMessage.value = "Milestone checked off! +30 XP"
                 }
                 .onFailure { err ->
-                    _snackbarMessage.value = err.localizedMessage ?: "Could not update milestone."
+                    _snackbarMessage.value = friendlyError(err, "Could not update milestone.")
                 }
         }
     }
@@ -714,7 +726,7 @@ class DataForgeViewModel(
         viewModelScope.launch {
             repository.deleteRoadmapItem(itemId)
                 .onFailure { err ->
-                    _snackbarMessage.value = err.localizedMessage ?: "Could not remove milestone."
+                    _snackbarMessage.value = friendlyError(err, "Could not remove milestone.")
                 }
         }
     }
@@ -728,7 +740,7 @@ class DataForgeViewModel(
                     _snackbarMessage.value = if (currentlyBookmarked) "Removed bookmark" else "Saved to your study bookmarks"
                 }
                 .onFailure { err ->
-                    _snackbarMessage.value = err.localizedMessage ?: "Bookmark sync failed."
+                    _snackbarMessage.value = friendlyError(err, "Bookmark sync failed.")
                 }
         }
     }
@@ -750,7 +762,7 @@ class DataForgeViewModel(
                     onCreated()
                 }
                 .onFailure { err ->
-                    _snackbarMessage.value = err.localizedMessage ?: "Could not publish research topic."
+                    _snackbarMessage.value = friendlyError(err, "Could not publish research topic.")
                 }
         }
     }
@@ -759,7 +771,7 @@ class DataForgeViewModel(
         viewModelScope.launch {
             repository.toggleResearchPostUpvote(postId, currentlyUpvoted)
                 .onFailure { err ->
-                    _snackbarMessage.value = err.localizedMessage ?: "Could not update upvote."
+                    _snackbarMessage.value = friendlyError(err, "Could not update upvote.")
                 }
         }
     }
@@ -782,7 +794,7 @@ class DataForgeViewModel(
             repository.addResearchComment(postId, body)
                 .onSuccess { onSuccess() }
                 .onFailure { err ->
-                    _snackbarMessage.value = err.localizedMessage ?: "Could not post comment."
+                    _snackbarMessage.value = friendlyError(err, "Could not post comment.")
                 }
         }
     }
@@ -796,7 +808,7 @@ class DataForgeViewModel(
                 if (firestoreError == null && error is CancellationException) throw error
                 val rootError = firestoreError ?: error
                 Log.w(TAG, fallbackError, rootError)
-                emit(UiState.Error(rootError.message ?: fallbackError))
+                emit(UiState.Error(friendlyError(rootError, fallbackError)))
             }
             .stateIn(
                 scope = viewModelScope,

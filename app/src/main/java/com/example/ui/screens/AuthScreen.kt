@@ -270,6 +270,9 @@ fun AuthScreen(
                                         if (!humanVerified) {
                                             robotCheckboxChecked = checked
                                             botError = null
+                                            if (checked && challengeInput.trim().toIntOrNull() == expectedSum && lockLeftSec == 0) {
+                                                humanVerified = true; botFails = 0; errorMessage = null
+                                            }
                                         }
                                     },
                                     colors = CheckboxDefaults.colors(
@@ -312,9 +315,7 @@ fun AuthScreen(
                                         challengeInput = it.filter { ch -> ch.isDigit() }.take(3)
                                         botError = null
                                         // Sahi jawab likhte hi jaanch poori — Verify click ka intezaar nahi.
-                                        if (robotCheckboxChecked && challengeInput.trim().toIntOrNull() == expectedSum &&
-                                            System.currentTimeMillis() - challengeIssuedAt >= 350L && lockLeftSec == 0
-                                        ) {
+                                        if (robotCheckboxChecked && challengeInput.trim().toIntOrNull() == expectedSum && lockLeftSec == 0) {
                                             humanVerified = true
                                             botFails = 0
                                             errorMessage = null
@@ -335,12 +336,9 @@ fun AuthScreen(
                                 )
                                 OutlinedButton(
                                     onClick = {
-                                        val elapsed = System.currentTimeMillis() - challengeIssuedAt
                                         when {
                                             lockLeftSec > 0 ->
                                                 botError = "Ruko, $lockLeftSec second baki hain."
-                                            elapsed < 350L ->
-                                                botError = "Ek pal ruk kar phir Verify dabao — jawab wahi rahega."
                                             challengeInput.trim().toIntOrNull() == expectedSum -> {
                                                 humanVerified = true
                                                 botFails = 0
