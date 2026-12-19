@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://dhitekhne.pages.dev/og-image.svg" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <!-- CSP: sirf fonts + Wanda ke AI providers bahar ja sakte hain. Naya provider jude to connect-src me jodo. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.allorigins.win https://api.rss2json.com https://blog.google; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://text.pollinations.ai https://aihorde.net https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.allorigins.win https://api.rss2json.com https://blog.google; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com https://accounts.google.com" />
   <link rel="license" href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/LICENSE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3271,7 +3271,7 @@
         </div>
         <div class="auth-divider" aria-hidden="true">Google popup na khule to</div>
         <div class="modal-actions" style="margin-top:8px;">
-          <button type="button" class="google-btn" id="auth-google"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span id="auth-google-label">Google se sign in</span></button>
+          <button type="button" class="google-btn" id="auth-google" hidden><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span id="auth-google-label">Google se sign in</span></button>
           <button type="button" class="btn-ghost" id="auth-google-redirect" hidden style="width:100%;">Popup band ho gaya? Google page par jaakar sign in karo →</button>
         </div>
       </form>
@@ -3423,7 +3423,7 @@
         <p><strong>No job guarantee:</strong> DhiTekhne seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Core learning free hai; Premium ₹199/month aur Pro ₹499/month hai. Premium payment manual UPI se hota hai — sign in karke transaction / UTR ID jama karte hi 72 ghante ka provisional access account par milta hai (web + app), aur owner ke bhugtan verify karke approve karne par poore 30 din usi account par sakriya hote hain. Naye grahak ko activation code nahi chahiye; purana code sirf legacy website unlock hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DhiTekhne/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 2.0.2</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5287,6 +5287,13 @@
       }
       var signinLastFocus = null;
       function openSignin() {
+        var btn = $("#signin-open");
+        /* Official login page alag hai — ek Google button, saaf captcha.
+           Login ho chuka ho to yahi modal logout ke liye khulta hai. */
+        if (btn && btn.textContent.trim() === "Sign in") {
+          window.location.href = "login.html";
+          return;
+        }
         signinLastFocus = document.activeElement;
         $("#signin-modal").hidden = false;
         $("#signin-close").focus();
@@ -8738,6 +8745,7 @@
       if (c.includes("weak-password")) return "Password kamzor hai — kam se kam 6 akshar rakho.";
       if (c.includes("invalid-email")) return "Email sahi nahi laga.";
       if (c.includes("too-many-requests")) return "Bahut koshish ho gayi. Thodi der ruk kar phir aao.";
+      if (c.includes("internal-error")) return "Google login popup me poora nahi hua. Official Google page wala raasta try ho raha hai; wo bhi ruke to owner ko " + location.hostname + " Firebase Authorized domains me jodna hoga. Email login ab bhi chalega.";
       if (c.includes("popup-closed")) return "Google window band ho gayi — koi baat nahi. Neeche wala \u201cGoogle page par jaakar sign in karo\u201d button dabao, ya phir se Google button dabao.";
       if (c.includes("popup-blocked")) return "Browser ne Google popup rok diya. Neeche wala \u201cGoogle page par jaakar sign in karo\u201d button dabao — wahi dusra raasta hai.";
       if (c.includes("cancelled-popup")) return "Google window pehle se khuli hai ya band ho gayi. Thoda ruk kar phir dabao, ya neeche wala redirect button use karo.";
@@ -8839,13 +8847,20 @@
         const st = $id("auth-status"); if (st) st.textContent = "Login ho gaya ✅";
         $id("signin-modal").hidden = true;
       }
-      authMod.getRedirectResult(auth).then(async (cred) => {
-        if (cred && cred.user) await finishLogin(cred.user);
-      }).catch((err) => {
-        $id("signin-modal").hidden = false;
-        showError(hindiError(err));
-        $id("auth-google-redirect").hidden = false;
-      });
+      /* Redirect result sirf tab jaancho jab humne khud redirect bheja ho —
+         har load par jaanchne se auth/internal-error jaisi nakli galti dikhti thi. */
+      let pendingRedirect = false;
+      try { pendingRedirect = sessionStorage.getItem("df-google-redirect") === "1"; } catch (e) {}
+      if (pendingRedirect) {
+        try { sessionStorage.removeItem("df-google-redirect"); } catch (e) {}
+        authMod.getRedirectResult(auth).then(async (cred) => {
+          if (cred && cred.user) await finishLogin(cred.user);
+        }).catch((err) => {
+          $id("signin-modal").hidden = false;
+          showError(hindiError(err));
+          $id("auth-google-redirect").hidden = false;
+        });
+      }
       let entitlementUnsub = null;
       function watchEntitlement(user) {
         if (entitlementUnsub) { entitlementUnsub(); entitlementUnsub = null; }
@@ -9209,6 +9224,7 @@
       const googleBtn = $id("auth-google"), googleLabel = $id("auth-google-label");
       redirectAction = async () => {
         googleBtn.disabled = true; googleLabel.textContent = "Google page khul raha hai...";
+        try { sessionStorage.setItem("df-google-redirect", "1"); } catch (e) {}
         try { await authMod.signInWithRedirect(auth, new authMod.GoogleAuthProvider()); }
         catch (err) { googleBtn.disabled = false; googleLabel.textContent = "Google se sign in"; showError(hindiError(err)); }
       };
@@ -9227,7 +9243,8 @@
           await finishLogin(cred.user);
         } catch (err) {
           const c = (err && err.code) || "";
-          if (c.includes("popup-blocked")) {
+          if (c.includes("popup-blocked") || c.includes("internal-error") || c.includes("cancelled-popup")) {
+            showError(hindiError(err));
             googleBtn.disabled = false;
             await redirectAction();
             return;

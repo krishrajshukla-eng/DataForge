@@ -4,6 +4,11 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-19
+
+- **Official login page (web)**: Sign in ab alag saaf login page (`login.html`) kholta hai — ek hi Google button, email login/register, password dikhao/chhupao, saaf captcha (tick + sum, naya sum), teen bhasha (English/Hinglish/भाषा). Pehle modal me do Google button aur lamba form tha.
+- **`auth/internal-error` sahi kiya**: redirect result ab sirf tab jaancha jata hai jab humne khud Google redirect bheja ho (har load par jaanchne se nakli internal-error dikhta tha); Google popup band/block/internal-error par official Google page wala redirect raasta ek baar apne aap try hota hai; page ki suraksha setting (CSP) me Google redirect form ki anumati jodi gayi, jo pehle roki ja rahi thi. Domain Firebase me anumati wala na ho to saaf sandesh milta hai ki owner ko kaun sa domain jodna hai — email login tab bhi chalta hai. **Owner ka kadam baki hai: Firebase Authentication ke authorized domains me `dhitekhne.pages.dev` jodna hoga, warna us domain par Google login Firebase rokega.**
+
 ## [2.0.1] - 2026-12-19
 
 - **Payment page alag (web + app)**: Plans page par ab coupon/payment/QR nahi dikhte. Plan chuno aur click karo — alag payment page khulta hai; coupon, bhugtan ka tareeka, 10-minute QR aur transaction ID jama karna sirf usi payment page par hai. Payment page band karne par QR bhi band ho jata hai. Keemat, coupon chhoot (₹149/₹399), UPI rakam aur Razorpay DEMO pehle jaise hi hain.
