@@ -10,7 +10,7 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
             }
             println("::error::DIAG jar=" + (compilerJar ? compilerJar.name : "none"))
             if (compilerJar != null) {
-                def cp = classpath.files.collect { it.absolutePath }.join(":")
+                def cp = inputs.files.files.collect { it.absolutePath }.join(":")
                 def srcs = []
                 diagSrcDir.eachFileRecurse { f -> if (f.name.endsWith(".kt")) srcs << f.absolutePath }
                 def loader = new URLClassLoader([compilerJar.toURI().toURL()] as URL[], getClass().classLoader)
