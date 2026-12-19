@@ -324,7 +324,7 @@ fun AuthScreen(
                                             errorMessage = null
                                         }
                                     },
-                                    label = { Text(trf("Sum: %1$s = ?", sumLabel)) },
+                                    label = { Text(trf("Sum: %1\$s = ?", sumLabel)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     colors = OutlinedTextFieldDefaults.colors(
@@ -341,7 +341,7 @@ fun AuthScreen(
                                     onClick = {
                                         when {
                                             lockLeftSec > 0 ->
-                                                botError = trf("Ruko, %1$s second baki hain.", lockLeftSec)
+                                                botError = trf("Ruko, %1\$s second baki hain.", lockLeftSec)
                                             challengeInput.trim().toIntOrNull() == expectedSum -> {
                                                 humanVerified = true
                                                 botFails = 0
@@ -350,7 +350,7 @@ fun AuthScreen(
                                             }
                                             else -> {
                                                 botFails++
-                                                botError = trf("Incorrect answer. A new sum has been generated. (%1$s/3)", botFails)
+                                                botError = trf("Incorrect answer. A new sum has been generated. (%1\$s/3)", botFails)
                                                 if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 regenerateChallenge()
                                             }
@@ -395,7 +395,7 @@ fun AuthScreen(
 
                         if (lockLeftSec > 0) {
                             Text(
-                                text = trf("Too many incorrect attempts. Please wait %1$s seconds for a new sum.", lockLeftSec),
+                                text = trf("Too many incorrect attempts. Please wait %1\$s seconds for a new sum.", lockLeftSec),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TrackResearchAccent
                             )
@@ -435,7 +435,7 @@ fun AuthScreen(
                     onClick = {
                         if (!humanVerified) {
                             robotCheckboxChecked = true
-                            errorMessage = trf("Please complete the human verification above (tick the box and solve %1$s).", sumLabel)
+                            errorMessage = trf("Please complete the human verification above (tick the box and solve %1\$s).", sumLabel)
                             return@Button
                         }
                         errorMessage = null

@@ -226,7 +226,7 @@ fun OwnerDashboardScreen(
                         style = MaterialTheme.typography.headlineSmall
                     )
                     Text(
-                        text = trf("Owner: %1$s • Auto-refresh every %2$sm (next in %3$s)", userEmail, scaleConfig.autoRefreshMinutes, countdownLabel),
+                        text = trf("Owner: %1\$s • Auto-refresh every %2\$sm (next in %3\$s)", userEmail, scaleConfig.autoRefreshMinutes, countdownLabel),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -302,9 +302,9 @@ fun OwnerDashboardScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(tr("Capacity Meter (Firebase Spark free)"), style = MaterialTheme.typography.titleMedium)
-                            Text(trf("Aaj ke analytics writes (andaaz): %1$s / 20,000 (%2$s%%)", writesToday, writePct), style = MaterialTheme.typography.bodySmall)
+                            Text(trf("Aaj ke analytics writes (andaaz): %1\$s / 20,000 (%2\$s%%)", writesToday, writePct), style = MaterialTheme.typography.bodySmall)
                             LinearProgressIndicator(progress = { writePct / 100f }, modifier = Modifier.fillMaxWidth())
-                            Text(trf("Aaj ke reads (andaaz): %1$s / 50,000 (%2$s%%)", readsToday, readPct), style = MaterialTheme.typography.bodySmall)
+                            Text(trf("Aaj ke reads (andaaz): %1\$s / 50,000 (%2\$s%%)", readsToday, readPct), style = MaterialTheme.typography.bodySmall)
                             LinearProgressIndicator(progress = { readPct / 100f }, modifier = Modifier.fillMaxWidth())
                             if (writePct >= 90 || readPct >= 90) {
                                 Text(tr("Chetaavni: free limit paas hai — naya bojh rokna ya plan badalna pad sakta hai."), color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
@@ -362,7 +362,7 @@ fun OwnerDashboardScreen(
                                 )
                             }
                             Text(
-                                text = trf("DhiTekhne Root (%1$s users • %2$s events • %3$s research threads)", uniqueVisitors, activities.size, activeThreads),
+                                text = trf("DhiTekhne Root (%1\$s users • %2\$s events • %3\$s research threads)", uniqueVisitors, activities.size, activeThreads),
                                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
                                 color = TrackDsAccent
                             )
@@ -377,7 +377,7 @@ fun OwnerDashboardScreen(
                                     val branch = if (idx == sectionCounts.lastIndex) "└──" else "├──"
                                     val (eventCount, userCount) = counts
                                     Text(
-                                        text = trf("%1$s [%2$s]  %3$s user(s) • %4$s interaction(s)", branch, tr(sec), userCount, eventCount),
+                                        text = trf("%1\$s [%2\$s]  %3\$s user(s) • %4\$s interaction(s)", branch, tr(sec), userCount, eventCount),
                                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -422,7 +422,7 @@ fun OwnerDashboardScreen(
                             val userActs = activities.filter { it.userId == uid }
                             val latestVisit = userVisits.firstOrNull()
                             // Privacy: analytics no longer store names or device details.
-                            val displayName = trf("Learner %1$s", uid.takeLast(4))
+                            val displayName = trf("Learner %1\$s", uid.takeLast(4))
                             val track = LearningTrack.fromRaw(latestVisit?.track).label
                             val isExpanded = expandedUsers[uid] ?: true
 
@@ -469,7 +469,7 @@ fun OwnerDashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 AccentPill(
-                                    text = trf("HEALTH: %1$s", tr(healthReport.status)),
+                                    text = trf("HEALTH: %1\$s", tr(healthReport.status)),
                                     accentColor = healthColor,
                                     icon = Icons.Rounded.HealthAndSafety
                                 )
@@ -489,12 +489,12 @@ fun OwnerDashboardScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = trf("Last Check: %1$s", lastCheckedText),
+                                    text = trf("Last Check: %1\$s", lastCheckedText),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
-                                    text = trf("Next Auto-Refresh: %1$s", countdownLabel),
+                                    text = trf("Next Auto-Refresh: %1\$s", countdownLabel),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = TrackDsAccent
                                 )
@@ -573,7 +573,7 @@ fun OwnerDashboardScreen(
                                 color = layer.accent.copy(alpha = 0.08f)
                             ) {
                                 Text(
-                                    text = trf("Scale Guarantee: %1$s", tr(layer.scaleGuarantee)),
+                                    text = trf("Scale Guarantee: %1\$s", tr(layer.scaleGuarantee)),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = layer.accent,
                                     modifier = Modifier.padding(10.dp)
@@ -613,7 +613,7 @@ fun OwnerDashboardScreen(
                                     FilterChip(
                                         selected = targetUsers == cap,
                                         onClick = { targetUsers = cap },
-                                        label = { Text(trf("%1$s+ Users", cap)) }
+                                        label = { Text(trf("%1\$s+ Users", cap)) }
                                     )
                                 }
                             }
@@ -624,7 +624,7 @@ fun OwnerDashboardScreen(
                                     FilterChip(
                                         selected = refreshMins == mins,
                                         onClick = { refreshMins = mins },
-                                        label = { Text(trf("Every %1$s min", mins)) }
+                                        label = { Text(trf("Every %1\$s min", mins)) }
                                     )
                                 }
                             }
@@ -635,7 +635,7 @@ fun OwnerDashboardScreen(
                                     FilterChip(
                                         selected = pageSize == sz,
                                         onClick = { pageSize = sz },
-                                        label = { Text(trf("%1$s docs/query", sz)) }
+                                        label = { Text(trf("%1\$s docs/query", sz)) }
                                     )
                                 }
                             }
@@ -740,7 +740,7 @@ private fun UserActivityTreeCard(
                     Column {
                         Text(displayName, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
                         Text(
-                            text = trf("%1$s • %2$s session(s) • %3$s events", tr(track), visitCount, activities.size),
+                            text = trf("%1\$s • %2\$s session(s) • %3\$s events", tr(track), visitCount, activities.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -767,7 +767,7 @@ private fun UserActivityTreeCard(
                         val secPrefix = if (isLastSec) "└──" else "├──"
                         val childIndent = if (isLastSec) "    " else "│   "
                         Text(
-                            text = trf("%1$s %2$s (%3$s)", secPrefix, tr(section), secActs.size),
+                            text = trf("%1\$s %2\$s (%3\$s)", secPrefix, tr(section), secActs.size),
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontFamily = JetBrainsMonoFamily,
                                 fontWeight = FontWeight.Bold
@@ -781,7 +781,7 @@ private fun UserActivityTreeCard(
                                 SimpleDateFormat("hh:mm a", Locale.getDefault()).format(it)
                             } ?: "now"
                             Text(
-                                text = trf("%1$s%2$s Used %3$s (%4$s)", childIndent, leafPrefix, tr(act.section), timeStr),
+                                text = trf("%1\$s%2\$s Used %3\$s (%4\$s)", childIndent, leafPrefix, tr(act.section), timeStr),
                                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFamily),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -1033,7 +1033,7 @@ private fun OwnerNewsQueue() {
                         }
                         Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
                         Text(item.headline, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                        Text(trf("%1$s · Learner %2$s", tr(item.category), item.userId.takeLast(4)), style = MaterialTheme.typography.bodySmall)
+                        Text(trf("%1\$s · Learner %2\$s", tr(item.category), item.userId.takeLast(4)), style = MaterialTheme.typography.bodySmall)
                         if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall)
                         Text(item.sourceUrl, style = MaterialTheme.typography.bodySmall, color = TrackDsAccent)
                         if (item.status == "pending") {
@@ -1045,7 +1045,7 @@ private fun OwnerNewsQueue() {
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "approved", "reviewNote" to "Source jaanch ke baad approve")).await()
                                         }.onSuccess { message = "Approve ho gayi — ab Verified hai."; load() }
-                                            .onFailure { message = trf("Approve nahi hua: %1$s", it.message ?: "") }
+                                            .onFailure { message = trf("Approve nahi hua: %1\$s", it.message ?: "") }
                                     }
                                 }) { Text(tr("Approve")) }
                                 OutlinedButton(onClick = {
@@ -1055,7 +1055,7 @@ private fun OwnerNewsQueue() {
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "rejected", "reviewNote" to "Source pakka nahi laga")).await()
                                         }.onSuccess { message = "Asweekar kar di."; load() }
-                                            .onFailure { message = trf("Asweekar nahi hua: %1$s", it.message ?: "") }
+                                            .onFailure { message = trf("Asweekar nahi hua: %1\$s", it.message ?: "") }
                                     }
                                 }) { Text(tr("Asweekar")) }
                             }
@@ -1131,15 +1131,15 @@ private fun OwnerUserList(
                         SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(Date(it))
                     } ?: "—"
                     Text(
-                        trf("%1$s. %2$s", index + 1, prof?.first?.ifBlank { null } ?: trf("Learner %1$s", uid.takeLast(4))),
+                        trf("%1\$s. %2\$s", index + 1, prof?.first?.ifBlank { null } ?: trf("Learner %1\$s", uid.takeLast(4))),
                         style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold
                     )
                     Text(
-                        trf("Email: %1$s", prof?.second?.ifBlank { null } ?: tr("abhi save nahi (user ke agle login par aa jayegi)")),
+                        trf("Email: %1\$s", prof?.second?.ifBlank { null } ?: tr("abhi save nahi (user ke agle login par aa jayegi)")),
                         style = MaterialTheme.typography.bodySmall, color = TrackDsAccent
                     )
                     Text(
-                        trf("Aakhri baar aaya: %1$s · %2$s visit · %3$s activity · section: %4$s", lastSeenText, userVisits.size, userActs.size, userActs.map { tr(it.section) }.distinct().joinToString(", ").ifBlank { "—" }),
+                        trf("Aakhri baar aaya: %1\$s · %2\$s visit · %3\$s activity · section: %4\$s", lastSeenText, userVisits.size, userActs.size, userActs.map { tr(it.section) }.distinct().joinToString(", ").ifBlank { "—" }),
                         style = MaterialTheme.typography.bodySmall
                     )
                     if (selectedUser == uid) {
@@ -1151,7 +1151,7 @@ private fun OwnerUserList(
                                     val xp = d.getLong("xp") ?: 0
                                     val modules = (d.get("completedTopicIds") as? List<*>)?.size ?: 0
                                     val solved = (d.get("solvedChallengeIds") as? List<*>)?.size ?: 0
-                                    trf("Progress: XP %1$s · Modules %2$s · Problems solve %3$s", xp, modules, solved)
+                                    trf("Progress: XP %1\$s · Modules %2\$s · Problems solve %3\$s", xp, modules, solved)
                                 } else "Progress abhi save nahi hai."
                             }.getOrElse { "Progress nahi khula — rules publish jaancho." }
                             newsText = runCatching {
@@ -1169,18 +1169,18 @@ private fun OwnerUserList(
                             }.getOrElse { "Bheji khabar nahi khuli." }
                         }
                         val latest = userActs.maxByOrNull { it.createdAt?.toDate()?.time ?: 0L }
-                        Text(trf("Aakhri activity: %1$s", latest?.section?.let { tr(it) } ?: "—"), style = MaterialTheme.typography.bodySmall)
+                        Text(trf("Aakhri activity: %1\$s", latest?.section?.let { tr(it) } ?: "—"), style = MaterialTheme.typography.bodySmall)
                         userActs.sortedByDescending { it.createdAt?.toDate()?.time ?: 0L }.take(10).forEach { act ->
                             val t = act.createdAt?.toDate()?.let {
                                 SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(it)
                             } ?: "—"
-                            Text(trf("• %1$s — %2$s section me gaya", t, tr(act.section)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(trf("• %1\$s — %2\$s section me gaya", t, tr(act.section)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         userVisits.sortedByDescending { it.visitedAt?.toDate()?.time ?: 0L }.take(5).forEach { v ->
                             val t = v.visitedAt?.toDate()?.let {
                                 SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(it)
                             } ?: "—"
-                            Text(trf("• %1$s — app khola (%2$s)", t, tr(v.track)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(trf("• %1\$s — app khola (%2\$s)", t, tr(v.track)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         // Progress pehle se trf se bana hai; khabar ka headline
                         // asal roop me rahe — dono par dobara tr mat lagao.

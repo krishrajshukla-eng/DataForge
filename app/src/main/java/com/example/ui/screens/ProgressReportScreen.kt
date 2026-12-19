@@ -283,7 +283,7 @@ private fun SummaryCard(report: ProgressReport) {
             report.quizAccuracyPercent?.let { accuracy ->
                 SummaryLine(
                     "Quiz accuracy",
-                    trf("%1$s%% (%2$s/%3$s sahi)", accuracy, report.totalCorrect, report.totalQuestions)
+                    trf("%1\$s%% (%2\$s/%3\$s sahi)", accuracy, report.totalCorrect, report.totalQuestions)
                 )
                 SummaryLine("Quiz attempts", "${report.quizAttempts}")
                 report.bestQuizPercent?.let { SummaryLine("Sabse best quiz", "$it%") }
@@ -295,7 +295,7 @@ private fun SummaryCard(report: ProgressReport) {
             report.strongestTopic?.let {
                 SummaryLine(
                     "Sabse mazboot topic",
-                    trf("%1$s (%2$s%%)", tr(it.topicTitle), it.accuracyPercent)
+                    trf("%1\$s (%2\$s%%)", tr(it.topicTitle), it.accuracyPercent)
                 )
             }
         }
@@ -337,7 +337,7 @@ private fun WeakTopicCard(weak: TopicProgress, onPractice: () -> Unit) {
                 fontWeight = FontWeight.Bold
             )
             Text(
-                trf("\"%1$s\" me abhi %2$s%% sahi hai. Ek baar phir padh kar quiz do, star badh jayega. Atko to Wanda se poochh lena!", tr(weak.topicTitle), weak.accuracyPercent),
+                trf("\"%1\$s\" me abhi %2\$s%% sahi hai. Ek baar phir padh kar quiz do, star badh jayega. Atko to Wanda se poochh lena!", tr(weak.topicTitle), weak.accuracyPercent),
                 style = MaterialTheme.typography.bodyMedium
             )
             Button(
@@ -376,7 +376,7 @@ private fun TopicRow(topic: TopicProgress) {
                 modifier = Modifier.fillMaxWidth()
             )
             Text(
-                trf("%1$s/%2$s sahi • %3$s attempts", topic.correct, topic.total, topic.attempts),
+                trf("%1\$s/%2\$s sahi • %3\$s attempts", topic.correct, topic.total, topic.attempts),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

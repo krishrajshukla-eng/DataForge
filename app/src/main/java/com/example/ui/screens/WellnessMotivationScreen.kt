@@ -231,7 +231,7 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                         }
                         Text(tr(legend.name), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            trf("Desh: %1$s", tr(legend.country)),
+                            trf("Desh: %1\$s", tr(legend.country)),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.ExtraBold
@@ -275,7 +275,7 @@ private fun LegendFlipCard(legend: LegendCard, isToday: Boolean) {
                         color = TrackDsAccent.copy(alpha = 0.10f)
                     ) {
                         Text(
-                            text = trf("Aaj ka action: %1$s", tr(legend.aajKaAction)),
+                            text = trf("Aaj ka action: %1\$s", tr(legend.aajKaAction)),
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(10.dp)
                         )
@@ -307,9 +307,9 @@ private fun BreathingCard() {
 
     val phaseLabel = when {
         !running -> "Start dabao, 4-4-4 saans shuru karo"
-        secondInCycle < 4 -> trf("Saans andar lo (%1$s)", 4 - secondInCycle)
-        secondInCycle < 8 -> trf("Roko, shaant raho (%1$s)", 8 - secondInCycle)
-        else -> trf("Saans bahar chhodo (%1$s)", 12 - secondInCycle)
+        secondInCycle < 4 -> trf("Saans andar lo (%1\$s)", 4 - secondInCycle)
+        secondInCycle < 8 -> trf("Roko, shaant raho (%1\$s)", 8 - secondInCycle)
+        else -> trf("Saans bahar chhodo (%1\$s)", 12 - secondInCycle)
     }
     val targetScale = when {
         !running -> 0.85f
@@ -366,7 +366,7 @@ private fun BreathingCard() {
             )
             if (rounds > 0) {
                 Text(
-                    trf("Poore round: %1$s", rounds),
+                    trf("Poore round: %1\$s", rounds),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -434,7 +434,7 @@ private fun StretchCard() {
             Text(tr("Gardan-Kandha Stretch"), style = MaterialTheme.typography.titleMedium)
             steps.forEachIndexed { index, step ->
                 Text(
-                    trf("%1$s. %2$s", index + 1, tr(step)),
+                    trf("%1\$s. %2\$s", index + 1, tr(step)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

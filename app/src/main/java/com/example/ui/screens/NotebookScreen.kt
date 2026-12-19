@@ -172,7 +172,7 @@ fun NotebookScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = trf("In [%1$s]: %2$s", index + 1, tr(cell.title)),
+                                text = trf("In [%1\$s]: %2\$s", index + 1, tr(cell.title)),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f)
@@ -356,7 +356,7 @@ fun NotebookScreen(
                         cells.add(
                             NotebookCell(
                                 id = newId,
-                                title = trf("%1$s. Scratchpad Experiment", nextIdx),
+                                title = trf("%1\$s. Scratchpad Experiment", nextIdx),
                                 markdownNote = "Write any numeric vector or formula and run immediately.",
                                 starterCode = "vals = [10, 20, 30, 40]\nprint(\"Mean:\", mean(vals))\nprint(\"Std:\", std(vals))",
                                 expectedHint = ""

@@ -268,7 +268,7 @@ fun CareerHubScreen(
                                         )
                                     ) {
                                         Text(
-                                            text = trf("Q%1$s: %2$s", i + 1, tr(q)),
+                                            text = trf("Q%1\$s: %2\$s", i + 1, tr(q)),
                                             style = MaterialTheme.typography.bodySmall,
                                             modifier = Modifier.padding(10.dp)
                                         )
@@ -488,7 +488,7 @@ fun CareerHubScreen(
                 item {
                     SectionHeader(
                         title = "AI Helper — kaunsa agent kis kaam ke liye",
-                        subtitle = trf("%1$s AI agents ka brief, keemat official link par jaanchna", AiHelperCatalog.agents.size)
+                        subtitle = trf("%1\$s AI agents ka brief, keemat official link par jaanchna", AiHelperCatalog.agents.size)
                     )
                 }
                 item { AiHelperSection(openUrl = openUrl) }
@@ -541,7 +541,7 @@ fun CareerHubScreen(
         }
         items(CAREER_SOURCES, key = { it.first }) { (title, url) ->
             OutlinedButton(onClick = { openUrl(url) }, modifier = Modifier.fillMaxWidth()) {
-                Text(trf("%1$s — official source kholo ↗", tr(title)))
+                Text(trf("%1\$s — official source kholo ↗", tr(title)))
             }
         }
     }
@@ -586,7 +586,7 @@ private fun EvaluationResultCard(result: InterviewEvaluationResult) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AccentPill(text = trf("VERDICT: %1$s", tr(result.verdict)), accentColor = verdictColor)
+                AccentPill(text = trf("VERDICT: %1\$s", tr(result.verdict)), accentColor = verdictColor)
                 Text(
                     text = "${result.overallScore} / 100",
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
@@ -597,9 +597,9 @@ private fun EvaluationResultCard(result: InterviewEvaluationResult) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(trf("Technical: %1$s%%", result.technicalScore), style = MaterialTheme.typography.labelMedium)
-                Text(trf("Problem Solving: %1$s%%", result.problemSolvingScore), style = MaterialTheme.typography.labelMedium)
-                Text(trf("Clarity: %1$s%%", result.communicationScore), style = MaterialTheme.typography.labelMedium)
+                Text(trf("Technical: %1\$s%%", result.technicalScore), style = MaterialTheme.typography.labelMedium)
+                Text(trf("Problem Solving: %1\$s%%", result.problemSolvingScore), style = MaterialTheme.typography.labelMedium)
+                Text(trf("Clarity: %1\$s%%", result.communicationScore), style = MaterialTheme.typography.labelMedium)
             }
             Text(text = tr(result.summary), style = MaterialTheme.typography.bodySmall)
             if (result.strengths.isNotEmpty()) {
@@ -648,7 +648,7 @@ private fun SavedReportCard(report: InterviewReport) {
                 )
             }
             Text(
-                text = trf("%1$s • %2$s (%3$s)", report.candidateName, tr(report.roleTitle), tr(report.sector)),
+                text = trf("%1\$s • %2\$s (%3\$s)", report.candidateName, tr(report.roleTitle), tr(report.sector)),
                 style = MaterialTheme.typography.titleSmall
             )
             Text(
@@ -686,7 +686,7 @@ private fun CompanyCard(company: CompanyOpportunity, onOpenCareers: () -> Unit) 
                 Icon(Icons.Rounded.Business, contentDescription = null, tint = TrackDsAccent)
             }
             Text(
-                text = trf("Hiring Roles: %1$s", company.roles.joinToString(" • ") { tr(it) }),
+                text = trf("Hiring Roles: %1\$s", company.roles.joinToString(" • ") { tr(it) }),
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
             )
             Text(
@@ -901,7 +901,7 @@ private fun AiHelperSection(openUrl: (String) -> Unit) {
                 )
             }
         }
-        Text(trf("%1$s AI agent mile", filtered.size), style = MaterialTheme.typography.bodySmall)
+        Text(trf("%1\$s AI agent mile", filtered.size), style = MaterialTheme.typography.bodySmall)
         filtered.drop(safePage * perPage).take(perPage).forEach { agent ->
             Surface(
                 modifier = Modifier.fillMaxWidth().clickable { openUrl(agent.officialUrl) },
@@ -914,9 +914,9 @@ private fun AiHelperSection(openUrl: (String) -> Unit) {
                         Text(tr(agent.name), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         AccentPill(text = agent.category, accentColor = TrackDsAccent)
                     }
-                    Text(trf("Best: %1$s", tr(agent.bestFor)), style = MaterialTheme.typography.bodySmall)
-                    Text(trf("Kab: %1$s", tr(agent.whenToUse)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(trf("Keemat: %1$s · Official site kholo ↗", tr(agent.pricing)), style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+                    Text(trf("Best: %1\$s", tr(agent.bestFor)), style = MaterialTheme.typography.bodySmall)
+                    Text(trf("Kab: %1\$s", tr(agent.whenToUse)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(trf("Keemat: %1\$s · Official site kholo ↗", tr(agent.pricing)), style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
                 }
             }
         }
@@ -1078,7 +1078,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
             val perPage = 10
             val pages = maxOf(1, (filtered.size + perPage - 1) / perPage)
             val safePage = page.coerceIn(0, pages - 1)
-            Text(trf("🔥 Trending taaza khabar · %1$s khabar · har card par srot ka naam hai", filtered.size), style = MaterialTheme.typography.bodySmall)
+            Text(trf("🔥 Trending taaza khabar · %1\$s khabar · har card par srot ka naam hai", filtered.size), style = MaterialTheme.typography.bodySmall)
             filtered.drop(safePage * perPage).take(perPage).forEach { item ->
                 Surface(
                     modifier = Modifier.fillMaxWidth().clickable { openUrl(item.url) },
@@ -1087,7 +1087,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        AccentPill(text = if (category == "Sab" && safePage == 0) trf("🔥 Trending · %1$s", tr(item.category)) else tr(item.category), accentColor = TrackDeAccent)
+                        AccentPill(text = if (category == "Sab" && safePage == 0) trf("🔥 Trending · %1\$s", tr(item.category)) else tr(item.category), accentColor = TrackDeAccent)
                         Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) // Headline srot ki bhasha me hi rahe
                         Text(
                             item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",

@@ -116,7 +116,7 @@ fun HackathonDemoScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = trf("Hackathon Demo • %1$s/%2$s", step + 1, demoSteps.size),
+                    text = trf("Hackathon Demo • %1\$s/%2\$s", step + 1, demoSteps.size),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
                 IconButton(onClick = onClose, modifier = Modifier.testTag("demo_close_button")) {

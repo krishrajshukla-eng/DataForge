@@ -40,7 +40,7 @@ object L10n {
     }
 
     /**
-     * Template wali strings ke liye: original me %1$s, %2$s jaise
+     * Template wali strings ke liye: original me %1\$s, %2\$s jaise
      * placeholder rakho, anuvaad me bhi wahi placeholder rehte hain.
      */
     fun trf(original: String, vararg args: Any?): String =

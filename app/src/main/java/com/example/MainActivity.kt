@@ -558,8 +558,8 @@ private fun DataForgeMainShell(
                                 LiveBadge()
                             }
                             Text(
-                                text = if (effectiveOwnerMode) trf("Owner Mode • %1$s%%", zoomPercent)
-                                else trf("%1$s • DhiTekhne • %2$s%%", tr(currentTab.label), zoomPercent),
+                                text = if (effectiveOwnerMode) trf("Owner Mode • %1\$s%%", zoomPercent)
+                                else trf("%1\$s • DhiTekhne • %2\$s%%", tr(currentTab.label), zoomPercent),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                             )
@@ -1021,7 +1021,7 @@ private fun DataForgeMainShell(
                         }
                     )
                     Text(
-                        text = trf("Modules: %1$s/%2$s • Problems Solved: %3$s/%4$s", profile?.completedTopicIds?.size ?: 0, CurriculumCatalog.topics.size, profile?.solvedChallengeIds?.size ?: 0, totalProblems),
+                        text = trf("Modules: %1\$s/%2\$s • Problems Solved: %3\$s/%4\$s", profile?.completedTopicIds?.size ?: 0, CurriculumCatalog.topics.size, profile?.solvedChallengeIds?.size ?: 0, totalProblems),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1069,10 +1069,10 @@ private fun DataForgeMainShell(
                             val shareText = buildString {
                                 appendLine(profile?.displayName ?: userDisplayName)
                                 appendLine(profHeadline)
-                                appendLine(trf("XP: %1$s · Modules: %2$s/%3$s · Problems Solved: %4$s/%5$s", profile?.xp ?: 0, profile?.completedTopicIds?.size ?: 0, CurriculumCatalog.topics.size, profile?.solvedChallengeIds?.size ?: 0, totalProblems))
-                                if (profSkills.isNotBlank()) appendLine(trf("Skills: %1$s", profSkills))
-                                if (profProject.isNotBlank()) appendLine(trf("Project: %1$s", profProject))
-                                if (profGoal.isNotBlank()) appendLine(trf("Lakshya: %1$s", profGoal))
+                                appendLine(trf("XP: %1\$s · Modules: %2\$s/%3\$s · Problems Solved: %4\$s/%5\$s", profile?.xp ?: 0, profile?.completedTopicIds?.size ?: 0, CurriculumCatalog.topics.size, profile?.solvedChallengeIds?.size ?: 0, totalProblems))
+                                if (profSkills.isNotBlank()) appendLine(trf("Skills: %1\$s", profSkills))
+                                if (profProject.isNotBlank()) appendLine(trf("Project: %1\$s", profProject))
+                                if (profGoal.isNotBlank()) appendLine(trf("Lakshya: %1\$s", profGoal))
                                 appendLine(tr("Certificate ke liye ye profile share kiya hai — naam/progress certificate par aayega (Premium/Pro Plans)."))
                                 append(tr("DhiTekhne par seekh raha hu — From Learning to Engineering"))
                             }
@@ -1182,7 +1182,7 @@ private fun DataForgeMainShell(
                             onClick = onResetZoom,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(trf("Zoom %1$s%%", zoomPercent))
+                            Text(trf("Zoom %1\$s%%", zoomPercent))
                         }
                     }
                     // STRICT OWNER VISIBILITY: Only shown when signed in with verified krishrajshukla@gmail.com
@@ -1497,8 +1497,8 @@ private fun PlansSection(
                     if (!payEmail.contains("@") || payTxn.trim().length < 6) {
                         Toast.makeText(context, tr("Sahi email aur transaction ID likho."), Toast.LENGTH_LONG).show()
                     } else {
-                        val subject = Uri.encode(trf("DhiTekhne %1$s activation — transaction %2$s", payPlan, payTxn.trim()))
-                        val bodyText = Uri.encode(trf("Namaste,\n\nMaine DhiTekhne %1$s ke liye UPI payment kiya hai.\nMera email: %2$s\nUPI transaction / UTR ID: %3$s\n\nKripya bhugtan ki jaanch karke poora 30 din ka access isi account/email par sakriya kar dijiye. Provisional access ke baad full month activation chahiye; activation code nahi chahiye.\nDhanyavaad.", payPlan, payEmail.trim(), payTxn.trim()))
+                        val subject = Uri.encode(trf("DhiTekhne %1\$s activation — transaction %2\$s", payPlan, payTxn.trim()))
+                        val bodyText = Uri.encode(trf("Namaste,\n\nMaine DhiTekhne %1\$s ke liye UPI payment kiya hai.\nMera email: %2\$s\nUPI transaction / UTR ID: %3\$s\n\nKripya bhugtan ki jaanch karke poora 30 din ka access isi account/email par sakriya kar dijiye. Provisional access ke baad full month activation chahiye; activation code nahi chahiye.\nDhanyavaad.", payPlan, payEmail.trim(), payTxn.trim()))
                         try {
                             context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:krishrajshukla@gmail.com?subject=" + subject + "&body=" + bodyText)))
                         } catch (e: Exception) {
@@ -1892,7 +1892,7 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                         // Sahi jawab + tick = turant aage, alag click ka intezaar nahi.
                                         if (botTick && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
                                     },
-                                    label = { Text(trf("Sum: %1$s = ?", botLabel)) },
+                                    label = { Text(trf("Sum: %1\$s = ?", botLabel)) },
                                     singleLine = true,
                                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                                         keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
@@ -1902,12 +1902,12 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                 Button(
                                     onClick = {
                                         when {
-                                            botLockLeft > 0 -> botMsg = trf("Ruko, %1$s second baki hain.", botLockLeft)
+                                            botLockLeft > 0 -> botMsg = trf("Ruko, %1\$s second baki hain.", botLockLeft)
                                             !botTick -> botMsg = "Please tick \u201cI am not a robot\u201d first."
                                             botInput.trim().toIntOrNull() == botAnswer -> onStart()
                                             else -> {
                                                 botFails++
-                                                botMsg = trf("Incorrect answer. A new sum has been generated. (%1$s/3)", botFails)
+                                                botMsg = trf("Incorrect answer. A new sum has been generated. (%1\$s/3)", botFails)
                                                 if (botFails >= 3) botLockedUntil = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 botSeed = kotlin.random.Random.nextInt(1000, 99999); botTick = false; botInput = ""; botIssuedAt = System.currentTimeMillis()
                                             }
@@ -1920,7 +1920,7 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                             if (botLockLeft > 0) {
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    trf("⏳ Bahut galat koshish ho gayi. %1$s second ruko, phir naya sum milega.", botLockLeft),
+                                    trf("⏳ Bahut galat koshish ho gayi. %1\$s second ruko, phir naya sum milega.", botLockLeft),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.error
                                 )

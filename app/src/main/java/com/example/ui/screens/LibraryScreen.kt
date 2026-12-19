@@ -174,7 +174,7 @@ fun LibraryScreen(
                         FilterChip(
                             selected = showBookmarkedOnly,
                             onClick = { showBookmarkedOnly = !showBookmarkedOnly },
-                            label = { Text(trf("Saved (%1$s)", bookmarkedIds.size)) }
+                            label = { Text(trf("Saved (%1\$s)", bookmarkedIds.size)) }
                         )
                     }
                 }
@@ -220,7 +220,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
                     AccentPill(text = project.difficulty.label, accentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(
-                    text = trf("%1$s wk", project.durationWeeks),
+                    text = trf("%1\$s wk", project.durationWeeks),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -239,7 +239,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
             )
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = trf("Dataset: %1$s", tr(project.datasetSource)),
+                text = trf("Dataset: %1\$s", tr(project.datasetSource)),
                 style = MaterialTheme.typography.labelSmall,
                 color = accent
             )
@@ -296,7 +296,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
                 color = TrackDaAccent.copy(alpha = 0.1f)
             ) {
                 Text(
-                    text = trf("Resume Impact: %1$s", tr(project.resumeImpact)),
+                    text = trf("Resume Impact: %1\$s", tr(project.resumeImpact)),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(10.dp)

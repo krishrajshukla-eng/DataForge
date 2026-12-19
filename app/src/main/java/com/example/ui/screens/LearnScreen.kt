@@ -286,7 +286,7 @@ fun LearnScreen(
                 ) { Text(tr("← Peeche")) }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = trf("%1$s · %2$s / %3$s", tr(selectedTrack.label), trackIndex + 1, trackFilters.size),
+                        text = trf("%1\$s · %2\$s / %3\$s", tr(selectedTrack.label), trackIndex + 1, trackFilters.size),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -459,20 +459,20 @@ private fun LearnHeroCard(
                         icon = Icons.Rounded.OfflinePin
                     )
                     Text(
-                        text = trf("%1$sm / day goal", dailyMinutes),
+                        text = trf("%1\$sm / day goal", dailyMinutes),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFCBD5E1)
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = trf("Welcome back, %1$s", displayName.substringBefore(" ")),
+                    text = trf("Welcome back, %1\$s", displayName.substringBefore(" ")),
                     style = MaterialTheme.typography.headlineSmall,
                     color = Color(0xFFF8FAFC)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = trf("%1$s of %2$s core modules mastered across DS, DE & Analytics", completedCount, totalTopics),
+                    text = trf("%1\$s of %2\$s core modules mastered across DS, DE & Analytics", completedCount, totalTopics),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFFCBD5E1)
                 )
@@ -518,7 +518,7 @@ private fun NotebookPreviewCard(
                     icon = Icons.Rounded.Terminal
                 )
                 Text(
-                    text = trf("%1$s cells", notebook.cells.size),
+                    text = trf("%1\$s cells", notebook.cells.size),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -628,7 +628,7 @@ private fun TopicCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = trf("%1$s min", topic.estimatedMinutes),
+                            text = trf("%1\$s min", topic.estimatedMinutes),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -642,7 +642,7 @@ private fun TopicCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = trf("%1$sQ Offline Quiz", topic.quizQuestions.size),
+                            text = trf("%1\$sQ Offline Quiz", topic.quizQuestions.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = accent
                         )

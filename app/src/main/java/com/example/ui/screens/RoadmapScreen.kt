@@ -179,7 +179,7 @@ fun RoadmapScreen(
                     ) {
                         Text(tr("Daily Available Time"), style = MaterialTheme.typography.labelLarge)
                         Text(
-                            text = trf("%1$s min / day", minutesInt),
+                            text = trf("%1\$s min / day", minutesInt),
                             style = MaterialTheme.typography.labelLarge,
                             color = TrackDsAccent
                         )
@@ -243,7 +243,7 @@ fun RoadmapScreen(
         item {
             SectionHeader(
                 title = "Your Time-Scheduled Roadmap",
-                subtitle = trf("%1$s of %2$s milestones completed", completedRoadmap, roadmapItems.size),
+                subtitle = trf("%1\$s of %2\$s milestones completed", completedRoadmap, roadmapItems.size),
                 trailing = {
                     OutlinedButton(
                         onClick = { showAddDialog = true },
@@ -343,7 +343,7 @@ fun RoadmapScreen(
                                 style = MaterialTheme.typography.titleSmall
                             )
                             Text(
-                                text = trf("%1$s/%2$s correct • %3$s", attempt.correctCount, attempt.totalQuestions, tr(LearningTrack.fromRaw(attempt.track).label)),
+                                text = trf("%1\$s/%2\$s correct • %3\$s", attempt.correctCount, attempt.totalQuestions, tr(LearningTrack.fromRaw(attempt.track).label)),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -461,7 +461,7 @@ private fun RoadmapMilestoneCard(
                 Spacer(modifier = Modifier.width(6.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        AccentPill(text = trf("Wk %1$s • %2$s", item.weekNumber, item.daySlot), accentColor = accent, icon = Icons.Rounded.Schedule)
+                        AccentPill(text = trf("Wk %1\$s • %2\$s", item.weekNumber, item.daySlot), accentColor = accent, icon = Icons.Rounded.Schedule)
                         if (item.source == "AI_PLAN") {
                             AccentPill(text = "AI Plan", accentColor = TrackDsAccent)
                         }
@@ -510,7 +510,7 @@ private fun RoadmapMilestoneCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = trf("Short-Time Coverage: %1$s", tr(item.shortCoverageTip)),
+                            text = trf("Short-Time Coverage: %1\$s", tr(item.shortCoverageTip)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )

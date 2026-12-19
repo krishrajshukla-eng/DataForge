@@ -124,7 +124,7 @@ fun TopicDetailScreen(
                         shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                         modifier = Modifier.testTag("tab_offline_quiz")
                     ) {
-                        Text(trf("Offline Quiz (%1$sQ)", topic.quizQuestions.size))
+                        Text(trf("Offline Quiz (%1\$sQ)", topic.quizQuestions.size))
                     }
                 }
             }
@@ -306,7 +306,7 @@ fun TopicDetailScreen(
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Text(
-                                    text = trf("Question %1$s of %2$s", qIndex + 1, topic.quizQuestions.size),
+                                    text = trf("Question %1\$s of %2\$s", qIndex + 1, topic.quizQuestions.size),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = accent
                                 )
@@ -384,7 +384,7 @@ fun TopicDetailScreen(
                                 if (quizSubmitted) {
                                     Spacer(modifier = Modifier.height(10.dp))
                                     Text(
-                                        text = trf("Why: %1$s", tr(question.explanation)),
+                                        text = trf("Why: %1\$s", tr(question.explanation)),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -411,7 +411,7 @@ fun TopicDetailScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = trf("Score: %1$s%% (%2$s / %3$s)", pct, correctCount, topic.quizQuestions.size),
+                                    text = trf("Score: %1\$s%% (%2\$s / %3\$s)", pct, correctCount, topic.quizQuestions.size),
                                     style = MaterialTheme.typography.headlineSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -456,7 +456,7 @@ fun TopicDetailScreen(
                         ) {
                             Text(
                                 tr(if (allAnswered) "Grade Offline Quiz & Sync Score"
-                                else trf("Answer all %1$s questions to submit", topic.quizQuestions.size))
+                                else trf("Answer all %1\$s questions to submit", topic.quizQuestions.size))
                             )
                         }
                     }

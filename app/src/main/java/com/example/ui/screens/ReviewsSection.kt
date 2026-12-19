@@ -195,7 +195,7 @@ fun ReviewsSection(modifier: Modifier = Modifier) {
                 val average = list.sumOf { it.rating }.toDouble() / list.size
                 Text(
                     trf(
-                        "Average rating: %1$s / 5 · %2$s asal review",
+                        "Average rating: %1\$s / 5 · %2\$s asal review",
                         String.format(Locale.US, "%.1f", average),
                         list.size
                     ),
@@ -298,7 +298,7 @@ fun ReviewsSection(modifier: Modifier = Modifier) {
                     ) {
                         Icon(
                             imageVector = if (star <= rating) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                            contentDescription = trf("%1$s star", star),
+                            contentDescription = trf("%1\$s star", star),
                             tint = if (star <= rating) TrackDeAccent
                             else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(32.dp)
@@ -487,7 +487,7 @@ fun OwnerReviewQueue() {
                                         } catch (e: CancellationException) {
                                             throw e
                                         } catch (e: Exception) {
-                                            message = trf("Approve nahi hua: %1$s", e.message ?: "")
+                                            message = trf("Approve nahi hua: %1\$s", e.message ?: "")
                                         }
                                     }
                                 }) { Text(tr("Approve")) }
@@ -509,7 +509,7 @@ fun OwnerReviewQueue() {
                                         } catch (e: CancellationException) {
                                             throw e
                                         } catch (e: Exception) {
-                                            message = trf("Asweekar nahi hua: %1$s", e.message ?: "")
+                                            message = trf("Asweekar nahi hua: %1\$s", e.message ?: "")
                                         }
                                     }
                                 }) { Text(tr("Asweekar")) }

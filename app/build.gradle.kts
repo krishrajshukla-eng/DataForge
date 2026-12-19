@@ -147,5 +147,3 @@ dependencies {
   // "ksp"(libs.moshi.kotlin.codegen)
 }
 
-// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-apply(from = "diag.gradle")

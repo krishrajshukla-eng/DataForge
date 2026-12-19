@@ -206,12 +206,12 @@ fun PracticeScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = trf("Coding Mastery • %1$s%%", (masteryFraction * 100).toInt()),
+                                text = trf("Coding Mastery • %1\$s%%", (masteryFraction * 100).toInt()),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = trf("%1$s Solved • %2$s Unsolved across %3$s sources", totalSolvedCount, totalUnsolvedCount, ProblemPlatform.entries.size),
+                                text = trf("%1\$s Solved • %2\$s Unsolved across %3\$s sources", totalSolvedCount, totalUnsolvedCount, ProblemPlatform.entries.size),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -260,7 +260,7 @@ fun PracticeScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = trf("Today's Challenge • %1$s", tr(dailyChallenge.platform.label)),
+                                    text = trf("Today's Challenge • %1\$s", tr(dailyChallenge.platform.label)),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = TrackDeAccent
                                 )
@@ -282,7 +282,7 @@ fun PracticeScreen(
             }
         }
         SlidingSectionPager(
-            tabs = listOf(trf("Coding (%1$s)", allChallenges.size), trf("GATE CS & DA (%1$s)", CareerAndWellnessCatalog.gateQuestions.size)),
+            tabs = listOf(trf("Coding (%1\$s)", allChallenges.size), trf("GATE CS & DA (%1\$s)", CareerAndWellnessCatalog.gateQuestions.size)),
             tabTestTags = listOf("practice_tab_coding", "practice_tab_gate"),
             pagerState = pagerState,
             modifier = Modifier.weight(1f)
@@ -320,7 +320,7 @@ fun PracticeScreen(
                             FilterChip(
                                 selected = platformFilter == null,
                                 onClick = { platformFilter = null },
-                                label = { Text(trf("All Sources (%1$s)", allChallenges.size)) }
+                                label = { Text(trf("All Sources (%1\$s)", allChallenges.size)) }
                             )
                         }
                         items(ProblemPlatform.entries) { plat ->
@@ -328,7 +328,7 @@ fun PracticeScreen(
                             FilterChip(
                                 selected = platformFilter == plat,
                                 onClick = { platformFilter = if (platformFilter == plat) null else plat },
-                                label = { Text(trf("%1$s (%2$s)", tr(plat.label), count)) },
+                                label = { Text(trf("%1\$s (%2\$s)", tr(plat.label), count)) },
                                 modifier = Modifier.testTag("platform_filter_${plat.name.lowercase()}")
                             )
                         }
@@ -338,9 +338,9 @@ fun PracticeScreen(
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(StatusFilter.entries) { sf ->
                             val badge = when (sf) {
-                                StatusFilter.ALL -> trf("%1$s (%2$s)", tr(sf.label), allChallenges.size)
-                                StatusFilter.SOLVED -> trf("✓ %1$s (%2$s)", tr(sf.label), totalSolvedCount)
-                                StatusFilter.UNSOLVED -> trf("○ %1$s (%2$s)", tr(sf.label), totalUnsolvedCount)
+                                StatusFilter.ALL -> trf("%1\$s (%2\$s)", tr(sf.label), allChallenges.size)
+                                StatusFilter.SOLVED -> trf("✓ %1\$s (%2\$s)", tr(sf.label), totalSolvedCount)
+                                StatusFilter.UNSOLVED -> trf("○ %1\$s (%2\$s)", tr(sf.label), totalUnsolvedCount)
                             }
                             FilterChip(
                                 selected = statusFilter == sf,
@@ -395,7 +395,7 @@ fun PracticeScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = if (ch.problemCode.isNotBlank()) trf("%1$s • %2$s", tr(ch.platform.label), ch.problemCode) else tr(ch.platform.label),
+                                            text = if (ch.problemCode.isNotBlank()) trf("%1\$s • %2\$s", tr(ch.platform.label), ch.problemCode) else tr(ch.platform.label),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = platformColor
                                         )
@@ -423,7 +423,7 @@ fun PracticeScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = trf("%1$s • %2$s • +%3$s XP", ch.language, tr(ch.difficulty.label), ch.xpReward),
+                                        text = trf("%1\$s • %2\$s • +%3\$s XP", ch.language, tr(ch.difficulty.label), ch.xpReward),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -520,13 +520,13 @@ fun PracticeScreen(
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
                                 Text(
-                                    text = trf("Input: %1$s", selectedChallenge.sampleInput),
+                                    text = trf("Input: %1\$s", selectedChallenge.sampleInput),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = trf("Expected: %1$s", selectedChallenge.expectedOutput),
+                                    text = trf("Expected: %1\$s", selectedChallenge.expectedOutput),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = accent
                                 )
@@ -550,7 +550,7 @@ fun PracticeScreen(
                                     .fillMaxWidth()
                                     .testTag("open_official_problem_link")
                             ) {
-                                Text(trf("Open Original on %1$s (%2$s)", tr(selectedChallenge.platform.label), selectedChallenge.problemCode))
+                                Text(trf("Open Original on %1\$s (%2\$s)", tr(selectedChallenge.platform.label), selectedChallenge.problemCode))
                             }
                         }
                     }
@@ -596,7 +596,7 @@ fun PracticeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = trf("Your %1$s Workspace", selectedChallenge.language),
+                            text = trf("Your %1\$s Workspace", selectedChallenge.language),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -691,8 +691,8 @@ fun PracticeScreen(
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text(
-                                text = if (res.passedAll) trf("All %1$s Checks Passed!", res.totalCount)
-                                else trf("%1$s / %2$s Checks Passed", res.passedCount, res.totalCount),
+                                text = if (res.passedAll) trf("All %1\$s Checks Passed!", res.totalCount)
+                                else trf("%1\$s / %2\$s Checks Passed", res.passedCount, res.totalCount),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = borderCol
                             )
@@ -802,7 +802,7 @@ fun PracticeScreen(
                         border = BorderStroke(1.dp, TrackDeAccent.copy(alpha = 0.35f))
                     ) {
                         Text(
-                            text = trf("Hint: %1$s", tr(selectedChallenge.hint)),
+                            text = trf("Hint: %1\$s", tr(selectedChallenge.hint)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(14.dp)
@@ -815,7 +815,7 @@ fun PracticeScreen(
                 item {
                     MonospaceCodeBlock(
                         code = selectedChallenge.referenceSolution,
-                        label = trf("REFERENCE SOLUTION (%1$s)", selectedChallenge.language)
+                        label = trf("REFERENCE SOLUTION (%1\$s)", selectedChallenge.language)
                     )
                 }
             }
@@ -874,7 +874,7 @@ fun PracticeScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = trf("GATE Mock Score: %1$s / %2$s Marks", earnedMarks, totalMarks),
+                                text = trf("GATE Mock Score: %1\$s / %2\$s Marks", earnedMarks, totalMarks),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TrackDaAccent
                             )
@@ -898,7 +898,7 @@ fun PracticeScreen(
                             .height(48.dp)
                             .testTag("submit_gate_quiz_button")
                     ) {
-                        Text(trf("Grade GATE Answers (%1$s/%2$s)", gateSelections.size, CareerAndWellnessCatalog.gateQuestions.size))
+                        Text(trf("Grade GATE Answers (%1\$s/%2\$s)", gateSelections.size, CareerAndWellnessCatalog.gateQuestions.size))
                     }
                 }
             }
@@ -929,7 +929,7 @@ private fun GateQuestionCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AccentPill(text = question.subject, accentColor = TrackDsAccent)
-                AccentPill(text = trf("%1$s Marks • %2$s", question.marks, tr(question.yearTag)), accentColor = TrackDeAccent)
+                AccentPill(text = trf("%1\$s Marks • %2\$s", question.marks, tr(question.yearTag)), accentColor = TrackDeAccent)
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
@@ -994,7 +994,7 @@ private fun GateQuestionCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = trf("%1$s. %2$s", 'A' + idx, tr(opt)),
+                            text = trf("%1\$s. %2\$s", 'A' + idx, tr(opt)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
@@ -1020,7 +1020,7 @@ private fun GateQuestionCard(
             if (submitted) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = trf("Solution: %1$s", tr(question.explanation)),
+                    text = trf("Solution: %1\$s", tr(question.explanation)),
                     style = MaterialTheme.typography.bodySmall,
                     color = TrackDaAccent
                 )

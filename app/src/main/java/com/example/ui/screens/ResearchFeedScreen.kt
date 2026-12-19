@@ -178,7 +178,7 @@ fun ResearchFeedScreen(
         // Curated Open Problems Shelf (1-tap launch into live Firestore discussion)
         item {
             SectionHeader(
-                title = trf("Trending Engineering Frontiers (%1$s Fields)", PortfolioAndResourceCatalog.frontierTemplates.size),
+                title = trf("Trending Engineering Frontiers (%1\$s Fields)", PortfolioAndResourceCatalog.frontierTemplates.size),
                 subtitle = "CS/AI, Civil, Mechanical, Aerospace, Energy, Biomedical & Climate — launch any into live discussion"
             )
         }
@@ -208,7 +208,7 @@ fun ResearchFeedScreen(
         item {
             SectionHeader(
                 title = "Community Research Feed",
-                subtitle = trf("%1$s active threads • upvote & discuss in real time", livePosts.size)
+                subtitle = trf("%1\$s active threads • upvote & discuss in real time", livePosts.size)
             )
         }
 
@@ -437,7 +437,7 @@ private fun ResearchPostCard(
                     AccentPill(text = domain.label, accentColor = TrackDsAccent)
                 }
                 Text(
-                    text = trf("by %1$s", post.authorName),
+                    text = trf("by %1\$s", post.authorName),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -512,7 +512,7 @@ private fun ResearchPostCard(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = trf("%1$s Discuss", post.commentCount),
+                                text = trf("%1\$s Discuss", post.commentCount),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -562,7 +562,7 @@ private fun DiscussionSheetContent(
         HorizontalDivider()
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = trf("Peer Discussion (%1$s)", post.commentCount),
+            text = trf("Peer Discussion (%1\$s)", post.commentCount),
             style = MaterialTheme.typography.titleSmall
         )
         Spacer(modifier = Modifier.height(8.dp))

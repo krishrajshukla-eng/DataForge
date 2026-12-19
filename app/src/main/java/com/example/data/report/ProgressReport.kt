@@ -87,13 +87,13 @@ data class ProgressReport(
         if (!hasData) return tr("Pehla quiz ya interview do, phir star milenge.")
         val performance = performancePercent ?: 0
         val base = trf(
-            "Performance %1$s%% hai (quiz accuracy 70%% + interview average 30%%). " +
+            "Performance %1\$s%% hai (quiz accuracy 70%% + interview average 30%%). " +
                 "85%%+ par 5 star, 70%%+ par 4, 55%%+ par 3, 40%%+ par 2 star milte hain.",
             performance
         )
         return if (performance >= 85 && totalAttempts < 5) {
             base + trf(
-                " 5 star ke liye kul 5 attempts chahiye, abhi %1$s hue hain — thodi aur practice karo, 5 star pakka!",
+                " 5 star ke liye kul 5 attempts chahiye, abhi %1\$s hue hain — thodi aur practice karo, 5 star pakka!",
                 totalAttempts
             )
         } else {
@@ -106,16 +106,16 @@ data class ProgressReport(
         val starLine = "⭐".repeat(stars) + "☆".repeat(5 - stars)
         val lines = mutableListOf(
             tr("Meri DhiTekhne Progress Report"),
-            trf("Star rating: %1$s (%2$s/5)", starLine, stars)
+            trf("Star rating: %1\$s (%2\$s/5)", starLine, stars)
         )
         quizAccuracyPercent?.let {
-            lines += trf("Quiz accuracy: %1$s%% (%2$s/%3$s sahi, %4$s attempts)", it, totalCorrect, totalQuestions, quizAttempts)
+            lines += trf("Quiz accuracy: %1\$s%% (%2\$s/%3\$s sahi, %4\$s attempts)", it, totalCorrect, totalQuestions, quizAttempts)
         }
         interviewAverage?.let {
-            lines += trf("Interview average: %1$s/100 (%2$s interviews)", it, interviewCount)
+            lines += trf("Interview average: %1\$s/100 (%2\$s interviews)", it, interviewCount)
         }
         strongestTopic?.let {
-            lines += trf("Sabse mazboot topic: %1$s (%2$s%%)", tr(it.topicTitle), it.accuracyPercent)
+            lines += trf("Sabse mazboot topic: %1\$s (%2\$s%%)", tr(it.topicTitle), it.accuracyPercent)
         }
         lines += tr("DhiTekhne par seekh raha hu — career ka bojh halka ho raha hai!")
         return lines.joinToString("\n")
