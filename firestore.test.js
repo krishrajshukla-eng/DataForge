@@ -259,3 +259,82 @@ test("User activities tree & system_config: verified owner only for global list 
   );
 });
 
+
+test("Reviews: ek user ek review, pending se shuru, owner approve kare tabhi public", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  const spoofedOwnerDb = testEnv
+    .authenticatedContext("spoof_uid", {
+      email: "krishrajshukla@gmail.com",
+      email_verified: false,
+    })
+    .firestore();
+  const verifiedOwnerDb = testEnv
+    .authenticatedContext(OWNER_UID, {
+      email: "krishrajshukla@gmail.com",
+      email_verified: true,
+    })
+    .firestore();
+  const ts = new Date(Date.now() - 2000);
+  const aliceReview = {
+    userId: ALICE_UID,
+    userName: "Alice Lin",
+    rating: 5,
+    text: "Wanda aur roadmap bahut kaam ke hain.",
+    status: "pending",
+    createdAt: ts,
+  };
+
+  // Bina login review nahi ja sakta, aur doosre ke naam par bhi nahi
+  await assertFails(unauthDb.collection("reviews").doc(ALICE_UID).set(aliceReview));
+  await assertFails(bobDb.collection("reviews").doc(ALICE_UID).set(aliceReview));
+
+  // Seedha approved bana kar nakli review nahi ghus sakta
+  await assertFails(
+    aliceDb.collection("reviews").doc(ALICE_UID).set({ ...aliceReview, status: "approved" })
+  );
+  // Rating seema ke bahar nahi
+  await assertFails(
+    aliceDb.collection("reviews").doc(ALICE_UID).set({ ...aliceReview, rating: 6 })
+  );
+  await assertFails(
+    aliceDb.collection("reviews").doc(ALICE_UID).set({ ...aliceReview, rating: 0 })
+  );
+
+  // Apna pending review ja sakta hai (doc id = userId, ek hi review)
+  await assertSucceeds(aliceDb.collection("reviews").doc(ALICE_UID).set(aliceReview));
+  // Doosra review/update apne aap approve nahi kar sakta
+  await assertFails(
+    aliceDb.collection("reviews").doc(ALICE_UID).update({ status: "approved", reviewedAt: ts })
+  );
+
+  // Pending review public ko nahi dikhta; apne user aur owner ko dikhta hai
+  await assertFails(unauthDb.collection("reviews").doc(ALICE_UID).get());
+  await assertFails(bobDb.collection("reviews").doc(ALICE_UID).get());
+  await assertSucceeds(aliceDb.collection("reviews").doc(ALICE_UID).get());
+  await assertSucceeds(verifiedOwnerDb.collection("reviews").get());
+  await assertFails(bobDb.collection("reviews").get());
+
+  // Nakli (unverified) owner approve nahi kar sakta; verified owner kar sakta hai,
+  // lekin review ka text/rating owner bhi nahi badal sakta
+  await assertFails(
+    spoofedOwnerDb.collection("reviews").doc(ALICE_UID).update({ status: "approved", reviewedAt: ts })
+  );
+  await assertFails(
+    verifiedOwnerDb.collection("reviews").doc(ALICE_UID).update({ text: "badla hua", reviewedAt: ts })
+  );
+  await assertSucceeds(
+    verifiedOwnerDb.collection("reviews").doc(ALICE_UID).update({ status: "approved", reviewedAt: ts })
+  );
+
+  // Approve ke baad sabko dikhta hai, bina login bhi
+  await assertSucceeds(unauthDb.collection("reviews").doc(ALICE_UID).get());
+  await assertSucceeds(
+    unauthDb.collection("reviews").where("status", "==", "approved").get()
+  );
+
+  // Doosra user review hata nahi sakta; apna user hata sakta hai
+  await assertFails(bobDb.collection("reviews").doc(ALICE_UID).delete());
+  await assertSucceeds(aliceDb.collection("reviews").doc(ALICE_UID).delete());
+});

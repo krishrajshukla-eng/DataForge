@@ -157,6 +157,7 @@ import com.example.ui.screens.OwnerDashboardScreen
 import com.example.ui.screens.PracticeScreen
 import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.ResearchFeedScreen
+import com.example.ui.screens.ReviewsSection
 import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
 import com.example.ui.screens.WandaScreen
@@ -1568,6 +1569,7 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
                 )
             }
         }, modifier = Modifier.fillMaxWidth()) { Text(tr("Connect on LinkedIn — Krishraj Shukla")) }
+        ReviewsSection()
     }
 }
 

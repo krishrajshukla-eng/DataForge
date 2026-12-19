@@ -270,7 +270,7 @@ service cloud.firestore {
                         (incoming().plan == 'PRO' && incoming().amount == 499)) &&
                        incoming().transactionId == txnId &&
                        incoming().status == 'pending' &&
-                       incoming().createdAt == request.time;
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time;
       allow update: if isOwnerAdmin() &&
                        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedAt']) &&
                        incoming().status in ['approved', 'rejected'] &&
@@ -353,6 +353,38 @@ service cloud.firestore {
                        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote']) &&
                        incoming().status in ['approved', 'rejected', 'pending'];
       allow delete: if isOwnerAdmin() || (isSignedIn() && existing().userId == request.auth.uid && existing().status == 'pending');
+    }
+
+    // --- USER REVIEWS (asal review, owner jaanch ke baad hi public) ---
+    // Doc id hi userId hai, isliye ek account se ek hi review ja sakta hai
+    // (spam seema rules se pakki hai). Review hamesha pending se shuru hota
+    // hai; approved review sabko dikhta hai, baaki sirf apne user aur
+    // verified owner ko. Approve/reject sirf verified owner admin, aur wo
+    // bhi sirf status (+ reviewedAt) badal sakta hai — review ka text ya
+    // rating owner bhi nahi badal sakta. Koi nakli review nahi: jo dikhta
+    // hai wo asal user ka bheja aur owner ka approve kiya hua hai.
+    match /reviews/{reviewId} {
+      allow get: if isOwnerAdmin() ||
+                    (isSignedIn() && reviewId == request.auth.uid) ||
+                    resource.data.status == 'approved';
+      allow list: if isOwnerAdmin() ||
+                     (isSignedIn() && resource.data.userId == request.auth.uid) ||
+                     resource.data.status == 'approved';
+      allow create: if isSignedIn() &&
+                       reviewId == request.auth.uid &&
+                       incoming().keys().hasOnly(['userId', 'userName', 'rating', 'text', 'status', 'createdAt']) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().userName is string && incoming().userName.size() >= 1 && incoming().userName.size() <= 80 &&
+                       incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5 &&
+                       incoming().text is string && incoming().text.size() >= 1 && incoming().text.size() <= 600 &&
+                       incoming().status == 'pending' &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+      allow update: if isOwnerAdmin() &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedAt']) &&
+                       incoming().status in ['approved', 'rejected', 'pending'] &&
+                       incoming().reviewedAt is timestamp && incoming().reviewedAt <= request.time;
+      allow delete: if isOwnerAdmin() ||
+                       (isSignedIn() && existing().userId == request.auth.uid);
     }
 
     // --- USER PROFILE & PRIVATE SUBCOLLECTIONS ---

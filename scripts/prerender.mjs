@@ -21,7 +21,7 @@ const FEEDS = [
   ["Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"],
   ["Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"],
   ["Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"],
-  ["Business", "India Today", "https://www.indiatoday.in/rss/home"],
+  ["Business", "CNBC Business", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"],
   ["Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"],
   ["Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"],
   ["Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"],

@@ -439,6 +439,7 @@ fun OwnerDashboardScreen(
                 }
                 item { OwnerPremiumQueue() }
                 item { OwnerNewsQueue() }
+                item { OwnerReviewQueue() }
                 item { OwnerUserList(visits = visits, activities = activities) }
             }
 
