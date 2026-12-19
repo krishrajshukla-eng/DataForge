@@ -159,14 +159,14 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
             val javaBin = System.getProperty("java.home") + "/bin/java"
             val cp = compileTask.classpath.files.joinToString(":") { it.absolutePath }
             val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
-            val cmd = listOf(javaBin, "-Xmx2g", "-cp", compilerJar.absolutePath,
-                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
-                "-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect",
-                "-jvm-target", "11") + srcs
-            val proc = ProcessBuilder(cmd).redirectErrorStream(true).start()
+            val argFile = java.io.File("/tmp/diag.args")
+            argFile.writeText((listOf("-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11") + srcs).joinToString("\n"))
+            val proc = ProcessBuilder(listOf(javaBin, "-Xmx2g", "-cp", compilerJar.absolutePath,
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "@/tmp/diag.args"))
+                .redirectErrorStream(true).start()
             var shown = 0
             proc.inputStream.bufferedReader().forEachLine { line ->
-                if (line.contains("error:") && shown < 8) {
+                if ((line.contains("error:") || line.contains("Exception")) && shown < 8) {
                     println("::error::DIAG " + line.replace("%", "%25").take(400))
                     shown++
                 }
