@@ -42,7 +42,7 @@ object SpeechText {
     )
 
     private val techPronunciation = listOf(
-        Regex("(?i)\\bDhiTekhne\\b") to "Data Forge",
+        Regex("(?i)\\bDhiTechne\\b") to "Data Forge",
         Regex("(?i)\\bLeetCode\\b") to "Leet Code",
         Regex("(?i)\\bHackerRank\\b") to "Hacker Rank",
         Regex("(?i)\\bGitHub\\b") to "Git Hub",

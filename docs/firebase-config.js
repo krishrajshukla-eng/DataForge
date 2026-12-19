@@ -1,4 +1,4 @@
-// DhiTekhne website ka Firebase config — EK hi jagah, yahi bharna hai.
+// DhiTechne website ka Firebase config — EK hi jagah, yahi bharna hai.
 //
 // apiKey aur appId Firebase console ke Web app (</> wala) se bhare gaye hain.
 // Poore step FIREBASE-SETUP.md me hain.

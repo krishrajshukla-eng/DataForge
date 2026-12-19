@@ -1,4 +1,4 @@
-# Technical & Security Audit — DhiTekhne (sankshep)
+# Technical & Security Audit — DhiTechne (sankshep)
 
 ## Majbooti
 - Android: Kotlin/Compose, Firebase Auth/Firestore, App Check, signed release, CI test+lint+build.

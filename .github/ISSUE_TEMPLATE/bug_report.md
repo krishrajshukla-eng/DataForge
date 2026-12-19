@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug or unexpected behavior in DhiTekhne
+about: Report a bug or unexpected behavior in DhiTechne
 title: "[BUG] "
 labels: bug
 assignees: krishrajshukla-eng

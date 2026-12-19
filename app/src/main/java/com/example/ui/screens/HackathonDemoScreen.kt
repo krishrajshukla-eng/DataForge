@@ -56,7 +56,7 @@ private val demoSteps = listOf(
     DemoStep(
         emoji = "🎯",
         title = "Problem: padhai bikhri hui hai",
-        body = "Student ke paas videos, notes aur apps sab alag-alag hain. DhiTekhne ek hi jagah roadmap, practice, GATE, career aur motivation jodta hai.",
+        body = "Student ke paas videos, notes aur apps sab alag-alag hain. DhiTechne ek hi jagah roadmap, practice, GATE, career aur motivation jodta hai.",
         judgeLine = "Judge ko bolo: ek app, poora career safar."
     ),
     DemoStep(

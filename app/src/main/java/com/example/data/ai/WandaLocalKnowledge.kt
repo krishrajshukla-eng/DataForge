@@ -10,11 +10,11 @@ package com.example.data.ai
 object WandaLocalKnowledge {
 
     const val GREETING =
-        "Hello, main Wanda, aapki DhiTekhne sathi, aapke career ka bojh halka karne aayi hu."
+        "Hello, main Wanda, aapki DhiTechne sathi, aapke career ka bojh halka karne aayi hu."
 
     fun greeting(lang: String): String = when (lang) {
-        "english" -> "Hello, I'm Wanda, your DhiTekhne helper. How are you doing today?"
-        "hindi" -> "नमस्ते, मैं Wanda हूँ, आपकी DhiTekhne साथी। आप कैसे हैं आज?"
+        "english" -> "Hello, I'm Wanda, your DhiTechne helper. How are you doing today?"
+        "hindi" -> "नमस्ते, मैं Wanda हूँ, आपकी DhiTechne साथी। आप कैसे हैं आज?"
         else -> GREETING
     }
 
@@ -39,9 +39,9 @@ object WandaLocalKnowledge {
             q.length < 40 && containsAny(q, "bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
                 pick("See you soon. Take care!", "फिर मिलेंगे। अपना ख्याल रखिए!", "Phir milenge. Apna khayal rakhna!")
             containsAny(q, "who are you", "your name", "tum kaun ho", "tumhara naam", "तुम कौन हो", "तुम्हारा नाम") ->
-                pick("I'm Wanda, your DhiTekhne helper. Ask me anything — studies, career, or just a chat.",
-                    "मैं Wanda हूँ, आपकी DhiTekhne साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।",
-                    "Main Wanda hu, aapki DhiTekhne sahayak. Kuch bhi poochhiye — padhai, career, ya samanya baatcheet.")
+                pick("I'm Wanda, your DhiTechne helper. Ask me anything — studies, career, or just a chat.",
+                    "मैं Wanda हूँ, आपकी DhiTechne साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।",
+                    "Main Wanda hu, aapki DhiTechne sahayak. Kuch bhi poochhiye — padhai, career, ya samanya baatcheet.")
             q.length < 50 && containsAny(q, "joke", "hasao", "चुटकुला", "हंसाओ") ->
                 pick("Why did the developer go broke? He used up all his cache!",
                     "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!",
@@ -65,7 +65,7 @@ object WandaLocalKnowledge {
 
             containsAny(q, "gate") ->
                 "GATE ke liye teen cheezein: concepts saaf, purane sawaal (PYQ) roz, aur har hafte ek mock test. " +
-                    "DhiTekhne ke Practice section me GATE drills milenge. Galtiyon ki copy banao, wahi sabse tez teacher hai."
+                    "DhiTechne ke Practice section me GATE drills milenge. Galtiyon ki copy banao, wahi sabse tez teacher hai."
 
             containsAny(q, "dsa", "leetcode", "coding", "problem") ->
                 "DSA ka sahi tareeka: pehle array aur string, phir two-pointer aur sliding window, " +
@@ -81,7 +81,7 @@ object WandaLocalKnowledge {
                     "Main yahin hu, bojh baant lo."
 
             containsAny(q, "download", "app", "install") ->
-                "DhiTekhne app ka naya version hamesha GitHub Releases se milta hai. " +
+                "DhiTechne app ka naya version hamesha GitHub Releases se milta hai. " +
                     "Purani debug app ho to ek baar uninstall karke nayi lagana, phir update aaram se lagega."
 
             containsAny(q, "sign in", "login", "account") ->

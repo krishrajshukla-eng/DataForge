@@ -99,7 +99,7 @@ data class ProgressReport(
     fun shareText(): String {
         val starLine = "⭐".repeat(stars) + "☆".repeat(5 - stars)
         val lines = mutableListOf(
-            "Meri DhiTekhne Progress Report",
+            "Meri DhiTechne Progress Report",
             "Star rating: $starLine ($stars/5)"
         )
         quizAccuracyPercent?.let {
@@ -111,7 +111,7 @@ data class ProgressReport(
         strongestTopic?.let {
             lines += "Sabse mazboot topic: ${it.topicTitle} (${it.accuracyPercent}%)"
         }
-        lines += "DhiTekhne par seekh raha hu — career ka bojh halka ho raha hai!"
+        lines += "DhiTechne par seekh raha hu — career ka bojh halka ho raha hai!"
         return lines.joinToString("\n")
     }
 

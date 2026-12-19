@@ -334,7 +334,7 @@ fun WandaScreen(
                                 )
                             )
                             Text(
-                                text = "Aapki DhiTekhne sathi",
+                                text = "Aapki DhiTechne sathi",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

@@ -189,7 +189,7 @@ fun DtLogoMark(modifier: Modifier = Modifier, size: Dp = 34.dp) {
             .graphicsLayer { this.alpha = alpha }
             .clip(RoundedCornerShape(9.dp))
             .background(MaterialTheme.colorScheme.primary)
-            .semantics { contentDescription = "DhiTekhne DT logo" },
+            .semantics { contentDescription = "DhiTechne DT logo" },
         contentAlignment = Alignment.Center
     ) {
         Text(

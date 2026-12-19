@@ -1,16 +1,16 @@
-# DhiTekhne — PPT, Research Paper, Report, Patent aur Publish taiyaari
+# DhiTechne — PPT, Research Paper, Report, Patent aur Publish taiyaari
 
 > Imaandari wala dastavej: jo ban chuka hai wahi likha hai, jo baki hai wo saaf likha hai.
 > Koi jhootha daava nahi. Patent/publish se pehle visheshagya (patent attorney / guide) ki salaah zaroor lo.
 
 ## 1. Project ek line me
-DhiTekhne ek free, open-source learning aur career platform hai (Android app + web) jo
+DhiTechne ek free, open-source learning aur career platform hai (Android app + web) jo
 engineering students ko concept seekhne, asal problem suljhane, project banane aur
 apni pragati dikhane me madad karta hai. Wanda iska Hindi/Hinglish/English bolne wala
 AI sathi hai.
 
 ## 2. PPT ki roop-rekha (12 slide)
-1. Title — DhiTekhne, founder Krishraj Shukla, ek line ka maksad
+1. Title — DhiTechne, founder Krishraj Shukla, ek line ka maksad
 2. Samasya — students ke paas content hai, raasta aur saboot nahi
 3. Hal — Learn, Practice, Career, Refreshment, AI Helper, News ek jagah
 4. Demo — app aur web ke screenshot (asal, bina sajawat ke)
@@ -43,7 +43,7 @@ AI sathi hai.
 - Navinta saaf likho: kaunsi takneeki khaasiyat nayi hai, sirf vichaar patent nahi hota
 - Dastavej: invention disclosure, diagram, kaam karne ka tareeka, daave (claims) ka khaaka
 - Patent attorney se salaah lo; aavedan se pehle public disclosure ki tareekhein note karo
-- Naam/trademark alag hai: DhiTekhne naam ki bheed jaanchi ja chuki hai, trademark khoj alag se karo
+- Naam/trademark alag hai: DhiTechne naam ki bheed jaanchi ja chuki hai, trademark khoj alag se karo
 
 ## 6. Publish taiyaari
 - Paper: conference/journal ki format aur deadline jaancho, plagiarism jaanch karo

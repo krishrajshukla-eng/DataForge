@@ -10,7 +10,7 @@ class SpeechTextTest {
 
     @Test
     fun romanHindiBecomesDevanagari() {
-        val cleaned = SpeechText.clean("Hello, main Wanda, aapki DhiTekhne sathi hu.")
+        val cleaned = SpeechText.clean("Hello, main Wanda, aapki DhiTechne sathi hu.")
         assertTrue(cleaned.contains("मैं"))
         assertTrue(cleaned.contains("आपकी"))
         assertTrue(cleaned.contains("साथी"))

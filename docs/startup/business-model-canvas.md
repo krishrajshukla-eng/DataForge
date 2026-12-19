@@ -1,6 +1,6 @@
-# Business Model Canvas — DhiTekhne
+# Business Model Canvas — DhiTechne
 
-**Positioning:** DhiTekhne — From Learning to Engineering. Practical engineering aur career development platform jahan student concepts seekhte hain, asal problems solve karte hain, projects banate hain aur apni skill dikhate hain.
+**Positioning:** DhiTechne — From Learning to Engineering. Practical engineering aur career development platform jahan student concepts seekhte hain, asal problems solve karte hain, projects banate hain aur apni skill dikhate hain.
 **Audience pehle:** college students, fresh graduates, early-career professionals.
 
 | Hissa | Baat |

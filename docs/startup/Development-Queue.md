@@ -1,4 +1,4 @@
-# DhiTekhne — Development Queue (bacha hua kaam, kram se)
+# DhiTechne — Development Queue (bacha hua kaam, kram se)
 
 Ye queue isliye likhi hai taaki kuch bhool na jaye aur koi nakli daava na ho.
 Usool har kaam par: free/open-source hi, legal hi push, copy/plagiarism bilkul nahi,
@@ -22,7 +22,7 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 
 ## Phir ye (production majbooti)
 
-5. **Naam tay, trademark jaanch baki**: 2026-12-19 ko naam **DhiTekhne** tay hua
+5. **Naam tay, trademark jaanch baki**: 2026-12-19 ko naam **DhiTechne** tay hua
    (Sanskrit Dhi + Greek Techne; purana naam DataForge bheed wala tha). Web jaanch me
    is naam ka koi app/company nahi mila, par ye trademark ka pakka daava nahi hai —
    IP India par asal trademark jaanch aur Play Store/domain jaanch abhi baki hai.
@@ -49,7 +49,7 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 12. README saaf aur halka: screenshot, demo, architecture tasveer, feature checklist —
     bina badha-chadha daava.
 13. Hindi/Hinglish shabdon ka vistaar, accessibility jaanch (contentDescription, contrast).
-14. Store listing taiyaari (Play Store data-safety, privacy) — DhiTekhne naam se, trademark jaanch ke baad.
+14. Store listing taiyaari (Play Store data-safety, privacy) — DhiTechne naam se, trademark jaanch ke baad.
 15. PPT / research paper / report / patent / publish: owner ke kehne par agle saal,
     taiyaari document `PPT-Research-Patent-Ready.md` me hai. Bina asal user ankde ke
     koi number nahi likha jayega.

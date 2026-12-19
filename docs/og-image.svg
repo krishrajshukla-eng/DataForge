@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="DhiTekhne">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="DhiTechne">
   <rect width="1200" height="630" fill="#fdf6ec"/>
   <rect x="70" y="60" width="1060" height="510" rx="36" fill="#ffffff" stroke="#2b2118" stroke-width="3"/>
   <rect x="120" y="115" width="92" height="92" rx="20" fill="#0b1220"/>
@@ -6,7 +6,7 @@
   <path d="M149 143v36h6c8 0 13-7 13-18s-5-18-13-18z" fill="#0b1220"/>
   <path d="M176 138h28v10h-9v38h-10v-38h-9z" fill="#f97316"/>
   <circle cx="205" cy="128" r="5" fill="#facc15"/>
-  <text x="240" y="185" font-family="Verdana, Geneva, sans-serif" font-size="72" font-weight="bold" fill="#2b2118">DhiTekhne</text>
+  <text x="240" y="185" font-family="Verdana, Geneva, sans-serif" font-size="72" font-weight="bold" fill="#2b2118">DhiTechne</text>
   <text x="120" y="320" font-family="Verdana, Geneva, sans-serif" font-size="64" font-weight="bold" fill="#2b2118">Buddhi aur kaushal se</text>
   <text x="120" y="405" font-family="Verdana, Geneva, sans-serif" font-size="64" font-weight="bold" fill="#b45309">apna raasta banao.</text>
   <text x="120" y="490" font-family="Verdana, Geneva, sans-serif" font-size="34" fill="#5b4a3a">Dhi (Sanskrit) + Techne (Greek) · Marg · Kaizen · Lumière</text>

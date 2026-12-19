@@ -1,4 +1,4 @@
-# DhiTekhne Production Rating — pakka mapdand
+# DhiTechne Production Rating — pakka mapdand
 
 Ye document isliye hai taaki koi bhi agent ya insaan jaanche, rating ek jaisi aaye.
 Rating andaze se nahi, neeche wale saboot (evidence) se banti hai. Har hissa 2 number ka hai,
@@ -58,7 +58,7 @@ kul 10. Aadha number tab katega jab shart aadhi poori ho. Saboot na ho to number
   test ka saboot, naam/trademark pakka, store listing taiyaar.
 - Aadha- aadha katega: asal user test na ho; naam/trademark khula ho; payment manual ho.
 - 2026-12-18 ki sthiti: **1** — signed release aur manual UPI Plans chalte hain; asal student
-  tester ka feedback abhi nahi, naam (DhiTekhne bheed wala hai) aur trademark ka faisla khula hai.
+  tester ka feedback abhi nahi, naam (DhiTechne bheed wala hai) aur trademark ka faisla khula hai.
 
 ## Kul rating (2026-12-18)
 

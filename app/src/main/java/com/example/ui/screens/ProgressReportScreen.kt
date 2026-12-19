@@ -178,7 +178,7 @@ fun ProgressReportScreen(
                         onClick = {
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "Meri DhiTekhne Progress Report")
+                                putExtra(Intent.EXTRA_SUBJECT, "Meri DhiTechne Progress Report")
                                 putExtra(Intent.EXTRA_TEXT, report.shareText())
                             }
                             context.startActivity(

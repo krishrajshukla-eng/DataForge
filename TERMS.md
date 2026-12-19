@@ -1,10 +1,10 @@
-# DhiTekhne — Terms of Use
+# DhiTechne — Terms of Use
 
-_Last updated: 18 December 2026. Ye shartein DhiTekhne website aur Android app dono par lagu hain. Saral bhasha me likhi hain taaki har student samajh sake._
+_Last updated: 18 December 2026. Ye shartein DhiTechne website aur Android app dono par lagu hain. Saral bhasha me likhi hain taaki har student samajh sake._
 
-## 1. DhiTekhne kya hai
+## 1. DhiTechne kya hai
 
-DhiTekhne ek practical engineering aur career-learning platform hai — college students, fresh graduates aur early-career engineers ke liye. Isme Field Lab problems, DSA practice, Career Pathway, Refreshment aur Wanda AI helper shamil hain. DhiTekhne open source hai (MIT License); code GitHub par hai.
+DhiTechne ek practical engineering aur career-learning platform hai — college students, fresh graduates aur early-career engineers ke liye. Isme Field Lab problems, DSA practice, Career Pathway, Refreshment aur Wanda AI helper shamil hain. DhiTechne open source hai (MIT License); code GitHub par hai.
 
 ## 2. Free aur paid plans
 
@@ -21,7 +21,7 @@ DhiTekhne ek practical engineering aur career-learning platform hai — college 
 
 ## 4. Koi guarantee nahi
 
-- DhiTekhne seekhne ka platform hai. Hum **naukri, placement, internship, exam rank ya salary ki koi guarantee nahi dete.**
+- DhiTechne seekhne ka platform hai. Hum **naukri, placement, internship, exam rank ya salary ki koi guarantee nahi dete.**
 - Progress certificate tumhare apne abhyaas ka saboot hai — ye kisi university, company ya sanstha ki degree ya praman-patra nahi hai.
 - Career Pathway ke samay-andaaze (weeks) sirf margdarshan hain; asal gati tumhari mehnat aur paristhiti par nirbhar hai.
 - Startup brief ek structured shuruaat hai, vyavsaayik salah ya munafe ki guarantee nahi.
@@ -42,7 +42,7 @@ DhiTekhne ek practical engineering aur career-learning platform hai — college 
 ## 7. Sahi upyog
 
 - Platform ka upyog seekhne ke liye karo. Bot, spam, dusron ka data churana, ya system ko todne ki koshish mana hai.
-- Refreshment ki seekh hamare apne shabdon me hai, kisi ke quote nahi. Gaane sirf YouTube search links se khulte hain — DhiTekhne koi copyrighted gaana ya photo host nahi karta. Tum bhi platform par copyrighted samagri mat daalo.
+- Refreshment ki seekh hamare apne shabdon me hai, kisi ke quote nahi. Gaane sirf YouTube search links se khulte hain — DhiTechne koi copyrighted gaana ya photo host nahi karta. Tum bhi platform par copyrighted samagri mat daalo.
 - Mind Chill (breathing, eye rest, stretch) aam aaram ke tareeke hain, **medical salah nahi**. Dard ya takleef ho to roko aur doctor se poochho.
 
 ## 8. Badlaav aur sampark
