@@ -31,6 +31,9 @@ import kotlinx.coroutines.withContext
 
 private const val AUTH_TAG = "Auth"
 
+// Ek baar me ek hi Google login koshish — dohra tap do sheet nahi kholega.
+private val googleSignInInProgress = java.util.concurrent.atomic.AtomicBoolean(false)
+
 tailrec fun Context?.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
@@ -75,12 +78,15 @@ fun onGoogleSignInClicked(
     scope: CoroutineScope,
     onAuthCancelled: () -> Unit = {}
 ) {
+    if (!googleSignInInProgress.compareAndSet(false, true)) return
     val activity = context.findActivity() ?: run {
+        googleSignInInProgress.set(false)
         onAuthError("Google sign-in could not be opened. Please restart the app and try again.")
         return
     }
     val clientId = BuildConfig.DEFAULT_WEB_CLIENT_ID
     if (clientId.isBlank()) {
+        googleSignInInProgress.set(false)
         onAuthError(
             "Google Sign-In is not configured in this build: " +
                 "DEFAULT_WEB_CLIENT_ID is missing. See README > Firebase Configuration."
@@ -105,23 +111,30 @@ fun onGoogleSignInClicked(
                 Firebase.auth.signInWithCredential(
                     GoogleAuthProvider.getCredential(token, null)
                 ).await()
+                googleSignInInProgress.set(false)
                 onAuthSuccess()
             } else {
+                googleSignInInProgress.set(false)
                 onAuthError("Google sign-in was not completed. Please tap the Google button again.")
             }
         } catch (e: GetCredentialCancellationException) {
+            googleSignInInProgress.set(false)
             Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
             onAuthCancelled()
         } catch (e: CancellationException) {
+            googleSignInInProgress.set(false)
             throw e
         } catch (e: Exception) {
+            googleSignInInProgress.set(false)
             Log.e(AUTH_TAG, "Google Sign-In failed", e)
-            val m = e.message.orEmpty().lowercase()
+            val m = (e.message.orEmpty() + " " + e.javaClass.simpleName).lowercase()
             onAuthError(
                 when {
-                    "token" in m || "credential" in m ->
-                        "Google sign-in could not be verified. Please check your connection and try again. Your account is safe."
+                    "nocredential" in m || "no credential" in m ->
+                        "Is phone par Google account nahi mila. Phone Settings me Google account jodo, ya email se account banao."
                     "network" in m -> "Network issue. Please check your connection and try again."
+                    "token" in m || "credential" in m || "provider" in m || "configuration" in m ->
+                        "Google sign-in abhi jaanch me atka hai. Thodi der baad ek baar phir koshish karo, ya email se login karo. Tumhara account surakshit hai."
                     else -> "Google sign-in was not completed. Please try again."
                 }
             )

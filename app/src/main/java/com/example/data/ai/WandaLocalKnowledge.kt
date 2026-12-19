@@ -12,21 +12,34 @@ object WandaLocalKnowledge {
     const val GREETING =
         "Hello, main Wanda, aapki DhiTekhne sathi, aapke career ka bojh halka karne aayi hu."
 
-    fun greeting(lang: String): String = when (lang) {
-        "english" -> "Hello, I'm Wanda, your DhiTekhne helper. How are you doing today?"
-        "hindi" -> "नमस्ते, मैं Wanda हूँ, आपकी DhiTekhne साथी। आप कैसे हैं आज?"
-        else -> GREETING
+    /** User ka pehla naam — Wanda naam lekar bulati hai, jaise "How are you, Wasim?" */
+    fun firstName(displayName: String?): String =
+        displayName.orEmpty().trim().split(Regex("\\s+")).firstOrNull()
+            ?.take(30).orEmpty()
+
+    fun greeting(lang: String, displayName: String? = null): String {
+        val name = firstName(displayName)
+        return when (lang) {
+            "english" -> if (name.isBlank())
+                "Hello, I'm Wanda, your DhiTekhne helper. How are you doing today?"
+            else "Hello $name, I'm Wanda, your DhiTekhne helper. How are you, $name?"
+            "hindi" -> if (name.isBlank())
+                "नमस्ते, मैं Wanda हूँ, आपकी DhiTekhne साथी। आप कैसे हैं आज?"
+            else "नमस्ते $name, मैं Wanda हूँ, आपकी DhiTekhne साथी। आप कैसे हैं, $name?"
+            else -> if (name.isBlank()) GREETING
+            else "Hello $name, main Wanda, aapki DhiTekhne sathi. Kaise hain aap, $name?"
+        }
     }
 
     /** Pehli baar khulne par greeting + follow-up, chuni hui bhasha me hi. */
-    fun welcome(lang: String): String = greeting(lang) + " " + when (lang) {
+    fun welcome(lang: String, displayName: String? = null): String = greeting(lang, displayName) + " " + when (lang) {
         "english" -> "Ask me about studies, coding, GATE, career or motivation — type, or tap the mic and speak."
         "hindi" -> "पढ़ाई, coding, GATE, career या प्रेरणा — जो चाहें पूछिए, लिखकर या mic दबाकर बोलकर।"
         else -> "Padhai, coding, GATE, career ya motivation — jo chaho poochho, likh kar ya mic dabakar bol kar."
     }
 
     /** Chat clear karne ke baad ki nayi shuruaat, chuni hui bhasha me hi. */
-    fun freshStart(lang: String): String = greeting(lang) + " " + when (lang) {
+    fun freshStart(lang: String, displayName: String? = null): String = greeting(lang, displayName) + " " + when (lang) {
         "english" -> "Tell me, what would you like to lighten today?"
         "hindi" -> "बताइए, आज क्या हलका करना है?"
         else -> "Batao, aaj kya halka karna hai?"
@@ -106,19 +119,21 @@ object WandaLocalKnowledge {
     }
 
     /** Aam baatcheet ka seedha dost-jaisa jawab, bina lecture. Null = padhai wala sawal. */
-    fun casualAnswer(rawQuestion: String, lang: String = "hinglish"): String? {
+    fun casualAnswer(rawQuestion: String, lang: String = "hinglish", displayName: String? = null): String? {
+        val name = firstName(displayName)
+        val namePart = if (name.isBlank()) "" else ", $name"
         val q = rawQuestion.trim().lowercase()
         fun pick(en: String, hi: String, hg: String) =
             if (lang == "english") en else if (lang == "hindi") hi else hg
         return when {
             q.length < 60 && containsAny(q, "how are you", "how r u", "how's it going", "kya haal", "kaise ho", "kaisi ho", "क्या हाल", "कैसे हो", "कैसी हो") ->
-                pick("I'm doing well, thank you! How are you doing today?",
-                    "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं आज?",
-                    "Main theek hu, dhanyavaad! Aap kaise hain aaj?")
+                pick("I'm doing well, thank you! How are you$namePart?",
+                    "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं$namePart?",
+                    "Main theek hu, dhanyavaad! Aap kaise hain$namePart?")
             q.trimEnd('.', '!', ' ') in listOf("hi", "hello", "hey", "namaste", "नमस्ते", "good morning", "good afternoon", "good evening", "hi wanda", "hello wanda") ->
-                pick("Hello! I'm Wanda. How are you doing today?",
-                    "नमस्ते! मैं Wanda हूँ। आप कैसे हैं आज?",
-                    "Hello! Main Wanda hu. Aap kaise hain aaj?")
+                pick("Hello$namePart! I'm Wanda. How are you$namePart?",
+                    "नमस्ते$namePart! मैं Wanda हूँ। आप कैसे हैं$namePart?",
+                    "Hello$namePart! Main Wanda hu. Aap kaise hain$namePart?")
             q.length < 30 && (q.startsWith("thank") || q.startsWith("shukriya") || q.startsWith("dhanyavaad") || q.startsWith("धन्यवाद") || q.startsWith("शुक्रिया")) && !containsAny(q, "samjhao", "batao", "explain", "seekhna") ->
                 pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Dhanyavaad! Madad karke khushi hui.")
             q.trimEnd('.', '!', ' ') in listOf("bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
@@ -137,8 +152,8 @@ object WandaLocalKnowledge {
         }
     }
 
-    fun answer(rawQuestion: String, lang: String = "hinglish"): String {
-        casualAnswer(rawQuestion, lang)?.let { return it }
+    fun answer(rawQuestion: String, lang: String = "hinglish", displayName: String? = null): String {
+        casualAnswer(rawQuestion, lang, displayName)?.let { return it }
         val q = rawQuestion.lowercase()
         if (lang == "english") return englishAnswer(q)
         if (lang == "hindi") return hindiAnswer(q)

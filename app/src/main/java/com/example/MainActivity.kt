@@ -13,12 +13,15 @@ import android.content.ClipboardManager
 import android.content.ClipData
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.rememberBreathingScale
@@ -30,6 +33,7 @@ import com.example.ui.components.DtLogoMark
 import com.example.ui.components.LiveBadge
 import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -150,6 +154,10 @@ import com.example.data.firebase.configureAppCheck
 import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
 import com.example.ui.screens.AuthScreen
+import com.example.ui.screens.ProfileSetupScreen
+import com.example.ui.screens.pendingPersonalProfile
+import com.example.ui.screens.personalProfileDoneLocally
+import com.example.ui.screens.savePersonalProfile
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
 import com.example.ui.screens.LibraryScreen
@@ -294,6 +302,41 @@ private fun AppNavigation(
     if (user == null) {
         AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
     } else {
+        // Personal account poora hue bina app nahi khulta (Insta jaisa):
+        // naam + umar pehle, phir andar. Password kabhi manga/dikhaya nahi jata.
+        val gateContext = androidx.compose.ui.platform.LocalContext.current
+        var profileState by remember(user.uid) { mutableStateOf("checking") }
+        LaunchedEffect(user.uid) {
+            val pending = pendingPersonalProfile(gateContext, user.uid)
+            if (pending != null) {
+                savePersonalProfile(gateContext, pending.first, pending.second) { profileState = "done" }
+            } else if (personalProfileDoneLocally(gateContext, user.uid)) {
+                profileState = "done"
+            } else {
+                try {
+                    val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                        .collection("users").document(user.uid).get().await()
+                    val age = snap.getLong("age") ?: 0L
+                    val name = snap.getString("displayName").orEmpty()
+                    profileState = if (snap.exists() && age in 5..120 && name.isNotBlank()) "done" else "needed"
+                } catch (e: Exception) {
+                    profileState = "needed"
+                }
+            }
+        }
+        if (profileState == "checking") {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(tr("Tumhara account khul raha hai..."), style = MaterialTheme.typography.titleMedium)
+            }
+            return
+        }
+        if (profileState == "needed") {
+            ProfileSetupScreen(
+                initialName = user.displayName.orEmpty(),
+                onDone = { profileState = "done" }
+            )
+            return
+        }
         val uid = user.uid
         val userEmail = user.email.orEmpty()
         // STRICT OWNER GATE: User/Owner mode switcher ONLY exists for verified krishrajshukla@gmail.com
@@ -1084,6 +1127,105 @@ private fun DhiTekhneMainShell(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    // Telegram jaisa gol avatar: apni photo lagao, badlo ya hatao.
+                    // Photo chhoti (256px) karke khud ke account profile me rehti
+                    // hai, isliye web par lagayi photo app me bhi dikhti hai.
+                    val photoPrefs = androidx.compose.runtime.remember {
+                        context.getSharedPreferences("df_profile", android.content.Context.MODE_PRIVATE)
+                    }
+                    var photoData by rememberSaveable {
+                        mutableStateOf(profile?.photoData?.takeIf { it.isNotBlank() }
+                            ?: photoPrefs.getString("photoData", "") ?: "")
+                    }
+                    LaunchedEffect(profile?.photoData) {
+                        val remote = profile?.photoData.orEmpty()
+                        if (remote.isNotBlank() && remote != photoData) {
+                            photoData = remote
+                            photoPrefs.edit().putString("photoData", remote).apply()
+                        }
+                    }
+                    fun savePhoto(dataUrl: String) {
+                        photoData = dataUrl
+                        photoPrefs.edit().putString("photoData", dataUrl).apply()
+                        dhiTekhneFirestore(context).collection("users").document(currentUserId)
+                            .update(mapOf("photoData" to dataUrl,
+                                "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()))
+                    }
+                    val photoPicker = rememberLauncherForActivityResult(
+                        ActivityResultContracts.GetContent()
+                    ) { uri ->
+                        if (uri != null) {
+                            try {
+                                val input = context.contentResolver.openInputStream(uri)
+                                val original = android.graphics.BitmapFactory.decodeStream(input)
+                                input?.close()
+                                if (original != null) {
+                                    val side = minOf(original.width, original.height)
+                                    val cropped = android.graphics.Bitmap.createBitmap(
+                                        original, (original.width - side) / 2, (original.height - side) / 2, side, side
+                                    )
+                                    val small = android.graphics.Bitmap.createScaledBitmap(cropped, 256, 256, true)
+                                    val out = java.io.ByteArrayOutputStream()
+                                    small.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, out)
+                                    val encoded = android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)
+                                    savePhoto("data:image/jpeg;base64," + encoded)
+                                    Toast.makeText(context, tr("Photo lag gayi — avatar ab tumhari photo dikhayega."), Toast.LENGTH_LONG).show()
+                                }
+                            } catch (e: Exception) {
+                                Toast.makeText(context, tr("Photo nahi lagi. Doosri photo chun kar koshish karo."), Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        val photoBitmap = androidx.compose.runtime.remember(photoData) {
+                            try {
+                                if (photoData.startsWith("data:image")) {
+                                    val bytes = android.util.Base64.decode(photoData.substringAfter(","), android.util.Base64.DEFAULT)
+                                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                                } else null
+                            } catch (e: Exception) { null }
+                        }
+                        if (photoBitmap != null) {
+                            Image(
+                                bitmap = photoBitmap.asImageBitmap(),
+                                contentDescription = tr("Meri profile photo"),
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .testTag("profile_photo_avatar")
+                            )
+                        } else {
+                            Box(
+                                modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .testTag("profile_photo_avatar"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = (profile?.displayName ?: userDisplayName).trim()
+                                        .split(" ").mapNotNull { it.firstOrNull() }.take(2)
+                                        .joinToString("").uppercase().ifBlank { "DT" },
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Button(onClick = { photoPicker.launch("image/*") }, modifier = Modifier.testTag("profile_photo_change")) {
+                                Text(tr(if (photoData.isBlank()) "Apni photo lagao" else "Photo badlo"))
+                            }
+                            if (photoData.isNotBlank()) {
+                                OutlinedButton(onClick = { savePhoto("") }, modifier = Modifier.testTag("profile_photo_remove")) {
+                                    Text(tr("Photo hatao"))
+                                }
+                            }
+                        }
+                    }
+                    Text(
+                        tr("Photo sirf tumhare account me rehti hai aur web-app dono par dikhti hai. Share karne par photo nahi jati."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Text(
                         // User ka naam asal roop me — dictionary-translate mat karo.
                         text = profile?.displayName ?: userDisplayName,
@@ -1597,13 +1739,37 @@ private fun PlansSection(
     var checkoutMethod by rememberSaveable { mutableStateOf("UPI") }
     var showRazorpayDemo by rememberSaveable { mutableStateOf(false) }
     var demoMessage by rememberSaveable { mutableStateOf("") }
+    // Apna gateway: QR baar-baar nahi dikhta. "Bhugtan karo" dabane par hi
+    // chuni rakam ka QR 10 minute ke liye sakriya hota hai, phir khud band.
+    var paySessionStartedAt by rememberSaveable { mutableLongStateOf(0L) }
+    var paySessionPlan by rememberSaveable { mutableStateOf("") }
+    var paySessionAmount by rememberSaveable { mutableIntStateOf(0) }
+    var paySessionMessage by rememberSaveable { mutableStateOf("") }
+    var payNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val paySessionActive = com.example.data.firebase.PaymentGatewayPolicy
+        .isSessionActive(paySessionStartedAt, payNowMs)
+    LaunchedEffect(paySessionStartedAt) {
+        while (paySessionStartedAt > 0L) {
+            payNowMs = System.currentTimeMillis()
+            if (!com.example.data.firebase.PaymentGatewayPolicy.isSessionActive(paySessionStartedAt, payNowMs)) {
+                paySessionStartedAt = 0L
+                paySessionMessage = "QR ka 10 minute poora ho gaya — QR band kar diya gaya hai. Naya QR chahiye to Bhugtan karo phir se dabao."
+                break
+            }
+            kotlinx.coroutines.delay(500)
+        }
+    }
+    fun stopPaySession(message: String = "") {
+        if (paySessionStartedAt > 0L) paySessionMessage = message
+        paySessionStartedAt = 0L
+    }
     fun openUpi(amount: Int, planName: String) {
         payPlan = planName
-        val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DhiTekhne%20" + planName.substringBefore(" "))
+        val uri = Uri.parse(com.example.data.firebase.PaymentGatewayPolicy.upiUri(amount, planName.substringBefore(" ")))
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: Exception) {
-            Toast.makeText(context, tr("No UPI app found. Please scan the QR code on the website or copy the UPI ID."), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, tr("No UPI app found. QR scan karo ya UPI ID copy karo."), Toast.LENGTH_LONG).show()
         }
     }
     Column(
@@ -1672,6 +1838,7 @@ private fun PlansSection(
                     Button(onClick = {
                         if (com.example.data.firebase.PremiumPolicy.isValidCoupon(couponInput)) {
                             couponApplied = true
+                            stopPaySession("Coupon badal gaya — purana QR band kar diya gaya hai. Bhugtan karo dabane par nayi rakam ka QR aayega.")
                             couponMessage = "Coupon lag gaya — Premium ab ₹149, Pro ab ₹399. UPI button se kam rakam hi bhejo."
                         } else {
                             couponMessage = "Ye coupon code sahi nahi laga — keemat wahi hai. Code jaanch kar phir koshish karo."
@@ -1680,6 +1847,7 @@ private fun PlansSection(
                 } else {
                     OutlinedButton(onClick = {
                         couponApplied = false
+                        stopPaySession("Coupon badal gaya — purana QR band kar diya gaya hai. Bhugtan karo dabane par nayi rakam ka QR aayega.")
                         couponInput = ""
                         couponMessage = "Coupon hat gaya — keemat Premium ₹199, Pro ₹499 hai."
                     }, modifier = Modifier.fillMaxWidth()) { Text(tr("Coupon hatao")) }
@@ -1706,18 +1874,18 @@ private fun PlansSection(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("Premium", "Pro").forEach { plan ->
                         if (checkoutPlan == plan) {
-                            Button(onClick = { checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
+                            Button(onClick = { if (checkoutPlan != plan) stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
                         } else {
-                            OutlinedButton(onClick = { checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
+                            OutlinedButton(onClick = { if (checkoutPlan != plan) stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
                         }
                     }
                 }
                 Text(tr("Bhugtan ka tareeka"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 listOf("UPI (asal)" to "UPI", "Card — Razorpay DEMO" to "CARD", "Netbanking — Razorpay DEMO" to "NETBANKING").forEach { (label, value) ->
                     if (checkoutMethod == value) {
-                        Button(onClick = { checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
+                        Button(onClick = { if (checkoutMethod != value) stopPaySession("Bhugtan ka tareeka badal gaya — purana QR band kar diya gaya hai."); checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
                     } else {
-                        OutlinedButton(onClick = { checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
+                        OutlinedButton(onClick = { if (checkoutMethod != value) stopPaySession("Bhugtan ka tareeka badal gaya — purana QR band kar diya gaya hai."); checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
                     }
                 }
                 val listPrice = if (checkoutPlan == "Pro") 499 else 199
@@ -1728,14 +1896,81 @@ private fun PlansSection(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
+                Text(
+                    tr("QR yahan hamesha nahi dikhta. Bhugtan karo dabane par hi chuni rakam ka QR 10 minute ke liye sakriya hoga."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 Button(onClick = {
                     if (checkoutMethod == "UPI") {
-                        openUpi(total, checkoutPlan + " ₹" + total)
+                        paySessionPlan = checkoutPlan
+                        paySessionAmount = total
+                        payPlan = checkoutPlan + " ₹" + total
+                        paySessionMessage = ""
+                        payNowMs = System.currentTimeMillis()
+                        paySessionStartedAt = payNowMs
                     } else {
+                        stopPaySession()
                         showRazorpayDemo = true
                         demoMessage = ""
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Bhugtan karo")) }
+                }, modifier = Modifier.fillMaxWidth().testTag("pay_now_button")) { Text(tr("Bhugtan karo")) }
+                if (paySessionMessage.isNotBlank() && !paySessionActive) {
+                    Text(tr(paySessionMessage), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                }
+                if (paySessionActive) {
+                    val qrBitmap = remember(paySessionStartedAt, paySessionAmount, paySessionPlan) {
+                        try {
+                            val matrix = com.google.zxing.qrcode.QRCodeWriter().encode(
+                                com.example.data.firebase.PaymentGatewayPolicy.upiUri(paySessionAmount, paySessionPlan),
+                                com.google.zxing.BarcodeFormat.QR_CODE, 720, 720
+                            )
+                            val bmp = android.graphics.Bitmap.createBitmap(720, 720, android.graphics.Bitmap.Config.ARGB_8888)
+                            for (x in 0 until 720) for (y in 0 until 720) {
+                                bmp.setPixel(x, y, if (matrix[x, y]) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
+                            }
+                            bmp
+                        } catch (e: Exception) { null }
+                    }
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().testTag("pay_qr_session"),
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                tr(paySessionPlan + " — ₹" + paySessionAmount + " ka QR sakriya hai"),
+                                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                tr("Bacha samay: " + com.example.data.firebase.PaymentGatewayPolicy.countdownText(paySessionStartedAt, payNowMs)),
+                                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black,
+                                modifier = Modifier.testTag("pay_qr_countdown")
+                            )
+                            Text(
+                                tr("Chuni rakam QR me band hai — khud rakam mat likho. Bhugtan se pehle naam jaancho: KRISHRAJ SHUKLA."),
+                                style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center
+                            )
+                            if (qrBitmap != null) {
+                                Image(bitmap = qrBitmap.asImageBitmap(), contentDescription = tr("UPI QR code"), modifier = Modifier.size(260.dp))
+                            }
+                            Button(onClick = { openUpi(paySessionAmount, paySessionPlan + " ₹" + paySessionAmount) }, modifier = Modifier.fillMaxWidth()) {
+                                Text(tr("UPI app me ₹" + paySessionAmount + " bhugtan karo"))
+                            }
+                            OutlinedButton(onClick = {
+                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", com.example.data.firebase.PaymentGatewayPolicy.UPI_ID))
+                                Toast.makeText(context, tr("UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA."), Toast.LENGTH_LONG).show()
+                            }, modifier = Modifier.fillMaxWidth()) { Text(tr("Copy UPI ID")) }
+                            OutlinedButton(onClick = { stopPaySession("QR band kar diya gaya hai.") }, modifier = Modifier.fillMaxWidth()) { Text(tr("QR band karo")) }
+                        }
+                    }
+                }
                 OutlinedButton(onClick = {
                     val subject = Uri.encode("DhiTekhne purchase jaankari — " + checkoutPlan + " ₹" + total + if (checkoutMethod == "UPI") "" else " (DEMO)")
                     val bodyText = Uri.encode(
@@ -1796,10 +2031,10 @@ private fun PlansSection(
                     Text(tr(body), style = MaterialTheme.typography.bodyMedium)
                     Text(tr(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                     if (title.startsWith("Premium")) {
-                        Button(onClick = { openUpi(premiumAmount, "Premium ₹" + premiumAmount) }, modifier = Modifier.fillMaxWidth()) { Text(tr(if (couponApplied) "UPI se Premium ₹149 bhejo" else "UPI se Premium ₹199 bhejo")) }
+                        Button(onClick = { stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = "Premium"; checkoutMethod = "UPI" }, modifier = Modifier.fillMaxWidth()) { Text(tr("Premium chuno — upar Bhugtan karo dabao")) }
                     }
                     if (title.startsWith("Pro")) {
-                        Button(onClick = { openUpi(proAmount, "Pro ₹" + proAmount) }, modifier = Modifier.fillMaxWidth()) { Text(tr(if (couponApplied) "UPI se Pro ₹399 bhejo" else "UPI se Pro ₹499 bhejo")) }
+                        Button(onClick = { stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = "Pro"; checkoutMethod = "UPI" }, modifier = Modifier.fillMaxWidth()) { Text(tr("Pro chuno — upar Bhugtan karo dabao")) }
                     }
                 }
             }
@@ -1813,17 +2048,11 @@ private fun PlansSection(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Submit your transaction ID after payment"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    tr("The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
+                    tr("Upar Bhugtan karo dabane par chuni rakam ka QR sirf 10 minute ke liye sakriya hota hai; UPI app me bhi wahi rakam bhari milti hai. Please verify the payee name before paying: KRISHRAJ SHUKLA. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Text(tr("UPI ID: shuklakrishraj@nyes"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(tr(if (couponApplied) "Ye ID apne UPI app me daal kar bhi Premium ₹149 / Pro ₹399 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena." else "Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedButton(onClick = {
-                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", "shuklakrishraj@nyes"))
-                    Toast.makeText(context, tr("UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA."), Toast.LENGTH_LONG).show()
-                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Copy UPI ID")) }
+                Text(tr("UPI ID aur QR sirf Bhugtan karo dabane ke baad 10 minute ke liye dikhte hain — baar-baar nahi."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text(tr("Plan")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text(tr("Your account email")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = payTxn, onValueChange = { payTxn = it }, label = { Text(tr("UPI transaction / UTR ID")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -1883,6 +2112,157 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(tr("Contact Us: live79584@gmail.com"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+        Text(tr("Har field ke Telegram channel — asal public link"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(
+            tr("Jo field chahiye, usi ka channel yahin se kholo — Data Science, AI, Python, GATE, Coding, Hackathon aur Jobs. Ye channel DhiTekhne ke nahi hain; link jaanch kar diye gaye asal public link hain. Job/internship ke liye paisa kabhi mat do aur apply se pehle company ki official website par jaancho."),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Data Science"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Data Science by ODS.ai"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/opendatascience"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/opendatascience"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("AI / Machine Learning"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("KDnuggets"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("AI, ML aur Data Science ke naye trend aur seekhne wale article."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/KDnuggets"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/KDnuggets"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Python"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Python / Django"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("Python aur Django ke upyogi post aur sansadhan."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/pythonl"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/pythonl"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("GATE CS/DA"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Gate Smashers"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("GATE CS/DA ki taiyaari, lecture aur update."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/gatesmashersofficial"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/gatesmashersofficial"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("GATE"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("GATE Wallah official"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("GATE update, notes, strategy aur live session."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/gatewallah_official"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/gatewallah_official"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("GATE CS/DA"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("GO Classes"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("GATE CS/DA test, DPP aur taiyaari update."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/goclasses_cse"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/goclasses_cse"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Coding / DSA"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Learn programming with CodeChef"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("CodeChef ke course, practice path aur contest update — official group."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/learncpwithcodechef"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/learncpwithcodechef"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Hackathon"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("WeMakeDevs"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("Hackathon aur developer event ki khabar, khaaskar Bharat me."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/WeMakeDevs"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/WeMakeDevs"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Jobs / Internships"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Jobs and Internships India"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/jobsandinternshipsindia"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/jobsandinternshipsindia"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+
         Text(
             tr("Jawab kab milega? Aam taur par 2–3 kaam wale din me jawab dene ki koshish karte hain. Ye pakka vaada nahi hai — chhoti team hai, par har sandesh padha jata hai."),
             style = MaterialTheme.typography.bodyLarge
@@ -2294,9 +2674,10 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                 OutlinedTextField(
                                     value = botInput,
                                     onValueChange = {
-                                        botInput = it.filter { ch -> ch.isDigit() }.take(3); botMsg = null
-                                        // Sahi jawab + tick = turant aage, alag click ka intezaar nahi.
-                                        if (botTick && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
+                                        val newValue = it.filter { ch -> ch.isDigit() }.take(3)
+                                        botInput = newValue; botMsg = null
+                                        // Tick aur sum kisi bhi kram me — sahi jawab + tick = turant aage.
+                                        if (botTick && newValue.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
                                     },
                                     label = { Text(trf("Sum: %1\$s = ?", botLabel)) },
                                     singleLine = true,

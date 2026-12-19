@@ -205,7 +205,7 @@ class DhiTekhneViewModel(
                 id = "welcome_wanda",
                 isUser = false,
                 // Chuni hui bhasha (L10n) ke hisaab se greeting + follow-up.
-                text = WandaLocalKnowledge.welcome(L10n.lang)
+                text = WandaLocalKnowledge.welcome(L10n.lang, com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.displayName)
             )
         )
     )
@@ -423,7 +423,7 @@ class DhiTekhneViewModel(
         _wandaMessages.value = _wandaMessages.value +
             AiChatMessage(id = UUID.randomUUID().toString(), isUser = true, text = trimmed)
         _wandaStreamingText.value = null
-        val casual = WandaLocalKnowledge.casualAnswer(trimmed, wandaLang)
+        val casual = WandaLocalKnowledge.casualAnswer(trimmed, wandaLang, com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.displayName)
         if (casual != null) {
             _wandaMessages.value = _wandaMessages.value +
                 AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = casual)
@@ -476,11 +476,11 @@ class DhiTekhneViewModel(
                 // to use (ya doosri bhasha ka extra jawab) bilkul mat
                 // dikhao — usi bhasha ka on-device jawab dikhao.
                 val finalReply = when {
-                    reply.isEmpty() -> WandaLocalKnowledge.answer(trimmed, wandaLang)
+                    reply.isEmpty() -> WandaLocalKnowledge.answer(trimmed, wandaLang, com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.displayName)
                     WandaLocalKnowledge.matchesLanguage(reply, wandaLang) -> reply
                     else -> {
                         Log.w(TAG, "Wanda online reply failed language gate for $wandaLang, using local answer")
-                        WandaLocalKnowledge.answer(trimmed, wandaLang)
+                        WandaLocalKnowledge.answer(trimmed, wandaLang, com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.displayName)
                     }
                 }
                 _wandaMessages.value = _wandaMessages.value +
@@ -500,7 +500,7 @@ class DhiTekhneViewModel(
                             "hindi" -> "सच कहूँ तो: अभी मैं अपने DhiTekhne ज्ञान से जवाब दे रही हूँ। "
                             else -> "Ek baat imaandari se: abhi main apne DhiTekhne gyaan se jawab de rahi hu. "
                         }
-                    }) + WandaLocalKnowledge.answer(trimmed, wandaLang)
+                    }) + WandaLocalKnowledge.answer(trimmed, wandaLang, com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.displayName)
                 )
             } finally {
                 _wandaStreamingText.value = null
@@ -516,7 +516,7 @@ class DhiTekhneViewModel(
             AiChatMessage(
                 id = "welcome_wanda_reset",
                 isUser = false,
-                text = WandaLocalKnowledge.freshStart(L10n.lang)
+                text = WandaLocalKnowledge.freshStart(L10n.lang, com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.displayName)
             )
         )
     }

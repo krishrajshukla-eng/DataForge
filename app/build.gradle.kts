@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.dataforge.qrxmvd"
     minSdk = 24
     targetSdk = 36
-    versionCode = 31
-    versionName = "1.9.9"
+    versionCode = 32
+    versionName = "2.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -121,6 +121,7 @@ dependencies {
   implementation(libs.androidx.credentials)
   implementation(libs.androidx.credentials.play.services)
   implementation(libs.googleid)
+  implementation(libs.zxing.core) // QR banana (Apache-2.0, free/open-source)
   implementation(libs.firebase.appcheck.recaptcha)
   debugImplementation(libs.firebase.appcheck.debug)
   implementation(libs.kotlinx.coroutines.android)

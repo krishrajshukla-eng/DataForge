@@ -100,9 +100,17 @@ fun AuthScreen(
     var isLoading by remember { mutableStateOf(false) }
     var isCheckingSession by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    // Personal account pehle, app baad me (Insta jaisa): naya user naam,
+    // umar, email aur password se account banata hai, tabhi andar jata hai.
+    var authMode by remember { mutableStateOf("register") }
     var regName by remember { mutableStateOf("") }
+    var regAge by remember { mutableStateOf("") }
     var regEmail by remember { mutableStateOf("") }
+    // Password sirf is screen ki yaad me, hamesha chhupa (dots), koshish ke
+    // baad saaf. Kabhi dikhaya, save ya log nahi hota — Firebase Auth hi
+    // use surakshit rakhta hai.
     var regPassword by remember { mutableStateOf("") }
+    var regConfirm by remember { mutableStateOf("") }
 
     // Simple on-device math check: a UX speed bump against casual automation only.
     // It is NOT server-verified security; real bot protection is Firebase App Check
@@ -259,14 +267,7 @@ fun AuthScreen(
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clickable {
-                                        if (!humanVerified) {
-                                            robotCheckboxChecked = !robotCheckboxChecked
-                                            botError = null
-                                        }
-                                    }
+                                modifier = Modifier.weight(1f)
                             ) {
                                 Checkbox(
                                     checked = humanVerified || robotCheckboxChecked,
@@ -307,7 +308,7 @@ fun AuthScreen(
                             )
                         }
 
-                        if (robotCheckboxChecked && !humanVerified) {
+                        if (!humanVerified) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -316,10 +317,11 @@ fun AuthScreen(
                                 OutlinedTextField(
                                     value = challengeInput,
                                     onValueChange = {
-                                        challengeInput = it.filter { ch -> ch.isDigit() }.take(3)
+                                        val newValue = it.filter { ch -> ch.isDigit() }.take(3)
+                                        challengeInput = newValue
                                         botError = null
-                                        // Sahi jawab likhte hi jaanch poori — Verify click ka intezaar nahi.
-                                        if (robotCheckboxChecked && challengeInput.trim().toIntOrNull() == expectedSum && lockLeftSec == 0) {
+                                        // Tick aur sum kisi bhi kram me — sahi jawab likhte hi jaanch poori.
+                                        if (robotCheckboxChecked && newValue.trim().toIntOrNull() == expectedSum && lockLeftSec == 0) {
                                             humanVerified = true
                                             botFails = 0
                                             errorMessage = null
@@ -487,81 +489,104 @@ fun AuthScreen(
                         GoogleGMark()
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = tr(if (humanVerified) "Sign in with Google" else "Verify to continue with Google"),
+                            text = tr("Sign in with Google"),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
                         )
                     }
                 }
 
-                Text(tr("Email se login ya naya account"), style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
+                if (!humanVerified) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(tr("Pehle upar tick aur sum poora karo — phir ek hi baar me login hoga."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
+                }
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(tr("Apna personal account banao, phir app khulega"), style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text(tr("Full name")) }, modifier = Modifier.fillMaxWidth())
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    if (authMode == "register") {
+                        Button(onClick = { authMode = "register" }, modifier = Modifier.weight(1f)) { Text(tr("Naya account")) }
+                        OutlinedButton(onClick = { authMode = "login"; regPassword = ""; regConfirm = "" }, modifier = Modifier.weight(1f)) { Text(tr("Login")) }
+                    } else {
+                        OutlinedButton(onClick = { authMode = "register"; regPassword = ""; regConfirm = "" }, modifier = Modifier.weight(1f)) { Text(tr("Naya account")) }
+                        Button(onClick = { authMode = "login" }, modifier = Modifier.weight(1f)) { Text(tr("Login")) }
+                    }
+                }
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text(tr("Email")) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth())
+                if (authMode == "register") {
+                    OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text(tr("Full name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("register_name_input"))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(value = regAge, onValueChange = { regAge = it.filter { ch -> ch.isDigit() }.take(3) }, label = { Text(tr("Umar (age)")) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().testTag("register_age_input"))
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+                OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text(tr("Email")) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), singleLine = true, modifier = Modifier.fillMaxWidth().testTag("auth_email_input"))
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text(tr("Password (minimum 6 characters)")) }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = {
-                        when {
-                            !humanVerified -> errorMessage = "Please complete the human verification above first."
-                            regName.trim().length < 2 -> errorMessage = "Please enter your full name."
-                            !regEmail.contains("@") -> errorMessage = "Please enter a valid email address."
-                            regPassword.length < 6 -> errorMessage = "Password must be at least 6 characters."
-                            else -> {
-                                isLoading = true
-                                com.google.firebase.auth.FirebaseAuth.getInstance()
-                                    .createUserWithEmailAndPassword(regEmail.trim(), regPassword)
-                                    .addOnSuccessListener { result ->
-                                        val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
-                                            .setDisplayName(regName.trim()).build()
-                                        result.user?.updateProfile(profile)
-                                        result.user?.sendEmailVerification()
-                                        regPassword = ""
-                                        isLoading = false
-                                        onAuthSuccess()
-                                    }
-                                    .addOnFailureListener { e ->
-                                        regPassword = ""
-                                        isLoading = false
-                                        errorMessage = "Registration nahi hua. Agar ye email pehle se hai to Email se login karo, warna dobara koshish karo."
-                                    }
-                            }
-                        }
-                    },
-                    enabled = !isLoading,
-                    modifier = Modifier.fillMaxWidth().height(50.dp)
-                ) { Text(tr("Naya account banao")) }
+                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text(tr(if (authMode == "register") "Password banao (kam se kam 8 akshar)" else "Password")) }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), singleLine = true, modifier = Modifier.fillMaxWidth().testTag("auth_password_input"))
+                if (authMode == "register") {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(value = regConfirm, onValueChange = { regConfirm = it }, label = { Text(tr("Password phir se likho")) }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), singleLine = true, modifier = Modifier.fillMaxWidth().testTag("register_confirm_input"))
+                }
                 Spacer(modifier = Modifier.height(8.dp))
                 Button(
                     onClick = {
+                        val email = regEmail.trim().lowercase()
+                        val age = regAge.trim().toIntOrNull() ?: 0
                         when {
                             !humanVerified -> errorMessage = "Please complete the human verification above first."
-                            !regEmail.contains("@") -> errorMessage = "Please enter a valid email address."
-                            regPassword.length < 6 -> errorMessage = "Password must be at least 6 characters."
-                            else -> {
-                                isLoading = true
+                            authMode == "register" && regName.trim().length < 2 -> errorMessage = "Please enter your full name."
+                            authMode == "register" && age !in 5..120 -> errorMessage = "Sahi umar likho (5 se 120 ke beech)."
+                            !email.contains("@") || !email.contains(".") -> errorMessage = "Please enter a valid email address."
+                            authMode == "register" && regPassword.length < 8 -> errorMessage = "Password kam se kam 8 akshar ka rakho."
+                            authMode == "login" && regPassword.length < 6 -> errorMessage = "Password must be at least 6 characters."
+                            authMode == "register" && regPassword != regConfirm -> { regConfirm = ""; errorMessage = "Dono password ek jaise nahi hain. Phir se likho." }
+                            authMode == "register" -> {
+                                isLoading = true; errorMessage = null
+                                val passwordOnce = regPassword
                                 com.google.firebase.auth.FirebaseAuth.getInstance()
-                                    .signInWithEmailAndPassword(regEmail.trim(), regPassword)
-                                    .addOnSuccessListener { regPassword = ""; isLoading = false; onAuthSuccess() }
-                                    .addOnFailureListener { regPassword = ""; isLoading = false; errorMessage = "Login nahi hua. Email aur password jaanch kar dobara koshish karo, ya password reset karo." }
+                                    .createUserWithEmailAndPassword(email, passwordOnce)
+                                    .addOnSuccessListener { result ->
+                                        val user = result.user
+                                        val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
+                                            .setDisplayName(regName.trim()).build()
+                                        user?.updateProfile(profile)
+                                        user?.sendEmailVerification()
+                                        // Naam+umar personal profile ke liye rakho; password kabhi nahi.
+                                        if (user != null) savePendingPersonalProfile(context, user.uid, regName.trim(), age)
+                                        regPassword = ""; regConfirm = ""
+                                        isLoading = false
+                                        onAuthSuccess()
+                                    }
+                                    .addOnFailureListener {
+                                        regPassword = ""; regConfirm = ""
+                                        isLoading = false
+                                        errorMessage = "Registration nahi hua. Agar ye email pehle se hai to Login chuno, warna dobara koshish karo."
+                                    }
+                            }
+                            else -> {
+                                isLoading = true; errorMessage = null
+                                val passwordOnce = regPassword
+                                com.google.firebase.auth.FirebaseAuth.getInstance()
+                                    .signInWithEmailAndPassword(email, passwordOnce)
+                                    .addOnSuccessListener { regPassword = ""; regConfirm = ""; isLoading = false; onAuthSuccess() }
+                                    .addOnFailureListener { regPassword = ""; regConfirm = ""; isLoading = false; errorMessage = "Login nahi hua. Email aur password jaanch kar dobara koshish karo, ya password reset karo." }
                             }
                         }
                     },
                     enabled = !isLoading,
-                    modifier = Modifier.fillMaxWidth().height(50.dp)
-                ) { Text(tr("Email se login karo")) }
-                TextButton(
-                    onClick = {
-                        if (!regEmail.contains("@")) errorMessage = "Password reset ke liye pehle sahi email likho."
-                        else com.google.firebase.auth.FirebaseAuth.getInstance()
-                            .sendPasswordResetEmail(regEmail.trim())
-                            .addOnSuccessListener { errorMessage = "Password reset email bhej diya gaya hai. Inbox jaanch karo." }
-                            .addOnFailureListener { errorMessage = "Password reset email nahi gaya. Email jaanch kar dobara koshish karo." }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text(tr("Password bhool gaye? Reset email bhejo")) }
-                Text(tr("Register karke tum Terms aur Privacy se sahmat hote ho. Password Firebase Auth me surakshit rehta hai, hum kabhi log nahi karte."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
+                    modifier = Modifier.fillMaxWidth().height(52.dp).testTag("auth_primary_button")
+                ) { Text(tr(if (authMode == "register") "Account banao aur app kholo" else "Email se login karo")) }
+                if (authMode == "login") {
+                    TextButton(
+                        onClick = {
+                            if (!regEmail.contains("@")) errorMessage = "Password reset ke liye pehle sahi email likho."
+                            else com.google.firebase.auth.FirebaseAuth.getInstance()
+                                .sendPasswordResetEmail(regEmail.trim().lowercase())
+                                .addOnSuccessListener { errorMessage = "Password reset email bhej diya gaya hai. Inbox jaanch karo." }
+                                .addOnFailureListener { errorMessage = "Password reset email nahi gaya. Email jaanch kar dobara koshish karo." }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(tr("Password bhool gaye? Reset email bhejo")) }
+                }
+                Text(tr("Password hamesha chhupa rehta hai — kabhi dikhaya, save ya log nahi hota. Wo sirf Firebase Auth ke paas surakshit hai. Google se aane par password Google ke paas rehta hai, yahan manga hi nahi jata. Register karke tum Terms aur Privacy se sahmat hote ho."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -669,6 +694,133 @@ private fun GoogleGMark() {
             parts.forEach { (color, pathData) ->
                 drawPath(PathParser().parsePathString(pathData).toPath(), color)
             }
+        }
+    }
+}
+
+/** Naam+umar ka pending personal profile (password kabhi nahi). */
+fun savePendingPersonalProfile(context: android.content.Context, uid: String, name: String, age: Int) {
+    context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+        .edit().putString("name_$uid", name).putInt("age_$uid", age).apply()
+}
+
+fun pendingPersonalProfile(context: android.content.Context, uid: String): Pair<String, Int>? {
+    val prefs = context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+    val name = prefs.getString("name_$uid", "").orEmpty()
+    val age = prefs.getInt("age_$uid", 0)
+    return if (name.isNotBlank() && age in 5..120) name to age else null
+}
+
+fun personalProfileDoneLocally(context: android.content.Context, uid: String): Boolean =
+    context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+        .getBoolean("done_$uid", false)
+
+/**
+ * Personal profile Firestore me likho. Password yahan kabhi nahi jata.
+ * Rules publish na hue hon to local pending reh jata hai aur user atakta
+ * nahi; agli baar phir koshish hoti hai.
+ */
+fun savePersonalProfile(
+    context: android.content.Context,
+    name: String,
+    age: Int,
+    onDone: () -> Unit
+) {
+    val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+    if (user == null) { onDone(); return }
+    savePendingPersonalProfile(context, user.uid, name, age)
+    val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
+        .setDisplayName(name).build()
+    user.updateProfile(profile)
+    val ref = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+        .collection("users").document(user.uid)
+    ref.get().addOnSuccessListener { snap ->
+        val task = if (snap.exists()) {
+            ref.update(
+                mapOf(
+                    "displayName" to name,
+                    "email" to (user.email ?: "").take(120),
+                    "age" to age.toLong(),
+                    "profileComplete" to true,
+                    "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                )
+            )
+        } else {
+            ref.set(
+                mapOf(
+                    "userId" to user.uid,
+                    "displayName" to name,
+                    "email" to (user.email ?: "").take(120),
+                    "age" to age.toLong(),
+                    "profileComplete" to true,
+                    "track" to "DATA_SCIENTIST",
+                    "skillLevel" to "BEGINNER",
+                    "dailyMinutes" to 45L,
+                    "xp" to 0L,
+                    "streakDays" to 1L,
+                    "completedTopicIds" to emptyList<String>(),
+                    "solvedChallengeIds" to emptyList<String>(),
+                    "bookmarkedResourceIds" to emptyList<String>(),
+                    "upvotedPostIds" to emptyList<String>(),
+                    "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp(),
+                    "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                )
+            )
+        }
+        task.addOnCompleteListener {
+            context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+                .edit().putBoolean("done_" + user.uid, true).apply()
+            onDone()
+        }
+    }.addOnFailureListener {
+        context.getSharedPreferences("df_personal_profile", android.content.Context.MODE_PRIVATE)
+            .edit().putBoolean("done_" + user.uid, true).apply()
+        onDone()
+    }
+}
+
+/**
+ * Google/email login ke baad, app khulne se pehle personal account poora
+ * karo — naam aur umar. Password yahan manga hi nahi jata.
+ */
+@Composable
+fun ProfileSetupScreen(initialName: String, onDone: () -> Unit) {
+    val context = LocalContext.current
+    var name by remember { mutableStateOf(initialName) }
+    var ageText by remember { mutableStateOf("") }
+    var saving by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    Box(
+        modifier = Modifier.fillMaxSize().background(MidnightBackground).padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(tr("Apna personal account poora karo"), style = MaterialTheme.typography.headlineMedium, color = SlateTextPrimary, fontWeight = FontWeight.Bold)
+            Text(
+                tr("App khulne se pehle bas naam aur umar chahiye — Wanda tumhe naam se bulayegi aur progress tumhare account se juda rahega. Password yahan manga hi nahi jata; wo Firebase/Google ke paas surakshit hai aur kabhi dikhaya nahi jata."),
+                style = MaterialTheme.typography.bodyMedium, color = SlateTextSecondary
+            )
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(tr("Full name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("profile_name_input"))
+            OutlinedTextField(value = ageText, onValueChange = { ageText = it.filter { ch -> ch.isDigit() }.take(3) }, label = { Text(tr("Umar (age)")) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().testTag("profile_age_input"))
+            if (error != null) Text(tr(error!!), color = TrackResearchAccent, style = MaterialTheme.typography.bodySmall)
+            Button(
+                onClick = {
+                    val age = ageText.trim().toIntOrNull() ?: 0
+                    when {
+                        name.trim().length < 2 -> error = "Please enter your full name."
+                        age !in 5..120 -> error = "Sahi umar likho (5 se 120 ke beech)."
+                        else -> {
+                            saving = true; error = null
+                            savePersonalProfile(context, name.trim(), age) { saving = false; onDone() }
+                        }
+                    }
+                },
+                enabled = !saving,
+                modifier = Modifier.fillMaxWidth().height(52.dp).testTag("profile_save_button")
+            ) { Text(tr(if (saving) "Save ho raha hai..." else "Save karo aur app kholo")) }
         }
     }
 }

@@ -72,6 +72,9 @@ service cloud.firestore {
       return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
              data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
              (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+             (!('age' in data) || (data.age is int && data.age >= 5 && data.age <= 120)) &&
+             (!('profileComplete' in data) || data.profileComplete is bool) &&
+             (!('photoData' in data) || (data.photoData is string && data.photoData.size() <= 90000)) &&
              isValidTrack(data.track) &&
              isValidSkillLevel(data.skillLevel) &&
              data.dailyMinutes is int && data.dailyMinutes >= 10 && data.dailyMinutes <= 360 &&
@@ -435,7 +438,7 @@ service cloud.firestore {
                          'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'userId', 'displayName', 'email', 'track', 'skillLevel', 'dailyMinutes',
+                         'userId', 'displayName', 'email', 'age', 'profileComplete', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
                        ]) &&
@@ -448,7 +451,7 @@ service cloud.firestore {
                        incoming().userId == existing().userId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'displayName', 'email', 'track', 'skillLevel', 'dailyMinutes',
+                         'displayName', 'email', 'age', 'profileComplete', 'photoData', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'updatedAt'
                        ]);

@@ -77,6 +77,11 @@ data class UserProfile(
     val userId: String = "",
     val displayName: String = "Data Learner",
     val email: String = "",
+    // Personal account: umar sirf khud ke profile me, password kabhi yahan nahi.
+    val age: Long = 0L,
+    val profileComplete: Boolean = false,
+    // Chhoti gol profile photo (256px JPEG, data URL) — Telegram jaisa avatar.
+    val photoData: String = "",
     val track: String = LearningTrack.DATA_SCIENTIST.name,
     val skillLevel: String = SkillLevel.BEGINNER.name,
     val dailyMinutes: Long = 30L,
