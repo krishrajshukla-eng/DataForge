@@ -2675,7 +2675,7 @@
 
         <div class="plans-grid" id="plans-grid"></div>
         <div class="plan-detail" id="plan-detail" aria-live="polite"></div>
-        <p class="plans-note"><strong>Secure payment via UPI.</strong> Choose a plan, complete the UPI payment, then submit your transaction ID and email below. Your payment is verified manually and an activation code is emailed to you — nothing is charged automatically, and no card checkout is connected yet (Razorpay is planned). Core learning remains free on every plan.</p>
+        <p class="plans-note"><strong>Secure payment via UPI.</strong> Choose a plan, complete the UPI payment, then submit your transaction ID and email below. Sign in, submit your transaction ID, and provisional access starts on your account immediately for 72 hours; the full month is activated on the same account after payment verification — no activation code is needed. Nothing is charged automatically, and no card checkout is connected yet (Razorpay is planned). Core learning remains free on every plan.</p>
         <div class="plans-cta">
           <a class="btn-ghost" href="#field-lab">Try the free tools</a>
         </div>
@@ -2695,7 +2695,7 @@
         <div class="faq-list">
           <details>
             <summary>Payment kaise hota hai, aur activation kab milta hai?</summary>
-            <p>UPI se bhugtan ke baad transaction ID aur email bhejein. Bhugtan ki jaanch ke baad activation code email par bheja jata hai. Koi auto-charge nahi hota.</p>
+            <p>Sign in karke UPI transaction ID jama karein — 72 ghante ka provisional access account par turant shuru ho jata hai. Bhugtan ki jaanch ke baad poora mahina usi account par sakriya ho jata hai, code ki zaroorat nahi. Koi auto-charge nahi hota.</p>
           </details>
           <details>
             <summary>Refund aur cancel ki jaankari</summary>
@@ -2738,7 +2738,7 @@
             <a class="btn-ghost" href="upi://pay?pa=shuklakrishraj@nyes&amp;pn=KRISHRAJ%20SHUKLA&amp;am=499&amp;cu=INR&amp;tn=DataForge%20Pro">Upgrade to Pro — ₹499/month (UPI)</a>
           </div>
           <p class="subnote">UPI app na khule to apne UPI app me ye ID daal kar bhejo: shuklakrishraj@nyes — bhugtan se pehle naam jaanch lena.</p>
-          <h4 class="subhead" style="font-size:1.05rem;">Step 2: Payment ke baad transaction ID aur email bhejo</h4>
+          <h4 class="subhead" style="font-size:1.05rem;">Step 2: Sign in karke transaction ID jama karo — access account par turant shuru</h4>
           <form id="premium-activate-form" novalidate>
             <div class="tool-grid">
               <div>
@@ -2749,7 +2749,7 @@
                 </select>
               </div>
               <div>
-                <label for="premium-email">Your email (activation code yahi aayega)</label>
+                <label for="premium-email">Your account email (sign in wala)</label>
                 <input class="field-input" id="premium-email" type="email" autocomplete="email" placeholder="you@example.com" />
               </div>
               <div>
@@ -2759,7 +2759,7 @@
             </div>
             <p class="form-error" id="premium-form-error" role="alert" hidden></p>
             <div class="modal-actions">
-              <button type="submit" class="btn-primary" id="premium-send">Email owner for activation</button>
+              <button type="submit" class="btn-primary" id="premium-send">Submit transaction ID — activate on my account</button>
             </div>
             <p class="status-msg" id="premium-form-status" role="status" aria-live="polite"></p>
           </form>
@@ -2864,9 +2864,9 @@
           <div>
             <h3 class="subhead" style="margin-top:0;">Aam sawaal</h3>
             <p><strong>Sign in kaise karu?</strong> Website par upar Sign in se naya account banao ya purane ID-password/Google se login karo. Bina account bhi free tools chalte hain.</p>
-            <p><strong>Premium kaise milega?</strong> Plans section me UPI payment ke baad form bhejo, jaanch ke baad activation code email par milega. Core learning hamesha free hai.</p>
+            <p><strong>Premium kaise milega?</strong> Plans section me sign in karke UPI transaction ID jama karo — provisional access account par turant shuru, poora mahina jaanch ke baad usi account par. Core learning hamesha free hai.</p>
             <p><strong>Wanda jawab nahi de rahi?</strong> Internet check karo. Internet na ho to Wanda offline gyaan se jawab deti hai; online AI busy ho to thodi der baad phir poochho.</p>
-            <p><strong>Contact Us:</strong> <a href="mailto:live79584@gmail.com">live79584@gmail.com</a></p>
+            <p><strong>Contact Us:</strong> <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> · <a href="https://www.linkedin.com/in/krishraj-shukla-265998276" target="_blank" rel="noopener noreferrer">LinkedIn — Krishraj Shukla ↗</a></p>
           </div>
           <form id="help-feedback-form">
             <label for="help-type">Kis baare me hai?</label>
@@ -3044,14 +3044,15 @@
         <a href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" download="DataForge-Android.apk" rel="noopener" target="_blank" rel="noopener noreferrer">Android app (APK) ↗</a>
         <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
         <a href="#help-feedback">Help &amp; Feedback</a>
+        <a href="https://www.linkedin.com/in/krishraj-shukla-265998276" target="_blank" rel="noopener noreferrer">LinkedIn — Krishraj Shukla ↗</a>
       </nav>
       <div class="footer-terms" id="privacy-terms">
         <h2>Privacy &amp; Terms (short version)</h2>
         <p><strong>Your data stays local on the web:</strong> DSA progress, planner and activation code are saved only in this browser (localStorage). <strong>Wanda / AI:</strong> jab tum Wanda se sawaal poochhte ho aur online AI on hai, tumhara likha text jawab ke liye third-party AI provider (jaise Pollinations, AI Horde, ya tumhari apni key wala Gemini/Groq/OpenRouter) ko ja sakta hai — isliye password, OTP ya private jaankari Wanda ko mat likho. Online AI band karke sirf built-in knowledge bhi use kar sakte ho.</p>
-        <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
+        <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai; transaction ID jama karte hi 72 ghante ka provisional access account par milta hai aur poora mahina jaanch ke baad sakriya hota hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.7.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.7.2</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5076,6 +5077,21 @@
           return (data && (data.plan === "premium" || data.plan === "pro")) ? data.plan : null;
         } catch (err) { return null; }
       }
+      var accountPlan = null;
+      window.__dfApplyAccountPlan = function (plan, status, expiresAtMs) {
+        accountPlan = plan || null;
+        if (plan) {
+          applyActivation(plan, false);
+          var when = expiresAtMs ? new Date(expiresAtMs).toLocaleString("en-IN") : "";
+          setIoStatus($("#premium-code-status"),
+            status === "active"
+              ? ("Tools khul gaye — " + (plan === "pro" ? "Pro" : "Premium") + " tumhare account par sakriya hai" + (when ? " (" + when + " tak)" : "") + ". Dhanyavaad!")
+              : ("Provisional access shuru — " + (plan === "pro" ? "Pro" : "Premium") + " tools account par khul gaye hain" + (when ? " (" + when + " tak)" : "") + ". Bhugtan ki jaanch ke baad poora mahina usi account par sakriya ho jayega."),
+            true);
+        } else {
+          applyActivation(loadActivation(), false);
+        }
+      };
       function applyActivation(plan, announce) {
         premiumState.plan = plan;
         var fieldset = $("#premium-fieldset");
@@ -5086,7 +5102,7 @@
         if (announce) {
           setIoStatus($("#premium-code-status"),
             plan ? ("Tools khul gaye — " + (plan === "pro" ? "Pro" : "Premium") + " is browser me sakriya hai. Dhanyavaad!")
-                 : "Tools band hain. Owner ke email wala activation code daalo.",
+                 : "Tools band hain. Sign in karke transaction ID jama karo, ya purana activation code daalo.",
             !!plan);
         }
         if (plan) renderAnalytics();
@@ -5169,11 +5185,30 @@
             return;
           }
           errorEl.hidden = true;
+          var planKey = /pro/i.test(plan) ? "PRO" : "PREMIUM";
+          if (window.__dfPremiumSubmit) {
+            setIoStatus($("#premium-form-status"), "Transaction ID account se jod rahe hain…", true);
+            window.__dfPremiumSubmit(planKey, txn).then(function (result) {
+              if (result === "provisional") {
+                setIoStatus($("#premium-form-status"), "Ho gaya — provisional access tumhare account par turant shuru ho gaya hai (72 ghante). Bhugtan ki jaanch ke baad poora mahina usi account par sakriya ho jayega.", true);
+              } else if (result === "duplicate") {
+                setIoStatus($("#premium-form-status"), "Ye transaction ID pehle jama ho chuki hai. Agar ye tumhara bhugtan hai to Help & Feedback se batao.", false);
+              } else if (result === "signin") {
+                setIoStatus($("#premium-form-status"), "Pehle sign in karo — access tumhare account par sakriya hoga. Sign in ke baad wahi transaction ID phir jama karna.", false);
+                var signinBtn = $("#signin-open"); if (signinBtn) signinBtn.click();
+              } else {
+                setIoStatus($("#premium-form-status"), "Transaction ID account me save ho gayi. Bhugtan ki jaanch ke baad access sakriya hoga.", true);
+              }
+            }).catch(function () {
+              setIoStatus($("#premium-form-status"), "Transaction ID jama nahi hui — internet jaanch kar phir koshish karo, ya Help & Feedback se batao.", false);
+            });
+            return;
+          }
           var subject = "DataForge " + plan + " activation — transaction " + txn;
           var body = "Namaste,\n\nMaine DataForge " + plan + " ke liye UPI payment kiya hai.\n" +
             "Mera email: " + email + "\nUPI transaction / UTR ID: " + txn + "\n\n" +
-            "Kripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.";
-          setIoStatus($("#premium-form-status"), "Tumhara email app khul raha hai — email bhej do, owner jaanch karke code bhejega. Ye auto-activation nahi hai.", true);
+            "Kripya jaanch karke mere account par activation kar dijiye.\nDhanyavaad.";
+          setIoStatus($("#premium-form-status"), "Account seva abhi load nahi hui — email app khul raha hai, email bhej do.", true);
           window.location.href = "mailto:krishrajshukla@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
         });
 
@@ -7239,7 +7274,92 @@
         showError(hindiError(err));
         $id("auth-google-redirect").hidden = false;
       });
+      let entitlementUnsub = null;
+      function watchEntitlement(user) {
+        if (entitlementUnsub) { entitlementUnsub(); entitlementUnsub = null; }
+        if (!user) {
+          if (window.__dfApplyAccountPlan) window.__dfApplyAccountPlan(null, "", 0);
+          return;
+        }
+        const emailField = $id("premium-email");
+        if (emailField && user.email) emailField.value = user.email;
+        entitlementUnsub = fsMod.onSnapshot(
+          fsMod.doc(db, "premium_entitlements", user.uid),
+          (snap) => {
+            if (!window.__dfApplyAccountPlan) return;
+            if (!snap.exists()) { window.__dfApplyAccountPlan(null, "", 0); return; }
+            const d = snap.data();
+            const expiresAtMs = d.expiresAt && d.expiresAt.toDate ? d.expiresAt.toDate().getTime() : 0;
+            const live = (d.status === "active" || d.status === "provisional") && expiresAtMs > Date.now();
+            window.__dfApplyAccountPlan(
+              live ? (d.plan === "PRO" ? "pro" : "premium") : null,
+              d.status || "",
+              expiresAtMs
+            );
+          },
+          () => { /* rules publish na hue hon to purana code wala raasta chalta rahega */ }
+        );
+      }
+      window.__dfPremiumSubmit = async (plan, rawTxn) => {
+        const user = auth.currentUser;
+        if (!user) return "signin";
+        const txn = String(rawTxn || "").trim().toUpperCase().replace(/\s+/g, "");
+        if (!/^[A-Z0-9-]{6,40}$/.test(txn)) throw new Error("invalid-transaction-id");
+        const requestRef = fsMod.doc(db, "premium_requests", txn);
+        let existingRequest = null;
+        try { existingRequest = await fsMod.getDoc(requestRef); } catch (e) { return "duplicate"; }
+        if (existingRequest.exists()) return "duplicate";
+        const entitlementRef = fsMod.doc(db, "premium_entitlements", user.uid);
+        const entitlementSnap = await fsMod.getDoc(entitlementRef);
+        const nowMs = Date.now();
+        const existing = entitlementSnap.exists() ? entitlementSnap.data() : null;
+        const existingExpiry = existing && existing.expiresAt && existing.expiresAt.toDate
+          ? existing.expiresAt.toDate().getTime() : 0;
+        const lastProvisional = existing && existing.provisionalGrantedAt && existing.provisionalGrantedAt.toDate
+          ? existing.provisionalGrantedAt.toDate().getTime() : 0;
+        const eligible = !(existing && existing.status === "active" && existingExpiry > nowMs) &&
+          !(lastProvisional > 0 && nowMs - lastProvisional < 25 * 24 * 60 * 60 * 1000);
+        const batch = fsMod.writeBatch(db);
+        batch.set(requestRef, {
+          userId: user.uid,
+          email: (user.email || "").slice(0, 120),
+          plan: plan,
+          amount: plan === "PRO" ? 499 : 199,
+          transactionId: txn,
+          status: "pending",
+          createdAt: fsMod.serverTimestamp()
+        });
+        if (eligible) {
+          const expiresAt = fsMod.Timestamp.fromMillis(nowMs + 72 * 60 * 60 * 1000);
+          if (existing) {
+            batch.update(entitlementRef, {
+              email: (user.email || "").slice(0, 120),
+              plan: plan,
+              status: "provisional",
+              transactionId: txn,
+              updatedAt: fsMod.serverTimestamp(),
+              expiresAt: expiresAt,
+              provisionalGrantedAt: fsMod.serverTimestamp()
+            });
+          } else {
+            batch.set(entitlementRef, {
+              userId: user.uid,
+              email: (user.email || "").slice(0, 120),
+              plan: plan,
+              status: "provisional",
+              transactionId: txn,
+              createdAt: fsMod.serverTimestamp(),
+              updatedAt: fsMod.serverTimestamp(),
+              expiresAt: expiresAt,
+              provisionalGrantedAt: fsMod.serverTimestamp()
+            });
+          }
+        }
+        await batch.commit();
+        return eligible ? "provisional" : "pending";
+      };
       authMod.onAuthStateChanged(auth, (user) => {
+        watchEntitlement(user);
         const btn = $id("signin-open");
         $id("auth-logout").hidden = !user;
         if (user) {

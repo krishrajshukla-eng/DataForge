@@ -343,6 +343,7 @@ private fun DataForgeMainShell(
     val quizAttemptsState by viewModel.quizAttemptsState.collectAsStateWithLifecycle()
     val researchPostsState by viewModel.researchPostsState.collectAsStateWithLifecycle()
     val interviewReportsState by viewModel.interviewReportsState.collectAsStateWithLifecycle()
+    val premiumEntitlementState by viewModel.premiumEntitlementState.collectAsStateWithLifecycle()
     val ownerVisitsState by viewModel.ownerVisitsState.collectAsStateWithLifecycle()
     val ownerActivitiesState by viewModel.ownerActivitiesState.collectAsStateWithLifecycle()
     val scaleConfig by viewModel.scaleConfigState.collectAsStateWithLifecycle()
@@ -801,6 +802,9 @@ private fun DataForgeMainShell(
                             MainTab.PLANS -> PlansSection(
                                 onOpenProfile = { showProfileDialog = true },
                                 onOpenHelp = { currentTab = MainTab.HELP },
+                                userEmail = userEmail,
+                                entitlement = (premiumEntitlementState as? com.example.data.model.UiState.Success)?.data,
+                                onSubmitPremium = { plan, txn -> viewModel.submitPremiumRequest(plan, txn) },
                                 modifier = contentModifier
                             )
                             MainTab.AI_HELPER, MainTab.NEWS, MainTab.HACKATHON -> {
@@ -1338,10 +1342,17 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
 }
 
 @Composable
-private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modifier: Modifier = Modifier) {
+private fun PlansSection(
+    onOpenProfile: () -> Unit,
+    onOpenHelp: () -> Unit,
+    userEmail: String = "",
+    entitlement: com.example.data.firebase.PremiumEntitlement? = null,
+    onSubmitPremium: (String, String) -> Unit = { _, _ -> },
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
     var payPlan by rememberSaveable { mutableStateOf("Premium ₹199") }
-    var payEmail by rememberSaveable { mutableStateOf("") }
+    var payEmail by rememberSaveable(userEmail) { mutableStateOf(userEmail) }
     var payTxn by rememberSaveable { mutableStateOf("") }
     fun openUpi(amount: Int, planName: String) {
         payPlan = planName
@@ -1362,6 +1373,37 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (entitlement != null && entitlement.plan.isNotBlank()) {
+            val live = entitlement.isLive()
+            val expiryText = if (entitlement.expiresAtMs > 0L) {
+                java.text.SimpleDateFormat("dd MMM yyyy, hh:mm a", java.util.Locale.getDefault())
+                    .format(java.util.Date(entitlement.expiresAtMs))
+            } else ""
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        when {
+                            live && entitlement.status == "active" ->
+                                "Your account: " + entitlement.plan + " is active" + if (expiryText.isNotBlank()) " until " + expiryText + "." else "."
+                            live ->
+                                "Your account: provisional " + entitlement.plan + " access is active" + if (expiryText.isNotBlank()) " until " + expiryText else "" +
+                                    " while payment verification is completed. The full month will be activated on this account after verification — no code is needed."
+                            entitlement.status == "rejected" ->
+                                "Your account: the last payment could not be verified. Please check the transaction ID or contact Help & Feedback."
+                            else ->
+                                "Your account: " + entitlement.plan + " access has ended. You may renew from the plans below; core learning remains free."
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
         listOf(
             Triple("Free ₹0", "Learn, Practice, Career, Refreshment, AI Helper, News, Hackathon aur Help — core learning free.", "Hamesha free"),
             Triple("Premium ₹199/month", "Weekly planner, DSA analytics, offline pack and Progress Certificate.", "Share your profile for the certificate"),
@@ -1395,7 +1437,7 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Submit your transaction ID after payment", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit your email and transaction / UTR ID here; activation is issued by email after verification. This is a manual UPI process, not an automated checkout.",
+                    "The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1407,9 +1449,16 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
                     Toast.makeText(context, "UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA.", Toast.LENGTH_LONG).show()
                 }, modifier = Modifier.fillMaxWidth()) { Text("Copy UPI ID") }
                 OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text("Plan") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text("Your email (activation code will be sent here)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text("Your account email") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = payTxn, onValueChange = { payTxn = it }, label = { Text("UPI transaction / UTR ID") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Button(onClick = {
+                    if (!com.example.data.firebase.PremiumPolicy.isValidTransactionId(payTxn)) {
+                        Toast.makeText(context, "Please enter a valid UPI transaction / UTR ID.", Toast.LENGTH_LONG).show()
+                    } else {
+                        onSubmitPremium(if (payPlan.startsWith("Pro")) "PRO" else "PREMIUM", payTxn)
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Submit transaction ID — activate on my account") }
+                OutlinedButton(onClick = {
                     if (!payEmail.contains("@") || payTxn.trim().length < 6) {
                         Toast.makeText(context, "Sahi email aur transaction ID likho.", Toast.LENGTH_LONG).show()
                     } else {
@@ -1421,7 +1470,7 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
                             Toast.makeText(context, "No email app found. Please contact us via Help & Feedback.", Toast.LENGTH_LONG).show()
                         }
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text("Email the owner") }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Email support instead") }
             }
         }
         Surface(
@@ -1433,7 +1482,7 @@ private fun PlansSection(onOpenProfile: () -> Unit, onOpenHelp: () -> Unit, modi
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Certificate kaise milega?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "1) Complete and share your profile. 2) Choose Premium or Pro — payment is made by UPI and activation is issued after verification; there is no automatic activation. 3) The certificate carries your name and progress. It is a self-progress certificate, not a university or company degree.",
+                    "1) Complete and share your profile. 2) Choose Premium or Pro, pay by UPI and submit the transaction ID: provisional access starts on your account immediately, and the full month is activated after payment verification. 3) The certificate carries your name and progress. It is a self-progress certificate, not a university or company degree.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1477,6 +1526,16 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
             modifier = Modifier.fillMaxWidth().testTag("help_section_email_button")
         ) { Text("Email bhejo") }
         OutlinedButton(onClick = onOpenPlans, modifier = Modifier.fillMaxWidth()) { Text("Plans dekho") }
+        OutlinedButton(onClick = {
+            runCatching {
+                context.startActivity(
+                    android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://www.linkedin.com/in/krishraj-shukla-265998276")
+                    )
+                )
+            }
+        }, modifier = Modifier.fillMaxWidth()) { Text("Connect on LinkedIn — Krishraj Shukla") }
     }
 }
 

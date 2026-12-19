@@ -15,9 +15,9 @@ DataForge ek practical engineering aur career-learning platform hai — college 
 ## 3. Payment aur activation (manual UPI)
 
 - Abhi koi card checkout (Razorpay aadi) juda nahi hai. Payment **manual UPI** se hota hai; UPI details README ke support section me di hain.
-- Payment ke baad website ke Plans section se transaction ID aur apna email bhejo. **Owner bhugtan ki jaanch karke activation code email karega.** Activation auto nahi hota — jaanch me kuch samay lag sakta hai.
+- Payment ke baad sign in karke Plans section me transaction ID jama karo. **72 ghante ka provisional access tumhare account par turant shuru ho jata hai**, aur bhugtan ki jaanch ke baad poora mahina usi account par sakriya ho jata hai — activation code ki zaroorat nahi. Provisional access jaanch poori hone ka saboot nahi hai; bhugtan pakka na mile to wo band ho sakta hai, aur provisional 25 din me ek hi baar milta hai.
 - Galat transaction ID ya galat email doge to activation me deri hogi. Agar payment kat gaya lekin activation nahi mila, to transaction ID ke saath owner ko email karo ya GitHub issue kholo — jaanch karke activation ya refund, jo sahi hoga, kiya jayega.
-- Activation code apna niji rakho; code share karne par owner use band kar sakta hai.
+- Ek transaction ID ek hi account par ek hi baar chalti hai. Purana activation code mila ho to wo website par ab bhi chalega; code apna niji rakho.
 
 ## 4. Koi guarantee nahi
 

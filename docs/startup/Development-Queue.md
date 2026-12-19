@@ -29,8 +29,10 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
    Cloudflare account se hoga, Gemini key owner khud secret me dalega — key kabhi chat
    ya repo me nahi. Phir Worker URL website proxy + CSP me jod kar Wanda/premium-request
    asal test.
-7. **Premium server jaanch**: abhi activation code ki jaanch client par hai (imaandari se
-   likha hai). Grahak badhne par Razorpay + server jaanch; tab tak UPI + owner code.
+7. **Premium server jaanch**: account activation aa gaya hai — transaction ID jama
+   karte hi 72 ghante provisional, jaanch ke baad poora mahina account par
+   (`Premium-Auto-Activation.md`). Grahak badhne par Razorpay + signed webhook
+   (Worker) se poora auto hoga; tab tak manual UPI ki jaanch owner ek tap se karega.
 8. **AI seema aur majboot**: per-user quota server par (Worker ke baad), prompt suraksha,
    jawab ki lambai seema. Abhi web par cooldown + lambai seema aur app me timeout/token
    seema hai.

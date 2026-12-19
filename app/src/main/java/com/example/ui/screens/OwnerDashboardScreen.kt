@@ -434,6 +434,7 @@ fun OwnerDashboardScreen(
                         }
                     }
                 }
+                item { OwnerPremiumQueue() }
                 item { OwnerNewsQueue() }
                 item { OwnerUserList(visits = visits, activities = activities) }
             }
@@ -817,6 +818,159 @@ private fun OwnerKpiCard(
     }
 }
 
+
+private data class PremiumRequestUi(
+    val id: String, val userId: String, val email: String, val plan: String,
+    val amount: Long, val status: String, val createdAtMs: Long
+)
+
+@Composable
+private fun OwnerPremiumQueue() {
+    val context = LocalContext.current
+    var items by remember { mutableStateOf<List<PremiumRequestUi>?>(null) }
+    var message by remember { mutableStateOf("") }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun load() {
+        scope.launch {
+            items = runCatching {
+                dataForgeFirestore(context)
+                    .collection("premium_requests").limit(50).get().await()
+                    .documents.map { d ->
+                        PremiumRequestUi(
+                            id = d.id,
+                            userId = d.getString("userId").orEmpty(),
+                            email = d.getString("email").orEmpty(),
+                            plan = d.getString("plan").orEmpty(),
+                            amount = d.getLong("amount") ?: 0L,
+                            status = d.getString("status").orEmpty(),
+                            createdAtMs = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                        )
+                    }.sortedWith(compareBy({ if (it.status == "pending") 0 else 1 }, { -it.createdAtMs }))
+            }.getOrElse {
+                message = "Premium kataar nahi khuli — nayi Firestore rules publish hui hain ya nahi jaancho."
+                emptyList()
+            }
+        }
+    }
+    LaunchedEffect(Unit) { load() }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionHeader(
+            title = "Premium jaanch kataar",
+            subtitle = "UPI app/bank me bhugtan jaanch kar Approve dabao — poora mahina grahak ke account par apne aap sakriya ho jayega, code email karne ki zaroorat nahi. Tab tak use 72 ghante ka provisional access mila hai."
+        )
+        val list = items
+        if (list == null) {
+            CircularProgressIndicator(modifier = Modifier.size(22.dp))
+        } else if (list.isEmpty()) {
+            Text("Abhi koi premium request nahi hai.", style = MaterialTheme.typography.bodySmall)
+        } else {
+            list.forEach { item ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val badge = when (item.status) {
+                            "approved" -> "✅ Verified — account par sakriya"
+                            "rejected" -> "❌ Asweekar — bhugtan pakka nahi"
+                            else -> "⏳ Jaanch me hai — provisional access chal raha hai"
+                        }
+                        Text(badge, style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
+                        Text(item.plan + " · ₹" + item.amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(item.email, style = MaterialTheme.typography.bodySmall)
+                        Text("Transaction / UTR ID: " + item.id, style = MaterialTheme.typography.bodySmall)
+                        if (item.createdAtMs > 0L) {
+                            Text(
+                                SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(item.createdAtMs)),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (item.status == "pending") {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = {
+                                    scope.launch {
+                                        runCatching {
+                                            val db = dataForgeFirestore(context)
+                                            val entitlementRef = db.collection("premium_entitlements").document(item.userId)
+                                            val existing = entitlementRef.get().await()
+                                            val nowMs = System.currentTimeMillis()
+                                            val currentExpiry = existing.getTimestamp("expiresAt")?.toDate()?.time ?: 0L
+                                            val base = if (existing.getString("status") == "active" && currentExpiry > nowMs) currentExpiry else nowMs
+                                            val batch = db.batch()
+                                            batch.update(
+                                                db.collection("premium_requests").document(item.id),
+                                                mapOf(
+                                                    "status" to "approved",
+                                                    "reviewedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                                                )
+                                            )
+                                            val entitlementData = mutableMapOf<String, Any>(
+                                                "userId" to item.userId,
+                                                "email" to item.email,
+                                                "plan" to item.plan,
+                                                "status" to "active",
+                                                "transactionId" to item.id,
+                                                "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp(),
+                                                "expiresAt" to com.google.firebase.Timestamp(
+                                                    Date(base + com.example.data.firebase.PremiumPolicy.PLAN_DAYS * 24L * 60L * 60L * 1000L)
+                                                )
+                                            )
+                                            if (!existing.exists()) {
+                                                entitlementData["createdAt"] =
+                                                    com.google.firebase.firestore.FieldValue.serverTimestamp()
+                                                batch.set(entitlementRef, entitlementData)
+                                            } else {
+                                                batch.update(entitlementRef, entitlementData)
+                                            }
+                                            batch.commit().await()
+                                        }.onSuccess { message = "Approve ho gaya — grahak ke account par poora mahina sakriya hai."; load() }
+                                            .onFailure { message = "Approve nahi hua. Rules publish jaancho." }
+                                    }
+                                }) { Text("Bhugtan mila — Approve") }
+                                OutlinedButton(onClick = {
+                                    scope.launch {
+                                        runCatching {
+                                            val db = dataForgeFirestore(context)
+                                            val entitlementRef = db.collection("premium_entitlements").document(item.userId)
+                                            val existing = entitlementRef.get().await()
+                                            val batch = db.batch()
+                                            batch.update(
+                                                db.collection("premium_requests").document(item.id),
+                                                mapOf(
+                                                    "status" to "rejected",
+                                                    "reviewedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                                                )
+                                            )
+                                            if (existing.exists() &&
+                                                existing.getString("transactionId") == item.id &&
+                                                existing.getString("status") == "provisional"
+                                            ) {
+                                                batch.update(
+                                                    entitlementRef,
+                                                    mapOf(
+                                                        "status" to "rejected",
+                                                        "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp(),
+                                                        "expiresAt" to com.google.firebase.Timestamp(Date())
+                                                    )
+                                                )
+                                            }
+                                            batch.commit().await()
+                                        }.onSuccess { message = "Asweekar kar diya — provisional access band ho gaya."; load() }
+                                            .onFailure { message = "Asweekar nahi hua. Rules publish jaancho." }
+                                    }
+                                }) { Text("Asweekar") }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (message.isNotBlank()) Text(message, style = MaterialTheme.typography.bodySmall)
+    }
+}
 
 private data class NewsSubmissionUi(
     val id: String, val userId: String, val headline: String, val category: String,
