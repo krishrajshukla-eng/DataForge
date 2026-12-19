@@ -5726,7 +5726,7 @@
           headers: { "Content-Type": "application/json", "apikey": "0000000000", "Client-Agent": "DataForge:1.2:github" },
           body: JSON.stringify({
             prompt: prompt,
-            params: { max_length: 130, max_context_length: 2048, temperature: 0.7, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
+            params: { max_length: 240, max_context_length: 2048, temperature: 0.45, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
             models: ["koboldcpp/Llama-3.2-3B-Instruct", "koboldcpp/Qwen2.5-1.5B-Instruct"]
           })
         }, 15000).then(function (data) {
@@ -6106,6 +6106,26 @@
         wandaWelcome();
       }
 
+
+      /* Quality gate: online chhota model kabhi garbled, bhasha-mismatch,
+         kata hua ya nakli baat-cheet wala jawab deta hai. Pehle saaf karo,
+         phir chuni hui bhasha se milao; kharab ho aur apna pakka jawab
+         maujood ho to wahi dikhao — user ko garbled jawab nahi. */
+      function wandaCleanReply(reply) {
+        var r = String(reply || "");
+        r = r.split(/<\|im_end\|>|<\|im_start\|>|<\/?assistant>|<\/?user>|\n\s*(user|assistant|system)\s*:/i)[0];
+        return r.replace(/<\|[^|]+\|>/g, "").trim();
+      }
+      function wandaReplyAcceptable(reply) {
+        var r = wandaCleanReply(reply);
+        if (r.length < 25) return false;
+        var want = wandaLang();
+        var deva = (r.match(/[\u0900-\u097F]/g) || []).length;
+        if (want === "hindi") return deva >= 10;
+        if (want === "english") return deva < 10 && wandaDetectLang(r) !== "hinglish";
+        return deva < 10 && wandaDetectLang(r) === "hinglish";
+      }
+
       var wandaLastSendAt = 0;
       function wandaSend(text) {
         text = String(text || "").trim().slice(0, 1000);
@@ -6142,7 +6162,17 @@
         if (wandaOnlineEnabled() && navigator.onLine !== false) {
           wandaAskAI(text).then(function (res) {
             wandaTypingOff();
-            var reply = (res && res.reply) || "";
+            var reply = wandaCleanReply((res && res.reply) || "");
+            if (!wandaReplyAcceptable(reply)) {
+              var goodLocal = wandaLocalAnswer(text);
+              if (goodLocal) {
+                wandaAddMessage("bot", goodLocal.html + '<span class="wanda-small">' + wandaAiFallbackNotice(new Error("online reply quality")) + '</span>');
+                wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());
+                wandaHistory.push({ role: "user", content: text });
+                wandaSetBusy(false);
+                return;
+              }
+            }
             var note = res && res.note ? '<span class="wanda-small">' + esc(res.note) + '</span>' : "";
             wandaAddMessage("bot", wandaFmt(reply) + note);
             wandaSetSuggestions(wandaDefaultSuggestions());
