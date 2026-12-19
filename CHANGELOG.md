@@ -4,6 +4,11 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.4] - 2026-12-19
+
+- **Phone sajawat sahi ki**: desktop mode hatane par phone me sab ek dusre par chadh raha tha. Web par phone header ab teen saaf pankti me hai — pehli me DhiTekhne + LIVE left aur three-dot sabse upar-dahine kone par, dusri me Sign in aur Download barabar size me, teesri me 8 section ek line me slide hote hue (pehla section kat-ta nahi). Wanda neeche-dahine kone par saaf rehti hai, uska panel phone ki chaudaai me fit hota hai aur footer uske peeche nahi chhupta. App me chhoti screen par top bar compact (logo/naam chhota, three-dot ki jagah surakshit), section patti left se slide hoti hai taaki pehle section katein nahi, aur Wanda button ke peeche content nahi chhupta.
+
+
 ## [1.9.3] - 2026-12-19
 
 - **Header sajawat (screenshot hisaab se)**: Help & Feedback upar wali section patti se hataya kyunki wo three-dot list me hai hi — ab bache 8 section (Learn se Hackathon) beech me centralised ek hi line me hain, web + app dono par. DhiTekhne naam LIVE badge ke saath thoda bada karke aur left rakha. Sign in aur Download button ka size ek jaisa kiya. Three-dot sabse upar-dahine kone (endpoint) par hai — jaise Wanda neeche-dahine kone par rehti hai, waise hi three-dot upar. Help & Feedback section khud band nahi hua, three-dot se khulta hai.

@@ -583,12 +583,18 @@ private fun DhiTekhneMainShell(
                     title = {
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                DtLogoMark(size = 42.dp)
-                                Spacer(modifier = Modifier.width(10.dp))
+                                // Phone par sab ek dusre par na chadhe: chhoti
+                                // screen par logo/naam compact, three-dot ke
+                                // liye jagah hamesha bachi rehti hai.
+                                val compactBar = maxWidth < 400.dp
+                                DtLogoMark(size = if (compactBar) 34.dp else 42.dp)
+                                Spacer(modifier = Modifier.width(if (compactBar) 7.dp else 10.dp))
                                 Text(
                                     text = tr("DhiTekhne"),
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    fontWeight = FontWeight.Bold
+                                    style = if (compactBar) MaterialTheme.typography.titleLarge
+                                        else MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 LiveBadge()
@@ -597,7 +603,9 @@ private fun DhiTekhneMainShell(
                                 text = if (effectiveOwnerMode) trf("Owner Mode • %1\$s%%", zoomPercent)
                                 else trf("%1\$s • DhiTekhne • %2\$s%%", tr(currentTab.label), zoomPercent),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
+                                color = if (effectiveOwnerMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
                     },
@@ -682,7 +690,11 @@ private fun DhiTekhneMainShell(
                     )
                     TopicDecorStrip(currentTab = currentTab)
                 }
-                Box(modifier = Modifier.weight(1f)) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(bottom = if (effectiveOwnerMode) 0.dp else 84.dp)
+                ) {
                 TabEntranceBox(currentTab = currentTab) {
                     val contentModifier = Modifier
                         .fillMaxSize()
@@ -1490,15 +1502,16 @@ private fun DhiTekhneMainShell(
 
 @Composable
 private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
-    // 8 section beech me (centralised); Help & Feedback is patti se
-    // hataya kyunki wo three-dot list me hai hi. Jagah kam ho to line
-    // slide hoti hai. Help section khud three-dot/Plans se khulta hai.
+    // 8 section ek line me; Help & Feedback is patti se hataya kyunki wo
+    // three-dot list me hai hi. Phone par patti left se slide hoti hai —
+    // beech me rakhne se pehle section screen se bahar kat jaate the.
+    // Help section khud three-dot/Plans se khulta hai.
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         MainTab.entries.filter { it != MainTab.HELP }.forEach { tab ->

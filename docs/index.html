@@ -1755,7 +1755,7 @@
     .header-actions { grid-area: actions; justify-self: end; align-self: start; }
     .header-actions .signin-btn, .header-actions .download-btn { min-height: 44px; padding: 9px 18px; font-size: 0.86rem; justify-content: center; }
     .header-actions #account-dots { width: 44px; padding: 9px 0; }
-    .main-nav { grid-area: nav; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; justify-content: center; gap: clamp(6px, 2.2vw, 30px); padding: 2px; scrollbar-width: none; }
+    .main-nav { grid-area: nav; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; justify-content: safe center; gap: clamp(6px, 2.2vw, 30px); padding: 2px; scrollbar-width: none; }
     @media (max-width: 640px) {
       .header-in .brand { font-size: 1.12rem; gap: 8px; }
       .header-in .brand-mark { width: 36px; height: 36px; }
@@ -1961,6 +1961,58 @@
     .faq-list p { color: var(--muted); line-height: 1.7; }
     .trust-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .trust-row a { text-decoration: none; border: 1.5px solid var(--line-strong); background: var(--chip-bg); color: var(--chip-text); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 0.86rem; }
+
+    /* ===== Phone sajawat (2026-12-19): desktop mode hatane par phone me
+       sab ek dusre par chadh raha tha. Phone par header teen saaf pankti:
+       pehli me DhiTekhne + LIVE left, three-dot sabse upar-dahine kone par;
+       dusri me Sign in aur Download barabar size me; teesri me 8 section
+       ek line me slide hote hue. Wanda neeche-dahine, footer uske peeche
+       nahi chhupta. ===== */
+    @media (max-width: 640px) {
+      .site-header .wrap { padding-left: 10px; padding-right: 10px; }
+      .header-in {
+        grid-template-areas: "brand dots" "signin download" "nav nav";
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 8px; row-gap: 6px; padding-top: 8px; padding-bottom: 6px;
+      }
+      .header-in .brand { grid-area: brand; font-size: 1.08rem; gap: 7px; min-width: 0; align-self: center; }
+      .header-in .brand-mark { width: 34px; height: 34px; flex: none; }
+      .live-badge { font-size: 0.58rem; padding: 4px 6px; }
+      .header-actions { display: contents; }
+      .header-actions #signin-open { grid-area: signin; }
+      .header-actions .download-btn { grid-area: download; }
+      .header-actions #signin-open, .header-actions .download-btn {
+        width: 100%; min-height: 42px; padding: 7px 6px; font-size: 0.8rem;
+        justify-content: center; white-space: nowrap;
+      }
+      .dots-wrap { grid-area: dots; justify-self: end; align-self: center; }
+      .header-actions #account-dots { width: 42px; height: 42px; min-height: 42px; padding: 0; justify-content: center; }
+      .dots-menu { min-width: min(230px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
+      .main-nav {
+        grid-area: nav; justify-content: flex-start; gap: 6px;
+        padding: 2px 0 4px; -webkit-overflow-scrolling: touch;
+      }
+      .main-nav a { padding: 7px 11px; font-size: 0.8rem; min-height: 40px; flex: none; }
+      .wanda-launcher {
+        right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 24px); padding: 7px 14px 7px 7px; font-size: 0.8rem;
+      }
+      .wanda-panel {
+        left: 8px; right: 8px; width: auto;
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        height: min(560px, calc(100dvh - 92px)); max-height: calc(100dvh - 92px);
+      }
+      .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+      .modal-backdrop { padding: 10px; }
+      .modal-card { padding: 18px; max-height: calc(100dvh - 20px); }
+      .card-grid, .tool-grid, .people-grid, .chill-grid, .research-grid, .help-info-grid, .legend-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      }
+      .hero { padding: 28px 0 26px; }
+      .hero h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .site-header .wrap { padding-left: 10px; padding-right: 10px; }
+    }
   </style>
 </head>
 <body>
