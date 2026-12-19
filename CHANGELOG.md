@@ -4,6 +4,10 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-19
+
+- **Header sajawat (screenshot hisaab se)**: Help & Feedback upar wali section patti se hataya kyunki wo three-dot list me hai hi — ab bache 8 section (Learn se Hackathon) beech me centralised ek hi line me hain, web + app dono par. DhiTekhne naam LIVE badge ke saath thoda bada karke aur left rakha. Sign in aur Download button ka size ek jaisa kiya. Three-dot sabse upar-dahine kone (endpoint) par hai — jaise Wanda neeche-dahine kone par rehti hai, waise hi three-dot upar. Help & Feedback section khud band nahi hua, three-dot se khulta hai.
+
 ## [1.9.2] - 2026-12-19
 
 - **Header ek line me**: beech wala Fit button hataya (zoom ke − aur + button rahe, pasand yaad rehti hai). Help & Feedback ab dusri pankti me nahi jaata — Learn se Help & Feedback tak 9 section ek hi line me hain, phir Light, Sign in, Download, −, + aur last me three-dot. Header poori chaudaai leta hai taaki left-right khaali jagah kaam aaye; chhoti screen par line slide hoti hai, wrap nahi hoti.

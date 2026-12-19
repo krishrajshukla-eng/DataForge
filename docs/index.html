@@ -1740,11 +1740,28 @@
     /* ===== Contrast + 9-section nav + avatar pair (2026-12-18) ===== */
     .site-header { background: var(--header-bg); color: var(--ink); border-bottom: 1px solid var(--line-strong); }
     .brand, .brand span { color: var(--ink); }
-    /* 9 section ek hi line me (Help & Feedback bhi usi line me, dusri
-       pankti nahi): header poori chaudaai leta hai taaki left-right khaali
-       jagah kaam aaye; jagah kam pade to line slide hoti hai, wrap nahi. */
-    .site-header .wrap { max-width: 1440px; }
-    .main-nav { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; justify-content: space-between; padding: 2px; scrollbar-width: none; }
+    /* Header sajawat (2026-12-19, levantine ke screenshot hisaab se):
+       upar wali pankti me left par bada DhiTekhne + LIVE, right ke sabse
+       upar wale kone (endpoint) par Sign in, Download aur three-dot —
+       jaise Wanda neeche-dahine kone par rehti hai, three-dot upar-dahine.
+       Neeche wali pankti me 8 section beech me (centralised) ek hi line me;
+       Help & Feedback nav se hataya kyunki wo three-dot list me hai hi.
+       Sign in aur Download ka size ek jaisa. Chhoti screen par nav line
+       slide hoti hai, wrap nahi. */
+    .site-header .wrap { max-width: 1440px; padding-left: 14px; padding-right: 14px; }
+    .header-in { grid-template-areas: "brand actions" "nav nav"; grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+    .header-in .brand { grid-area: brand; justify-self: start; font-size: 1.38rem; gap: 12px; }
+    .header-in .brand-mark { width: 44px; height: 44px; }
+    .header-actions { grid-area: actions; justify-self: end; align-self: start; }
+    .header-actions .signin-btn, .header-actions .download-btn { min-height: 44px; padding: 9px 18px; font-size: 0.86rem; justify-content: center; }
+    .header-actions #account-dots { width: 44px; padding: 9px 0; }
+    .main-nav { grid-area: nav; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; justify-content: center; gap: clamp(6px, 2.2vw, 30px); padding: 2px; scrollbar-width: none; }
+    @media (max-width: 640px) {
+      .header-in .brand { font-size: 1.12rem; gap: 8px; }
+      .header-in .brand-mark { width: 36px; height: 36px; }
+      .header-actions .signin-btn, .header-actions .download-btn { min-height: 40px; padding: 7px 10px; font-size: 0.76rem; }
+      .header-actions #account-dots { width: 40px; padding: 7px 0; }
+    }
     .main-nav::-webkit-scrollbar { display: none; }
     .main-nav a { color: var(--chip-text); white-space: nowrap; border: 1px solid transparent; padding: 7px 8px; font-size: 0.78rem; }
     .header-actions { gap: 6px; }
@@ -2039,7 +2056,7 @@
   <header class="site-header">
     <div class="wrap header-in">
       <a class="brand" href="#top" aria-label="DhiTekhne home">
-        <img class="brand-mark" src="logo.svg" alt="" width="34" height="34" />
+        <img class="brand-mark" src="logo.svg" alt="" width="44" height="44" />
         <span>DhiTekhne</span>
         <span class="live-badge" aria-label="Live">LIVE</span>
       </a>
@@ -2052,7 +2069,6 @@
         <a href="#ai-helper" data-nav-group="ai-helper">AI Helper</a>
         <a href="#news-live" data-nav-group="news">News</a>
         <a href="#hackathon-news" data-nav-group="hackathon">Hackathon</a>
-        <a href="#help-feedback" data-nav-group="help">Help &amp; Feedback</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>

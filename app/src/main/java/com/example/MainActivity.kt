@@ -583,11 +583,12 @@ private fun DhiTekhneMainShell(
                     title = {
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                DtLogoMark()
-                                Spacer(modifier = Modifier.width(8.dp))
+                                DtLogoMark(size = 42.dp)
+                                Spacer(modifier = Modifier.width(10.dp))
                                 Text(
                                     text = tr("DhiTekhne"),
-                                    style = MaterialTheme.typography.titleLarge
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 LiveBadge()
@@ -1489,15 +1490,18 @@ private fun DhiTekhneMainShell(
 
 @Composable
 private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
+    // 8 section beech me (centralised); Help & Feedback is patti se
+    // hataya kyunki wo three-dot list me hai hi. Jagah kam ho to line
+    // slide hoti hai. Help section khud three-dot/Plans se khulta hai.
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        MainTab.entries.forEach { tab ->
+        MainTab.entries.filter { it != MainTab.HELP }.forEach { tab ->
             val selected = currentTab == tab
             Box(
                 modifier = Modifier
