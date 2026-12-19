@@ -531,6 +531,7 @@ private fun DhiTekhneMainShell(
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavRail = maxWidth >= 680.dp
         isWideScreenDevice = useNavRail
+        val compactBar = maxWidth < 400.dp
 
         LaunchedEffect(currentUserId) {
             viewModel.logSessionVisit()
@@ -586,7 +587,6 @@ private fun DhiTekhneMainShell(
                                 // Phone par sab ek dusre par na chadhe: chhoti
                                 // screen par logo/naam compact, three-dot ke
                                 // liye jagah hamesha bachi rehti hai.
-                                val compactBar = maxWidth < 400.dp
                                 DtLogoMark(size = if (compactBar) 34.dp else 42.dp)
                                 Spacer(modifier = Modifier.width(if (compactBar) 7.dp else 10.dp))
                                 Text(
