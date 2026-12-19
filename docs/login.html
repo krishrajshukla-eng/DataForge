@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b3d91" />
+<title>DhiTekhne — Sign in</title>
+<meta name="description" content="Official DhiTekhne sign-in page. Sign in with Google or email — one account for the website and the Android app." />
+<link rel="canonical" href="https://dhitekhne.pages.dev/login.html" />
+<link rel="icon" href="logo.svg" type="image/svg+xml" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.firebaseapp.com https://accounts.google.com" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#14213d; background:linear-gradient(160deg,#eaf2ff 0%,#fdf6ea 55%,#fff 100%); min-height:100vh; }
+  header { display:flex; align-items:center; gap:12px; padding:16px 20px; max-width:1100px; margin:0 auto; }
+  header img { width:44px; height:44px; border-radius:12px; }
+  header .brand { font-size:1.45rem; font-weight:800; letter-spacing:.2px; }
+  header .live { background:#c0392b; color:#fff; font-size:.68rem; font-weight:800; padding:3px 8px; border-radius:999px; letter-spacing:.06em; }
+  header select { margin-left:auto; min-height:44px; border-radius:12px; border:1.5px solid #b9c6dd; padding:0 10px; font:inherit; background:#fff; }
+  main { display:grid; place-items:start center; padding:10px 16px 40px; }
+  .card { width:100%; max-width:520px; background:#fff; border:1px solid #dbe4f2; border-radius:24px; box-shadow:0 18px 45px rgba(11,61,145,.14); padding:28px 26px 22px; }
+  h1 { margin:0 0 6px; font-size:1.7rem; }
+  .sub { margin:0 0 18px; color:#4a5a75; line-height:1.55; }
+  .google-btn { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:52px; padding:10px 16px; background:#fff; color:#1f1f1f; border:1px solid #747775; border-radius:999px; font:inherit; font-weight:600; font-size:1rem; cursor:pointer; box-shadow:0 1px 2px rgba(60,64,67,.18); }
+  .google-btn:hover:not(:disabled) { background:#f8fafd; box-shadow:0 2px 6px rgba(60,64,67,.28); }
+  .google-btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline:3px solid #1a73e8; outline-offset:2px; }
+  .google-btn:disabled { opacity:.65; cursor:wait; }
+  .google-btn svg { width:22px; height:22px; flex:none; }
+  .divider { display:flex; align-items:center; gap:12px; margin:18px 0 6px; color:#66788f; font-size:.88rem; }
+  .divider::before, .divider::after { content:""; flex:1; border-top:1px solid #dbe4f2; }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 16px; }
+  .tabs button { min-height:48px; border-radius:14px; font:inherit; font-weight:700; cursor:pointer; border:1.5px solid #b9c6dd; background:#fff; color:#14213d; }
+  .tabs button[aria-selected="true"] { background:#0b3d91; border-color:#0b3d91; color:#fff; }
+  label { display:block; font-weight:650; margin:14px 0 6px; }
+  .field { width:100%; min-height:50px; border:1.5px solid #b9c6dd; border-radius:14px; padding:10px 14px; font:inherit; background:#fff; color:#14213d; }
+  .hint { color:#66788f; font-size:.88rem; margin:6px 0 0; line-height:1.5; }
+  .pass-wrap { position:relative; }
+  .pass-wrap .field { padding-right:86px; }
+  .show-pass { position:absolute; right:6px; top:50%; transform:translateY(-50%); min-height:40px; border:0; background:transparent; font:inherit; font-weight:700; color:#0b3d91; cursor:pointer; padding:0 10px; }
+  .bot { margin:18px 0 4px; padding:16px; border:1.5px solid #d8c9a8; border-radius:16px; background:#fdf6ea; }
+  .bot.is-passed { border-color:#1c7c4d; background:#eefaf2; }
+  .bot-row { display:flex; align-items:center; gap:12px; font-weight:650; margin:0; cursor:pointer; }
+  .bot-row input { width:26px; height:26px; accent-color:#0b3d91; flex:none; }
+  .bot-row .shield { margin-left:auto; }
+  .bot-refresh { border:0; background:transparent; font:inherit; font-weight:700; color:#0b3d91; cursor:pointer; padding:8px 0 0; min-height:40px; }
+  .bot-sum { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px; }
+  .bot-sum label { margin:0; }
+  .bot-sum input { width:96px; min-height:48px; border:1.5px solid #b9c6dd; border-radius:12px; padding:8px 12px; font:inherit; }
+  .bot-msg { min-height:1.3em; margin:10px 0 0; font-size:.92rem; font-weight:600; }
+  .error { background:#fdf0ec; border:1px solid #e5b4a6; color:#8f2d1c; border-radius:14px; padding:12px 14px; line-height:1.55; margin:16px 0 0; }
+  .status { min-height:1.4em; margin:12px 2px 0; font-weight:650; color:#0b3d91; line-height:1.5; }
+  .primary { width:100%; min-height:52px; margin-top:16px; border:0; border-radius:999px; background:#0b3d91; color:#fff; font:inherit; font-weight:800; font-size:1rem; cursor:pointer; }
+  .primary:disabled { opacity:.65; cursor:wait; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .ghost { flex:1; min-height:48px; border-radius:999px; border:1.5px solid #b9c6dd; background:#fff; font:inherit; font-weight:700; color:#14213d; cursor:pointer; padding:8px 14px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  .foot { margin:18px 0 0; color:#66788f; font-size:.88rem; line-height:1.6; }
+  .foot a { color:#0b3d91; font-weight:650; }
+  @media (max-width:560px) { .card { padding:22px 18px 18px; border-radius:20px; } h1 { font-size:1.45rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="DhiTekhne logo" />
+  <span class="brand">DhiTekhne</span>
+  <span class="live">LIVE NEWS</span>
+  <select id="lang" aria-label="Language / भाषा">
+    <option value="en">English</option>
+    <option value="hinglish">Hinglish</option>
+    <option value="hi">भाषा</option>
+  </select>
+</header>
+<main>
+  <section class="card" aria-labelledby="title">
+    <h1 id="title">Sign in to DhiTekhne</h1>
+    <p class="sub" id="subtitle">One account for the website and the Android app. Your progress stays linked to your account. Passwords are never logged.</p>
+
+    <button type="button" class="google-btn" id="google">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.00 0 0-.001 0 0 0l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+      <span id="google-label">Sign in with Google</span>
+    </button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <div class="divider" id="divider">or with email</div>
+
+    <div class="tabs" role="tablist" aria-label="Login or register">
+      <button type="button" id="tab-login" role="tab" aria-selected="true">Login</button>
+      <button type="button" id="tab-register" role="tab" aria-selected="false">Register (new account)</button>
+    </div>
+
+    <form id="form" novalidate>
+      <div id="register-fields" hidden>
+        <label for="name" id="name-label">Name</label>
+        <input class="field" id="name" type="text" autocomplete="name" />
+        <label for="username" id="username-label">Unique username</label>
+        <input class="field" id="username" type="text" autocomplete="username" />
+        <p class="hint" id="username-hint">3–20 characters: small English letters, numbers and underscore. A taken username cannot be used by anyone else.</p>
+      </div>
+      <label for="email">Email</label>
+      <input class="field" id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+      <label for="password">Password</label>
+      <div class="pass-wrap">
+        <input class="field" id="password" type="password" autocomplete="current-password" />
+        <button type="button" class="show-pass" id="show-pass">Show</button>
+      </div>
+
+      <div class="bot" id="bot">
+        <label class="bot-row" for="bot-tick"><input type="checkbox" id="bot-tick" /> <span id="bot-text">I am not a robot</span> <span class="shield" aria-hidden="true">🛡️</span></label>
+        <button type="button" class="bot-refresh" id="bot-refresh">↻ <span id="bot-refresh-text">New sum</span></button>
+        <div class="bot-sum">
+          <label for="bot-answer" id="bot-label">Sum: 3 + 4 = ?</label>
+          <input id="bot-answer" type="number" inputmode="numeric" autocomplete="off" />
+        </div>
+        <p class="bot-msg" id="bot-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="primary" id="submit">Log in</button>
+      <div class="row">
+        <button type="button" class="ghost" id="reset">Forgot password?</button>
+        <a class="ghost" href="./" id="continue-link">Continue without account</a>
+      </div>
+    </form>
+
+    <p class="foot" id="foot">This is the official DhiTekhne sign-in page. Never share your password or any one-time code with anyone. Free tools also work without an account.</p>
+  </section>
+</main>
+
+<script type="module">
+import { FIREBASE_CONFIG, FIRESTORE_DATABASE_ID } from "./firebase-config.js";
+const $ = (id) => document.getElementById(id);
+const STR = {
+  en: { title:"Sign in to DhiTekhne", subtitle:"One account for the website and the Android app. Your progress stays linked to your account. Passwords are never logged.", google:"Sign in with Google", divider:"or with email", login:"Login", register:"Register (new account)", name:"Name", username:"Unique username", usernameHint:"3–20 characters: small English letters, numbers and underscore. A taken username cannot be used by anyone else.", show:"Show", hide:"Hide", bot:"I am not a robot", newSum:"New sum", sum:"Sum", submitLogin:"Log in", submitRegister:"Create account", forgot:"Forgot password?", cont:"Continue without account", foot:"This is the official DhiTekhne sign-in page. Never share your password or any one-time code with anyone. Free tools also work without an account.", captchaFirst:"Tick “I am not a robot” and write the sum answer — sign-in will start as soon as the check passes.", captchaDone:"Check complete — now sign in. ✅", captchaWrong:"The sum answer is wrong. A new sum is ready.", captchaTick:"First tick “I am not a robot”.", loading:"Connecting securely — one moment…", googleOpen:"Opening Google…", googlePick:"Choose your Google account — sign-in happens in one go.", redirecting:"Google popup did not finish, so the official Google sign-in page is opening instead…", done:"Signed in ✅ Taking you back…", already:"You are already signed in ✅ Taking you back…", emailBad:"Write a correct email.", passShort:"Keep the password at least 6 characters.", nameBad:"Write your name.", userBad:"Username must be 3–20 characters: small English letters, numbers and underscore.", userTaken:"That username is taken. Try another one.", resetSent:"Password reset email sent — check your inbox.", resetEmail:"Write your correct email first, then tap Forgot password.", generic:"Something went wrong. Please try again.", domain:"This website domain is not yet allowed in Firebase. Owner: Firebase console → Authentication → Settings → Authorized domains → add ", domainEnd:" — then Google sign-in will work here. Email sign-in still works.", internal:"Google sign-in could not finish in the popup. The official Google page route is being tried instead; if it also stops, the owner must add this domain in Firebase Authorized domains. Email sign-in still works.", popupClosed:"The Google window closed. Tap Sign in with Google again.", network:"Internet problem. Check your connection and try again.", wrongCred:"Email or password is wrong. Check and try again.", emailUsed:"This email is already registered. Log in, or use another email.", tooMany:"Too many attempts. Wait a little, then try again.", loadFail:"Sign-in service could not load. Check the internet and refresh this page." },
+  hinglish: { title:"DhiTekhne me sign in karo", subtitle:"Ek hi account website aur Android app dono me chalega. Progress account se juda rahega. Password kabhi log nahi hota.", google:"Google se sign in karo", divider:"ya email se", login:"Login", register:"Register (naya account)", name:"Naam", username:"Unique username", usernameHint:"3–20 akshar: chhote English akshar, number aur underscore. Liya hua username doosra nahi le sakta.", show:"Dikhao", hide:"Chhupao", bot:"I am not a robot", newSum:"Naya sum", sum:"Sum", submitLogin:"Login karo", submitRegister:"Account banao", forgot:"Password bhool gaye?", cont:"Bina account jaari rakho", foot:"Ye DhiTekhne ka official sign-in page hai. Apna password ya koi one-time code kisi ko kabhi mat do. Bina account bhi free tools chalte hain.", captchaFirst:"“I am not a robot” tick karo aur sum ka jawab likho — jaanch poori hote hi sign-in shuru hoga.", captchaDone:"Jaanch poori — ab sign in karo. ✅", captchaWrong:"Sum ka jawab galat hai. Naya sum diya hai.", captchaTick:"Pehle “I am not a robot” par tick karo.", loading:"Surakshit tareeke se jod raha hai — ek pal…", googleOpen:"Google khul raha hai…", googlePick:"Google account chuno — login ek hi baar me hoga.", redirecting:"Google popup poora nahi hua, isliye official Google sign-in page khul raha hai…", done:"Login ho gaya ✅ Wapas le ja raha hai…", already:"Tum pehle se login ho ✅ Wapas le ja raha hai…", emailBad:"Sahi email likho.", passShort:"Password kam se kam 6 akshar rakho.", nameBad:"Apna naam likho.", userBad:"Username 3–20 akshar: chhote English akshar, number aur underscore.", userTaken:"Ye username liya hua hai. Doosra chuno.", resetSent:"Password reset email bhej diya gaya hai — inbox jaanch karo.", resetEmail:"Pehle sahi email likho, phir Password bhool gaye dabao.", generic:"Kuch gadbad hui. Phir koshish karo.", domain:"Is website ka domain abhi Firebase me anumati wala nahi hai. Owner: Firebase console → Authentication → Settings → Authorized domains me ", domainEnd:" jodo — tabhi Google login yahan chalega. Email login ab bhi chalega.", internal:"Google login popup me poora nahi hua. Official Google page wala raasta try ho raha hai; wo bhi ruke to owner ko ye domain Firebase Authorized domains me jodna hoga. Email login ab bhi chalega.", popupClosed:"Google window band ho gayi. Phir se Google se sign in dabao.", network:"Internet ki dikkat hai. Connection jaanch karke phir koshish karo.", wrongCred:"Email ya password galat hai. Jaanch karke phir koshish karo.", emailUsed:"Ye email pehle se registered hai. Login karo, ya doosra email use karo.", tooMany:"Bahut koshish ho gayi. Thodi der ruk kar phir aao.", loadFail:"Sign-in seva load nahi hui. Internet jaanch karke page refresh karo." },
+  hi: { title:"DhiTekhne में sign in करें", subtitle:"एक ही खाता website और Android app दोनों में चलेगा। प्रगति खाते से जुड़ी रहेगी। Password कभी log नहीं होता।", google:"Google से sign in करें", divider:"या email से", login:"Login", register:"Register (नया खाता)", name:"नाम", username:"Unique username", usernameHint:"3–20 अक्षर: छोटे English अक्षर, संख्या और underscore। लिया हुआ username कोई दूसरा नहीं ले सकता।", show:"दिखाएँ", hide:"छिपाएँ", bot:"मैं robot नहीं हूँ", newSum:"नया जोड़", sum:"जोड़", submitLogin:"Login करें", submitRegister:"खाता बनाएँ", forgot:"Password भूल गए?", cont:"बिना खाते जारी रखें", foot:"यह DhiTekhne का official sign-in page है। अपना password या कोई one-time code किसी को कभी न दें। बिना खाते भी मुफ़्त साधन चलते हैं।", captchaFirst:"“मैं robot नहीं हूँ” पर tick करें और जोड़ का उत्तर लिखें — जाँच पूरी होते ही sign-in शुरू होगा।", captchaDone:"जाँच पूरी — अब sign in करें। ✅", captchaWrong:"जोड़ का उत्तर ग़लत है। नया जोड़ दिया है।", captchaTick:"पहले “मैं robot नहीं हूँ” पर tick करें।", loading:"सुरक्षित तरीक़े से जोड़ रहा है — एक पल…", googleOpen:"Google खुल रहा है…", googlePick:"Google खाता चुनें — login एक ही बार में होगा।", redirecting:"Google popup पूरा नहीं हुआ, इसलिए official Google sign-in page खुल रहा है…", done:"Login हो गया ✅ वापस ले जा रहा है…", already:"आप पहले से login हैं ✅ वापस ले जा रहा है…", emailBad:"सही email लिखें।", passShort:"Password कम से कम 6 अक्षर रखें।", nameBad:"अपना नाम लिखें।", userBad:"Username 3–20 अक्षर: छोटे English अक्षर, संख्या और underscore।", userTaken:"यह username लिया हुआ है। दूसरा चुनें।", resetSent:"Password reset email भेज दिया गया है — inbox जाँचें।", resetEmail:"पहले सही email लिखें, फिर Password भूल गए दबाएँ।", generic:"कुछ गड़बड़ हुई। फिर कोशिश करें।", domain:"इस website का domain अभी Firebase में अनुमति वाला नहीं है। Owner: Firebase console → Authentication → Settings → Authorized domains में ", domainEnd:" जोड़ें — तभी Google login यहाँ चलेगा। Email login अब भी चलेगा।", internal:"Google login popup में पूरा नहीं हुआ। Official Google page वाला रास्ता try हो रहा है; वह भी रुके तो owner को यह domain Firebase Authorized domains में जोड़ना होगा। Email login अब भी चलेगा।", popupClosed:"Google window बंद हो गई। फिर से Google से sign in दबाएँ।", network:"Internet की दिक़्क़त है। Connection जाँचकर फिर कोशिश करें।", wrongCred:"Email या password ग़लत है। जाँचकर फिर कोशिश करें।", emailUsed:"यह email पहले से registered है। Login करें, या दूसरा email उपयोग करें।", tooMany:"बहुत कोशिश हो गई। थोड़ी देर रुककर फिर आएँ।", loadFail:"Sign-in सेवा load नहीं हुई। Internet जाँचकर page refresh करें।" }
+};
+let lang = "hinglish";
+try { lang = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
+if (!STR[lang]) lang = "hinglish";
+let mode = "login";
+const t = () => STR[lang];
+function paint() {
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  $("lang").value = lang;
+  $("title").textContent = t().title;
+  $("subtitle").textContent = t().subtitle;
+  $("google-label").textContent = t().google;
+  $("divider").textContent = t().divider;
+  $("tab-login").textContent = t().login;
+  $("tab-register").textContent = t().register;
+  $("name-label").textContent = t().name;
+  $("username-label").textContent = t().username;
+  $("username-hint").textContent = t().usernameHint;
+  $("show-pass").textContent = $("password").type === "password" ? t().show : t().hide;
+  $("bot-text").textContent = t().bot;
+  $("bot-refresh-text").textContent = t().newSum;
+  paintSum();
+  $("submit").textContent = mode === "register" ? t().submitRegister : t().submitLogin;
+  $("reset").textContent = t().forgot;
+  $("continue-link").textContent = t().cont;
+  $("foot").textContent = t().foot;
+}
+$("lang").addEventListener("change", () => {
+  lang = $("lang").value;
+  try { localStorage.setItem("df-lang", lang); localStorage.setItem("df-wanda-lang", lang); } catch (e) {}
+  paint();
+});
+function setMode(m) {
+  mode = m;
+  $("register-fields").hidden = m !== "register";
+  $("tab-login").setAttribute("aria-selected", String(m === "login"));
+  $("tab-register").setAttribute("aria-selected", String(m === "register"));
+  $("password").autocomplete = m === "register" ? "new-password" : "current-password";
+  paint();
+}
+$("tab-login").addEventListener("click", () => setMode("login"));
+$("tab-register").addEventListener("click", () => setMode("register"));
+$("show-pass").addEventListener("click", () => {
+  const p = $("password");
+  p.type = p.type === "password" ? "text" : "password";
+  paint();
+});
+
+/* Saaf captcha: tick + sum, kisi bhi order me. Sahi hote hi jaanch poori. */
+let a = 3, b = 4, minus = false, passed = false;
+function paintSum() { $("bot-label").textContent = t().sum + ": " + a + (minus ? " − " : " + ") + b + " = ?"; }
+function newSum() {
+  minus = Math.random() < 0.5;
+  a = 3 + Math.floor(Math.random() * 9);
+  b = 2 + Math.floor(Math.random() * 8);
+  if (minus && b > a) { const x = a; a = b; b = x; }
+  passed = false;
+  $("bot-tick").checked = false;
+  $("bot-answer").value = "";
+  $("bot").classList.remove("is-passed");
+  $("bot-msg").textContent = "";
+  paintSum();
+}
+function tryPass() {
+  if (passed) return true;
+  const want = minus ? a - b : a + b;
+  if ($("bot-tick").checked && $("bot-answer").value !== "" && Number($("bot-answer").value) === want) {
+    passed = true;
+    $("bot").classList.add("is-passed");
+    $("bot-msg").textContent = t().captchaDone;
+    return true;
+  }
+  return false;
+}
+$("bot-tick").addEventListener("change", tryPass);
+$("bot-answer").addEventListener("input", tryPass);
+$("bot-refresh").addEventListener("click", newSum);
+function captchaOk() {
+  if (tryPass()) return true;
+  if (!$("bot-tick").checked) { $("bot-msg").textContent = t().captchaTick; $("bot-tick").focus(); }
+  else if ($("bot-answer").value !== "") { $("bot-msg").textContent = t().captchaWrong; newSum(); $("bot-answer").focus(); }
+  else { $("bot-msg").textContent = t().captchaFirst; $("bot-answer").focus(); }
+  showError(t().captchaFirst);
+  return false;
+}
+function showError(msg) { const e = $("error"); e.hidden = !msg; e.textContent = msg || ""; }
+function showStatus(msg) { $("status").textContent = msg || ""; }
+function backHome() {
+  let target = "./";
+  try {
+    const r = new URLSearchParams(location.search).get("return");
+    if (r && /^(\.\/|\/)[A-Za-z0-9._~!$&'()*+,;=:@%/-]*([?#].*)?$/.test(r) && !r.startsWith("//")) target = r;
+  } catch (e) {}
+  location.href = target;
+}
+function friendly(err) {
+  const c = (err && err.code) || "";
+  if (c.includes("unauthorized-domain")) return t().domain + location.hostname + t().domainEnd;
+  if (c.includes("internal-error")) return t().internal;
+  if (c.includes("popup-closed") || c.includes("cancelled-popup")) return t().popupClosed;
+  if (c.includes("network")) return t().network;
+  if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return t().wrongCred;
+  if (c.includes("email-already-in-use")) return t().emailUsed;
+  if (c.includes("too-many-requests")) return t().tooMany;
+  if (c.includes("weak-password")) return t().passShort;
+  if (c.includes("invalid-email")) return t().emailBad;
+  return t().generic;
+}
+paint();
+
+let auth = null, authMod = null, fsMod = null, db = null, ready = null;
+async function initFirebase() {
+  if (ready) return ready;
+  ready = (async () => {
+    const [{ initializeApp }, aMod, fMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    authMod = aMod; fsMod = fMod;
+    const app = initializeApp(FIREBASE_CONFIG);
+    auth = authMod.getAuth(app);
+    try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (e) {}
+    db = fsMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+    /* Redirect result sirf tab jaancho jab humne khud redirect bheja ho.
+       Har load par jaanchne se auth/internal-error jaisi nakli galti
+       dikh sakti hai, jabki user ne login shuru hi nahi kiya. */
+    let pendingRedirect = false;
+    try { pendingRedirect = sessionStorage.getItem("df-google-redirect") === "1"; } catch (e) {}
+    if (pendingRedirect) {
+      try { sessionStorage.removeItem("df-google-redirect"); } catch (e) {}
+      try {
+        const cred = await authMod.getRedirectResult(auth);
+        if (cred && cred.user) { await finish(cred.user); return; }
+      } catch (err) { showError(friendly(err)); }
+    }
+    if (auth.currentUser) { showStatus(t().already); setTimeout(backHome, 700); }
+  })();
+  return ready;
+}
+async function ensureProfile(user, name, username) {
+  const ref = fsMod.doc(db, "users", user.uid);
+  const snap = await fsMod.getDoc(ref);
+  const displayName = (name || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
+  if (!snap.exists()) {
+    await fsMod.setDoc(ref, {
+      userId: user.uid, displayName, email: (user.email || "").slice(0, 120),
+      track: "DATA_SCIENTIST", skillLevel: "BEGINNER", dailyMinutes: 45,
+      xp: 0, streakDays: 0, completedTopicIds: [], solvedChallengeIds: [],
+      bookmarkedResourceIds: [], upvotedPostIds: [],
+      createdAt: fsMod.serverTimestamp(), updatedAt: fsMod.serverTimestamp()
+    });
+  } else {
+    await fsMod.updateDoc(ref, { displayName, email: (user.email || "").slice(0, 120), updatedAt: fsMod.serverTimestamp() });
+  }
+  try {
+    const prof = JSON.parse(localStorage.getItem("df-profile") || "{}");
+    prof.name = displayName; if (username) prof.username = username;
+    localStorage.setItem("df-profile", JSON.stringify(prof));
+    if (displayName) localStorage.setItem("df-user-name", displayName);
+  } catch (e) {}
+}
+async function finish(user, name, username) {
+  try { await ensureProfile(user, name || "", username || ""); } catch (e) { /* profile save fail ho to bhi login asal hai */ }
+  showError(""); showStatus(t().done);
+  setTimeout(backHome, 700);
+}
+async function googleRedirect() {
+  showStatus(t().redirecting);
+  try { sessionStorage.setItem("df-google-redirect", "1"); } catch (e) {}
+  const provider = new authMod.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  await authMod.signInWithRedirect(auth, provider);
+}
+$("google").addEventListener("click", async () => {
+  showError("");
+  if (!captchaOk()) return;
+  const btn = $("google");
+  if (btn.disabled) return;
+  btn.disabled = true;
+  $("google-label").textContent = t().googleOpen;
+  showStatus(t().loading);
+  try {
+    await initFirebase();
+    if (auth.currentUser) { showStatus(t().already); setTimeout(backHome, 700); return; }
+    showStatus(t().googlePick);
+    const provider = new authMod.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      const cred = await authMod.signInWithPopup(auth, provider);
+      await finish(cred.user);
+    } catch (err) {
+      const c = (err && err.code) || "";
+      /* Popup band/block/internal-error par official Google page wala
+         redirect raasta ek baar apne aap try hota hai — user ko doosra
+         button dhoondhna nahi padta. Unauthorized domain par redirect
+         bhi rukega, tab saaf sandesh milega ki owner ko kya jodna hai. */
+      if (c.includes("popup-blocked") || c.includes("internal-error") || c.includes("cancelled-popup")) {
+        showError(friendly(err));
+        await googleRedirect();
+        return;
+      }
+      showError(friendly(err));
+    }
+  } catch (err) {
+    showError((err && err.code) ? friendly(err) : t().loadFail);
+  } finally {
+    btn.disabled = false;
+    $("google-label").textContent = t().google;
+  }
+});
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showError("");
+  if (!captchaOk()) return;
+  const email = $("email").value.trim().toLowerCase();
+  const password = $("password").value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError(t().emailBad);
+  if (password.length < 6) return showError(t().passShort);
+  const submit = $("submit");
+  if (submit.disabled) return;
+  submit.disabled = true;
+  showStatus(t().loading);
+  try {
+    await initFirebase();
+    if (mode === "register") {
+      const name = $("name").value.trim();
+      const username = $("username").value.trim().toLowerCase();
+      if (name.length < 2) return showError(t().nameBad);
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) return showError(t().userBad);
+      const taken = await fsMod.getDoc(fsMod.doc(db, "usernames", username));
+      if (taken.exists()) return showError(t().userTaken);
+      const cred = await authMod.createUserWithEmailAndPassword(auth, email, password);
+      try {
+        await fsMod.runTransaction(db, async (tx) => {
+          const uref = fsMod.doc(db, "usernames", username);
+          const usnap = await tx.get(uref);
+          if (usnap.exists()) throw new Error("username-taken");
+          tx.set(uref, { uid: cred.user.uid, createdAt: fsMod.serverTimestamp() });
+        });
+      } catch (err) {
+        await authMod.deleteUser(cred.user).catch(() => {});
+        return showError(t().userTaken);
+      }
+      await authMod.updateProfile(cred.user, { displayName: name }).catch(() => {});
+      await finish(cred.user, name, username);
+    } else {
+      const cred = await authMod.signInWithEmailAndPassword(auth, email, password);
+      await finish(cred.user);
+    }
+  } catch (err) {
+    showError((err && err.code) ? friendly(err) : t().loadFail);
+  } finally {
+    submit.disabled = false;
+  }
+});
+$("reset").addEventListener("click", async () => {
+  showError("");
+  if (!captchaOk()) return;
+  const email = $("email").value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError(t().resetEmail);
+  try {
+    await initFirebase();
+    await authMod.sendPasswordResetEmail(auth, email);
+    showStatus(t().resetSent);
+  } catch (err) {
+    showError((err && err.code) ? friendly(err) : t().loadFail);
+  }
+});
+initFirebase().catch(() => { /* click par dobara try hoga, saaf sandesh ke saath */ });
+</script>
+</body>
+</html>
