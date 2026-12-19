@@ -2072,7 +2072,7 @@
               <div class="hero-stat"><strong>100</strong>DSA problem</div>
               <div class="hero-stat"><strong>56</strong>AI agent guide</div>
               <div class="hero-stat"><strong>51</strong>Legend card</div>
-              <div class="hero-stat"><strong>15</strong>taaza khabar official srot se</div>
+              <div class="hero-stat"><strong id="news-stat">—</strong>taaza khabar official srot se</div>
             </div>
             <a class="btn-ghost" href="https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk" download="DataForge-Android.apk" rel="noopener">⬇ Download Android app (free)</a>
           </div>
@@ -6574,15 +6574,30 @@
           }
         } catch (e) {}
         newsFetching = true;
-        var jobs = NEWS_FEEDS.map(function (f) {
-          var ctrl = ("AbortController" in window) ? new AbortController() : null;
-          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
-          var url = f[2].indexOf("blog.google") >= 0 ? f[2] : "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]);
-          return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
-            if (timer) clearTimeout(timer);
-            return r.ok ? r.text() : "";
-          }).then(function (xml) { return xml ? parseRss(xml, f[0], f[1]) : []; }).catch(function () { return []; });
-        });
+        function fetchFeedLive(f) {
+          // Har feed ko do mauke: pehle raw proxy, phir get proxy.
+          // Ek fail hone par poori category khaali nahi honi chahiye.
+          var urls = f[2].indexOf("blog.google") >= 0 ? [f[2]] : [
+            "https://api.allorigins.win/raw?url=" + encodeURIComponent(f[2]),
+            "https://api.allorigins.win/get?url=" + encodeURIComponent(f[2])
+          ];
+          function attempt(i) {
+            if (i >= urls.length) return Promise.resolve([]);
+            var ctrl = ("AbortController" in window) ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+            return fetch(urls[i], ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+              if (timer) clearTimeout(timer);
+              return r.ok ? r.text() : "";
+            }).then(function (body) {
+              var xml = body;
+              if (urls[i].indexOf("/get?") >= 0) { try { xml = JSON.parse(body).contents || ""; } catch (e) { xml = ""; } }
+              var items = xml ? parseRss(xml, f[0], f[1]) : [];
+              return items.length ? items : attempt(i + 1);
+            }).catch(function () { if (timer) clearTimeout(timer); return attempt(i + 1); });
+          }
+          return attempt(0);
+        }
+        var jobs = NEWS_FEEDS.map(fetchFeedLive);
         Promise.all(jobs).then(function (lists) {
           newsFetching = false;
           var seen = {}, all = [];
@@ -6590,7 +6605,14 @@
           all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
           if (all.length) {
             liveNews = all.slice(0, 100);
-            try { sessionStorage.setItem("df-news", JSON.stringify({ at: Date.now(), items: liveNews })); } catch (e) {}
+            // Adhoora live result cache mat karo: agli baar phir koshish ho,
+            // warna khaali category 15 minute tak atki rahegi. Merge hamesha
+            // embedded ke saath hota hai, isliye kuch ghatega nahi.
+            var liveCats = {};
+            liveNews.forEach(function (n) { liveCats[n.cat] = 1; });
+            if (Object.keys(liveCats).length >= 4) {
+              try { sessionStorage.setItem("df-news", JSON.stringify({ at: Date.now(), items: liveNews })); } catch (e) {}
+            }
           }
           renderNews();
         });
@@ -6604,6 +6626,8 @@
           return '<article class="card"><span class="pill-label">' + (newsCat === "Sab" && newsPage === 0 ? "🔥 Trending · " : "") + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p>' + esc(n.source) + (n.date ? " · " + esc(n.date) : "") + '</p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">Poori khabar official site par ↗</a></article>';
         }).join("");
         $("#news-status").textContent = all.length ? ("🔥 Trending taaza khabar · " + list.length + " khabar · srot ka naam har card par hai") : "Taaza khabar official sroto se aa rahi hai…";
+        var statEl = document.getElementById("news-stat");
+        if (statEl && all.length) statEl.textContent = all.length;
         $("#news-pageinfo").textContent = (newsPage + 1) + " / " + pages;
         $("#news-prev").disabled = newsPage === 0; $("#news-next").disabled = newsPage >= pages - 1;
       }
