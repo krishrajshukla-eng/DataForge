@@ -7081,7 +7081,14 @@
         $("#zoom-out").addEventListener("click", function () { zoomLevel -= 0.1; applyZoom(); });
         applyZoom();
         var welcomeIds = ["kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan"];
-        var welcomeLines = { kalam: "Sapne, mehnat aur rocket vigyaan", aryabhata: "Ganit aur khagol ki neev", ada_lovelace: "Pehli programmer ki soch", turing: "Computer ki neev", marie_curie: "Shodh me lagan", ramanujan: "Ganit ki pratibha" };
+        var welcomeLines = {
+          hinglish: { kalam: "Sapne, mehnat aur rocket vigyaan", aryabhata: "Ganit aur khagol ki neev", ada_lovelace: "Pehli programmer ki soch", turing: "Computer ki neev", marie_curie: "Shodh me lagan", ramanujan: "Ganit ki pratibha" },
+          english: { kalam: "Dreams, hard work and rocket science", aryabhata: "The foundation of mathematics and astronomy", ada_lovelace: "The first programmer's thinking", turing: "The foundation of the computer", marie_curie: "Dedication in research", ramanujan: "A gift for mathematics" },
+          hindi: { kalam: "सपने, मेहनत और रॉकेट विज्ञान", aryabhata: "गणित और खगोल की नींव", ada_lovelace: "पहली programmer की सोच", turing: "Computer की नींव", marie_curie: "शोध में लगन", ramanujan: "गणित की प्रतिभा" }
+        };
+        function welcomeLang() {
+          try { return localStorage.getItem("df-lang") || "hinglish"; } catch (e) { return "hinglish"; }
+        }
         var legends = welcomeIds.map(function (id) { return LEGENDS.find(function (l) { return l.id === id; }); }).filter(Boolean);
         var i = 0;
         function showWelcomeLegend() {
@@ -7089,7 +7096,7 @@
           var img = $("#welcome-legend-photo"), mono = $("#welcome-mono");
           $("#welcome-mono").textContent = l.initials;
           $("#welcome-legend-name").textContent = l.name;
-          $("#welcome-legend-line").textContent = welcomeLines[l.id] || l.field;
+          $("#welcome-legend-line").textContent = (welcomeLines[welcomeLang()] || welcomeLines.hinglish)[l.id] || l.field;
           if (l.photo) {
             img.hidden = false; mono.hidden = true;
             img.onerror = function () { img.hidden = true; mono.hidden = false; };
@@ -7103,6 +7110,7 @@
           }
         }
         showWelcomeLegend();
+        window.__dfWelcomeRefresh = showWelcomeLegend;
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduced) {
           setInterval(function () {
@@ -7404,7 +7412,14 @@
         nodes.forEach(dfProcessText);
       }
       function dfObserve() {
-        if (dfObserver || !window.MutationObserver || !document.body) return;
+        if (!window.MutationObserver || !document.body) return;
+        if (dfObserver) {
+          dfObserver.observe(document.body, {
+            childList: true, subtree: true, characterData: true,
+            attributes: true, attributeFilter: DF_ATTRS
+          });
+          return;
+        }
         dfObserver = new MutationObserver(function (muts) {
           dfObserver.disconnect();
           try {
@@ -7443,6 +7458,14 @@
            usi bhasha me na kheenche; sujhav bhi nayi bhasha ke. */
         wandaHistory = wandaHistory.filter(function (m) { return m && m.lang === lang; });
         dfApplySiteLang(lang);
+        var greetingsNow = {
+          hinglish: "DhiTekhne me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.",
+          hindi: "DhiTekhne में आपका स्वागत है। आइए, आपके career की growth की शुरुआत करते हैं।",
+          english: "Welcome to DhiTekhne. Let us begin your career growth, one honest step at a time."
+        };
+        var ag = document.getElementById("avatar-greeting");
+        if (ag) ag.textContent = greetingsNow[lang] || greetingsNow.hinglish;
+        if (window.__dfWelcomeRefresh) window.__dfWelcomeRefresh();
         if (document.getElementById("wanda-suggestions")) wandaSetSuggestions(wandaDefaultSuggestions());
         if (window.__dfAvatarRender) window.__dfAvatarRender();
       };
