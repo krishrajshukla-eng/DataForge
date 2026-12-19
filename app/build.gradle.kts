@@ -148,7 +148,30 @@ dependencies {
 }
 
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-tasks.matching { it.name in setOf("compileDebugKotlin", "compileDebugUnitTestKotlin", "testDebugUnitTest", "lintDebug", "lintAnalyzeDebug", "kspDebugKotlin") }.configureEach {
-    doFirst { println("::error::TASK_START ${path}") }
-    doLast { println("::error::TASK_OK ${path}") }
+tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
+    doFirst {
+        val task = this as org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+        val compilerJar = fileTree(gradle.gradleUserHomeDir) {
+            include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
+        }.files.firstOrNull()
+        println("::error::DIAG compilerJar=${compilerJar?.name}")
+        if (compilerJar != null) {
+            val javaBin = System.getProperty("java.home") + "/bin/java"
+            val cp = task.classpath.files.joinToString(":") { it.absolutePath }
+            val srcs = task.sources.files.filter { it.extension == "kt" }.map { it.absolutePath }
+            val cmd = listOf(javaBin, "-Xmx2g", "-cp", compilerJar.absolutePath,
+                "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+                "-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect",
+                "-jvm-target", "11") + srcs
+            val proc = ProcessBuilder(cmd).redirectErrorStream(true).start()
+            var shown = 0
+            proc.inputStream.bufferedReader().forEachLine { line ->
+                if (line.contains("error:") && shown < 8) {
+                    println("::error::DIAG " + line.replace("%", "%25").take(400))
+                    shown++
+                }
+            }
+            println("::error::DIAG kotlinc exit=${proc.waitFor()} errorsShown=$shown")
+        }
+    }
 }
