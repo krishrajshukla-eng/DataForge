@@ -22,7 +22,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
 
-private const val TAG = "DataForgeAiService"
+private const val TAG = "DhiTekhneAiService"
 private const val PRIMARY_TIMEOUT_MS = 12_000L
 private const val FALLBACK_TIMEOUT_MS = 18_000L
 
@@ -40,7 +40,7 @@ private val TRANSIENT_SERVER_ERROR_PHRASES = listOf(
     "deadline exceeded",
 )
 
-class DataForgeAiService {
+class DhiTekhneAiService {
 
     private val mentorSystemInstruction = content {
         text(

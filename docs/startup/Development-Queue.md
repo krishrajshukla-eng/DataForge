@@ -23,7 +23,7 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
 ## Phir ye (production majbooti)
 
 5. **Naam tay, trademark jaanch baki**: 2026-12-19 ko naam **DhiTekhne** tay hua
-   (Sanskrit Dhi + Greek Techne; purana naam DataForge bheed wala tha). Web jaanch me
+   (Sanskrit Dhi + Greek Techne; purana naam DhiTekhne bheed wala tha). Web jaanch me
    is naam ka koi app/company nahi mila, par ye trademark ka pakka daava nahi hai —
    IP India par asal trademark jaanch aur Play Store/domain jaanch abhi baki hai.
    Repo, website aur download file ka naam bhi DhiTekhne ho gaya hai (2026-12-19).

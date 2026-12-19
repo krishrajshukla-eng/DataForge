@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **DhiTekhne** (pehle DataForge) are documented in this file. Purani entries me purana naam itihaas ke roop me rakha hai.
+All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this file. Purani entries me purana naam itihaas ke roop me rakha hai.
 
 ## [Unreleased]
 
@@ -15,8 +15,8 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 ## [1.8.0] - 2026-12-19
 
-- **Naya naam DhiTekhne**: app aur website ka naam DataForge se badal kar **DhiTekhne** rakha — Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (kala aur kaushal), saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni). Tagline: *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Naya DT logo (web, app icon, README) aur naam ki kahani website ke hero, README aur app ke Logo/Welcome hisse me.
-- **Purane link surakshit (us samay ki sthiti)**: v1.8.0 ke samay download file `DataForge-Android.apk` thi; repository aur website baad me DhiTekhne naam par gaye, aur APK file-naam ka rename workflow + agli release ke baad hoga (tab tak latest release page se download). package ID aur saved-data keys bhi wahi hain, isliye login, progress aur premium data surakshit rahega. Andar ke code ke kuch purane naam (class/file) user ko dikhai nahi dete, ve jaan-boojh kar nahi badle.
+- **Naya naam DhiTekhne**: app aur website ka naam DhiTekhne se badal kar **DhiTekhne** rakha — Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (kala aur kaushal), saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni). Tagline: *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Naya DT logo (web, app icon, README) aur naam ki kahani website ke hero, README aur app ke Logo/Welcome hisse me.
+- **Purane link surakshit (us samay ki sthiti)**: v1.8.0 ke samay download file `DhiTekhne-Android.apk` thi; repository aur website baad me DhiTekhne naam par gaye, aur APK file-naam ka rename workflow + agli release ke baad hoga (tab tak latest release page se download). package ID aur saved-data keys bhi wahi hain, isliye login, progress aur premium data surakshit rahega. Andar ke code ke kuch purane naam (class/file) user ko dikhai nahi dete, ve jaan-boojh kar nahi badle.
 - **Trademark sachhai**: naam ki web jaanch me DhiTekhne naam ka koi app ya company nahi mila, par ye trademark registration ka pakka daava nahi hai — asal jaanch IP India par alag se hogi.
 
 ## [1.7.2] - 2026-12-19
@@ -50,7 +50,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 - **Aaj ka lakshya + asal streak**: roz ek chhota asal kaam (14 lakshya, tareekh se tay), ho jaye to nishan, lagan ka asal ank web (browser) aur app (phone) dono par. Nakli streak nahi.
 - **Poori site khoj**: "Kya seekhna hai?" dabba — python, gate, job, news likho, seedha wahi section khule. 12 pravishti.
 - **Daava sachha kiya**: hero me "Top 100 khabar" hata kar asal "15 taaza khabar" likha.
-- **AI Sathi hata diya, ek hi AI dost Wanda**: jaanch me mila AI Sathi aur Wanda ek hi Firebase AI peeche se chalte the, par Sathi ke paas offline jawab nahi tha — token/App Check atke to Sathi toota lagta tha. Token activate karna Firebase console ka kaam hai, code se nahi hota, aur bina Play Store ke Play Integrity pakka nahi. Isliye toota button rakhne ke bajaye AI Sathi hata diya: Learn wala button ab seedha Wanda kholta hai, jo online na chale to apne DataForge gyaan se jawab deti hai. Login parde par bhi naam Wanda kar diya.
+- **AI Sathi hata diya, ek hi AI dost Wanda**: jaanch me mila AI Sathi aur Wanda ek hi Firebase AI peeche se chalte the, par Sathi ke paas offline jawab nahi tha — token/App Check atke to Sathi toota lagta tha. Token activate karna Firebase console ka kaam hai, code se nahi hota, aur bina Play Store ke Play Integrity pakka nahi. Isliye toota button rakhne ke bajaye AI Sathi hata diya: Learn wala button ab seedha Wanda kholta hai, jo online na chale to apne DhiTekhne gyaan se jawab deti hai. Login parde par bhi naam Wanda kar diya.
 - **Formal aur bharosemand roop (GPT Luna ki genuine baatein)**: payment ke shabd formal — "Upgrade to Premium — ₹199/month (UPI)", saaf angrezi payment note, Free/Premium/Pro ki tulna table, FAQ, refund aur cancel ki saaf jaankari, Privacy/Terms/Contact ke link saamne. Side scroll band (page kabhi aade nahi ghumta), Wanda chat chhoti screen par halki (78dvh se zyada nahi). Nakli testimonial bilkul nahi.
 - **Asal Demo hissa**: "DEMO — namuna data, asal user ka nahi" saaf likha hai. 4 kadam me app kaise kaam karta hai aur namuna Progress Report (Python/SQL/DSA/Interview bar, sitaare) dikhaya hai, saath me Field Lab/Practice/Plans ke seedhe link. App me Hackathon Demo pehle se hai.
 - **Development queue likhi**: `docs/startup/Development-Queue.md` me bacha hua kaam kram se — asal phone/Google test, App Check enforce, asal student tester, naam/trademark, Cloudflare Worker, Razorpay/server premium, content badhana. Kuch chhupa nahi, nakli daava nahi.
@@ -60,7 +60,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 - **Production jaanch aur pakki rating**: har symbol/button/section/slide ki jaanch web + app (252 id, 0 duplicate, 0 toota link, 9 section), nakli daave saaf kiye, aur `docs/startup/Production-Rating-Rubric.md` me pakka mapdand likha taaki koi bhi agent jaanche to rating ek jaisi aaye — usool (free/open-source, legal hi, copy nahi, user pehle, web-app barabar, humanised) ke saath. Pakke mapdand se rating 7.5/10, badhne ke raaste saaf likhe hain.
 - **Bot checker turant**: sahi jawab dene par bhi "bahut tez" keh kar naya sum mil jata tha, isiliye lag lagta tha. Ab samay jaanch naram hai (350ms), tez sahi jawab par sum/tick nahi badalta — ek pal ruk kar wahi jawab chalega. Tick ke saath sahi jawab likhte hi jaanch apne aap poori, alag Verify click ka intezaar nahi. Web + app.
 - **Google sign-in sahi aur professional**: web + app Google button par sahi rang wala Google "G" chinh, safed saaf gol button. Website par Google popup atakne ki ek wajah CSP me Firebase auth iframe ki anumati na hona thi — jod di. Popup band/block ho to saaf Hindi sandesh aur "Google page par jaakar sign in karo" redirect dusra raasta, redirect ke baad login poora hota hai. Bot jaanch ek baar pass ho jaye to dobara rukawat nahi banti, button load se pehle dabane par bhi saaf sandesh, dohra click band, aur profile save atakne par bhi login safal maana jata hai.
-- **Welcome ek hi parda**: app aur website khulte hi do interface aa rahe the — pehle Welcome/Legend/bot jaanch, phir alag "Legend Organizational Unit" parda. Ab dono milakar ek hi sundar parda hai: Welcome to DataForge, Legend Organizational Unit ki line, samay ke hisaab se swagat, bhasha chunav, badalta Legend card, "I am not a robot" tick + sum bot checker seedha usi parde par, aur Explore Now dabate hi seedha andar — koi dusra parda nahi. Neeche "Developed and Designed by Krishraj Shukla" saaf dikhta hai. Web + app.
+- **Welcome ek hi parda**: app aur website khulte hi do interface aa rahe the — pehle Welcome/Legend/bot jaanch, phir alag "Legend Organizational Unit" parda. Ab dono milakar ek hi sundar parda hai: Welcome to DhiTekhne, Legend Organizational Unit ki line, samay ke hisaab se swagat, bhasha chunav, badalta Legend card, "I am not a robot" tick + sum bot checker seedha usi parde par, aur Explore Now dabate hi seedha andar — koi dusra parda nahi. Neeche "Developed and Designed by Krishraj Shukla" saaf dikhta hai. Web + app.
 
 ## [1.6.7] - 2026-12-18
 
@@ -88,10 +88,10 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 ## [1.6.3] - 2026-12-18
 
-- **100 sawal ka daava asal**: GATE questions 31 se badh kar 50 (19 naye DataForge original drill, explanation ke saath). App me coding 50 + GATE 50 + topic quiz 24 = kul 124 practice sawal. Website par 100 DSA starter problems pehle se asal hain. Test joda jo kul ginti 100 se upar pakki karta hai.
+- **100 sawal ka daava asal**: GATE questions 31 se badh kar 50 (19 naye DhiTekhne original drill, explanation ke saath). App me coding 50 + GATE 50 + topic quiz 24 = kul 124 practice sawal. Website par 100 DSA starter problems pehle se asal hain. Test joda jo kul ginti 100 se upar pakki karta hai.
 - **Wanda theme rang**: Light theme me orange ki jagah neela, Wanda Light me neeli, Dark aur Eye Comfort me hari — web + app, humanised santulan ke saath.
 - **Upcoming branches**: AI & GenAI, Data Science Advanced, Finance & FinTech, Cybersecurity, Cloud & DevOps, Robotics & IoT, Blockchain & Web3, HealthTech, SpaceTech — imaandari se coming soon, web + app, user ki pasand pehle banegi.
-- **Best greeting, research ke hisaab se**: samay ke hisaab se Good morning/afternoon/evening, Hindi me सुप्रभात/शुभ दोपहर/शुभ संध्या, naam ho to naam warna sir/ma'am, teeno bhasha me vyakaran sahi. Unique pehchan: "Aapka swagat hai DataForge me — jahan roz ki chhoti mehnat career me dhalti hai."
+- **Best greeting, research ke hisaab se**: samay ke hisaab se Good morning/afternoon/evening, Hindi me सुप्रभात/शुभ दोपहर/शुभ संध्या, naam ho to naam warna sir/ma'am, teeno bhasha me vyakaran sahi. Unique pehchan: "Aapka swagat hai DhiTekhne me — jahan roz ki chhoti mehnat career me dhalti hai."
 - **Avatar dost humanised**: website ke student avatar doston ko naam aur garam pehchan mili — Meera aur Aarav, chai-note jaisi baat, halki jeevant harkat, reduced-motion par sthir. App me avatar nahi, sirf web par.
 - **Sab cheez jaanch**: web ke 9 section, button, Wanda, News, Plans, theme, three-dots aur app content ki jaanch is release ke saath.
 
@@ -99,7 +99,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 - **Wanda neeli, theme pasand yaad**: Wanda button laal se neela web + app dono me. App me Light, Dark, Eye Comfort (aur System) Theme Setting se badlein, pasand phone me save rehti hai, app band karke kholne par bhi wahi theme.
 - **Three-dots menu profile se alag**: aadmi (profile) icon par sirf profile khulta hai; three-dots par Settings, General, App History, Specification (version/device), Modification (kya badla), Logo aur Theme Setting (Dark/Light/Eye Comfort/System) khulta hai.
-- **Coding aur GATE asal me badhe**: app me coding challenges 22 se badh kar 50 (28 naye DataForge original, apne shabdo me, hint + reference solution + test rules ke saath) aur GATE questions 5 se badh kar 31 (26 naye original drill, CS + DA subjects, explanation ke saath). Jitna daava utna asal — Practice tab par ginti apne aap asal sankhya dikhati hai.
+- **Coding aur GATE asal me badhe**: app me coding challenges 22 se badh kar 50 (28 naye DhiTekhne original, apne shabdo me, hint + reference solution + test rules ke saath) aur GATE questions 5 se badh kar 31 (26 naye original drill, CS + DA subjects, explanation ke saath). Jitna daava utna asal — Practice tab par ginti apne aap asal sankhya dikhati hai.
 - **Avatar sirf website par**: ladka-ladki avatar jodi Android app se hata di. Website ke upar wale hisse me original student ladka-ladki, laptop ke saath dost jaise, robot nahi; kisi tasveer/cartoon/brand ki copy nahi. App saaf aur halka.
 - **Duniya bhar ke Legend, desh ke saath**: kul 51 Legend — Bharat ke Ratan Tata, J.R.D. Tata, Narayana Murthy, Azim Premji, Sabeer Bhatia, Vinod Khosla aadi ke saath Canada, Japan, America, France, China, Britain, Finland, Netherlands, Poland, Greece aadi ke science/tech contributors; har card par desh saaf, seekh apne shabdo me, nakli quote nahi, legal photo ya monogram.
 - **Wanda bhasha chune**: Hinglish, Hindi, English — likhna aur bolna dono, web + app, pasand yaad rehti hai.
@@ -107,7 +107,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 - **Wanda asal AI agent jaise**: online pehle, ek provider fail ho to doosra/model phir koshish, baat-cheet yaad, sahi Hindi; offline gyaan se asal jawab, "online nahi mil raha" baar-baar nahi, sirf ek baar imaandari se.
 - **Humanised roop web + app**: garam kagaz jaisi satah, haath ke note jaisi halki tedhi khaasiyat, founder ki kahani, dost jaisi bhasha; har jagah ek jaisa AI wala roop nahi.
 - **App ke rang human-made jaise**: neon cyan/baijani chamak hata kar garam kagaz, gehara teal, terracotta aur olive rang; Dark, Light aur Eye Comfort teeno me saaf contrast, santulit professional roop.
-- DataForge naam ke paas news-channel jaisa LIVE nishan aur DF logo ki halki chamak/blink: reduced-motion par sthir. Web header/welcome aur app top bar/welcome dono me.
+- DhiTekhne naam ke paas news-channel jaisa LIVE nishan aur DF logo ki halki chamak/blink: reduced-motion par sthir. Web header/welcome aur app top bar/welcome dono me.
 
 ## [1.6.1] - 2026-12-18
 
@@ -129,7 +129,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 ### Welcome, logo, theme
 - Energetic green/silver/blue/orange DF logo app icon, website favicon/header aur README me ek jaisa.
-- Welcome interface web + app: Legend slide animation (legal photo na milne par original monogram, koi copy photo nahi), Explore DataForge, phir Legend Organizational Unit / Web Platform Designed for Engineers, Developed and Designed by Krishraj Shukla.
+- Welcome interface web + app: Legend slide animation (legal photo na milne par original monogram, koi copy photo nahi), Explore DhiTekhne, phir Legend Organizational Unit / Web Platform Designed for Engineers, Developed and Designed by Krishraj Shukla.
 - Theme teeno: Dark, Light, Eye Comfort — pasand yaad rehti hai. Website bhara aur santulit, hero aankde ke saath.
 
 ### History section
@@ -208,7 +208,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 ### Wanda in the Android app + web portal focus
 - **Wanda (Android)**: floating red Wanda button on every main screen opens her chat, with her own original red mark drawn in code (no borrowed imagery). She reuses the existing Firebase AI service with her own persona, answers in simple Roman Hindi/English, and falls back to honest on-device knowledge when online AI is unavailable. Question text is never logged (Step 2 privacy rule).
-- **Wanda voice (free, on-device)**: Android TextToSpeech speaks her greeting on first open — "Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu." — and reads answers aloud with a voice on/off toggle. Mic input uses Android SpeechRecognizer (Hindi) with graceful permission handling; the app works fully without mic permission.
+- **Wanda voice (free, on-device)**: Android TextToSpeech speaks her greeting on first open — "Hello, main Wanda, aapki DhiTekhne sathi, aapke career ka bojh halka karne aayi hu." — and reads answers aloud with a voice on/off toggle. Mic input uses Android SpeechRecognizer (Hindi) with graceful permission handling; the app works fully without mic permission.
 - **Web portal**: clear **Sign in** and big **Download app** buttons in the header, big free-download button in the hero (always the latest signed APK), and gentle section scroll-snap so moving down feels page by page. No useless link tables existed to remove; footer links kept as they are all useful.
 
 ### Privacy & bot protection (Step 2)
@@ -220,10 +220,10 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 
 ### Added
 - **Wanda AI helper (web workspace, `docs/index.html`)**: floating "Ask Wanda" chat widget with a **Competitors** tab.
-  - **On-device knowledge engine**: answers DataForge questions instantly and offline — fields, engineering problem briefs, coding resources, DSA topics and links, pathway estimates, plan previews, startup validation tips and reflections.
+  - **On-device knowledge engine**: answers DhiTekhne questions instantly and offline — fields, engineering problem briefs, coding resources, DSA topics and links, pathway estimates, plan previews, startup validation tips and reflections.
   - **Best-effort online AI for general questions**: keyless cascade tries Pollinations (with retry) and then the open-source AI Horde volunteer network, with automatic fallback to the on-device knowledge search and a typing hint if free workers are slow.
   - **Optional own AI key**: AI settings let you paste a free Google Gemini, Groq or OpenRouter API key; it is stored only in the browser's `localStorage` and sent directly to that provider. A heads-up note appears if a saved key fails and the free cascade answers instead.
-  - **Competitors tab**: compares Wanda with ChatGPT, Google Gemini, Claude, Perplexity, Khanmigo and GitHub Copilot, and shows how DataForge relates to freeCodeCamp, LeetCode, HackerRank, Kaggle, OSSU, Coursera/NPTEL and GATE Overflow.
+  - **Competitors tab**: compares Wanda with ChatGPT, Google Gemini, Claude, Perplexity, Khanmigo and GitHub Copilot, and shows how DhiTekhne relates to freeCodeCamp, LeetCode, HackerRank, Kaggle, OSSU, Coursera/NPTEL and GATE Overflow.
   - **Online AI toggle**: can be switched off so Wanda stays fully offline; on-device answers still work when the network or free endpoints are unavailable.
 
 ### Changed
@@ -234,7 +234,7 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 ## [1.2.0] - 2026-12-17
 
 ### Changed
-- **Rebuilt Open-Source Web Workspace (`docs/index.html`)** to match the updated DataForge web experience, as a single self-contained static page (no proprietary backend required, MIT licensed):
+- **Rebuilt Open-Source Web Workspace (`docs/index.html`)** to match the updated DhiTekhne web experience, as a single self-contained static page (no proprietary backend required, MIT licensed):
   - **Field Explorer**: 5 engineering problem briefs across Computer Science, AI/ML, Electrical, Mechanical, and Civil & Infrastructure with expandable first-pass approaches, curated open-source/practice links, and field filters.
   - **Coding Learning Library**: 15 curated Python, JavaScript, Java, C++, and HTML & CSS resources with topic filters, plus optional coding-channel links (no feeds or notifications connected).
   - **Academic DSA Practice**: 100 LeetCode-linked problems across 13 topics with search, topic/status filters, pagination (20 per page), solved/unsolved tracking, and progress saved in-browser via `localStorage`.
@@ -264,4 +264,4 @@ All notable changes to **DhiTekhne** (pehle DataForge) are documented in this fi
 ## [1.0.0] - 2026-12-11
 
 ### Added
-- Initial release of DataForge with Data Scientist, Data Engineer, and Data Analyst curriculum, offline quizzes, interactive Python notebooks, daily coding challenges, AI study roadmaps, portfolio/resource hub, and live research feed.
+- Initial release of DhiTekhne with Data Scientist, Data Engineer, and Data Analyst curriculum, offline quizzes, interactive Python notebooks, daily coding challenges, AI study roadmaps, portfolio/resource hub, and live research feed.

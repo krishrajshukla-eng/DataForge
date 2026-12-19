@@ -37,7 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.data.firebase.dataForgeFirestore
+import com.example.data.firebase.dhiTekhneFirestore
 import com.example.ui.components.SectionHeader
 import com.example.ui.theme.TrackDeAccent
 import com.google.firebase.auth.FirebaseAuth
@@ -120,7 +120,7 @@ fun ReviewsSection(modifier: Modifier = Modifier) {
     fun loadApproved() {
         scope.launch {
             try {
-                approved = dataForgeFirestore(context)
+                approved = dhiTekhneFirestore(context)
                     .collection("reviews")
                     .whereEqualTo("status", "approved")
                     .limit(100)
@@ -144,7 +144,7 @@ fun ReviewsSection(modifier: Modifier = Modifier) {
         }
         scope.launch {
             try {
-                val snap = dataForgeFirestore(context)
+                val snap = dhiTekhneFirestore(context)
                     .collection("reviews").document(currentUid).get().await()
                 own = if (snap.exists()) snap.toUserReview() else null
             } catch (e: CancellationException) {
@@ -261,7 +261,7 @@ fun ReviewsSection(modifier: Modifier = Modifier) {
                     val currentUid = uid ?: return@OutlinedButton
                     scope.launch {
                         try {
-                            dataForgeFirestore(context)
+                            dhiTekhneFirestore(context)
                                 .collection("reviews").document(currentUid)
                                 .delete().await()
                             own = null
@@ -331,7 +331,7 @@ fun ReviewsSection(modifier: Modifier = Modifier) {
                             sending = true
                             scope.launch {
                                 try {
-                                    val ref = dataForgeFirestore(context)
+                                    val ref = dhiTekhneFirestore(context)
                                         .collection("reviews").document(currentUid)
                                     val existing = ref.get().await()
                                     if (existing.exists()) {
@@ -405,7 +405,7 @@ fun OwnerReviewQueue() {
     fun load() {
         scope.launch {
             items = try {
-                dataForgeFirestore(context)
+                dhiTekhneFirestore(context)
                     .collection("reviews").limit(100).get().await()
                     .documents.map { it.toUserReview() }
                     .sortedWith(
@@ -474,7 +474,7 @@ fun OwnerReviewQueue() {
                                 Button(onClick = {
                                     scope.launch {
                                         try {
-                                            dataForgeFirestore(context)
+                                            dhiTekhneFirestore(context)
                                                 .collection("reviews").document(item.id)
                                                 .update(
                                                     mapOf(
@@ -496,7 +496,7 @@ fun OwnerReviewQueue() {
                                 OutlinedButton(onClick = {
                                     scope.launch {
                                         try {
-                                            dataForgeFirestore(context)
+                                            dhiTekhneFirestore(context)
                                                 .collection("reviews").document(item.id)
                                                 .update(
                                                     mapOf(

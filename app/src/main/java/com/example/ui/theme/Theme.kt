@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-private val DataForgeDarkColorScheme = darkColorScheme(
+private val DhiTekhneDarkColorScheme = darkColorScheme(
     primary = CyanPrimaryDark,
     onPrimary = OnCyanPrimaryDark,
     primaryContainer = CyanContainerDark,
@@ -41,7 +41,7 @@ private val DataForgeDarkColorScheme = darkColorScheme(
     onErrorContainer = OnRoseErrorContainerDark
 )
 
-private val DataForgeLightColorScheme = lightColorScheme(
+private val DhiTekhneLightColorScheme = lightColorScheme(
     primary = CyanPrimaryLight,
     onPrimary = OnCyanPrimaryLight,
     primaryContainer = CyanContainerLight,
@@ -72,7 +72,7 @@ private val DataForgeLightColorScheme = lightColorScheme(
     onErrorContainer = OnRoseErrorContainerLight
 )
 
-val DataForgeShapes = Shapes(
+val DhiTekhneShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(14.dp),
@@ -80,7 +80,7 @@ val DataForgeShapes = Shapes(
     extraLarge = RoundedCornerShape(22.dp)
 )
 
-private val DataForgeEyeComfortColorScheme = lightColorScheme(
+private val DhiTekhneEyeComfortColorScheme = lightColorScheme(
     primary = Color(0xFF2F6B4F), onPrimary = Color(0xFFFFF8E7),
     primaryContainer = Color(0xFFDCE8D4), onPrimaryContainer = Color(0xFF24382B),
     secondary = Color(0xFF7A5518), onSecondary = Color(0xFFFFF8E7),
@@ -100,21 +100,21 @@ private val DataForgeEyeComfortColorScheme = lightColorScheme(
 )
 
 @Composable
-fun DataForgeTheme(
+fun DhiTekhneTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     eyeComfort: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
-        eyeComfort -> DataForgeEyeComfortColorScheme
-        darkTheme -> DataForgeDarkColorScheme
-        else -> DataForgeLightColorScheme
+        eyeComfort -> DhiTekhneEyeComfortColorScheme
+        darkTheme -> DhiTekhneDarkColorScheme
+        else -> DhiTekhneLightColorScheme
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        shapes = DataForgeShapes,
+        shapes = DhiTekhneShapes,
         content = content
     )
 }

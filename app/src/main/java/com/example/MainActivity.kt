@@ -138,13 +138,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.data.ai.DataForgeAiService
+import com.example.data.ai.DhiTekhneAiService
 import com.example.data.catalog.CareerAndWellnessCatalog
 import com.example.data.catalog.CurriculumCatalog
 import com.example.data.catalog.NotebookAndChallengeCatalog
 import com.example.data.catalog.RefreshmentCatalog
-import com.example.data.firebase.DataForgeRepository
-import com.example.data.firebase.dataForgeFirestore
+import com.example.data.firebase.DhiTekhneRepository
+import com.example.data.firebase.dhiTekhneFirestore
 import com.example.data.firebase.configureAppCheck
 import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
@@ -162,8 +162,8 @@ import com.example.ui.screens.RoadmapScreen
 import com.example.ui.screens.TopicDetailScreen
 import com.example.ui.screens.WandaScreen
 import com.example.ui.screens.WellnessMotivationScreen
-import com.example.ui.theme.DataForgeTheme
-import com.example.viewmodel.DataForgeViewModel
+import com.example.ui.theme.DhiTekhneTheme
+import com.example.viewmodel.DhiTekhneViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
@@ -233,7 +233,7 @@ class MainActivity : ComponentActivity() {
             }
 
             CompositionLocalProvider(LocalDensity provides scaledDensity) {
-                DataForgeTheme(darkTheme = isDarkTheme, eyeComfort = themeMode == "eye") {
+                DhiTekhneTheme(darkTheme = isDarkTheme, eyeComfort = themeMode == "eye") {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
@@ -298,7 +298,7 @@ private fun AppNavigation(
         // STRICT OWNER GATE: User/Owner mode switcher ONLY exists for verified krishrajshukla@gmail.com
         val isOwnerAccount = userEmail.equals(OWNER_EMAIL, ignoreCase = true) && user.isEmailVerified
         key(uid) {
-            DataForgeMainShell(
+            DhiTekhneMainShell(
                 currentUserId = uid,
                 userEmail = userEmail,
                 userDisplayName = user.displayName ?: "Data Explorer",
@@ -319,7 +319,7 @@ private fun AppNavigation(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DataForgeMainShell(
+private fun DhiTekhneMainShell(
     currentUserId: String,
     userEmail: String,
     userDisplayName: String,
@@ -338,17 +338,17 @@ private fun DataForgeMainShell(
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
-    val viewModel: DataForgeViewModel = viewModel(
+    val viewModel: DhiTekhneViewModel = viewModel(
         key = currentUserId,
         factory = viewModelFactory {
             initializer {
                 val app = checkNotNull(this[APPLICATION_KEY]) {
                     "APPLICATION_KEY missing from CreationExtras"
                 }
-                val db = dataForgeFirestore(app)
-                DataForgeViewModel(
-                    repository = DataForgeRepository(db),
-                    aiService = DataForgeAiService(),
+                val db = dhiTekhneFirestore(app)
+                DhiTekhneViewModel(
+                    repository = DhiTekhneRepository(db),
+                    aiService = DhiTekhneAiService(),
                     currentUserId = currentUserId,
                     isOwnerAccount = isOwnerAccount
                 )
@@ -892,7 +892,7 @@ private fun DataForgeMainShell(
                             Text(tr("Version: 1.9.0 (22)"))
                             Text(tr("Device: ") + android.os.Build.MANUFACTURER + tr(" ") + android.os.Build.MODEL)
                             Text(tr("Android: ") + android.os.Build.VERSION.RELEASE + tr(" (API ") + android.os.Build.VERSION.SDK_INT + tr(")"))
-                            Text(tr("Package: com.aistudio.dataforge.qrxmvd"))
+                            Text(tr("DhiTekhne Android App"))
                             Text(tr("Sections: Learn, Practice, Career, Refreshment, Plans, AI Helper, News, Hackathon, Help & Feedback"))
                             Text(tr("Coding challenges: ") + (CareerAndWellnessCatalog.leetCodeAndHackerRankProblems.size + NotebookAndChallengeCatalog.challenges.size))
                             Text(tr("GATE questions: ") + CareerAndWellnessCatalog.gateQuestions.size)
@@ -1096,7 +1096,7 @@ private fun DataForgeMainShell(
                             "News you submit will appear here with a Verified or Under Review status after sign-in."
                         } else {
                             runCatching {
-                                val docs = dataForgeFirestore(profContext)
+                                val docs = dhiTekhneFirestore(profContext)
                                     .collection("news_submissions")
                                     .whereEqualTo("userId", uid).limit(20).get().await().documents
                                 if (docs.isEmpty()) "Tumne abhi koi khabar nahi bheji. News section se bhejo."
@@ -1121,7 +1121,7 @@ private fun DataForgeMainShell(
                             "Your activity history will appear here after sign-in."
                         } else {
                             runCatching {
-                                val db = dataForgeFirestore(profContext)
+                                val db = dhiTekhneFirestore(profContext)
                                 val lines = mutableListOf<Pair<Long, String>>()
                                 db.collection("user_activities").whereEqualTo("userId", uid).limit(30).get().await()
                                     .documents.forEach { d ->
