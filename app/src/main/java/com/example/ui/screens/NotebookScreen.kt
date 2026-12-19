@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -98,12 +101,12 @@ fun NotebookScreen(
                 title = {
                     Column {
                         Text(
-                            text = notebook.title,
+                            text = tr(notebook.title),
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 1
                         )
                         Text(
-                            text = notebook.runtimeTag,
+                            text = tr(notebook.runtimeTag),
                             style = MaterialTheme.typography.labelSmall,
                             color = accent
                         )
@@ -116,7 +119,7 @@ fun NotebookScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = tr("Back")
                         )
                     }
                 }
@@ -144,7 +147,7 @@ fun NotebookScreen(
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = notebook.summary,
+                            text = tr(notebook.summary),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -169,7 +172,7 @@ fun NotebookScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "In [${index + 1}]: ${cell.title}",
+                                text = trf("In [%1\$s]: %2\$s", index + 1, tr(cell.title)),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f)
@@ -183,7 +186,7 @@ fun NotebookScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
-                                    contentDescription = "Reset cell",
+                                    contentDescription = tr("Reset cell"),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -193,7 +196,7 @@ fun NotebookScreen(
                         if (cell.markdownNote.isNotBlank()) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = cell.markdownNote,
+                                text = tr(cell.markdownNote),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -240,7 +243,7 @@ fun NotebookScreen(
                             ) {
                                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Run Cell")
+                                Text(tr("Run Cell"))
                             }
                             OutlinedButton(
                                 onClick = {
@@ -258,7 +261,7 @@ fun NotebookScreen(
                             ) {
                                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(17.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("AI Explain")
+                                Text(tr("AI Explain"))
                             }
                         }
 
@@ -278,7 +281,7 @@ fun NotebookScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = output,
+                                        text = tr(output),
                                         fontFamily = JetBrainsMonoFamily,
                                         fontSize = 12.5.sp,
                                         lineHeight = 18.sp,
@@ -306,7 +309,7 @@ fun NotebookScreen(
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "AI Notebook Mentor",
+                                            text = tr("AI Notebook Mentor"),
                                             style = MaterialTheme.typography.labelLarge,
                                             color = TrackDeAccent
                                         )
@@ -320,19 +323,19 @@ fun NotebookScreen(
                                                     strokeWidth = 2.dp
                                                 )
                                                 Spacer(modifier = Modifier.width(8.dp))
-                                                Text("Analyzing cell...", style = MaterialTheme.typography.bodySmall)
+                                                Text(tr("Analyzing cell..."), style = MaterialTheme.typography.bodySmall)
                                             }
                                         }
                                         is AiTextState.Streaming -> Text(
-                                            text = mentorState.text,
+                                            text = tr(mentorState.text),
                                             style = MaterialTheme.typography.bodySmall
                                         )
                                         is AiTextState.Success -> Text(
-                                            text = mentorState.text,
+                                            text = tr(mentorState.text),
                                             style = MaterialTheme.typography.bodySmall
                                         )
                                         is AiTextState.Error -> Text(
-                                            text = mentorState.message,
+                                            text = tr(mentorState.message),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = TrackResearchAccent
                                         )
@@ -353,7 +356,7 @@ fun NotebookScreen(
                         cells.add(
                             NotebookCell(
                                 id = newId,
-                                title = "$nextIdx. Scratchpad Experiment",
+                                title = trf("%1\$s. Scratchpad Experiment", nextIdx),
                                 markdownNote = "Write any numeric vector or formula and run immediately.",
                                 starterCode = "vals = [10, 20, 30, 40]\nprint(\"Mean:\", mean(vals))\nprint(\"Std:\", std(vals))",
                                 expectedHint = ""
@@ -368,7 +371,7 @@ fun NotebookScreen(
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Add New Python Code Cell")
+                    Text(tr("Add New Python Code Cell"))
                 }
             }
         }

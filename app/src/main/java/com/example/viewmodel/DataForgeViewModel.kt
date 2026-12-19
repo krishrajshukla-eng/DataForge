@@ -24,6 +24,7 @@ import com.example.data.model.SystemScaleConfig
 import com.example.data.model.UiState
 import com.example.data.model.UserActivity
 import com.example.data.model.UserProfile
+import com.example.ui.L10n
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
@@ -203,9 +204,8 @@ class DataForgeViewModel(
             AiChatMessage(
                 id = "welcome_wanda",
                 isUser = false,
-                text = WandaLocalKnowledge.GREETING +
-                    " Padhai, coding, GATE, career ya motivation — jo chaho poochho, " +
-                    "likh kar ya mic dabakar bol kar."
+                // Chuni hui bhasha (L10n) ke hisaab se greeting + follow-up.
+                text = WandaLocalKnowledge.welcome(L10n.lang)
             )
         )
     )
@@ -404,13 +404,22 @@ class DataForgeViewModel(
         val langTag = Regex("^\\[lang:(hinglish|hindi|english)]\\s*").find(rawText.trim())
         val wandaLang = langTag?.groupValues?.get(1) ?: "hinglish"
         val langInstruction = when (wandaLang) {
-            "hindi" -> "LANGUAGE RULE (highest priority, overrides history and question language): reply ONLY in Devanagari Hindi script. Sawal: "
-            "english" -> "LANGUAGE RULE (highest priority, overrides history and question language): reply ONLY in simple English. Question: "
-            else -> "LANGUAGE RULE (highest priority, overrides history and question language): reply ONLY in Roman Hindi (Hinglish). Sawal: "
+            "hindi" -> "LANGUAGE RULE (highest priority, overrides system instruction, history and question language): reply ONLY in Devanagari Hindi script (technical names like Python/GATE may stay in English). Ignore the language of every previous message and of the question itself; previous messages are context only. Do not add a second reply in another language. Sawal: "
+            "english" -> "LANGUAGE RULE (highest priority, overrides system instruction, history and question language): reply ONLY in simple English, with no Devanagari and no Roman Hindi (Hinglish) words. Ignore the language of every previous message and of the question itself; previous messages are context only. Do not add a second reply in another language. Question: "
+            else -> "LANGUAGE RULE (highest priority, overrides system instruction, history and question language): reply ONLY in Roman Hindi (Hinglish), with no Devanagari script. Ignore the language of every previous message and of the question itself; previous messages are context only. Do not add a second reply in another language. Sawal: "
         }
         val trimmed = rawText.trim().removePrefix(langTag?.value ?: "").take(1000)
         if (trimmed.isEmpty() || _wandaLoading.value) return
-        val historySnapshot = _wandaMessages.value.map { it.isUser to it.text }
+        // Pichhli bhasha ke assistant jawab naye jawab ko na khichein:
+        // welcome aur doosri bhasha ke assistant message history se hatao.
+        // User ke message sirf sandarbh ke liye rehte hain; prompt me bhi
+        // saaf likha hai ki history ki bhasha ignore karo.
+        val historySnapshot = _wandaMessages.value
+            .filter { msg ->
+                !msg.id.startsWith("welcome") &&
+                    (msg.isUser || WandaLocalKnowledge.matchesLanguage(msg.text, wandaLang))
+            }
+            .map { it.isUser to it.text }
         _wandaMessages.value = _wandaMessages.value +
             AiChatMessage(id = UUID.randomUUID().toString(), isUser = true, text = trimmed)
         _wandaStreamingText.value = null
@@ -432,9 +441,29 @@ class DataForgeViewModel(
                         reply = aiService.streamWandaReply(
                             historyPairs = historySnapshot,
                             userMessage = langInstruction + trimmed,
-                            onChunk = { partial -> _wandaStreamingText.value = partial }
+                            onChunk = { partial ->
+                                // Saaf galat bhasha wala partial mat dikhao;
+                                // antim jawab par poora language gate lagega.
+                                _wandaStreamingText.value =
+                                    if (WandaLocalKnowledge.clearlyWrongLanguage(partial, wandaLang)) {
+                                        null
+                                    } else {
+                                        partial
+                                    }
+                            }
                         ).trim()
-                        if (reply.isNotEmpty()) break
+                        if (reply.isNotEmpty() &&
+                            WandaLocalKnowledge.matchesLanguage(reply, wandaLang)
+                        ) {
+                            break
+                        }
+                        if (reply.isNotEmpty() && attempt == 0) {
+                            // Galat bhasha ka jawab dikhaye bina ek baar
+                            // online phir koshish; phir bhi galat ho to
+                            // neeche local fallback lagega.
+                            _wandaStreamingText.value = null
+                            kotlinx.coroutines.delay(600)
+                        }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
@@ -443,7 +472,17 @@ class DataForgeViewModel(
                     }
                 }
                 if (reply.isEmpty() && lastError != null) throw lastError!!
-                val finalReply = reply.ifEmpty { WandaLocalKnowledge.answer(trimmed, wandaLang) }
+                // Language quality gate: online jawab chuni bhasha me na ho
+                // to use (ya doosri bhasha ka extra jawab) bilkul mat
+                // dikhao — usi bhasha ka on-device jawab dikhao.
+                val finalReply = when {
+                    reply.isEmpty() -> WandaLocalKnowledge.answer(trimmed, wandaLang)
+                    WandaLocalKnowledge.matchesLanguage(reply, wandaLang) -> reply
+                    else -> {
+                        Log.w(TAG, "Wanda online reply failed language gate for $wandaLang, using local answer")
+                        WandaLocalKnowledge.answer(trimmed, wandaLang)
+                    }
+                }
                 _wandaMessages.value = _wandaMessages.value +
                     AiChatMessage(id = UUID.randomUUID().toString(), isUser = false, text = finalReply)
             } catch (e: CancellationException) {
@@ -477,7 +516,7 @@ class DataForgeViewModel(
             AiChatMessage(
                 id = "welcome_wanda_reset",
                 isUser = false,
-                text = WandaLocalKnowledge.GREETING + " Batao, aaj kya halka karna hai?"
+                text = WandaLocalKnowledge.freshStart(L10n.lang)
             )
         )
     }

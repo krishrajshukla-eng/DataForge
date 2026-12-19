@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.L10n
+import com.example.ui.tr
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -134,14 +137,15 @@ fun WandaScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     themeMode: String = "light",
-    initialLang: String = "hinglish"
+    onLangChange: (String) -> Unit = {}
 ) {
     val wandaColor = wandaColorFor(themeMode)
     val wandaSoft = if (themeMode == "dark" || themeMode == "eye") Color(0xFFDCF2E3) else Color(0xFFE3ECFD)
     val context = LocalContext.current
     var draft by rememberSaveable { mutableStateOf("") }
     var voiceOn by rememberSaveable { mutableStateOf(true) }
-    var wandaLang by rememberSaveable { mutableStateOf(initialLang) }
+    // Bhasha poore app ki ek hi hai (L10n): yahan badlo to har screen badlegi.
+    val wandaLang = L10n.lang
     var isListening by remember { mutableStateOf(false) }
     var micNote by remember { mutableStateOf<String?>(null) }
     var greeted by rememberSaveable { mutableStateOf(false) }
@@ -272,7 +276,7 @@ fun WandaScreen(
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
             )
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (wandaLang == "english") "en-IN" else "hi-IN")
-            putExtra(RecognizerIntent.EXTRA_PROMPT, if (wandaLang == "english") "Speak to Wanda…" else "Wanda se bolo…")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, if (wandaLang == "english") tr("Speak to Wanda…") else tr("Wanda se bolo…"))
         }
         recognizer.startListening(intent)
     }
@@ -318,7 +322,7 @@ fun WandaScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = tr("Back")
                         )
                     }
                 },
@@ -328,13 +332,13 @@ fun WandaScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Wanda",
+                                text = tr("Wanda"),
                                 style = MaterialTheme.typography.titleMedium.copy(
                                     fontWeight = FontWeight.Bold
                                 )
                             )
                             Text(
-                                text = "Aapki DhiTekhne sathi",
+                                text = tr("Aapki DhiTekhne sathi"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -356,9 +360,9 @@ fun WandaScreen(
                                 Icons.AutoMirrored.Rounded.VolumeOff
                             },
                             contentDescription = if (voiceOn) {
-                                "Wanda ki awaaz band karo"
+                                tr("Wanda ki awaaz band karo")
                             } else {
-                                "Wanda ki awaaz chalu karo"
+                                tr("Wanda ki awaaz chalu karo")
                             },
                             tint = if (voiceOn) wandaColor else MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -373,7 +377,7 @@ fun WandaScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Nayi Wanda chat"
+                            contentDescription = tr("Nayi Wanda chat")
                         )
                     }
                 }
@@ -390,15 +394,16 @@ fun WandaScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Language / भाषा:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                Text(tr("Language / भाषा:"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                 listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
                     AssistChip(
                         onClick = {
                             // Bhasha badalna hi kaafi hai — extra boli/reply nahi.
-                            wandaLang = code
+                            onLangChange(code)
                             greeted = true
                         },
-                        label = { Text(if (wandaLang == code) "✓ $label" else label) }
+                        // Bhasha ke naam har bhasha me waisi hi rehte hain.
+                    label = { Text(if (wandaLang == code) "✓ $label" else label) }
                     )
                 }
             }
@@ -409,7 +414,8 @@ fun WandaScreen(
                 items(wandaQuickPrompts(wandaLang)) { prompt ->
                     AssistChip(
                         onClick = { if (!isLoading) onSendMessage("[lang:$wandaLang] " + prompt) },
-                        label = { Text(prompt, style = MaterialTheme.typography.labelSmall) }
+                        // Prompt pehle se chuni bhasha me hai — dictionary se mat badlo.
+                    label = { Text(prompt, style = MaterialTheme.typography.labelSmall) }
                     )
                 }
             }
@@ -423,7 +429,14 @@ fun WandaScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(messages, key = { it.id }) { msg ->
-                    WandaBubble(isUser = msg.isUser, text = msg.text, themeMode = themeMode)
+                    // Welcome message hamesha abhi chuni bhasha me dikhe,
+                    // chahe chat pehle kisi aur bhasha me shuru hui ho.
+                    val displayText = when (msg.id) {
+                        "welcome_wanda" -> WandaLocalKnowledge.welcome(wandaLang)
+                        "welcome_wanda_reset" -> WandaLocalKnowledge.freshStart(wandaLang)
+                        else -> msg.text
+                    }
+                    WandaBubble(isUser = msg.isUser, text = displayText, themeMode = themeMode)
                 }
 
                 if (isLoading) {
@@ -447,7 +460,7 @@ fun WandaScreen(
                                     )
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Text(
-                                        text = "Wanda soch rahi hai…",
+                                        text = tr("Wanda soch rahi hai…"),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = wandaColor
                                     )
@@ -460,7 +473,7 @@ fun WandaScreen(
 
             if (!micNote.isNullOrBlank()) {
                 Text(
-                    text = micNote.orEmpty(),
+                    text = tr(micNote.orEmpty()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
@@ -489,9 +502,9 @@ fun WandaScreen(
                         Icon(
                             imageVector = if (isListening) Icons.Rounded.Stop else Icons.Rounded.Mic,
                             contentDescription = if (isListening) {
-                                "Sunna band karo"
+                                tr("Sunna band karo")
                             } else {
-                                "Bol kar poochho"
+                                tr("Bol kar poochho")
                             },
                             tint = if (isListening) wandaColor else MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -499,7 +512,7 @@ fun WandaScreen(
                     OutlinedTextField(
                         value = draft,
                         onValueChange = { draft = it },
-                        placeholder = { Text("Wanda se poochho…") },
+                        placeholder = { Text(tr("Wanda se poochho…")) },
                         modifier = Modifier
                             .weight(1f)
                             .testTag("wanda_input_field"),
@@ -521,7 +534,7 @@ fun WandaScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Send,
-                            contentDescription = "Wanda ko bhejo",
+                            contentDescription = tr("Wanda ko bhejo"),
                             tint = if (draft.isNotBlank() && !isLoading) {
                                 wandaColor
                             } else {
@@ -572,12 +585,13 @@ private fun WandaBubble(isUser: Boolean, text: String, themeMode: String = "ligh
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = if (isUser) "Aap" else "Wanda",
+                    text = tr(if (isUser) "Aap" else "Wanda"),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = if (isUser) MaterialTheme.colorScheme.onSurfaceVariant else wandaColor
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
+                    // User/Wanda ka asal text hai — dictionary-translate mat karo.
                     text = text,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isUser) MaterialTheme.colorScheme.onSurface else Color(0xFF212121)

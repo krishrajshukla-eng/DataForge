@@ -26,7 +26,7 @@ Rating ka pakka mapdand: `Production-Rating-Rubric.md` (abhi 7.5/10).
    (Sanskrit Dhi + Greek Techne; purana naam DataForge bheed wala tha). Web jaanch me
    is naam ka koi app/company nahi mila, par ye trademark ka pakka daava nahi hai —
    IP India par asal trademark jaanch aur Play Store/domain jaanch abhi baki hai.
-   Repo aur download file ka naam abhi DataForge hi hai taaki purane link na tootein.
+   Repo, website aur download file ka naam bhi DhiTekhne ho gaya hai (2026-12-19).
 6. **Cloudflare Worker deploy**: code repo `worker/` me taiyaar hai. Deploy owner ke
    Cloudflare account se hoga, Gemini key owner khud secret me dalega — key kabhi chat
    ya repo me nahi. Phir Worker URL website proxy + CSP me jod kar Wanda/premium-request

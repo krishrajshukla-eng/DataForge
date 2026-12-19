@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.keyframes
@@ -203,12 +206,12 @@ fun PracticeScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Coding Mastery • ${(masteryFraction * 100).toInt()}%",
+                                text = trf("Coding Mastery • %1\$s%%", (masteryFraction * 100).toInt()),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "$totalSolvedCount Solved • $totalUnsolvedCount Unsolved across ${ProblemPlatform.entries.size} sources",
+                                text = trf("%1\$s Solved • %2\$s Unsolved across %3\$s sources", totalSolvedCount, totalUnsolvedCount, ProblemPlatform.entries.size),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -257,12 +260,12 @@ fun PracticeScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Today's Challenge • ${dailyChallenge.platform.label}",
+                                    text = trf("Today's Challenge • %1\$s", tr(dailyChallenge.platform.label)),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                     color = TrackDeAccent
                                 )
                                 Text(
-                                    text = dailyChallenge.title,
+                                    text = tr(dailyChallenge.title),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1
@@ -279,7 +282,7 @@ fun PracticeScreen(
             }
         }
         SlidingSectionPager(
-            tabs = listOf("Coding (${allChallenges.size})", "GATE CS & DA (${CareerAndWellnessCatalog.gateQuestions.size})"),
+            tabs = listOf(trf("Coding (%1\$s)", allChallenges.size), trf("GATE CS & DA (%1\$s)", CareerAndWellnessCatalog.gateQuestions.size)),
             tabTestTags = listOf("practice_tab_coding", "practice_tab_gate"),
             pagerState = pagerState,
             modifier = Modifier.weight(1f)
@@ -296,12 +299,12 @@ fun PracticeScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search LeetCode, GFG, Codeforces, CodeChef, SQL, DP...") },
-                        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = "Search problems") },
+                        placeholder = { Text(tr("Search LeetCode, GFG, Codeforces, CodeChef, SQL, DP...")) },
+                        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = tr("Search problems")) },
                         trailingIcon = {
                             if (searchQuery.isNotBlank()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Rounded.Close, contentDescription = "Clear search")
+                                    Icon(Icons.Rounded.Close, contentDescription = tr("Clear search"))
                                 }
                             }
                         },
@@ -317,7 +320,7 @@ fun PracticeScreen(
                             FilterChip(
                                 selected = platformFilter == null,
                                 onClick = { platformFilter = null },
-                                label = { Text("All Sources (${allChallenges.size})") }
+                                label = { Text(trf("All Sources (%1\$s)", allChallenges.size)) }
                             )
                         }
                         items(ProblemPlatform.entries) { plat ->
@@ -325,7 +328,7 @@ fun PracticeScreen(
                             FilterChip(
                                 selected = platformFilter == plat,
                                 onClick = { platformFilter = if (platformFilter == plat) null else plat },
-                                label = { Text("${plat.label} ($count)") },
+                                label = { Text(trf("%1\$s (%2\$s)", tr(plat.label), count)) },
                                 modifier = Modifier.testTag("platform_filter_${plat.name.lowercase()}")
                             )
                         }
@@ -335,14 +338,14 @@ fun PracticeScreen(
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(StatusFilter.entries) { sf ->
                             val badge = when (sf) {
-                                StatusFilter.ALL -> "${sf.label} (${allChallenges.size})"
-                                StatusFilter.SOLVED -> "✓ ${sf.label} ($totalSolvedCount)"
-                                StatusFilter.UNSOLVED -> "○ ${sf.label} ($totalUnsolvedCount)"
+                                StatusFilter.ALL -> trf("%1\$s (%2\$s)", tr(sf.label), allChallenges.size)
+                                StatusFilter.SOLVED -> trf("✓ %1\$s (%2\$s)", tr(sf.label), totalSolvedCount)
+                                StatusFilter.UNSOLVED -> trf("○ %1\$s (%2\$s)", tr(sf.label), totalUnsolvedCount)
                             }
                             FilterChip(
                                 selected = statusFilter == sf,
                                 onClick = { statusFilter = sf },
-                                label = { Text(badge) },
+                                label = { Text(tr(badge)) },
                                 modifier = Modifier.testTag("status_filter_${sf.name.lowercase()}")
                             )
                         }
@@ -360,7 +363,7 @@ fun PracticeScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Text(
-                            text = "No problems match the selected source, search, or Solved/Unsolved filter.",
+                            text = tr("No problems match the selected source, search, or Solved/Unsolved filter."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(16.dp)
@@ -392,20 +395,20 @@ fun PracticeScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = if (ch.problemCode.isNotBlank()) "${ch.platform.label} • ${ch.problemCode}" else ch.platform.label,
+                                            text = if (ch.problemCode.isNotBlank()) trf("%1\$s • %2\$s", tr(ch.platform.label), ch.problemCode) else tr(ch.platform.label),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = platformColor
                                         )
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
                                                 imageVector = if (chSolved) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                                                contentDescription = if (chSolved) "Solved" else "Unsolved",
+                                                contentDescription = if (chSolved) tr("Solved") else tr("Unsolved"),
                                                 tint = if (chSolved) TrackDaAccent else MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(15.dp)
                                             )
                                             Spacer(modifier = Modifier.width(3.dp))
                                             Text(
-                                                text = if (chSolved) "Solved" else "Unsolved",
+                                                text = tr(if (chSolved) "Solved" else "Unsolved"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = if (chSolved) TrackDaAccent else MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -413,14 +416,14 @@ fun PracticeScreen(
                                     }
                                     Spacer(modifier = Modifier.height(6.dp))
                                     Text(
-                                        text = ch.title,
+                                        text = tr(ch.title),
                                         style = MaterialTheme.typography.titleSmall,
                                         maxLines = 2,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = "${ch.language} • ${ch.difficulty} • +${ch.xpReward} XP",
+                                        text = trf("%1\$s • %2\$s • +%3\$s XP", ch.language, tr(ch.difficulty), ch.xpReward),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -484,13 +487,13 @@ fun PracticeScreen(
                                 ) {
                                     Icon(
                                         imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                                        contentDescription = "Toggle solved status",
+                                        contentDescription = tr("Toggle solved status"),
                                         tint = if (isSolved) TrackDaAccent else TrackResearchAccent,
                                         modifier = Modifier.size(15.dp)
                                     )
                                     Spacer(modifier = Modifier.width(5.dp))
                                     Text(
-                                        text = if (isSolved) "SOLVED" else "UNSOLVED",
+                                        text = tr(if (isSolved) "SOLVED" else "UNSOLVED"),
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = if (isSolved) TrackDaAccent else TrackResearchAccent
                                     )
@@ -499,13 +502,13 @@ fun PracticeScreen(
                         }
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = selectedChallenge.title,
+                            text = tr(selectedChallenge.title),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = selectedChallenge.prompt,
+                            text = tr(selectedChallenge.prompt),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -517,13 +520,13 @@ fun PracticeScreen(
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
                                 Text(
-                                    text = "Input: ${selectedChallenge.sampleInput}",
+                                    text = trf("Input: %1\$s", selectedChallenge.sampleInput),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Expected: ${selectedChallenge.expectedOutput}",
+                                    text = trf("Expected: %1\$s", selectedChallenge.expectedOutput),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = accent
                                 )
@@ -547,7 +550,7 @@ fun PracticeScreen(
                                     .fillMaxWidth()
                                     .testTag("open_official_problem_link")
                             ) {
-                                Text("Open Original on ${selectedChallenge.platform.label} (${selectedChallenge.problemCode})")
+                                Text(trf("Open Original on %1\$s (%2\$s)", tr(selectedChallenge.platform.label), selectedChallenge.problemCode))
                             }
                         }
                     }
@@ -566,17 +569,17 @@ fun PracticeScreen(
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Growth Tips: Short-Term & Long-Term Mastery",
+                            text = tr("Growth Tips: Short-Term & Long-Term Mastery"),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = TrackDaAccent
                         )
                         Text(
-                            text = selectedChallenge.shortTermGrowthTip,
+                            text = tr(selectedChallenge.shortTermGrowthTip),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = selectedChallenge.longTermGrowthTip,
+                            text = tr(selectedChallenge.longTermGrowthTip),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -593,7 +596,7 @@ fun PracticeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Your ${selectedChallenge.language} Workspace",
+                            text = trf("Your %1\$s Workspace", selectedChallenge.language),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -603,7 +606,7 @@ fun PracticeScreen(
                                 lastValidation = null
                             }
                         ) {
-                            Text("Reset Code")
+                            Text(tr("Reset Code"))
                         }
                     }
                     OutlinedTextField(
@@ -652,7 +655,7 @@ fun PracticeScreen(
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Check Tests")
+                        Text(tr("Check Tests"))
                     }
                     OutlinedButton(
                         onClick = {
@@ -670,7 +673,7 @@ fun PracticeScreen(
                     ) {
                         Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("AI Review")
+                        Text(tr("AI Review"))
                     }
                 }
             }
@@ -688,8 +691,8 @@ fun PracticeScreen(
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text(
-                                text = if (res.passedAll) "All ${res.totalCount} Checks Passed!"
-                                else "${res.passedCount} / ${res.totalCount} Checks Passed",
+                                text = if (res.passedAll) trf("All %1\$s Checks Passed!", res.totalCount)
+                                else trf("%1\$s / %2\$s Checks Passed", res.passedCount, res.totalCount),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = borderCol
                             )
@@ -707,7 +710,7 @@ fun PracticeScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = desc,
+                                        text = tr(desc),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -737,7 +740,7 @@ fun PracticeScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Instant AI Code Review",
+                                    text = tr("Instant AI Code Review"),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = TrackDsAccent
                                 )
@@ -748,13 +751,13 @@ fun PracticeScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                         Spacer(modifier = Modifier.width(10.dp))
-                                        Text("Reviewing your solution...", style = MaterialTheme.typography.bodySmall)
+                                        Text(tr("Reviewing your solution..."), style = MaterialTheme.typography.bodySmall)
                                     }
                                 }
-                                is AiTextState.Streaming -> Text(codeReviewState.text, style = MaterialTheme.typography.bodySmall)
-                                is AiTextState.Success -> Text(codeReviewState.text, style = MaterialTheme.typography.bodySmall)
+                                is AiTextState.Streaming -> Text(tr(codeReviewState.text), style = MaterialTheme.typography.bodySmall)
+                                is AiTextState.Success -> Text(tr(codeReviewState.text), style = MaterialTheme.typography.bodySmall)
                                 is AiTextState.Error -> Text(
-                                    codeReviewState.message,
+                                    tr(codeReviewState.message),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TrackResearchAccent
                                 )
@@ -777,7 +780,7 @@ fun PracticeScreen(
                     ) {
                         Icon(Icons.Rounded.Lightbulb, contentDescription = null, modifier = Modifier.size(17.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (showHint) "Hide Hint" else "Show Hint")
+                        Text(tr(if (showHint) "Hide Hint" else "Show Hint"))
                     }
                     TextButton(
                         onClick = { showSolution = !showSolution },
@@ -785,7 +788,7 @@ fun PracticeScreen(
                     ) {
                         Icon(Icons.Rounded.Visibility, contentDescription = null, modifier = Modifier.size(17.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (showSolution) "Hide Solution" else "Reference Solution")
+                        Text(tr(if (showSolution) "Hide Solution" else "Reference Solution"))
                     }
                 }
             }
@@ -799,7 +802,7 @@ fun PracticeScreen(
                         border = BorderStroke(1.dp, TrackDeAccent.copy(alpha = 0.35f))
                     ) {
                         Text(
-                            text = "Hint: ${selectedChallenge.hint}",
+                            text = trf("Hint: %1\$s", tr(selectedChallenge.hint)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(14.dp)
@@ -812,7 +815,7 @@ fun PracticeScreen(
                 item {
                     MonospaceCodeBlock(
                         code = selectedChallenge.referenceSolution,
-                        label = "REFERENCE SOLUTION (${selectedChallenge.language})"
+                        label = trf("REFERENCE SOLUTION (%1\$s)", selectedChallenge.language)
                     )
                 }
             }
@@ -832,12 +835,12 @@ fun PracticeScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "GATE CS & Data Science/AI (DA) Drill",
+                                text = tr("GATE CS & Data Science/AI (DA) Drill"),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Works 100% offline • Linear Algebra, Probability, Algorithms, DBMS & ML",
+                                text = tr("Works 100% offline • Linear Algebra, Probability, Algorithms, DBMS & ML"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -871,7 +874,7 @@ fun PracticeScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "GATE Mock Score: $earnedMarks / $totalMarks Marks",
+                                text = trf("GATE Mock Score: %1\$s / %2\$s Marks", earnedMarks, totalMarks),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = TrackDaAccent
                             )
@@ -882,7 +885,7 @@ fun PracticeScreen(
                                     gateSubmitted = false
                                 }
                             ) {
-                                Text("Retake GATE Drill")
+                                Text(tr("Retake GATE Drill"))
                             }
                         }
                     }
@@ -895,7 +898,7 @@ fun PracticeScreen(
                             .height(48.dp)
                             .testTag("submit_gate_quiz_button")
                     ) {
-                        Text("Grade GATE Answers (${gateSelections.size}/${CareerAndWellnessCatalog.gateQuestions.size})")
+                        Text(trf("Grade GATE Answers (%1\$s/%2\$s)", gateSelections.size, CareerAndWellnessCatalog.gateQuestions.size))
                     }
                 }
             }
@@ -926,11 +929,11 @@ private fun GateQuestionCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AccentPill(text = question.subject, accentColor = TrackDsAccent)
-                AccentPill(text = "${question.marks} Marks • ${question.yearTag}", accentColor = TrackDeAccent)
+                AccentPill(text = trf("%1\$s Marks • %2\$s", question.marks, tr(question.yearTag)), accentColor = TrackDeAccent)
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = question.prompt,
+                text = tr(question.prompt),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -991,7 +994,7 @@ private fun GateQuestionCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${('A' + idx)}. $opt",
+                            text = trf("%1\$s. %2\$s", 'A' + idx, tr(opt)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
@@ -999,14 +1002,14 @@ private fun GateQuestionCard(
                         if (submitted && isCorrect) {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = "Sahi jawab",
+                                contentDescription = tr("Sahi jawab"),
                                 tint = TrackDaAccent,
                                 modifier = Modifier.size(20.dp)
                             )
                         } else if (submitted && isSelected) {
                             Icon(
                                 imageVector = Icons.Rounded.Cancel,
-                                contentDescription = "Galat jawab",
+                                contentDescription = tr("Galat jawab"),
                                 tint = TrackResearchAccent,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -1017,7 +1020,7 @@ private fun GateQuestionCard(
             if (submitted) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Solution: ${question.explanation}",
+                    text = trf("Solution: %1\$s", tr(question.explanation)),
                     style = MaterialTheme.typography.bodySmall,
                     color = TrackDaAccent
                 )

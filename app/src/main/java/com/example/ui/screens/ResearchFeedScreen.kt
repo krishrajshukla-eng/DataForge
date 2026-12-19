@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -127,7 +130,7 @@ fun ResearchFeedScreen(
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Image(
                         painter = painterResource(id = R.drawable.img_research_frontier_1797012788049),
-                        contentDescription = "Unsolved research frontiers artwork",
+                        contentDescription = tr("Unsolved research frontiers artwork"),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.matchParentSize()
                     )
@@ -148,13 +151,13 @@ fun ResearchFeedScreen(
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Real-World Unsolved Engineering Problems",
+                            text = tr("Real-World Unsolved Engineering Problems"),
                             style = MaterialTheme.typography.headlineSmall,
                             color = Color(0xFFF8FAFC)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Trending open problems across AI/CS, Civil, Mechanical, Robotics, Energy, Aerospace, Biomedical & Climate. Upvote and debate solutions.",
+                            text = tr("Trending open problems across AI/CS, Civil, Mechanical, Robotics, Energy, Aerospace, Biomedical & Climate. Upvote and debate solutions."),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFCBD5E1)
                         )
@@ -165,7 +168,7 @@ fun ResearchFeedScreen(
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Submit Open Problem or Tech Trend")
+                            Text(tr("Submit Open Problem or Tech Trend"))
                         }
                     }
                 }
@@ -175,7 +178,7 @@ fun ResearchFeedScreen(
         // Curated Open Problems Shelf (1-tap launch into live Firestore discussion)
         item {
             SectionHeader(
-                title = "Trending Engineering Frontiers (${PortfolioAndResourceCatalog.frontierTemplates.size} Fields)",
+                title = trf("Trending Engineering Frontiers (%1\$s Fields)", PortfolioAndResourceCatalog.frontierTemplates.size),
                 subtitle = "CS/AI, Civil, Mechanical, Aerospace, Energy, Biomedical & Climate — launch any into live discussion"
             )
         }
@@ -205,7 +208,7 @@ fun ResearchFeedScreen(
         item {
             SectionHeader(
                 title = "Community Research Feed",
-                subtitle = "${livePosts.size} active threads • upvote & discuss in real time"
+                subtitle = trf("%1\$s active threads • upvote & discuss in real time", livePosts.size)
             )
         }
 
@@ -216,21 +219,21 @@ fun ResearchFeedScreen(
                         FilterChip(
                             selected = statusFilter == null,
                             onClick = { statusFilter = null },
-                            label = { Text("All Status") }
+                            label = { Text(tr("All Status")) }
                         )
                     }
                     items(ResearchStatus.entries) { st ->
                         FilterChip(
                             selected = statusFilter == st,
                             onClick = { statusFilter = if (statusFilter == st) null else st },
-                            label = { Text(st.label) }
+                            label = { Text(tr(st.label)) }
                         )
                     }
                     item {
                         FilterChip(
                             selected = sortByLatest,
                             onClick = { sortByLatest = !sortByLatest },
-                            label = { Text(if (sortByLatest) "Sort: Latest" else "Sort: Top Upvoted") }
+                            label = { Text(tr(if (sortByLatest) "Sort: Latest" else "Sort: Top Upvoted")) }
                         )
                     }
                 }
@@ -239,14 +242,14 @@ fun ResearchFeedScreen(
                         FilterChip(
                             selected = domainFilter == null,
                             onClick = { domainFilter = null },
-                            label = { Text("All Engineering Fields") }
+                            label = { Text(tr("All Engineering Fields")) }
                         )
                     }
                     items(ResearchDomain.entries) { dom ->
                         FilterChip(
                             selected = domainFilter == dom,
                             onClick = { domainFilter = if (domainFilter == dom) null else dom },
-                            label = { Text(dom.label) }
+                            label = { Text(tr(dom.label)) }
                         )
                     }
                 }
@@ -269,7 +272,7 @@ fun ResearchFeedScreen(
             is UiState.Error -> {
                 item {
                     Text(
-                        text = postsState.message,
+                        text = tr(postsState.message),
                         color = TrackResearchAccent,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -289,12 +292,12 @@ fun ResearchFeedScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Start the first live research thread",
+                                    text = tr("Start the first live research thread"),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Tap 'Launch Thread' on any Featured Frontier above or submit your own unsolved real-world problem.",
+                                    text = tr("Tap 'Launch Thread' on any Featured Frontier above or submit your own unsolved real-world problem."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -373,14 +376,14 @@ private fun FrontierTemplateCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = frontier.title,
+                text = tr(frontier.title),
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = frontier.summary,
+                text = tr(frontier.summary),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 3,
@@ -396,7 +399,7 @@ private fun FrontierTemplateCard(
             ) {
                 Icon(Icons.Rounded.RocketLaunch, contentDescription = null, modifier = Modifier.size(15.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (alreadyLive) "Live in Feed" else "Launch Live Thread")
+                Text(tr(if (alreadyLive) "Live in Feed" else "Launch Live Thread"))
             }
         }
     }
@@ -434,20 +437,20 @@ private fun ResearchPostCard(
                     AccentPill(text = domain.label, accentColor = TrackDsAccent)
                 }
                 Text(
-                    text = "by ${post.authorName}",
+                    text = trf("by %1\$s", post.authorName),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = post.title,
+                text = tr(post.title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = post.summary,
+                text = tr(post.summary),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -476,7 +479,7 @@ private fun ResearchPostCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.KeyboardArrowUp,
-                                contentDescription = "Upvote",
+                                contentDescription = tr("Upvote"),
                                 tint = if (isUpvoted) TrackDaAccent else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -503,13 +506,13 @@ private fun ResearchPostCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.ChatBubbleOutline,
-                                contentDescription = "Discuss",
+                                contentDescription = tr("Discuss"),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "${post.commentCount} Discuss",
+                                text = trf("%1\$s Discuss", post.commentCount),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -521,7 +524,7 @@ private fun ResearchPostCard(
                     IconButton(onClick = { onOpenPaper(post.paperUrl) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                            contentDescription = "Open reference paper",
+                            contentDescription = tr("Open reference paper"),
                             tint = TrackDsAccent
                         )
                     }
@@ -545,13 +548,13 @@ private fun DiscussionSheetContent(
             .padding(horizontal = 18.dp, vertical = 8.dp)
     ) {
         Text(
-            text = post.title,
+            text = tr(post.title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = post.summary,
+            text = tr(post.summary),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -559,7 +562,7 @@ private fun DiscussionSheetContent(
         HorizontalDivider()
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "Peer Discussion (${post.commentCount})",
+            text = trf("Peer Discussion (%1\$s)", post.commentCount),
             style = MaterialTheme.typography.titleSmall
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -570,7 +573,7 @@ private fun DiscussionSheetContent(
             }
             is UiState.Error -> {
                 Text(
-                    text = commentsState.message,
+                    text = tr(commentsState.message),
                     style = MaterialTheme.typography.bodySmall,
                     color = TrackResearchAccent
                 )
@@ -578,7 +581,7 @@ private fun DiscussionSheetContent(
             is UiState.Success -> {
                 if (commentsState.data.isEmpty()) {
                     Text(
-                        text = "No hypotheses shared yet. Share a paper, benchmark, or approach below!",
+                        text = tr("No hypotheses shared yet. Share a paper, benchmark, or approach below!"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 12.dp)
@@ -598,13 +601,13 @@ private fun DiscussionSheetContent(
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Text(
-                                        text = comment.authorName,
+                                        text = tr(comment.authorName),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = TrackDsAccent
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = comment.body,
+                                        text = tr(comment.body),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -627,7 +630,7 @@ private fun DiscussionSheetContent(
             OutlinedTextField(
                 value = draftComment,
                 onValueChange = { draftComment = it },
-                placeholder = { Text("Add a research insight or question...") },
+                placeholder = { Text(tr("Add a research insight or question...")) },
                 modifier = Modifier
                     .weight(1f)
                     .testTag("comment_input_field"),
@@ -645,7 +648,7 @@ private fun DiscussionSheetContent(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Send,
-                    contentDescription = "Post comment",
+                    contentDescription = tr("Post comment"),
                     tint = TrackDsAccent
                 )
             }
@@ -666,20 +669,20 @@ private fun CreateResearchPostDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Submit Open Problem or Tech Trend") },
+        title = { Text(tr("Submit Open Problem or Tech Trend")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title (min 5 chars)") },
+                    label = { Text(tr("Title (min 5 chars)")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = summary,
                     onValueChange = { summary = it },
-                    label = { Text("Why is it unsolved / what is the breakthrough?") },
+                    label = { Text(tr("Why is it unsolved / what is the breakthrough?")) },
                     minLines = 3,
                     maxLines = 4,
                     modifier = Modifier.fillMaxWidth()
@@ -687,27 +690,27 @@ private fun CreateResearchPostDialog(
                 OutlinedTextField(
                     value = paperUrl,
                     onValueChange = { paperUrl = it },
-                    label = { Text("Optional arXiv / GitHub URL") },
+                    label = { Text(tr("Optional arXiv / GitHub URL")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-                Text("Status", style = MaterialTheme.typography.labelLarge)
+                Text(tr("Status"), style = MaterialTheme.typography.labelLarge)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(ResearchStatus.entries) { st ->
                         FilterChip(
                             selected = selectedStatus == st,
                             onClick = { selectedStatus = st },
-                            label = { Text(st.label) }
+                            label = { Text(tr(st.label)) }
                         )
                     }
                 }
-                Text("Domain", style = MaterialTheme.typography.labelLarge)
+                Text(tr("Domain"), style = MaterialTheme.typography.labelLarge)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(ResearchDomain.entries) { dom ->
                         FilterChip(
                             selected = selectedDomain == dom,
                             onClick = { selectedDomain = dom },
-                            label = { Text(dom.label) }
+                            label = { Text(tr(dom.label)) }
                         )
                     }
                 }
@@ -720,11 +723,11 @@ private fun CreateResearchPostDialog(
                 },
                 enabled = title.trim().length >= 5 && summary.trim().length >= 10
             ) {
-                Text("Publish")
+                Text(tr("Publish"))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(tr("Cancel")) }
         }
     )
 }

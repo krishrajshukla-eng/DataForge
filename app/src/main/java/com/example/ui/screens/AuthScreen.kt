@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -158,7 +161,7 @@ fun AuthScreen(
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_hero_dataforge_1797012789558),
-            contentDescription = "DhiTekhne abstract data visualization artwork",
+            contentDescription = tr("DhiTekhne abstract data visualization artwork"),
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
@@ -196,7 +199,7 @@ fun AuthScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_dataforge_mark_1797012787510),
-                        contentDescription = "DhiTekhne logo",
+                        contentDescription = tr("DhiTekhne logo"),
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(16.dp))
@@ -204,12 +207,12 @@ fun AuthScreen(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "DhiTekhne",
+                            text = tr("DhiTekhne"),
                             style = MaterialTheme.typography.headlineLarge,
                             color = SlateTextPrimary
                         )
                         Text(
-                            text = "DS • Data Engineering • Analytics • Wanda",
+                            text = tr("DS • Data Engineering • Analytics • Wanda"),
                             style = MaterialTheme.typography.labelMedium,
                             color = CyanPrimaryDark
                         )
@@ -219,13 +222,13 @@ fun AuthScreen(
                 Spacer(modifier = Modifier.height(22.dp))
 
                 Text(
-                    text = "Master modern data science from math to production.",
+                    text = tr("Master modern data science from math to production."),
                     style = MaterialTheme.typography.headlineMedium,
                     color = SlateTextPrimary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Offline quizzes, LeetCode & HackerRank drills, GATE CS/DA prep, Wanda mentorship, Career & Recruiter lab, and live research frontiers.",
+                    text = tr("Offline quizzes, LeetCode & HackerRank drills, GATE CS/DA prep, Wanda mentorship, Career & Recruiter lab, and live research frontiers."),
                     style = MaterialTheme.typography.bodyLarge,
                     color = SlateTextSecondary
                 )
@@ -284,12 +287,12 @@ fun AuthScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Column {
                                     Text(
-                                        text = if (humanVerified) "I am not a robot ✓" else "I am not a robot",
+                                        text = tr(if (humanVerified) "I am not a robot ✓" else "I am not a robot"),
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                         color = if (humanVerified) TrackDaAccent else SlateTextPrimary
                                     )
                                     Text(
-                                        text = "Please tick the box and solve the sum to continue.",
+                                        text = tr("Please tick the box and solve the sum to continue."),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = SlateTextSecondary
                                     )
@@ -297,7 +300,7 @@ fun AuthScreen(
                             }
                             Icon(
                                 imageVector = if (humanVerified) Icons.Rounded.VerifiedUser else Icons.Rounded.Shield,
-                                contentDescription = "Bot protection shield",
+                                contentDescription = tr("Bot protection shield"),
                                 tint = if (humanVerified) TrackDaAccent else CyanPrimaryDark,
                                 modifier = Modifier.size(26.dp)
                             )
@@ -321,7 +324,7 @@ fun AuthScreen(
                                             errorMessage = null
                                         }
                                     },
-                                    label = { Text("Sum: $sumLabel = ?") },
+                                    label = { Text(trf("Sum: %1\$s = ?", sumLabel)) },
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     colors = OutlinedTextFieldDefaults.colors(
@@ -338,7 +341,7 @@ fun AuthScreen(
                                     onClick = {
                                         when {
                                             lockLeftSec > 0 ->
-                                                botError = "Ruko, $lockLeftSec second baki hain."
+                                                botError = trf("Ruko, %1\$s second baki hain.", lockLeftSec)
                                             challengeInput.trim().toIntOrNull() == expectedSum -> {
                                                 humanVerified = true
                                                 botFails = 0
@@ -347,7 +350,7 @@ fun AuthScreen(
                                             }
                                             else -> {
                                                 botFails++
-                                                botError = "Incorrect answer. A new sum has been generated. ($botFails/3)"
+                                                botError = trf("Incorrect answer. A new sum has been generated. (%1\$s/3)", botFails)
                                                 if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 regenerateChallenge()
                                             }
@@ -358,7 +361,7 @@ fun AuthScreen(
                                         .height(50.dp)
                                         .testTag("verify_human_button")
                                 ) {
-                                    Text("Verify")
+                                    Text(tr("Verify"))
                                 }
                                 IconButton(
                                     onClick = { regenerateChallenge() },
@@ -366,7 +369,7 @@ fun AuthScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Refresh,
-                                        contentDescription = "New bot challenge",
+                                        contentDescription = tr("New bot challenge"),
                                         tint = SlateTextSecondary
                                     )
                                 }
@@ -383,7 +386,7 @@ fun AuthScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Verification complete. Sign-in is now available.",
+                                    text = tr("Verification complete. Sign-in is now available."),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TrackDaAccent
                                 )
@@ -392,14 +395,14 @@ fun AuthScreen(
 
                         if (lockLeftSec > 0) {
                             Text(
-                                text = "Too many incorrect attempts. Please wait $lockLeftSec seconds for a new sum.",
+                                text = trf("Too many incorrect attempts. Please wait %1\$s seconds for a new sum.", lockLeftSec),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TrackResearchAccent
                             )
                         }
                         if (botError != null) {
                             Text(
-                                text = botError!!,
+                                text = tr(botError!!),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TrackResearchAccent
                             )
@@ -419,7 +422,7 @@ fun AuthScreen(
                         border = BorderStroke(1.dp, TrackResearchAccent.copy(alpha = 0.5f))
                     ) {
                         Text(
-                            text = errorMessage!!,
+                            text = tr(errorMessage!!),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFFFD6DC),
                             modifier = Modifier.padding(12.dp)
@@ -432,7 +435,7 @@ fun AuthScreen(
                     onClick = {
                         if (!humanVerified) {
                             robotCheckboxChecked = true
-                            errorMessage = "Please complete the human verification above (tick the box and solve $sumLabel)."
+                            errorMessage = trf("Please complete the human verification above (tick the box and solve %1\$s).", sumLabel)
                             return@Button
                         }
                         errorMessage = null
@@ -476,26 +479,26 @@ fun AuthScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = if (isCheckingSession) "Checking account..." else "Signing in...",
+                            text = tr(if (isCheckingSession) "Checking account..." else "Signing in..."),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                         )
                     } else {
                         GoogleGMark()
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = if (humanVerified) "Sign in with Google" else "Verify to continue with Google",
+                            text = tr(if (humanVerified) "Sign in with Google" else "Verify to continue with Google"),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
                         )
                     }
                 }
 
-                Text("Create a new account", style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
+                Text(tr("Create a new account"), style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text("Full name") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text(tr("Full name")) }, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text("Email") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text(tr("Email")) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text("Password (minimum 6 characters)") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text(tr("Password (minimum 6 characters)")) }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = {
@@ -526,13 +529,13 @@ fun AuthScreen(
                     },
                     enabled = !isLoading,
                     modifier = Modifier.fillMaxWidth().height(50.dp)
-                ) { Text("Register karo") }
-                Text("Register karke tum Terms aur Privacy se sahmat hote ho. Password Firebase Auth me surakshit rehta hai, hum kabhi log nahi karte.", style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
+                ) { Text(tr("Register karo")) }
+                Text(tr("Register karke tum Terms aur Privacy se sahmat hote ho. Password Firebase Auth me surakshit rehta hai, hum kabhi log nahi karte."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Syncs your progress tracker, study schedule, bookmarks, and research discussions securely across devices.",
+                    text = tr("Syncs your progress tracker, study schedule, bookmarks, and research discussions securely across devices."),
                     style = MaterialTheme.typography.bodySmall,
                     color = SlateTextSecondary
                 )
@@ -605,13 +608,13 @@ private fun AuthFeatureHighlight(
             Spacer(modifier = Modifier.width(14.dp))
             Column {
                 Text(
-                    text = title,
+                    text = tr(title),
                     style = MaterialTheme.typography.titleSmall,
                     color = SlateTextPrimary
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = subtitle,
+                    text = tr(subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = SlateTextSecondary
                 )

@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,7 +64,7 @@ fun SlidingSectionPager(
                         shape = SegmentedButtonDefaults.itemShape(index, tabs.size),
                         modifier = Modifier.testTag(tabTestTags.getOrElse(index) { "sliding_tab_$index" })
                     ) {
-                        Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(text = tr(label), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -68,6 +71,8 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
+import org.json.JSONObject
 import com.example.data.model.CareerGrowthComparison
 import com.example.data.model.CompanyOpportunity
 import com.example.data.model.InterviewEvaluationResult
@@ -161,7 +166,7 @@ fun CareerHubScreen(
             ) {
                 Icon(Icons.Rounded.RocketLaunch, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Open Real-World Portfolios, GitHub Repos & Books")
+                Text(tr("Open Real-World Portfolios, GitHub Repos & Books"))
             }
         }
 
@@ -173,7 +178,7 @@ fun CareerHubScreen(
                         FilterChip(
                             selected = selectedTab == idx,
                             onClick = { selectedTab = idx },
-                            label = { Text(label) },
+                            label = { Text(tr(label)) },
                             modifier = Modifier.testTag("career_subtab_$idx")
                         )
                     }
@@ -192,7 +197,7 @@ fun CareerHubScreen(
                             shape = SegmentedButtonDefaults.itemShape(0, 2),
                             modifier = Modifier.testTag("interview_mode_candidate")
                         ) {
-                            Text("Candidate Training")
+                            Text(tr("Candidate Training"))
                         }
                         SegmentedButton(
                             selected = isRecruiterMode,
@@ -200,7 +205,7 @@ fun CareerHubScreen(
                             shape = SegmentedButtonDefaults.itemShape(1, 2),
                             modifier = Modifier.testTag("interview_mode_recruiter")
                         ) {
-                            Text("Recruiter / Employer")
+                            Text(tr("Recruiter / Employer"))
                         }
                     }
                 }
@@ -222,15 +227,15 @@ fun CareerHubScreen(
                                 icon = if (isRecruiterMode) Icons.Rounded.Groups else Icons.Rounded.Psychology
                             )
                             Text(
-                                text = if (isRecruiterMode)
+                                text = tr(if (isRecruiterMode)
                                     "Evaluate any job applicant's technical answer. AI scores capability across Technical, Problem Solving & Communication and issues a CAPABLE / DEVELOPING / NEEDS_PRACTICE hiring verdict."
                                 else
-                                    "Practice real industrial & company interviews across sectors and get an impartial capability rating.",
+                                    "Practice real industrial & company interviews across sectors and get an impartial capability rating."),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
-                            Text("Select Industry Sector", style = MaterialTheme.typography.labelLarge)
+                            Text(tr("Select Industry Sector"), style = MaterialTheme.typography.labelLarge)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(CareerAndWellnessCatalog.interviewSectors) { sec ->
                                     FilterChip(
@@ -241,14 +246,14 @@ fun CareerHubScreen(
                                             if (firstQ != null) questionText = firstQ
                                             onResetInterviewEval()
                                         },
-                                        label = { Text(sec) }
+                                        label = { Text(tr(sec)) }
                                     )
                                 }
                             }
 
                             val presetQs = CareerAndWellnessCatalog.sampleInterviewQuestions[selectedSector].orEmpty()
                             if (presetQs.isNotEmpty()) {
-                                Text("Tap a Preset Question or Edit Below:", style = MaterialTheme.typography.labelSmall)
+                                Text(tr("Tap a Preset Question or Edit Below:"), style = MaterialTheme.typography.labelSmall)
                                 presetQs.forEachIndexed { i, q ->
                                     Surface(
                                         modifier = Modifier
@@ -263,7 +268,7 @@ fun CareerHubScreen(
                                         )
                                     ) {
                                         Text(
-                                            text = "Q${i + 1}: $q",
+                                            text = trf("Q%1\$s: %2\$s", i + 1, tr(q)),
                                             style = MaterialTheme.typography.bodySmall,
                                             modifier = Modifier.padding(10.dp)
                                         )
@@ -275,14 +280,14 @@ fun CareerHubScreen(
                                 OutlinedTextField(
                                     value = candidateName,
                                     onValueChange = { candidateName = it },
-                                    label = { Text(if (isRecruiterMode) "Candidate Name" else "Your Name") },
+                                    label = { Text(tr(if (isRecruiterMode) "Candidate Name" else "Your Name")) },
                                     singleLine = true,
                                     modifier = Modifier.weight(1f)
                                 )
                                 OutlinedTextField(
                                     value = roleTitle,
                                     onValueChange = { roleTitle = it },
-                                    label = { Text("Target Role") },
+                                    label = { Text(tr("Target Role")) },
                                     singleLine = true,
                                     modifier = Modifier.weight(1f)
                                 )
@@ -291,7 +296,7 @@ fun CareerHubScreen(
                             OutlinedTextField(
                                 value = questionText,
                                 onValueChange = { questionText = it },
-                                label = { Text("Interview Question") },
+                                label = { Text(tr("Interview Question")) },
                                 minLines = 2,
                                 maxLines = 3,
                                 modifier = Modifier.fillMaxWidth()
@@ -300,8 +305,8 @@ fun CareerHubScreen(
                             OutlinedTextField(
                                 value = answerText,
                                 onValueChange = { answerText = it },
-                                label = { Text(if (isRecruiterMode) "Candidate's Response" else "Your Answer") },
-                                placeholder = { Text("Explain methodology, metrics, trade-offs, and architecture...") },
+                                label = { Text(tr(if (isRecruiterMode) "Candidate's Response" else "Your Answer")) },
+                                placeholder = { Text(tr("Explain methodology, metrics, trade-offs, and architecture...")) },
                                 minLines = 4,
                                 maxLines = 7,
                                 modifier = Modifier
@@ -329,8 +334,8 @@ fun CareerHubScreen(
                                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    if (isRecruiterMode) "Rate Candidate Capability (AI)"
-                                    else "Evaluate My Interview Answer (AI)"
+                                    tr(if (isRecruiterMode) "Rate Candidate Capability (AI)"
+                                    else "Evaluate My Interview Answer (AI)")
                                 )
                             }
                         }
@@ -352,7 +357,7 @@ fun CareerHubScreen(
                                 ) {
                                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                                     Spacer(modifier = Modifier.width(12.dp))
-                                    Text("Scoring technical depth, problem solving & capability verdict...")
+                                    Text(tr("Scoring technical depth, problem solving & capability verdict..."))
                                 }
                             }
                         }
@@ -366,7 +371,7 @@ fun CareerHubScreen(
                                 border = BorderStroke(1.dp, TrackResearchAccent.copy(alpha = 0.4f))
                             ) {
                                 Text(
-                                    text = interviewEvalState.message,
+                                    text = tr(interviewEvalState.message),
                                     color = TrackResearchAccent,
                                     style = MaterialTheme.typography.bodySmall,
                                     modifier = Modifier.padding(14.dp)
@@ -397,7 +402,7 @@ fun CareerHubScreen(
                     is UiState.Error -> {
                         item {
                             Text(
-                                text = interviewReportsState.message,
+                                text = tr(interviewReportsState.message),
                                 color = TrackResearchAccent,
                                 style = MaterialTheme.typography.bodySmall
                             )
@@ -407,7 +412,7 @@ fun CareerHubScreen(
                         if (interviewReportsState.data.isEmpty()) {
                             item {
                                 Text(
-                                    text = "No saved interviews yet. Complete an evaluation above to store your first capability scorecard.",
+                                    text = tr("No saved interviews yet. Complete an evaluation above to store your first capability scorecard."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -483,7 +488,7 @@ fun CareerHubScreen(
                 item {
                     SectionHeader(
                         title = "AI Helper — kaunsa agent kis kaam ke liye",
-                        subtitle = "${AiHelperCatalog.agents.size} AI agents ka brief, keemat official link par jaanchna"
+                        subtitle = trf("%1\$s AI agents ka brief, keemat official link par jaanchna", AiHelperCatalog.agents.size)
                     )
                 }
                 item { AiHelperSection(openUrl = openUrl) }
@@ -518,7 +523,7 @@ fun CareerHubScreen(
         item {
             SectionHeader(
                 title = "🎓💼 Career dost — drawing, sources aur hausla",
-                subtitle = "College se job tak ka safar, pakke sources, apne shabdo ke thoughts, boss"
+                subtitle = "College se job tak ka safar, pakke sources, apne shabdo ke thoughts"
             )
         }
         items(CAREER_FILL_CARDS, key = { it.first }) { (title, body) ->
@@ -529,14 +534,14 @@ fun CareerHubScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(tr(body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
         items(CAREER_SOURCES, key = { it.first }) { (title, url) ->
             OutlinedButton(onClick = { openUrl(url) }, modifier = Modifier.fillMaxWidth()) {
-                Text("$title — official source kholo ↗")
+                Text(trf("%1\$s — official source kholo ↗", tr(title)))
             }
         }
     }
@@ -546,7 +551,7 @@ private val CAREER_FILL_CARDS = listOf(
     "🎓📚💻☕ College se shuruaat" to "Class ki padhai ke saath ek chhota project har semester. Degree kagaz hai, project saboot hai.",
     "💼📄🤝🏢 Pehli job ki taiyaari" to "Resume ek page, GitHub par chalta hua kaam, interview ki roz thodi practice.",
     "📈🧾🏪🚀 Business soch" to "Naukri ho ya apna kaam, graahak ki dikkat samajhna hi asal kala hai.",
-    "🔥 Hausla, boss" to "Rukna nahi hai, aapko bahut aage jaana hai. Aaj ka ek chhota kadam kal ki badi jeet hai.",
+    "🔥 Hausla" to "Rukna nahi hai, aapko bahut aage jaana hai. Aaj ka ek chhota kadam kal ki badi jeet hai.",
     "🌱 Roz thoda, pakka" to "Bade log bhi roz thoda-thoda karke bane the. Gati se zyada disha kaam aati hai.",
     "🛠️ Galti matlab seekh" to "Galti ho gayi to ghabraiye mat. Galti hi batati hai ki seekhna kahan hai."
 )
@@ -581,7 +586,7 @@ private fun EvaluationResultCard(result: InterviewEvaluationResult) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AccentPill(text = "VERDICT: ${result.verdict}", accentColor = verdictColor)
+                AccentPill(text = trf("VERDICT: %1\$s", tr(result.verdict)), accentColor = verdictColor)
                 Text(
                     text = "${result.overallScore} / 100",
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
@@ -592,21 +597,21 @@ private fun EvaluationResultCard(result: InterviewEvaluationResult) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Technical: ${result.technicalScore}%", style = MaterialTheme.typography.labelMedium)
-                Text("Problem Solving: ${result.problemSolvingScore}%", style = MaterialTheme.typography.labelMedium)
-                Text("Clarity: ${result.communicationScore}%", style = MaterialTheme.typography.labelMedium)
+                Text(trf("Technical: %1\$s%%", result.technicalScore), style = MaterialTheme.typography.labelMedium)
+                Text(trf("Problem Solving: %1\$s%%", result.problemSolvingScore), style = MaterialTheme.typography.labelMedium)
+                Text(trf("Clarity: %1\$s%%", result.communicationScore), style = MaterialTheme.typography.labelMedium)
             }
-            Text(text = result.summary, style = MaterialTheme.typography.bodySmall)
+            Text(text = tr(result.summary), style = MaterialTheme.typography.bodySmall)
             if (result.strengths.isNotEmpty()) {
-                Text("Strengths:", style = MaterialTheme.typography.labelLarge, color = TrackDaAccent)
+                Text(tr("Strengths:"), style = MaterialTheme.typography.labelLarge, color = TrackDaAccent)
                 result.strengths.forEach { s ->
-                    Text("• $s", style = MaterialTheme.typography.bodySmall)
+                    Text("• " + tr(s), style = MaterialTheme.typography.bodySmall)
                 }
             }
             if (result.improvements.isNotEmpty()) {
-                Text("Areas to Improve:", style = MaterialTheme.typography.labelLarge, color = TrackDeAccent)
+                Text(tr("Areas to Improve:"), style = MaterialTheme.typography.labelLarge, color = TrackDeAccent)
                 result.improvements.forEach { imp ->
-                    Text("• $imp", style = MaterialTheme.typography.bodySmall)
+                    Text("• " + tr(imp), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -643,11 +648,11 @@ private fun SavedReportCard(report: InterviewReport) {
                 )
             }
             Text(
-                text = "${report.candidateName} • ${report.roleTitle} (${report.sector})",
+                text = trf("%1\$s • %2\$s (%3\$s)", report.candidateName, tr(report.roleTitle), tr(report.sector)),
                 style = MaterialTheme.typography.titleSmall
             )
             Text(
-                text = report.summary,
+                text = tr(report.summary),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -671,9 +676,9 @@ private fun CompanyCard(company: CompanyOpportunity, onOpenCareers: () -> Unit) 
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(company.companyName, style = MaterialTheme.typography.titleMedium)
+                    Text(tr(company.companyName), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        company.industry,
+                        tr(company.industry),
                         style = MaterialTheme.typography.labelSmall,
                         color = TrackDsAccent
                     )
@@ -681,11 +686,11 @@ private fun CompanyCard(company: CompanyOpportunity, onOpenCareers: () -> Unit) 
                 Icon(Icons.Rounded.Business, contentDescription = null, tint = TrackDsAccent)
             }
             Text(
-                text = "Hiring Roles: ${company.roles.joinToString(" • ")}",
+                text = trf("Hiring Roles: %1\$s", company.roles.joinToString(" • ") { tr(it) }),
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
             )
             Text(
-                text = company.growthOutlook,
+                text = tr(company.growthOutlook),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -703,7 +708,7 @@ private fun CompanyCard(company: CompanyOpportunity, onOpenCareers: () -> Unit) 
             ) {
                 Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Explore Careers & Apply")
+                Text(tr("Explore Careers & Apply"))
             }
         }
     }
@@ -719,23 +724,23 @@ private fun CareerGrowthCard(growth: CareerGrowthComparison) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(growth.streamTitle, style = MaterialTheme.typography.titleMedium, color = TrackDsAccent)
-            Text(growth.bestFor, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(growth.streamTitle), style = MaterialTheme.typography.titleMedium, color = TrackDsAccent)
+            Text(tr(growth.bestFor), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             HorizontalDivider()
             Row(verticalAlignment = Alignment.Top) {
                 Icon(Icons.Rounded.WorkOutline, contentDescription = null, tint = TrackDaAccent, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Column {
-                    Text("Job Career Ladder", style = MaterialTheme.typography.labelLarge, color = TrackDaAccent)
-                    Text(growth.jobLadderPath, style = MaterialTheme.typography.bodySmall)
+                    Text(tr("Job Career Ladder"), style = MaterialTheme.typography.labelLarge, color = TrackDaAccent)
+                    Text(tr(growth.jobLadderPath), style = MaterialTheme.typography.bodySmall)
                 }
             }
             Row(verticalAlignment = Alignment.Top) {
                 Icon(Icons.Rounded.RocketLaunch, contentDescription = null, tint = TrackDeAccent, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Column {
-                    Text("Business & Startup Path", style = MaterialTheme.typography.labelLarge, color = TrackDeAccent)
-                    Text(growth.businessStartupPath, style = MaterialTheme.typography.bodySmall)
+                    Text(tr("Business & Startup Path"), style = MaterialTheme.typography.labelLarge, color = TrackDeAccent)
+                    Text(tr(growth.businessStartupPath), style = MaterialTheme.typography.bodySmall)
                 }
             }
             FlowRow(
@@ -760,9 +765,9 @@ private fun SkillDescriptorCard(skill: SkillDescriptor) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             AccentPill(text = skill.stream, accentColor = TrackDeAccent)
-            Text(skill.skillName, style = MaterialTheme.typography.titleSmall)
+            Text(tr(skill.skillName), style = MaterialTheme.typography.titleSmall)
             Text(
-                skill.description,
+                tr(skill.description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -770,7 +775,7 @@ private fun SkillDescriptorCard(skill: SkillDescriptor) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = TrackDaAccent, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(item, style = MaterialTheme.typography.bodySmall)
+                    Text(tr(item), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -793,19 +798,19 @@ private fun SocialMentorCard(mentor: SocialMentor, onOpenProfile: () -> Unit) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(mentor.name, style = MaterialTheme.typography.titleSmall)
+                Text(tr(mentor.name), style = MaterialTheme.typography.titleSmall)
                 AccentPill(text = mentor.platform, accentColor = TrackDsAccent)
             }
-            Text(mentor.specialty, style = MaterialTheme.typography.labelMedium, color = TrackDaAccent)
+            Text(tr(mentor.specialty), style = MaterialTheme.typography.labelMedium, color = TrackDaAccent)
             Text(
-                mentor.whyFollow,
+                tr(mentor.whyFollow),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, tint = TrackDsAccent, modifier = Modifier.size(15.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Follow Profile", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+                Text(tr("Follow Profile"), style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
             }
         }
     }
@@ -842,8 +847,8 @@ private fun GuideCard(title: String, body: String) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(tr(body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -858,10 +863,10 @@ private fun NewsSourceCard(title: String, body: String, onOpen: () -> Unit) {
     ) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr(body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Official source kholo", modifier = Modifier.size(18.dp))
+            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = tr("Official source kholo"), modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -883,7 +888,7 @@ private fun AiHelperSection(openUrl: (String) -> Unit) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it; page = 0 },
-            label = { Text("Kaam khojo — jaise code, tasveer, padhai") },
+            label = { Text(tr("Kaam khojo — jaise code, tasveer, padhai")) },
             modifier = Modifier.fillMaxWidth().testTag("ai_helper_search"),
             singleLine = true
         )
@@ -892,11 +897,11 @@ private fun AiHelperSection(openUrl: (String) -> Unit) {
                 FilterChip(
                     selected = category == cat,
                     onClick = { category = cat; page = 0 },
-                    label = { Text(cat) }
+                    label = { Text(tr(cat)) }
                 )
             }
         }
-        Text("${filtered.size} AI agent mile", style = MaterialTheme.typography.bodySmall)
+        Text(trf("%1\$s AI agent mile", filtered.size), style = MaterialTheme.typography.bodySmall)
         filtered.drop(safePage * perPage).take(perPage).forEach { agent ->
             Surface(
                 modifier = Modifier.fillMaxWidth().clickable { openUrl(agent.officialUrl) },
@@ -906,19 +911,19 @@ private fun AiHelperSection(openUrl: (String) -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(agent.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(tr(agent.name), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         AccentPill(text = agent.category, accentColor = TrackDsAccent)
                     }
-                    Text("Best: ${agent.bestFor}", style = MaterialTheme.typography.bodySmall)
-                    Text("Kab: ${agent.whenToUse}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("Keemat: ${agent.pricing} · Official site kholo ↗", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+                    Text(trf("Best: %1\$s", tr(agent.bestFor)), style = MaterialTheme.typography.bodySmall)
+                    Text(trf("Kab: %1\$s", tr(agent.whenToUse)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(trf("Keemat: %1\$s · Official site kholo ↗", tr(agent.pricing)), style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
                 }
             }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = { page = safePage - 1 }, enabled = safePage > 0) { Text("Peeche") }
+            OutlinedButton(onClick = { page = safePage - 1 }, enabled = safePage > 0) { Text(tr("Peeche")) }
             Text("${safePage + 1} / $pages")
-            OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text("Aage") }
+            OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text(tr("Aage")) }
         }
     }
 }
@@ -931,7 +936,7 @@ private val NEWS_FEEDS = listOf(
     Triple("Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
     Triple("Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"),
     Triple("Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
-    Triple("Business", "India Today", "https://www.indiatoday.in/rss/home"),
+    Triple("Business", "CNBC Business", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"),
     Triple("Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     Triple("Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"),
     Triple("Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"),
@@ -946,31 +951,105 @@ private fun decodeXml(text: String): String = text
     .replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
     .replace(Regex("<[^>]+>"), "").trim()
 
-private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
-    // Saare feed ek saath (parallel) — pehle ek ke baad ek aate the, isliye News slow tha.
-    val perFeed = coroutineScope {
-        NEWS_FEEDS.map { (cat, source, feedUrl) ->
-            async {
-                runCatching {
-                    val conn = URL(feedUrl).openConnection() as HttpURLConnection
-                    conn.connectTimeout = 7000
-                    conn.readTimeout = 7000
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DhiTekhne")
-                    val xml = conn.inputStream.bufferedReader().use { it.readText() }
-                    xml.split(Regex("<item[\\s>]")).drop(1).take(15).mapNotNull { block ->
-                        val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
-                        val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
-                        val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
-                        if (title.isNotBlank() && link.startsWith("http")) NewsItem(cat, source, title, link, date) else null
-                    }
-                }.getOrDefault(emptyList())
-            }
-        }.awaitAll()
+private fun httpGetText(url: String): String {
+    val conn = URL(url).openConnection() as HttpURLConnection
+    conn.connectTimeout = 7000
+    conn.readTimeout = 7000
+    conn.instanceFollowRedirects = true
+    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DhiTekhne")
+    conn.setRequestProperty("Accept", "application/rss+xml, application/xml, text/xml, application/json, */*")
+    val code = conn.responseCode
+    if (code !in 200..299) throw IllegalStateException("HTTP $code")
+    return conn.inputStream.bufferedReader().use { it.readText() }
+}
+
+private fun parseRssXml(category: String, source: String, xml: String): List<NewsItem> =
+    xml.split(Regex("<item[\\s>]")).drop(1).take(15).mapNotNull { block ->
+        val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
+        val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
+        val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
+        if (title.isNotBlank() && link.startsWith("http")) NewsItem(category, source, title, link, date) else null
     }
-    // Trending = sabse taaza khabar sabse upar, saari shreni mili hui.
-    perFeed.flatten().distinctBy { it.title }
-        .sortedByDescending { runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L) }
-        .take(100)
+
+private fun parseRss2Json(category: String, source: String, jsonText: String): List<NewsItem> {
+    val items = JSONObject(jsonText).optJSONArray("items") ?: return emptyList()
+    return (0 until minOf(items.length(), 15)).mapNotNull { index ->
+        val item = items.optJSONObject(index) ?: return@mapNotNull null
+        val title = decodeXml(item.optString("title"))
+        val link = item.optString("link").trim()
+        val date = item.optString("pubDate").trim().take(25)
+        if (title.isNotBlank() && link.startsWith("http")) NewsItem(category, source, title, link, date) else null
+    }
+}
+
+/**
+ * Ek feed teen tareeke se: pehle direct, phir rss2json, phir allorigins
+ * raw. Jo pehle asal khabar de wahi rakho; khaali/"Access Denied" wala
+ * jawab safal nahi mana jata, agla tareeka aazmaya jata hai.
+ */
+private fun fetchFeed(category: String, source: String, feedUrl: String): List<NewsItem> {
+    val encoded = URLEncoder.encode(feedUrl, "UTF-8")
+    val attempts: List<() -> List<NewsItem>> = listOf(
+        { parseRssXml(category, source, httpGetText(feedUrl)) },
+        {
+            parseRss2Json(
+                category, source,
+                httpGetText("https://api.rss2json.com/v1/api.json?rss_url=$encoded")
+            )
+        },
+        {
+            parseRssXml(
+                category, source,
+                httpGetText("https://api.allorigins.win/raw?url=$encoded")
+            )
+        }
+    )
+    for (attempt in attempts) {
+        val items = runCatching { attempt() }.getOrDefault(emptyList())
+        if (items.isNotEmpty()) return items
+    }
+    return emptyList()
+}
+
+private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
+    // Ek saath ~3 feed hi chalao, taaki phone/network par bojh na pade.
+    val perFeed = mutableListOf<List<NewsItem>>()
+    for (batch in NEWS_FEEDS.chunked(3)) {
+        perFeed += coroutineScope {
+            batch.map { (cat, source, feedUrl) ->
+                async { fetchFeed(cat, source, feedUrl) }
+            }.awaitAll()
+        }
+    }
+    // Har shreni ki khabar taaza-kram me rakho, phir round-robin se
+    // kul 100 chuno — taaki sirf sabse taaza 100 lene se koi shreni
+    // (jaise Trading/Business) khaali na reh jaye. Chuni hui khabar
+    // dikhane ke liye phir taaza-kram me sajti hai.
+    val byCategory = NEWS_FEEDS.map { it.first }.distinct().map { category ->
+        perFeed.flatten()
+            .filter { it.category == category }
+            .distinctBy { it.title }
+            .sortedByDescending { runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L) }
+    }
+    val selected = mutableListOf<NewsItem>()
+    val seenTitles = mutableSetOf<String>()
+    var index = 0
+    while (selected.size < 100) {
+        var addedInRound = false
+        for (categoryItems in byCategory) {
+            if (selected.size >= 100) break
+            val item = categoryItems.getOrNull(index) ?: continue
+            if (seenTitles.add(item.title)) {
+                selected += item
+                addedInRound = true
+            }
+        }
+        if (!addedInRound && byCategory.all { index >= it.size }) break
+        index++
+    }
+    selected.sortedByDescending {
+        runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L)
+    }
 }
 
 @Composable
@@ -983,23 +1062,23 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(categories) { cat ->
-                FilterChip(selected = category == cat, onClick = { category = cat; page = 0 }, label = { Text(cat) })
+                FilterChip(selected = category == cat, onClick = { category = cat; page = 0 }, label = { Text(tr(cat)) })
             }
         }
         val all = news
         if (all == null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp))
-                Text("Taaza khabar official sroto se aa rahi hai…")
+                Text(tr("Taaza khabar official sroto se aa rahi hai…"))
             }
         } else if (all.isEmpty()) {
-            Text("Khabar abhi nahi aa payi — internet jaancho, ya Hackathon & News tab ke official link dekho. Nakli khabar hum nahi dikhate.")
+            Text(tr("Khabar abhi nahi aa payi — internet jaancho, ya Hackathon & News tab ke official link dekho. Nakli khabar hum nahi dikhate."))
         } else {
             val filtered = all.filter { category == "Sab" || it.category == category }
             val perPage = 10
             val pages = maxOf(1, (filtered.size + perPage - 1) / perPage)
             val safePage = page.coerceIn(0, pages - 1)
-            Text("🔥 Trending taaza khabar · ${filtered.size} khabar · har card par srot ka naam hai", style = MaterialTheme.typography.bodySmall)
+            Text(trf("🔥 Trending taaza khabar · %1\$s khabar · har card par srot ka naam hai", filtered.size), style = MaterialTheme.typography.bodySmall)
             filtered.drop(safePage * perPage).take(perPage).forEach { item ->
                 Surface(
                     modifier = Modifier.fillMaxWidth().clickable { openUrl(item.url) },
@@ -1008,21 +1087,21 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        AccentPill(text = if (category == "Sab" && safePage == 0) "🔥 Trending · ${item.category}" else item.category, accentColor = TrackDeAccent)
-                        Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        AccentPill(text = if (category == "Sab" && safePage == 0) trf("🔥 Trending · %1\$s", tr(item.category)) else tr(item.category), accentColor = TrackDeAccent)
+                        Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) // Headline srot ki bhasha me hi rahe
                         Text(
                             item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        Text("Poori khabar official site par ↗", style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
+                        Text(tr("Poori khabar official site par ↗"), style = MaterialTheme.typography.labelMedium, color = TrackDsAccent)
                     }
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = { page = safePage - 1 }, enabled = safePage > 0) { Text("Peeche") }
+                OutlinedButton(onClick = { page = safePage - 1 }, enabled = safePage > 0) { Text(tr("Peeche")) }
                 Text("${safePage + 1} / $pages")
-                OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text("Aage") }
+                OutlinedButton(onClick = { page = safePage + 1 }, enabled = safePage < pages - 1) { Text(tr("Aage")) }
             }
         }
     }
@@ -1046,22 +1125,22 @@ private fun NewsSubmitSection() {
         )
         OutlinedTextField(
             value = headline, onValueChange = { headline = it },
-            label = { Text("Headline apne shabdo me") },
+            label = { Text(tr("Headline apne shabdo me")) },
             modifier = Modifier.fillMaxWidth().testTag("news_submit_headline"), singleLine = true
         )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(listOf("AI Launch", "Trading", "Business", "Technology", "Engineering", "Finance")) { cat ->
-                FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(cat) })
+                FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(tr(cat)) })
             }
         }
         OutlinedTextField(
             value = sourceUrl, onValueChange = { sourceUrl = it },
-            label = { Text("Official source link (https)") },
+            label = { Text(tr("Official source link (https)")) },
             modifier = Modifier.fillMaxWidth().testTag("news_submit_source"), singleLine = true
         )
         OutlinedTextField(
             value = description, onValueChange = { description = it },
-            label = { Text("Chhota varnan (2-3 line)") },
+            label = { Text(tr("Chhota varnan (2-3 line)")) },
             modifier = Modifier.fillMaxWidth().testTag("news_submit_desc")
         )
         Button(
@@ -1109,7 +1188,7 @@ private fun NewsSubmitSection() {
             },
             enabled = !sending,
             modifier = Modifier.fillMaxWidth().testTag("news_submit_button")
-        ) { Text("Jaanch ke liye bhejo") }
-        if (status.isNotBlank()) Text(status, style = MaterialTheme.typography.bodySmall)
+        ) { Text(tr("Jaanch ke liye bhejo")) }
+        if (status.isNotBlank()) Text(tr(status), style = MaterialTheme.typography.bodySmall)
     }
 }

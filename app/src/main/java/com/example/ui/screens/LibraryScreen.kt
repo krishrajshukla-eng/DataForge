@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -114,7 +117,7 @@ fun LibraryScreen(
                     shape = SegmentedButtonDefaults.itemShape(0, 2),
                     modifier = Modifier.testTag("library_tab_portfolios")
                 ) {
-                    Text("Project Portfolios")
+                    Text(tr("Project Portfolios"))
                 }
                 SegmentedButton(
                     selected = sectionIndex == 1,
@@ -122,7 +125,7 @@ fun LibraryScreen(
                     shape = SegmentedButtonDefaults.itemShape(1, 2),
                     modifier = Modifier.testTag("library_tab_resources")
                 ) {
-                    Text("Repos, Books & Sites")
+                    Text(tr("Repos, Books & Sites"))
                 }
             }
         }
@@ -137,7 +140,7 @@ fun LibraryScreen(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                    placeholder = { Text("Search GitHub repos, books, courses...") },
+                    placeholder = { Text(tr("Search GitHub repos, books, courses...")) },
                     singleLine = true,
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
@@ -155,7 +158,7 @@ fun LibraryScreen(
                                 resourceFilter = null
                                 showBookmarkedOnly = false
                             },
-                            label = { Text("All") }
+                            label = { Text(tr("All")) }
                         )
                     }
                     items(ResourceType.entries) { type ->
@@ -164,14 +167,14 @@ fun LibraryScreen(
                             onClick = {
                                 resourceFilter = if (resourceFilter == type) null else type
                             },
-                            label = { Text(type.label) }
+                            label = { Text(tr(type.label)) }
                         )
                     }
                     item {
                         FilterChip(
                             selected = showBookmarkedOnly,
                             onClick = { showBookmarkedOnly = !showBookmarkedOnly },
-                            label = { Text("Saved (${bookmarkedIds.size})") }
+                            label = { Text(trf("Saved (%1\$s)", bookmarkedIds.size)) }
                         )
                     }
                 }
@@ -217,26 +220,26 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
                     AccentPill(text = project.difficulty.label, accentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(
-                    text = "${project.durationWeeks} wk",
+                    text = trf("%1\$s wk", project.durationWeeks),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = project.title,
+                text = tr(project.title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = project.problemStatement,
+                text = tr(project.problemStatement),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Dataset: ${project.datasetSource}",
+                text = trf("Dataset: %1\$s", tr(project.datasetSource)),
                 style = MaterialTheme.typography.labelSmall,
                 color = accent
             )
@@ -251,7 +254,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
                         color = MaterialTheme.colorScheme.surfaceVariant
                     ) {
                         Text(
-                            text = tech,
+                            text = tr(tech),
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
@@ -260,7 +263,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Key Deliverables",
+                text = tr("Key Deliverables"),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -280,7 +283,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = step,
+                        text = tr(step),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -293,7 +296,7 @@ private fun PortfolioProjectCard(project: PortfolioProject) {
                 color = TrackDaAccent.copy(alpha = 0.1f)
             ) {
                 Text(
-                    text = "Resume Impact: ${project.resumeImpact}",
+                    text = trf("Resume Impact: %1\$s", tr(project.resumeImpact)),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(10.dp)
@@ -345,24 +348,24 @@ private fun StudyResourceCard(
                 ) {
                     Icon(
                         imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                        contentDescription = if (isBookmarked) "Remove bookmark" else "Save bookmark",
+                        contentDescription = if (isBookmarked) tr("Remove bookmark") else tr("Save bookmark"),
                         tint = if (isBookmarked) TrackDeAccent else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
             Text(
-                text = resource.title,
+                text = tr(resource.title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = resource.authorOrOrg,
+                text = tr(resource.authorOrOrg),
                 style = MaterialTheme.typography.labelSmall,
                 color = typeAccent
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = resource.description,
+                text = tr(resource.description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -373,7 +376,7 @@ private fun StudyResourceCard(
             ) {
                 Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Open Resource")
+                Text(tr("Open Resource"))
             }
         }
     }

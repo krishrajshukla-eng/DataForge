@@ -2,10 +2,10 @@
 
 # DhiTekhne — AI-Powered Data Science, Engineering & Career Ecosystem
 
-[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
-[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-DataForge-Android.apk%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)
+[![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DhiTekhne/)
+[![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-Latest%20Release%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Mirror-0EA5E9?logo=github&logoColor=white)](https://krishrajshukla-eng.github.io/DhiTekhne/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Material 3](https://img.shields.io/badge/Design-Material%203-00B4D8)](https://m3.material.io/)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase%20Firestore%20%2B%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
@@ -14,7 +14,7 @@
 
 > **DhiTekhne** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
 
-> **Naam ki kahani — DhiTekhne:** Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (τέχνη, kala aur kaushal — craft and skill). Saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni): *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Ye app pehle **DataForge** naam se tha; 2026-12-19 ko naam badal kar DhiTekhne rakha gaya. GitHub repository aur download file ka naam (`DataForge-Android.apk`) abhi wahi purana hai taaki purane link na tootein — app aur website ka naam DhiTekhne hai. Naam ki web jaanch me is naam ka koi app/company nahi mila, par ye trademark registration ka pakka daava nahi hai; asal trademark jaanch IP India par alag se hogi.
+> **Naam ki kahani — DhiTekhne:** Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (τέχνη, kala aur kaushal — craft and skill). Saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni): *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Ye app pehle **DataForge** naam se tha; 2026-12-19 ko naam badal kar DhiTekhne rakha gaya. GitHub repository (`krishrajshukla-eng/DhiTekhne`) aur website (https://krishrajshukla-eng.github.io/DhiTekhne/) ka naam DhiTekhne hai. Android APK ke file-naam ka rename abhi nahi hua hai — wo workflow update aur agli release ke baad hoga; tab tak download hamesha [latest release page](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest) par maujood APK asset se karein. Naam ki web jaanch me is naam ka koi app/company nahi mila, par ye trademark registration ka pakka daava nahi hai; asal trademark jaanch IP India par alag se hogi.
 
 ## Open Web App & Download Android APK
 
@@ -22,14 +22,14 @@ Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or downlo
 
 | Access Option | Direct Link | Works On |
 | :--- | :--- | :--- |
-| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://krishrajshukla-eng.github.io/DataForge/)** | Android, iPhone, Windows, Mac, Linux |
-| **Download Android App (.apk) — Direct 1-Click** | **[Download DataForge-Android.apk (about 6 MB)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
-| **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DataForge/releases)** | Android 7.0+ Phones & Tablets |
+| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://krishrajshukla-eng.github.io/DhiTekhne/)** | Android, iPhone, Windows, Mac, Linux |
+| **Download Android App (.apk)** | **[Latest release page kholo aur wahan APK asset par tap karo (about 6 MB)](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest)** | Android 7.0+ Phones & Tablets |
+| **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DhiTekhne/releases)** | Android 7.0+ Phones & Tablets |
 | **Web App Source (single file, MIT)** | **[docs/index.html](docs/index.html)** | Any static host or GitHub Pages |
 
 ### Install the Android app
 
-1. Tap **Download DataForge-Android.apk** above.
+1. Upar wale link se **latest release page** kholo aur wahan **Assets** me maujood APK file par tap karo.
 2. Open the downloaded file. If Android asks, allow installs from your browser/files app.
 3. Tap **Install**, then open DhiTekhne.
 
@@ -142,7 +142,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 ### Clone & Build
 
 ```bash
-git clone https://github.com/krishrajshukla-eng/DataForge.git
+git clone https://github.com/krishrajshukla-eng/DhiTekhne.git
 cd DhiTekhne
 ./gradlew :app:assembleDebug
 ```
@@ -191,7 +191,11 @@ build as a CI artifact, and a signed release will be published manually:
 3. Run the **DhiTekhne Android CI** workflow manually
    (Actions tab > Run workflow), enter the release tag (for example
    `v1.6.1`), and it builds the signed release APK and publishes it to that
-   GitHub Release as `DataForge-Android.apk`.
+   GitHub Release. Note: the APK file-name rename to `DhiTekhne-Android.apk`
+   takes effect only after the updated workflow is pushed and a new release
+   is published; until then, always download from the APK asset on the
+   [latest release page](https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest),
+   not from a direct file link.
 
 Note: users who installed an older debug-signed APK must uninstall it once
 before installing the first signed release, because the signing key changes.

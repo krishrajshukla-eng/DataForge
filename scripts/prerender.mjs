@@ -21,7 +21,7 @@ const FEEDS = [
   ["Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"],
   ["Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"],
   ["Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"],
-  ["Business", "India Today", "https://www.indiatoday.in/rss/home"],
+  ["Business", "CNBC Business", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"],
   ["Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"],
   ["Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"],
   ["Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"],
@@ -46,6 +46,21 @@ function parseFeed(xml, cat, source) {
   }
   return out;
 }
+function parseRss2Json(body, cat, source) {
+  const out = [];
+  try {
+    const jd = JSON.parse(body);
+    if (jd && jd.status === "ok" && Array.isArray(jd.items)) {
+      for (const it of jd.items.slice(0, 15)) {
+        const title = String(it.title || "").trim();
+        const link = String(it.link || "").trim();
+        const date = String(it.pubDate || "").slice(0, 25);
+        if (title && link.startsWith("http")) out.push({ cat, source, title, url: link, date });
+      }
+    }
+  } catch { /* not JSON: caller tries the next route */ }
+  return out;
+}
 async function fetchText(url, ms) {
   const res = await fetch(url, {
     headers: {
@@ -57,23 +72,30 @@ async function fetchText(url, ms) {
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.text();
 }
-// One feed, several chances: direct, direct again after a pause, then the
-// same free CORS proxy the live page uses. A single blocked/timed-out
-// attempt on the build runner must not empty a whole category (2026-12-19:
-// only Google AI Blog + BBC World got through, 4 categories went to 0).
+// One feed, several chances: direct, direct again after a pause, then
+// rss2json (JSON, the live page's first route — Trading/Business feeds
+// failed through allorigins), then the allorigins CORS proxy. A single
+// blocked/timed-out attempt on the build runner must not empty a whole
+// category (2026-12-19: only Google AI Blog + BBC World got through,
+// 4 categories went to 0).
 async function fetchFeed(cat, source, url) {
   const attempts = [
-    () => fetchText(url, 20000),
-    async () => { await sleep(2000); return fetchText(url, 20000); },
-    () => fetchText("https://api.allorigins.win/raw?url=" + encodeURIComponent(url), 25000),
+    async () => parseFeed(await fetchText(url, 20000), cat, source),
+    async () => { await sleep(2000); return parseFeed(await fetchText(url, 20000), cat, source); },
+    async () => parseRss2Json(
+      await fetchText("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url), 25000),
+      cat, source),
+    async () => parseFeed(
+      await fetchText("https://api.allorigins.win/raw?url=" + encodeURIComponent(url), 25000),
+      cat, source),
     async () => {
       const body = await fetchText("https://api.allorigins.win/get?url=" + encodeURIComponent(url), 25000);
-      return JSON.parse(body).contents || "";
+      return parseFeed(JSON.parse(body).contents || "", cat, source);
     },
   ];
   for (let i = 0; i < attempts.length; i++) {
     try {
-      const items = parseFeed(await attempts[i](), cat, source);
+      const items = await attempts[i]();
       if (items.length) return items;
       console.warn("feed empty", source, "attempt", i + 1);
     } catch (e) { console.warn("feed attempt failed", source, i + 1, String(e)); }
@@ -120,11 +142,12 @@ for (const n of news) catCounts[n.cat] = (catCounts[n.cat] || 0) + 1;
 console.log("News per category:", catCounts);
 const allCats = [...new Set(FEEDS.map(([cat]) => cat))];
 const emptyCats = allCats.filter((cat) => !catCounts[cat]);
-// Quality gate: a badly degraded fetch must not replace the last good
-// deployment. Failing here keeps the previous Pages deployment live
-// instead of publishing empty categories; the next push/manual deploy
+// Quality gate (strict): ANY empty category fails the build, so a
+// degraded fetch can never replace the last good deployment with a
+// missing Trading/Business (or any other) category. Failing here keeps
+// the previous Pages deployment live; the next push/manual deploy
 // retries the feeds.
-if (news.length < 50 || emptyCats.length >= 2) {
+if (news.length < 50 || emptyCats.length >= 1) {
   console.error("News quality gate failed:", news.length, "headlines, empty categories:", emptyCats.join(", ") || "none");
   process.exit(1);
 }
@@ -135,7 +158,7 @@ html = html.replace(/(<strong id="news-stat">)[^<]*(<\/strong>)/, "$1" + news.le
 const dom = new JSDOM(html, {
   runScripts: "dangerously",
   pretendToBeVisual: true,
-  url: "https://krishrajshukla-eng.github.io/DataForge/",
+  url: "https://krishrajshukla-eng.github.io/DhiTekhne/",
   virtualConsole: vc,
   beforeParse(window) {
     // JSDOM lacks some browser APIs the page uses at startup; stub them so

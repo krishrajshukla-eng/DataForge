@@ -63,7 +63,7 @@ browser storage deletes them.
   roadmap items, interview reports and analytics events, then signs you out.
 - Public research posts and comments are community content and are not
   removed by Delete My Data. To request their removal, open an issue on the
-  [GitHub repository](https://github.com/krishrajshukla-eng/DataForge/issues)
+  [GitHub repository](https://github.com/krishrajshukla-eng/DhiTekhne/issues)
   from an account that identifies you as the author, or use the contact
   details in the README.
 - Deleting data does not delete your Google account. Signing in again after
@@ -89,4 +89,4 @@ server timestamps, fixed field sets and size limits on every write.
 ## Contact
 
 Questions about this policy: open an issue on the
-[GitHub repository](https://github.com/krishrajshukla-eng/DataForge/issues).
+[GitHub repository](https://github.com/krishrajshukla-eng/DhiTekhne/issues).

@@ -4,7 +4,7 @@ Thank you for your interest in contributing to **DhiTekhne**! Whether you are ad
 
 ## How to Contribute
 
-1. **Fork the repository** on GitHub: `https://github.com/krishrajshukla-eng/DataForge`
+1. **Fork the repository** on GitHub: `https://github.com/krishrajshukla-eng/DhiTekhne`
 2. **Create a feature branch**:
    ```bash
    git checkout -b feat/your-feature-name

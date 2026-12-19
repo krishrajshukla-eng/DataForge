@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -130,40 +133,40 @@ fun RoadmapScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Personalized Study Plan Generator",
+                            text = tr("Personalized Study Plan Generator"),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Generates a time-scheduled roadmap matched to your track, current skill level, and daily minutes — complete with 5-minute busy-day coverage tips.",
+                        text = tr("Generates a time-scheduled roadmap matched to your track, current skill level, and daily minutes — complete with 5-minute busy-day coverage tips."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("Target Track", style = MaterialTheme.typography.labelLarge)
+                    Text(tr("Target Track"), style = MaterialTheme.typography.labelLarge)
                     Spacer(modifier = Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(LearningTrack.entries) { tr ->
+                        items(LearningTrack.entries) { track ->
                             FilterChip(
-                                selected = selectedTrack == tr,
-                                onClick = { selectedTrack = tr },
-                                label = { Text(tr.label) }
+                                selected = selectedTrack == track,
+                                onClick = { selectedTrack = track },
+                                label = { Text(tr(track.label)) }
                             )
                         }
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
-                    Text("Current Skill Level", style = MaterialTheme.typography.labelLarge)
+                    Text(tr("Current Skill Level"), style = MaterialTheme.typography.labelLarge)
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SkillLevel.entries.forEach { lvl ->
                             FilterChip(
                                 selected = selectedLevel == lvl,
                                 onClick = { selectedLevel = lvl },
-                                label = { Text(lvl.label) }
+                                label = { Text(tr(lvl.label)) }
                             )
                         }
                     }
@@ -174,9 +177,9 @@ fun RoadmapScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Daily Available Time", style = MaterialTheme.typography.labelLarge)
+                        Text(tr("Daily Available Time"), style = MaterialTheme.typography.labelLarge)
                         Text(
-                            text = "$minutesInt min / day",
+                            text = trf("%1\$s min / day", minutesInt),
                             style = MaterialTheme.typography.labelLarge,
                             color = TrackDsAccent
                         )
@@ -191,7 +194,7 @@ fun RoadmapScreen(
                     OutlinedTextField(
                         value = focusGoal,
                         onValueChange = { focusGoal = it },
-                        label = { Text("Optional focus (e.g., SQL interviews, PySpark, RAG)") },
+                        label = { Text(tr("Optional focus (e.g., SQL interviews, PySpark, RAG)")) },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -216,18 +219,18 @@ fun RoadmapScreen(
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
                             Spacer(modifier = Modifier.width(10.dp))
-                            Text("Crafting Personalized Schedule...")
+                            Text(tr("Crafting Personalized Schedule..."))
                         } else {
                             Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Generate AI Study Roadmap")
+                            Text(tr("Generate AI Study Roadmap"))
                         }
                     }
 
                     if (roadmapGenState is RoadmapGenState.Error) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = roadmapGenState.message,
+                            text = tr(roadmapGenState.message),
                             style = MaterialTheme.typography.bodySmall,
                             color = TrackResearchAccent
                         )
@@ -240,7 +243,7 @@ fun RoadmapScreen(
         item {
             SectionHeader(
                 title = "Your Time-Scheduled Roadmap",
-                subtitle = "$completedRoadmap of ${roadmapItems.size} milestones completed",
+                subtitle = trf("%1\$s of %2\$s milestones completed", completedRoadmap, roadmapItems.size),
                 trailing = {
                     OutlinedButton(
                         onClick = { showAddDialog = true },
@@ -248,7 +251,7 @@ fun RoadmapScreen(
                     ) {
                         Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Add Slot")
+                        Text(tr("Add Slot"))
                     }
                 }
             )
@@ -270,7 +273,7 @@ fun RoadmapScreen(
             is UiState.Error -> {
                 item {
                     Text(
-                        text = roadmapState.message,
+                        text = tr(roadmapState.message),
                         color = TrackResearchAccent,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -290,12 +293,12 @@ fun RoadmapScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "No study blocks scheduled yet",
+                                    text = tr("No study blocks scheduled yet"),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Tap 'Generate AI Study Roadmap' above to build a custom weekly schedule matched to your daily time budget, or add a manual study slot.",
+                                    text = tr("Tap 'Generate AI Study Roadmap' above to build a custom weekly schedule matched to your daily time budget, or add a manual study slot."),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -336,11 +339,11 @@ fun RoadmapScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = attempt.topicTitle,
+                                text = tr(attempt.topicTitle),
                                 style = MaterialTheme.typography.titleSmall
                             )
                             Text(
-                                text = "${attempt.correctCount}/${attempt.totalQuestions} correct • ${LearningTrack.fromRaw(attempt.track).label}",
+                                text = trf("%1\$s/%2\$s correct • %3\$s", attempt.correctCount, attempt.totalQuestions, tr(LearningTrack.fromRaw(attempt.track).label)),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -387,7 +390,7 @@ private fun ProgressTrackerCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Built-In Progress Tracker",
+                text = tr("Built-In Progress Tracker"),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -418,12 +421,12 @@ private fun ProgressTrackerCard(
 private fun ProgressMiniStat(label: String, value: String, color: androidx.compose.ui.graphics.Color) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = value,
+            text = tr(value),
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             color = color
         )
         Text(
-            text = label,
+            text = tr(label),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -458,14 +461,14 @@ private fun RoadmapMilestoneCard(
                 Spacer(modifier = Modifier.width(6.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        AccentPill(text = "Wk ${item.weekNumber} • ${item.daySlot}", accentColor = accent, icon = Icons.Rounded.Schedule)
+                        AccentPill(text = trf("Wk %1\$s • %2\$s", item.weekNumber, item.daySlot), accentColor = accent, icon = Icons.Rounded.Schedule)
                         if (item.source == "AI_PLAN") {
                             AccentPill(text = "AI Plan", accentColor = TrackDsAccent)
                         }
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = item.title,
+                        text = tr(item.title),
                         style = MaterialTheme.typography.titleSmall.copy(
                             textDecoration = if (item.completed) TextDecoration.LineThrough else TextDecoration.None
                         ),
@@ -474,7 +477,7 @@ private fun RoadmapMilestoneCard(
                     if (item.description.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = item.description,
+                            text = tr(item.description),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -483,7 +486,7 @@ private fun RoadmapMilestoneCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = "Delete milestone",
+                        contentDescription = tr("Delete milestone"),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -507,7 +510,7 @@ private fun RoadmapMilestoneCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Short-Time Coverage: ${item.shortCoverageTip}",
+                            text = trf("Short-Time Coverage: %1\$s", tr(item.shortCoverageTip)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -532,20 +535,20 @@ private fun AddRoadmapItemDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Scheduled Study Block") },
+        title = { Text(tr("Add Scheduled Study Block")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Study Topic / Milestone") },
+                    label = { Text(tr("Study Topic / Milestone")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Hands-on Deliverable") },
+                    label = { Text(tr("Hands-on Deliverable")) },
                     maxLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -553,14 +556,14 @@ private fun AddRoadmapItemDialog(
                     OutlinedTextField(
                         value = weekText,
                         onValueChange = { weekText = it.filter(Char::isDigit).take(2) },
-                        label = { Text("Week") },
+                        label = { Text(tr("Week")) },
                         singleLine = true,
                         modifier = Modifier.weight(0.35f)
                     )
                     OutlinedTextField(
                         value = daySlot,
                         onValueChange = { daySlot = it },
-                        label = { Text("Day & Slot") },
+                        label = { Text(tr("Day & Slot")) },
                         singleLine = true,
                         modifier = Modifier.weight(0.65f)
                     )
@@ -568,7 +571,7 @@ private fun AddRoadmapItemDialog(
                 OutlinedTextField(
                     value = shortTip,
                     onValueChange = { shortTip = it },
-                    label = { Text("5-min busy-day shortcut idea") },
+                    label = { Text(tr("5-min busy-day shortcut idea")) },
                     maxLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -582,11 +585,11 @@ private fun AddRoadmapItemDialog(
                 },
                 enabled = title.trim().length >= 3
             ) {
-                Text("Save")
+                Text(tr("Save"))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(tr("Cancel")) }
         }
     )
 }

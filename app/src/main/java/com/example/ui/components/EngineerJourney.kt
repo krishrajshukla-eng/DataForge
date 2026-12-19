@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.tr
+
 import android.content.Context
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -81,12 +83,12 @@ fun EngineerJourneyCard(modifier: Modifier = Modifier) {
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                "School se Growth tak — engineer ka safar",
+                tr("School se Growth tak — engineer ka safar"),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             )
             Text(
-                "Har station ek kadam hai. Aaj jahan ho, wahi se shuru karo, boss.",
+                tr("Har station ek kadam hai. Aaj jahan ho, wahi se shuru karo."),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -97,7 +99,7 @@ fun EngineerJourneyCard(modifier: Modifier = Modifier) {
                     .padding(top = 8.dp)
                     .semantics {
                         contentDescription =
-                            "Original drawing: school, college, pehli job, apna business aur growth ka safar"
+                            tr("Original drawing: school, college, pehli job, apna business aur growth ka safar")
                     }
             ) {
                 val w = size.width
@@ -205,7 +207,7 @@ fun EngineerJourneyCard(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 listOf("🏫 School", "🎓 College", "💼 Job", "🏪 Business", "📈 Growth").forEach {
-                    Text(it, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(tr(it), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -261,9 +263,9 @@ fun DailyChallengeCard(modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            Text("🎯 Aaj ka lakshya", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(tr("🎯 Aaj ka lakshya"), fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text(
-                DailyChallenge.forDay(todayCal.get(Calendar.DAY_OF_YEAR)),
+                tr(DailyChallenge.forDay(todayCal.get(Calendar.DAY_OF_YEAR))),
                 fontSize = 13.sp,
                 modifier = Modifier.padding(top = 4.dp)
             )
@@ -272,7 +274,7 @@ fun DailyChallengeCard(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    if (streak > 0) "🔥 $streak din ki lagan" else "Aaj se lagan shuru karo",
+                    tr(if (streak > 0) "🔥 $streak din ki lagan" else "Aaj se lagan shuru karo"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -288,7 +290,7 @@ fun DailyChallengeCard(modifier: Modifier = Modifier) {
                         streak = newStreak
                     }
                 ) {
-                    Text(if (doneToday) "Ho gaya ✓" else "Ho gaya, nishan lagao")
+                    Text(tr(if (doneToday) "Ho gaya ✓" else "Ho gaya, nishan lagao"))
                 }
             }
         }

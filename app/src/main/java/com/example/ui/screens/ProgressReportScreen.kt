@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.tr
+import com.example.ui.trf
+
 import android.content.Intent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -91,10 +94,10 @@ fun ProgressReportScreen(
                         onClick = onBack,
                         modifier = Modifier.testTag("progress_report_back_button")
                     ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Back"))
                     }
                 },
-                title = { Text("Meri Progress Report") }
+                title = { Text(tr("Meri Progress Report")) }
             )
         }
     ) { inner ->
@@ -109,7 +112,7 @@ fun ProgressReportScreen(
             if (loading) {
                 item {
                     Text(
-                        "Report ban rahi hai...",
+                        tr("Report ban rahi hai..."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -129,13 +132,13 @@ fun ProgressReportScreen(
                         ) {
                             StarRow(stars = 0)
                             Text(
-                                "Abhi koi quiz ya interview nahi diya",
+                                tr("Abhi koi quiz ya interview nahi diya"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                "Pehla quiz do, phir yahan tumhari report aur star dikhenge. " +
-                                    "Har sahi jawab tumhe agle star ke paas le jayega!",
+                                tr("Pehla quiz do, phir yahan tumhari report aur star dikhenge. ") +
+                                    tr("Har sahi jawab tumhe agle star ke paas le jayega!"),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -143,7 +146,7 @@ fun ProgressReportScreen(
                                 onClick = onStartQuiz,
                                 modifier = Modifier.testTag("progress_report_start_quiz")
                             ) {
-                                Text("Pehla quiz do")
+                                Text(tr("Pehla quiz do"))
                             }
                         }
                     }
@@ -164,7 +167,7 @@ fun ProgressReportScreen(
                 if (report.topics.isNotEmpty()) {
                     item {
                         Text(
-                            "Topic-wise report",
+                            tr("Topic-wise report"),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -178,11 +181,11 @@ fun ProgressReportScreen(
                         onClick = {
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "Meri DhiTekhne Progress Report")
+                                putExtra(Intent.EXTRA_SUBJECT, tr("Meri DhiTekhne Progress Report"))
                                 putExtra(Intent.EXTRA_TEXT, report.shareText())
                             }
                             context.startActivity(
-                                Intent.createChooser(intent, "Report share karo")
+                                Intent.createChooser(intent, tr("Report share karo"))
                             )
                         },
                         modifier = Modifier
@@ -191,7 +194,7 @@ fun ProgressReportScreen(
                     ) {
                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Report share karo")
+                        Text(tr("Report share karo"))
                     }
                 }
             }
@@ -214,18 +217,18 @@ private fun StarCard(report: ProgressReport) {
         ) {
             StarRow(stars = report.stars)
             Text(
-                when (report.stars) {
+                tr(when (report.stars) {
                     5 -> "Legend performance! 🏆"
                     4 -> "Bahut badhiya! Ek star aur paas hai"
                     3 -> "Achha chal raha hai, lage raho"
                     2 -> "Shuruaat ho gayi, practice badhao"
                     else -> "Har legend yahin se shuru karta hai"
-                },
+                }),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                report.starExplanationHindi(),
+                tr(report.starExplanationHindi()),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -254,7 +257,7 @@ private fun StarRow(stars: Int) {
             )
             Icon(
                 imageVector = if (index < stars) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                contentDescription = if (index < stars) "Star mila" else "Star baki hai",
+                contentDescription = if (index < stars) tr("Star mila") else tr("Star baki hai"),
                 tint = if (index < stars) StarGold
                 else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -273,14 +276,14 @@ private fun SummaryCard(report: ProgressReport) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                "Kul hisaab",
+                tr("Kul hisaab"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             report.quizAccuracyPercent?.let { accuracy ->
                 SummaryLine(
                     "Quiz accuracy",
-                    "$accuracy% (${report.totalCorrect}/${report.totalQuestions} sahi)"
+                    trf("%1\$s%% (%2\$s/%3\$s sahi)", accuracy, report.totalCorrect, report.totalQuestions)
                 )
                 SummaryLine("Quiz attempts", "${report.quizAttempts}")
                 report.bestQuizPercent?.let { SummaryLine("Sabse best quiz", "$it%") }
@@ -292,7 +295,7 @@ private fun SummaryCard(report: ProgressReport) {
             report.strongestTopic?.let {
                 SummaryLine(
                     "Sabse mazboot topic",
-                    "${it.topicTitle} (${it.accuracyPercent}%)"
+                    trf("%1\$s (%2\$s%%)", tr(it.topicTitle), it.accuracyPercent)
                 )
             }
         }
@@ -303,13 +306,13 @@ private fun SummaryCard(report: ProgressReport) {
 private fun SummaryLine(label: String, value: String) {
     Row(modifier = Modifier.fillMaxWidth()) {
         Text(
-            label,
+            tr(label),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f)
         )
         Text(
-            value,
+            tr(value),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold
         )
@@ -329,21 +332,19 @@ private fun WeakTopicCard(weak: TopicProgress, onPractice: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                "Yahan thodi practice chahiye",
+                tr("Yahan thodi practice chahiye"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                "\"${weak.topicTitle}\" me abhi ${weak.accuracyPercent}% sahi hai. " +
-                    "Ek baar phir padh kar quiz do, star badh jayega. " +
-                    "Atko to Wanda se poochh lena!",
+                trf("\"%1\$s\" me abhi %2\$s%% sahi hai. Ek baar phir padh kar quiz do, star badh jayega. Atko to Wanda se poochh lena!", tr(weak.topicTitle), weak.accuracyPercent),
                 style = MaterialTheme.typography.bodyMedium
             )
             Button(
                 onClick = onPractice,
                 modifier = Modifier.testTag("progress_report_practice_weak")
             ) {
-                Text("Is topic ki practice karo")
+                Text(tr("Is topic ki practice karo"))
             }
         }
     }
@@ -358,7 +359,7 @@ private fun TopicRow(topic: TopicProgress) {
         ) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    topic.topicTitle,
+                    tr(topic.topicTitle),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
@@ -375,7 +376,7 @@ private fun TopicRow(topic: TopicProgress) {
                 modifier = Modifier.fillMaxWidth()
             )
             Text(
-                "${topic.correct}/${topic.total} sahi • ${topic.attempts} attempts",
+                trf("%1\$s/%2\$s sahi • %3\$s attempts", topic.correct, topic.total, topic.attempts),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

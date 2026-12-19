@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.tr
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -79,7 +81,7 @@ fun AccentPill(
                 )
             }
             Text(
-                text = text,
+                text = tr(text),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = accentColor
             )
@@ -112,7 +114,7 @@ fun MonospaceCodeBlock(
                             .background(TrackDsAccent)
                     )
                     Text(
-                        text = label,
+                        text = tr(label),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFF7C6A58)
                     )
@@ -125,6 +127,7 @@ fun MonospaceCodeBlock(
                     .horizontalScroll(rememberScrollState())
             ) {
                 Text(
+                    // Code asal roop me hi dikhe — dictionary-translate mat karo.
                     text = code,
                     fontFamily = JetBrainsMonoFamily,
                     fontSize = 12.5.sp,
@@ -163,7 +166,7 @@ fun MetricBadgeTile(
             ) {
                 Icon(
                     imageVector = icon,
-                    contentDescription = label,
+                    contentDescription = tr(label),
                     tint = tint,
                     modifier = Modifier.size(18.dp)
                 )
@@ -171,12 +174,12 @@ fun MetricBadgeTile(
             Spacer(modifier = Modifier.width(10.dp))
             Column {
                 Text(
-                    text = value,
+                    text = tr(value),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = label,
+                    text = tr(label),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -199,14 +202,14 @@ fun SectionHeader(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = title,
+                text = tr(title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onBackground
             )
             if (!subtitle.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = subtitle,
+                    text = tr(subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
