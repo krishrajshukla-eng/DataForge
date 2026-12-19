@@ -42,7 +42,6 @@ object SpeechText {
     )
 
     private val techPronunciation = listOf(
-        Regex("(?i)\\bDhiTekhne\\b") to "Data Forge",
         Regex("(?i)\\bLeetCode\\b") to "Leet Code",
         Regex("(?i)\\bHackerRank\\b") to "Hacker Rank",
         Regex("(?i)\\bGitHub\\b") to "Git Hub",
@@ -50,8 +49,13 @@ object SpeechText {
         Regex("\\bDSA\\b") to "D S A",
         Regex("\\bSQL\\b") to "S Q L",
         Regex("\\bGATE\\b") to "Gate",
+        Regex("(?i)\\bJavaScript\\b") to "Java Script"
+    )
+
+    // Sirf Hindi/Hinglish awaaz ke liye Devanagari uchchaaran; English me
+    // asal English naam hi bole jayein.
+    private val hindiTechPronunciation = listOf(
         Regex("(?i)\\bPython\\b") to "पाइथन",
-        Regex("(?i)\\bJavaScript\\b") to "Java Script",
         Regex("(?i)\\bKotlin\\b") to "कोटलिन"
     )
 
@@ -69,8 +73,19 @@ object SpeechText {
             Regex("[\\u2600-\\u27BF\\uFE0F\\uD83C-\\uD83E\\uDC00-\\uDFFF\\u2B00-\\u2BFF]"),
             " "
         )
+        // DhiTekhne ka sahi uchchaaran bhasha ke hisaab se:
+        // English me "Dhi Tekhne", Hindi/Hinglish awaaz me "धी टेखने".
+        text = Regex("(?i)\\bDhiTekhne\\b").replace(
+            text,
+            if (lang == "english") "Dhi Tekhne" else "धी टेखने"
+        )
         techPronunciation.forEach { (pattern, replacement) ->
             text = pattern.replace(text, replacement)
+        }
+        if (lang != "english") {
+            hindiTechPronunciation.forEach { (pattern, replacement) ->
+                text = pattern.replace(text, replacement)
+            }
         }
         // Aam Roman Hindi shabd Devanagari me, taaki Hindi awaaz sahi bole.
         // English chuna ho to bilkul nahi badlo.

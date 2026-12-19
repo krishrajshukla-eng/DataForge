@@ -917,7 +917,7 @@ private fun DataForgeMainShell(
                             Text(tr("• App ka naya naam DhiTekhne — Sanskrit Dhi (buddhi) + Greek Techne (kala aur kaushal)"))
                             Text(tr("• Hindi Marg (raasta), Japanese Kaizen (roz sudhaar), French Lumière (roshni) — naam ki poori kahani"))
                             Text(tr("• Naya DT logo, wahi garam human-made rang; LIVE nishan"))
-                            Text(tr("• Download file ka naam ab DhiTekhne-Android.apk hai, repo ka naam bhi DhiTekhne"))
+                            Text(tr("• Download link naye DhiTekhne repo ke latest release par jata hai, repo ka naam bhi DhiTekhne hai; download file ka naam DhiTekhne-Android.apk agle release/workflow rename ke baad hoga"))
                             Text(tr("• Poora anuvaad: English chuno to poora English, भाषा chuno to poori Hindi, Hinglish professional"))
                             Text(tr("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi"))
                             Text(tr("• Three-dots Settings menu profile se alag"))
@@ -997,12 +997,13 @@ private fun DataForgeMainShell(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = tr(profile?.displayName ?: userDisplayName),
+                        // User ka naam asal roop me — dictionary-translate mat karo.
+                        text = profile?.displayName ?: userDisplayName,
                         style = MaterialTheme.typography.titleMedium
                     )
                     if (userEmail.isNotBlank()) {
                         Text(
-                            text = tr(userEmail),
+                            text = userEmail,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1111,7 +1112,8 @@ private fun DataForgeMainShell(
                         }
                     }
                     Text(tr("Meri bheji khabar"), style = MaterialTheme.typography.titleSmall)
-                    Text(tr(myNewsText), style = MaterialTheme.typography.bodySmall)
+                    // Bheji khabar ka asal text — dictionary-translate mat karo.
+                    Text(myNewsText, style = MaterialTheme.typography.bodySmall)
                     var historyText by rememberSaveable { mutableStateOf("History load ho rahi hai…") }
                     androidx.compose.runtime.LaunchedEffect(Unit) {
                         val uid = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
@@ -1153,7 +1155,7 @@ private fun DataForgeMainShell(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Text(tr(historyText), style = MaterialTheme.typography.bodySmall)
+                    Text(historyText, style = MaterialTheme.typography.bodySmall)
                     Text(
                         tr("Email, password and AI questions are never included in a share. Nothing is shared without your action."),
                         style = MaterialTheme.typography.bodySmall,
@@ -1496,7 +1498,7 @@ private fun PlansSection(
                         Toast.makeText(context, tr("Sahi email aur transaction ID likho."), Toast.LENGTH_LONG).show()
                     } else {
                         val subject = Uri.encode(trf("DhiTekhne %1$s activation — transaction %2$s", payPlan, payTxn.trim()))
-                        val bodyText = Uri.encode(trf("Namaste,\n\nMaine DhiTekhne %1$s ke liye UPI payment kiya hai.\nMera email: %2$s\nUPI transaction / UTR ID: %3$s\n\nKripya jaanch karke activation code isi email par bhej dijiye.\nDhanyavaad.", payPlan, payEmail.trim(), payTxn.trim()))
+                        val bodyText = Uri.encode(trf("Namaste,\n\nMaine DhiTekhne %1$s ke liye UPI payment kiya hai.\nMera email: %2$s\nUPI transaction / UTR ID: %3$s\n\nKripya bhugtan ki jaanch karke poora 30 din ka access isi account/email par sakriya kar dijiye. Provisional access ke baad full month activation chahiye; activation code nahi chahiye.\nDhanyavaad.", payPlan, payEmail.trim(), payTxn.trim()))
                         try {
                             context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:krishrajshukla@gmail.com?subject=" + subject + "&body=" + bodyText)))
                         } catch (e: Exception) {
@@ -1793,7 +1795,8 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                         ". DhiTekhne me aapka swagat hai — jahan roz ki nirantar mehnat career banati hai. Aaiye, aaj ka pehla kadam lete hain."
                 }
                 Text(
-                    tr(greeting),
+                    // Greeting pehle se chuni bhasha me hai.
+                    greeting,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     textAlign = TextAlign.Center

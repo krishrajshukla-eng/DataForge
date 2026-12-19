@@ -232,7 +232,7 @@ internal object HiDict2 {
         "Inventor — AC bijli vyavastha" to "आविष्कारक — AC बिजली व्यवस्था",
         "IoT Sensors" to "IoT सेंसर",
         "IoT Telemetry" to "IoT टेलीमेट्री",
-        "Is code ko grahak ke email par bhejo. Har grahak ke liye naya code banao." to "इस कोड को ग्राहक के ईमेल पर भेजिए। हर ग्राहक के लिए नया कोड बनाइए।",
+        "Ye code sirf purane website grahak ko do, jab uska purana code flow ho. Naye grahak ko code email mat karo — Premium jaanch kataar me Approve karo." to "यह कोड केवल पुराने website ग्राहक को दीजिए, जब उसका पुराना कोड flow हो। नए ग्राहक को कोड ईमेल न कीजिए — Premium जाँच कतार में Approve कीजिए।",
         "Is phone par voice typing uplabdh nahi hai, likh kar poochho." to "इस फ़ोन पर आवाज़ टाइपिंग उपलब्ध नहीं है, लिखकर पूछिए।",
         "Is section me abhi koi user nahi aaya." to "इस खंड में अभी कोई उपयोगकर्ता नहीं आया।",
         "Is topic ki practice karo" to "इस विषय का अभ्यास कीजिए",

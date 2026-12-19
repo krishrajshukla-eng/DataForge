@@ -314,8 +314,8 @@ fun OwnerDashboardScreen(
                                 Text(tr("Bojh abhi free limit ke andar hai. Ye andaaz sirf analytics se hai, asal ginati Firebase console me dikhti hai."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             HorizontalDivider()
-                            Text(tr("Premium Activation (UPI jaanch ke baad)"), style = MaterialTheme.typography.titleMedium)
-                            Text(tr("Pehle UPI bhugtan apne bank/UPI app me jaancho, phir code bana kar grahak ko email karo. Code website ke Plans section me chalega."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tr("Legacy website activation code (purane grahak ke liye hi)"), style = MaterialTheme.typography.titleMedium)
+                            Text(tr("Naye grahak ke liye code mat banao aur code email mat karo — unka bhugtan Premium jaanch kataar me Approve karo, poora mahina unke account par sakriya hoga. Ye generator sirf purane website grahak ke liye hai jise pehle se code wala flow mila tha; pehle UPI bhugtan bank/UPI app me jaancho. Code sirf website ke Plans section me chalega."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FilterChip(selected = premiumPlan == "PREM", onClick = { premiumPlan = "PREM" }, label = { Text(tr("Premium ₹199")) })
                                 FilterChip(selected = premiumPlan == "PRO", onClick = { premiumPlan = "PRO" }, label = { Text(tr("Pro ₹499")) })
@@ -324,11 +324,11 @@ fun OwnerDashboardScreen(
                                 val chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
                                 activationCode = "DF-" + premiumPlan + "-" + (1..6).map { chars.random() }.joinToString("")
                             }, modifier = Modifier.fillMaxWidth().testTag("owner_generate_activation_code")) {
-                                Text(tr("Activation code banao"))
+                                Text(tr("Legacy activation code banao (website only)"))
                             }
                             if (activationCode.isNotEmpty()) {
-                                Text(tr(activationCode), style = MaterialTheme.typography.titleLarge.copy(fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.Bold), color = TrackDsAccent)
-                                Text(tr("Is code ko grahak ke email par bhejo. Har grahak ke liye naya code banao."), style = MaterialTheme.typography.bodySmall)
+                                Text(activationCode, style = MaterialTheme.typography.titleLarge.copy(fontFamily = JetBrainsMonoFamily, fontWeight = FontWeight.Bold), color = TrackDsAccent)
+                                Text(tr("Ye code sirf purane website grahak ko do, jab uska purana code flow ho. Naye grahak ko code email mat karo — Premium jaanch kataar me Approve karo."), style = MaterialTheme.typography.bodySmall)
                             }
                             HorizontalDivider()
                             Text(tr("Privacy seema: yahan user ki email, samay, section aur progress sirf verified owner ko dikhta hai. Password aur AI sawal ka text owner ko bhi kabhi nahi dikhta."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -738,7 +738,7 @@ private fun UserActivityTreeCard(
                     Icon(Icons.Rounded.Person, contentDescription = null, tint = TrackDsAccent, modifier = Modifier.size(22.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
-                        Text(tr(displayName), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                        Text(displayName, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
                         Text(
                             text = trf("%1$s • %2$s session(s) • %3$s events", tr(track), visitCount, activities.size),
                             style = MaterialTheme.typography.labelSmall,
@@ -883,11 +883,11 @@ private fun OwnerPremiumQueue() {
                         }
                         Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
                         Text(item.plan + tr(" · ₹") + item.amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                        Text(tr(item.email), style = MaterialTheme.typography.bodySmall)
+                        Text(item.email, style = MaterialTheme.typography.bodySmall)
                         Text(tr("Transaction / UTR ID: ") + item.id, style = MaterialTheme.typography.bodySmall)
                         if (item.createdAtMs > 0L) {
                             Text(
-                                tr(SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(item.createdAtMs))),
+                                SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(item.createdAtMs)),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1032,10 +1032,10 @@ private fun OwnerNewsQueue() {
                             else -> "⏳ Unverified — jaanch me hai"
                         }
                         Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
-                        Text(tr(item.headline), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(item.headline, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(trf("%1$s · Learner %2$s", tr(item.category), item.userId.takeLast(4)), style = MaterialTheme.typography.bodySmall)
-                        if (item.description.isNotBlank()) Text(tr(item.description), style = MaterialTheme.typography.bodySmall)
-                        Text(tr(item.sourceUrl), style = MaterialTheme.typography.bodySmall, color = TrackDsAccent)
+                        if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall)
+                        Text(item.sourceUrl, style = MaterialTheme.typography.bodySmall, color = TrackDsAccent)
                         if (item.status == "pending") {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = {
@@ -1182,8 +1182,10 @@ private fun OwnerUserList(
                             } ?: "—"
                             Text(trf("• %1$s — app khola (%2$s)", t, tr(v.track)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        if (progressText.isNotBlank()) Text(tr(progressText), style = MaterialTheme.typography.bodySmall)
-                        if (newsText.isNotBlank()) Text(tr(newsText), style = MaterialTheme.typography.bodySmall)
+                        // Progress pehle se trf se bana hai; khabar ka headline
+                        // asal roop me rahe — dono par dobara tr mat lagao.
+                        if (progressText.isNotBlank()) Text(progressText, style = MaterialTheme.typography.bodySmall)
+                        if (newsText.isNotBlank()) Text(newsText, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

@@ -402,7 +402,8 @@ fun WandaScreen(
                             onLangChange(code)
                             greeted = true
                         },
-                        label = { Text(if (wandaLang == code) "✓ " + tr(label) else tr(label)) }
+                        // Bhasha ke naam har bhasha me waisi hi rehte hain.
+                    label = { Text(if (wandaLang == code) "✓ $label" else label) }
                     )
                 }
             }
@@ -413,7 +414,8 @@ fun WandaScreen(
                 items(wandaQuickPrompts(wandaLang)) { prompt ->
                     AssistChip(
                         onClick = { if (!isLoading) onSendMessage("[lang:$wandaLang] " + prompt) },
-                        label = { Text(tr(prompt), style = MaterialTheme.typography.labelSmall) }
+                        // Prompt pehle se chuni bhasha me hai — dictionary se mat badlo.
+                    label = { Text(prompt, style = MaterialTheme.typography.labelSmall) }
                     )
                 }
             }
@@ -427,7 +429,14 @@ fun WandaScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(messages, key = { it.id }) { msg ->
-                    WandaBubble(isUser = msg.isUser, text = msg.text, themeMode = themeMode)
+                    // Welcome message hamesha abhi chuni bhasha me dikhe,
+                    // chahe chat pehle kisi aur bhasha me shuru hui ho.
+                    val displayText = when (msg.id) {
+                        "welcome_wanda" -> WandaLocalKnowledge.welcome(wandaLang)
+                        "welcome_wanda_reset" -> WandaLocalKnowledge.freshStart(wandaLang)
+                        else -> msg.text
+                    }
+                    WandaBubble(isUser = msg.isUser, text = displayText, themeMode = themeMode)
                 }
 
                 if (isLoading) {
@@ -582,7 +591,8 @@ private fun WandaBubble(isUser: Boolean, text: String, themeMode: String = "ligh
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = tr(text),
+                    // User/Wanda ka asal text hai — dictionary-translate mat karo.
+                    text = text,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isUser) MaterialTheme.colorScheme.onSurface else Color(0xFF212121)
                 )

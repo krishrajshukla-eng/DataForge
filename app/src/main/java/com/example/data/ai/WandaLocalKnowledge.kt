@@ -18,6 +18,93 @@ object WandaLocalKnowledge {
         else -> GREETING
     }
 
+    /** Pehli baar khulne par greeting + follow-up, chuni hui bhasha me hi. */
+    fun welcome(lang: String): String = greeting(lang) + " " + when (lang) {
+        "english" -> "Ask me about studies, coding, GATE, career or motivation — type, or tap the mic and speak."
+        "hindi" -> "पढ़ाई, coding, GATE, career या प्रेरणा — जो चाहें पूछिए, लिखकर या mic दबाकर बोलकर।"
+        else -> "Padhai, coding, GATE, career ya motivation — jo chaho poochho, likh kar ya mic dabakar bol kar."
+    }
+
+    /** Chat clear karne ke baad ki nayi shuruaat, chuni hui bhasha me hi. */
+    fun freshStart(lang: String): String = greeting(lang) + " " + when (lang) {
+        "english" -> "Tell me, what would you like to lighten today?"
+        "hindi" -> "बताइए, आज क्या हलका करना है?"
+        else -> "Batao, aaj kya halka karna hai?"
+    }
+
+    // Roman Hindi ke pakke nishan. "main"/"to"/"do" jaise shabd nahi rakhe,
+    // kyunki wo English me bhi aam hain aur galat gate laga sakte hain.
+    private val hinglishMarkers = setOf(
+        "hu", "hai", "hain", "aap", "aapki", "aapka", "aapke", "tum", "tumhe",
+        "mera", "meri", "mujhe", "kya", "kyun", "kaise", "kab", "kahan",
+        "yeh", "woh", "aur", "bhi", "nahi", "nahin", "mat", "karo", "karna",
+        "karte", "kiya", "hoga", "hogi", "sakta", "sakte", "chahiye",
+        "batao", "bataiye", "dekho", "suno", "aaj", "kal", "abhi", "phir",
+        "lekin", "agar", "toh", "ka", "ki", "ke", "se", "ko", "par", "pe",
+        "ek", "teen", "bahut", "thoda", "accha", "acha", "theek", "sahi",
+        "galat", "samajh", "seekho", "seekhna", "padhai", "kaam", "din",
+        "raat", "subah", "shaam", "dost", "sathi", "sahayak", "halka",
+        "bojh", "aayi", "aaya", "gaya", "gayi", "raha", "rahi", "rahe",
+        "wala", "wali", "wale", "kuch", "sab", "sabse", "pehle", "baad",
+        "saath", "bina", "liye", "isliye", "kyunki", "matlab", "dhanyavaad",
+        "shukriya", "chalo", "ruko", "socho", "banao", "dena", "lena",
+        "milega", "milta", "hota", "hoti", "raho", "jao", "aao", "poochho",
+        "poochhiye", "kijiye", "rakho", "rakhna", "jaanch", "bhugtan",
+        "grahak", "raasta", "sudhaar", "roshni", "buddhi", "kaushal",
+        "sawaal", "jawab", "khabar", "naukri", "taiyaari", "koshish"
+    )
+
+    private fun devanagariCount(text: String): Int =
+        text.count { it in '\u0900'..'\u097F' }
+
+    private fun latinWords(text: String): List<String> =
+        Regex("[A-Za-z]+").findAll(text).map { it.value.lowercase() }.toList()
+
+    private fun markerCount(words: List<String>): Int =
+        words.count { it in hinglishMarkers }
+
+    /**
+     * Online jawab chuni hui bhasha me hai ya nahi — quality gate.
+     * Hindi: kaafi Devanagari. English: Devanagari nahi, Hinglish nahi.
+     * Hinglish: Devanagari nahi, par Roman Hindi ke nishan zaroor.
+     * Takneeki naam (Python, GATE, SQL) har bhasha me chal sakte hain.
+     */
+    fun matchesLanguage(text: String, lang: String): Boolean {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return false
+        val devanagari = devanagariCount(trimmed)
+        val words = latinWords(trimmed)
+        val markers = markerCount(words)
+        return when (lang) {
+            "hindi" -> {
+                val latinLetters = words.sumOf { it.length }
+                devanagari >= 4 &&
+                    devanagari.toDouble() / (devanagari + latinLetters).coerceAtLeast(1) >= 0.30
+            }
+            "english" -> devanagari == 0 &&
+                markers < 2 && !(markers == 1 && words.size <= 8)
+            else -> devanagari == 0 && markers >= 1 &&
+                (words.size <= 40 || markers >= 2)
+        }
+    }
+
+    /**
+     * Streaming partial saaf taur par galat bhasha me hai to use dikhao
+     * mat (sochne wala nishan dikhega); antim faisla [matchesLanguage] ka.
+     */
+    fun clearlyWrongLanguage(text: String, lang: String): Boolean {
+        val devanagari = devanagariCount(text)
+        val words = latinWords(text)
+        val markers = markerCount(words)
+        return when (lang) {
+            "hindi" -> words.size >= 8 && devanagari == 0 ||
+                words.size >= 12 && devanagari.toDouble() /
+                    (devanagari + words.sumOf { it.length }).coerceAtLeast(1) < 0.15
+            "english" -> devanagari >= 2 || markers >= 3
+            else -> devanagari >= 2 || (words.size >= 25 && markers == 0)
+        }
+    }
+
     /** Aam baatcheet ka seedha dost-jaisa jawab, bina lecture. Null = padhai wala sawal. */
     fun casualAnswer(rawQuestion: String, lang: String = "hinglish"): String? {
         val q = rawQuestion.trim().lowercase()
@@ -44,7 +131,7 @@ object WandaLocalKnowledge {
                     "Main Wanda hu, aapki DhiTekhne sahayak. Kuch bhi poochhiye — padhai, career, ya samanya baatcheet.")
             q.length < 50 && containsAny(q, "joke", "hasao", "चुटकुला", "हंसाओ") ->
                 pick("Why did the developer go broke? He used up all his cache!",
-                    "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!",
+                    "प्रोग्रामर बैंक क्यों गया? उसका कैश खत्म हो गया था!",
                     "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!")
             q in listOf("ok", "okay", "theek hai", "thik hai", "ठीक है", "accha", "achha", "अच्छा", "hmm", "hm") ->
                 pick("Okay! What would you like to do next?", "ठीक है! आगे क्या करना चाहेंगे?", "Theek hai! Aage kya karna hai?")
@@ -118,8 +205,10 @@ object WandaLocalKnowledge {
                     "Apni khabar bhejni ho to 'Khabar bhejo' se bhejo, jaanch ke baad hi chhapegi."
 
             containsAny(q, "premium", "plan", "payment", "upi", "certificate") ->
-                "Core learning hamesha free hai. Premium ₹199 aur Pro ₹499 Plans section se UPI se hota hai; " +
-                    "payment ke baad transaction ID bhejo, jaanch ke baad activation code milega. " +
+                "Core learning hamesha free hai. Premium ₹199 aur Pro ₹499 Plans section se UPI se hota hai. " +
+                    "Sign in karke payment ke baad transaction / UTR ID bhejo: 72 ghante ka provisional access " +
+                    "turant tumhare account par shuru hoga, aur jaanch approve hone par poora 30 din ka mahina " +
+                    "usi account par sakriya hoga. Naye grahak ko activation code nahi chahiye. " +
                     "Certificate ke liye pehle profile share karo, naam aur progress usi par aayega."
 
             containsAny(q, "legend", "motivation wala", "prerna") ->
@@ -142,7 +231,7 @@ object WandaLocalKnowledge {
         containsAny(q, "motivat", "tired", "stress") -> "Feeling tired is fine; stopping is not. Rest two minutes, breathe, then pick one small task for today. I'm right here."
         containsAny(q, "python", "data science", "machine learning", "ml") -> "Start with Python, then statistics, then machine learning. Learn by running code in the Notebook section."
         containsAny(q, "sql", "database") -> "SQL order: SELECT and WHERE, then JOIN, then GROUP BY, then window functions. Write five queries by hand daily."
-        containsAny(q, "premium", "plan", "payment", "upi") -> "Core learning is always free. Premium and Pro are paid by UPI from the Plans section; after payment you get an activation code."
+        containsAny(q, "premium", "plan", "payment", "upi") -> "Core learning is always free. Premium is ₹199 and Pro is ₹499, paid by UPI from the Plans section. Sign in and submit your transaction / UTR ID after payment: 72-hour provisional access starts on your account immediately, and after verification the full 30 days are activated on the same account. New customers do not need an activation code."
         else -> "Got it. Let me answer directly: break the question into small parts and do the most important part today. Tell me a little more — is this about studies, coding, career, or daily life?"
     }
 
@@ -155,7 +244,7 @@ object WandaLocalKnowledge {
         containsAny(q, "motivat", "थक", "stress") -> "थकना गलत नहीं है, रुक जाना गलत है। 2 minute आराम करो, फिर आज का एक छोटा काम चुनो। मैं यहीं हूँ।"
         containsAny(q, "python", "पायथन", "data science") -> "पहले Python, फिर statistics, फिर machine learning। Notebook हिस्से में code चलाकर सीखो।"
         containsAny(q, "sql", "database") -> "SQL का क्रम: SELECT और WHERE, फिर JOIN, फिर GROUP BY, फिर window function। रोज़ 5 query हाथ से लिखो।"
-        containsAny(q, "premium", "payment", "upi") -> "मुख्य पढ़ाई हमेशा मुफ़्त है। Premium और Pro Plans हिस्से से UPI से होते हैं; भुगतान के बाद activation code मिलता है।"
+        containsAny(q, "premium", "plan", "payment", "upi", "योजना", "भुगतान") -> "मुख्य पढ़ाई हमेशा मुफ़्त है। Premium ₹199 और Pro ₹499 Plans हिस्से से UPI से होते हैं। साइन इन करके भुगतान के बाद लेनदेन / UTR ID भेजिए: आपके खाते पर तुरंत 72 घंटे की अस्थायी पहुँच शुरू होगी, और जाँच स्वीकृत होने पर उसी खाते पर पूरे 30 दिन सक्रिय होंगे। नए ग्राहक को सक्रियण कोड नहीं चाहिए।"
         else -> "समझ गई। सीधा जवाब यह है: सवाल को छोटे हिस्सों में बाँटो और सबसे ज़रूरी हिस्सा आज करो। थोड़ा और बताइए — यह पढ़ाई, coding, career या रोज़ की ज़िंदगी से जुड़ा है?"
     }
 

@@ -109,7 +109,7 @@ internal object HiDict5 {
         "• %1\$s — %2\$s section me gaya" to "• %1\$s — %2\$s खंड में गया",
         "• %1\$s — app khola (%2\$s)" to "• %1\$s — ऐप खोला (%2\$s)",
         "• App ka naya naam DhiTekhne — Sanskrit Dhi (buddhi) + Greek Techne (kala aur kaushal)" to "• ऐप का नया नाम DhiTekhne है — संस्कृत धी (बुद्धि) + ग्रीक टेक्ने (कला और कौशल)",
-        "• Download file ka naam ab DhiTekhne-Android.apk hai, repo ka naam bhi DhiTekhne" to "• डाउनलोड फ़ाइल का नाम अब DhiTekhne-Android.apk है, repo का नाम भी DhiTekhne है",
+        "• Download link naye DhiTekhne repo ke latest release par jata hai, repo ka naam bhi DhiTekhne hai; download file ka naam DhiTekhne-Android.apk agle release/workflow rename ke baad hoga" to "• डाउनलोड लिंक नए DhiTekhne repo के नवीनतम release पर जाता है, repo का नाम भी DhiTekhne है; डाउनलोड फ़ाइल का नाम DhiTekhne-Android.apk अगले release/workflow rename के बाद होगा",
         "• Hindi Marg (raasta), Japanese Kaizen (roz sudhaar), French Lumière (roshni) — naam ki poori kahani" to "• हिंदी मार्ग (रास्ता), जापानी काइज़ेन (रोज़ सुधार), फ़्रांसीसी लुमिएर (रोशनी) — नाम की पूरी कहानी",
         "• Naya DT logo, wahi garam human-made rang; LIVE nishan" to "• नया DT लोगो, वही गर्म, मानव-निर्मित रंग; LIVE चिह्न",
         "• Three-dots Settings menu profile se alag" to "• प्रोफ़ाइल से अलग तीन-बिंदु सेटिंग मेनू",

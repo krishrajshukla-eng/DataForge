@@ -127,7 +127,8 @@ fun MonospaceCodeBlock(
                     .horizontalScroll(rememberScrollState())
             ) {
                 Text(
-                    text = tr(code),
+                    // Code asal roop me hi dikhe — dictionary-translate mat karo.
+                    text = code,
                     fontFamily = JetBrainsMonoFamily,
                     fontSize = 12.5.sp,
                     lineHeight = 19.sp,

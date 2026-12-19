@@ -183,7 +183,7 @@ internal object HiDict0 {
         "Acoustic Piano + Rain Ambience" to "ध्वनिक पियानो + वर्षा वातावरण",
         "Acquiring new users inflates DAU temporarily; cohort curves show true long-term stickiness." to "नए उपयोगकर्ता लाना DAU अस्थायी रूप से बढ़ाता है; समूह वक्र वास्तविक दीर्घकालिक टिकाऊपन दिखाते हैं।",
         "Across all topics simultaneously" to "सभी विषयों में एक साथ",
-        "Activation code banao" to "सक्रियण कोड बनाइए",
+        "Legacy activation code banao (website only)" to "पुराना सक्रियण कोड बनाइए (केवल website)",
         "Active Research" to "सक्रिय शोध",
         "Activity Nodes" to "गतिविधि नोड",
         "Activity Tree" to "गतिविधि वृक्ष",

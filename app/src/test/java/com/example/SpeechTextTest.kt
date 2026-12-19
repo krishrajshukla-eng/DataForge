@@ -14,7 +14,8 @@ class SpeechTextTest {
         assertTrue(cleaned.contains("मैं"))
         assertTrue(cleaned.contains("आपकी"))
         assertTrue(cleaned.contains("साथी"))
-        assertTrue(cleaned.contains("Data Forge"))
+        assertTrue(cleaned.contains("धी टेखने"))
+        assertFalse(cleaned.contains("Data Forge"))
     }
 
     @Test
@@ -47,6 +48,22 @@ class SpeechTextTest {
         val cleaned = SpeechText.clean("Hello, main Wanda hu, aapki sathi.", lang = "english")
         assertTrue(cleaned.contains("main"))
         assertFalse(cleaned.contains("मैं"))
+    }
+
+    @Test
+    fun dhitekhnePronouncedByLanguage() {
+        assertTrue(
+            SpeechText.clean("Welcome to DhiTekhne.", lang = "english")
+                .contains("Dhi Tekhne")
+        )
+        assertTrue(
+            SpeechText.clean("DhiTekhne me swagat hai.", lang = "hindi")
+                .contains("धी टेखने")
+        )
+        assertFalse(
+            SpeechText.clean("Welcome to DhiTekhne.", lang = "english")
+                .contains("Data Forge")
+        )
     }
 
     @Test

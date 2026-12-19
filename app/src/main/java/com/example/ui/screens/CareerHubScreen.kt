@@ -71,6 +71,8 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
+import org.json.JSONObject
 import com.example.data.model.CareerGrowthComparison
 import com.example.data.model.CompanyOpportunity
 import com.example.data.model.InterviewEvaluationResult
@@ -934,7 +936,7 @@ private val NEWS_FEEDS = listOf(
     Triple("Trading", "Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
     Triple("Trading", "Livemint Markets", "https://www.livemint.com/rss/markets"),
     Triple("Business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
-    Triple("Business", "India Today", "https://www.indiatoday.in/rss/home"),
+    Triple("Business", "CNBC Business", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"),
     Triple("Technology", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     Triple("Technology", "Economic Times Tech", "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"),
     Triple("Engineering", "IEEE Spectrum", "https://spectrum.ieee.org/rss/fulltext"),
@@ -949,31 +951,105 @@ private fun decodeXml(text: String): String = text
     .replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
     .replace(Regex("<[^>]+>"), "").trim()
 
-private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
-    // Saare feed ek saath (parallel) — pehle ek ke baad ek aate the, isliye News slow tha.
-    val perFeed = coroutineScope {
-        NEWS_FEEDS.map { (cat, source, feedUrl) ->
-            async {
-                runCatching {
-                    val conn = URL(feedUrl).openConnection() as HttpURLConnection
-                    conn.connectTimeout = 7000
-                    conn.readTimeout = 7000
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DhiTekhne")
-                    val xml = conn.inputStream.bufferedReader().use { it.readText() }
-                    xml.split(Regex("<item[\\s>]")).drop(1).take(15).mapNotNull { block ->
-                        val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
-                        val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
-                        val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
-                        if (title.isNotBlank() && link.startsWith("http")) NewsItem(cat, source, title, link, date) else null
-                    }
-                }.getOrDefault(emptyList())
-            }
-        }.awaitAll()
+private fun httpGetText(url: String): String {
+    val conn = URL(url).openConnection() as HttpURLConnection
+    conn.connectTimeout = 7000
+    conn.readTimeout = 7000
+    conn.instanceFollowRedirects = true
+    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DhiTekhne")
+    conn.setRequestProperty("Accept", "application/rss+xml, application/xml, text/xml, application/json, */*")
+    val code = conn.responseCode
+    if (code !in 200..299) throw IllegalStateException("HTTP $code")
+    return conn.inputStream.bufferedReader().use { it.readText() }
+}
+
+private fun parseRssXml(category: String, source: String, xml: String): List<NewsItem> =
+    xml.split(Regex("<item[\\s>]")).drop(1).take(15).mapNotNull { block ->
+        val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())
+        val link = decodeXml(Regex("<link>([\\s\\S]*?)</link>").find(block)?.groupValues?.get(1).orEmpty())
+        val date = decodeXml(Regex("<pubDate>([\\s\\S]*?)</pubDate>").find(block)?.groupValues?.get(1).orEmpty()).take(25)
+        if (title.isNotBlank() && link.startsWith("http")) NewsItem(category, source, title, link, date) else null
     }
-    // Trending = sabse taaza khabar sabse upar, saari shreni mili hui.
-    perFeed.flatten().distinctBy { it.title }
-        .sortedByDescending { runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L) }
-        .take(100)
+
+private fun parseRss2Json(category: String, source: String, jsonText: String): List<NewsItem> {
+    val items = JSONObject(jsonText).optJSONArray("items") ?: return emptyList()
+    return (0 until minOf(items.length(), 15)).mapNotNull { index ->
+        val item = items.optJSONObject(index) ?: return@mapNotNull null
+        val title = decodeXml(item.optString("title"))
+        val link = item.optString("link").trim()
+        val date = item.optString("pubDate").trim().take(25)
+        if (title.isNotBlank() && link.startsWith("http")) NewsItem(category, source, title, link, date) else null
+    }
+}
+
+/**
+ * Ek feed teen tareeke se: pehle direct, phir rss2json, phir allorigins
+ * raw. Jo pehle asal khabar de wahi rakho; khaali/"Access Denied" wala
+ * jawab safal nahi mana jata, agla tareeka aazmaya jata hai.
+ */
+private fun fetchFeed(category: String, source: String, feedUrl: String): List<NewsItem> {
+    val encoded = URLEncoder.encode(feedUrl, "UTF-8")
+    val attempts: List<() -> List<NewsItem>> = listOf(
+        { parseRssXml(category, source, httpGetText(feedUrl)) },
+        {
+            parseRss2Json(
+                category, source,
+                httpGetText("https://api.rss2json.com/v1/api.json?rss_url=$encoded")
+            )
+        },
+        {
+            parseRssXml(
+                category, source,
+                httpGetText("https://api.allorigins.win/raw?url=$encoded")
+            )
+        }
+    )
+    for (attempt in attempts) {
+        val items = runCatching { attempt() }.getOrDefault(emptyList())
+        if (items.isNotEmpty()) return items
+    }
+    return emptyList()
+}
+
+private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
+    // Ek saath ~3 feed hi chalao, taaki phone/network par bojh na pade.
+    val perFeed = mutableListOf<List<NewsItem>>()
+    for (batch in NEWS_FEEDS.chunked(3)) {
+        perFeed += coroutineScope {
+            batch.map { (cat, source, feedUrl) ->
+                async { fetchFeed(cat, source, feedUrl) }
+            }.awaitAll()
+        }
+    }
+    // Har shreni ki khabar taaza-kram me rakho, phir round-robin se
+    // kul 100 chuno — taaki sirf sabse taaza 100 lene se koi shreni
+    // (jaise Trading/Business) khaali na reh jaye. Chuni hui khabar
+    // dikhane ke liye phir taaza-kram me sajti hai.
+    val byCategory = NEWS_FEEDS.map { it.first }.distinct().map { category ->
+        perFeed.flatten()
+            .filter { it.category == category }
+            .distinctBy { it.title }
+            .sortedByDescending { runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L) }
+    }
+    val selected = mutableListOf<NewsItem>()
+    val seenTitles = mutableSetOf<String>()
+    var index = 0
+    while (selected.size < 100) {
+        var addedInRound = false
+        for (categoryItems in byCategory) {
+            if (selected.size >= 100) break
+            val item = categoryItems.getOrNull(index) ?: continue
+            if (seenTitles.add(item.title)) {
+                selected += item
+                addedInRound = true
+            }
+        }
+        if (!addedInRound && byCategory.all { index >= it.size }) break
+        index++
+    }
+    selected.sortedByDescending {
+        runCatching { java.util.Date.parse(it.date) }.getOrDefault(0L)
+    }
 }
 
 @Composable
@@ -1012,7 +1088,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                 ) {
                     Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         AccentPill(text = if (category == "Sab" && safePage == 0) trf("🔥 Trending · %1$s", tr(item.category)) else tr(item.category), accentColor = TrackDeAccent)
-                        Text(tr(item.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) // Headline srot ki bhasha me hi rahe
                         Text(
                             item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",
                             style = MaterialTheme.typography.bodySmall,
