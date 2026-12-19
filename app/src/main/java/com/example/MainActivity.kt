@@ -397,8 +397,6 @@ private fun DhiTekhneMainShell(
     var showHackathonDemo by rememberSaveable { mutableStateOf(false) }
     var showProgressReport by rememberSaveable { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
-    var showThreeDotsMenu by remember { mutableStateOf(false) }
-    var showLangMenu by remember { mutableStateOf(false) }
     var settingsSection by remember { mutableStateOf<String?>(null) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showDeleteDataDialog by remember { mutableStateOf(false) }
@@ -567,26 +565,6 @@ private fun DhiTekhneMainShell(
                         }
                     },
                     actions = {
-                        IconButton(
-                            onClick = onZoomOut,
-                            enabled = zoomScale > MIN_ZOOM + 0.01f,
-                            modifier = Modifier.testTag("zoom_out_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.ZoomOut,
-                                contentDescription = tr("Zoom out")
-                            )
-                        }
-                        IconButton(
-                            onClick = onZoomIn,
-                            enabled = zoomScale < MAX_ZOOM - 0.01f,
-                            modifier = Modifier.testTag("zoom_in_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.ZoomIn,
-                                contentDescription = tr("Zoom in")
-                            )
-                        }
                         // STRICT OWNER VISIBILITY: Only rendered when signed in as verified krishrajshukla@gmail.com
                         if (isOwnerAccount) {
                             IconButton(
@@ -600,33 +578,6 @@ private fun DhiTekhneMainShell(
                                 )
                             }
                         }
-                        // Translator: bhasha andar bhi hamesha dikhe, ek tap me badle
-                        Box {
-                            IconButton(
-                                onClick = { showLangMenu = true },
-                                modifier = Modifier.testTag("language_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Public,
-                                    contentDescription = tr("Language / भाषा")
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = showLangMenu,
-                                onDismissRequest = { showLangMenu = false }
-                            ) {
-                                listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
-                                    DropdownMenuItem(
-                                        text = { Text((if (L10n.lang == code) "✓ " else "") + label) },
-                                        onClick = {
-                                            showLangMenu = false
-                                            onLangChange(code)
-                                        },
-                                        modifier = Modifier.testTag("lang_menu_" + code)
-                                    )
-                                }
-                            }
-                        }
                         IconButton(
                             onClick = { showProfileDialog = true },
                             modifier = Modifier.testTag("profile_menu_button")
@@ -635,51 +586,6 @@ private fun DhiTekhneMainShell(
                                 imageVector = Icons.Outlined.Person,
                                 contentDescription = tr("Mera profile")
                             )
-                        }
-                        Box {
-                            IconButton(
-                                onClick = { showThreeDotsMenu = true },
-                                modifier = Modifier.testTag("account_three_dots_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.MoreVert,
-                                    contentDescription = tr("Settings menu")
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = showThreeDotsMenu,
-                                onDismissRequest = { showThreeDotsMenu = false }
-                            ) {
-                                listOf(
-                                    "Settings", "General", "App History", "Specification",
-                                    "Modification", "Logo", "Theme Setting"
-                                ).forEach { item ->
-                                    DropdownMenuItem(
-                                        text = { Text(tr(item)) },
-                                        onClick = {
-                                            showThreeDotsMenu = false
-                                            settingsSection = item
-                                        },
-                                        modifier = Modifier.testTag("three_dots_" + item.lowercase().replace(" ", "_"))
-                                    )
-                                }
-                                DropdownMenuItem(
-                                    text = { Text(tr("🌐 Language / भाषा")) },
-                                    onClick = {},
-                                    enabled = false,
-                                    modifier = Modifier.testTag("three_dots_language")
-                                )
-                                listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
-                                    DropdownMenuItem(
-                                        text = { Text((if (L10n.lang == code) "✓ " else "") + label) },
-                                        onClick = {
-                                            showThreeDotsMenu = false
-                                            onLangChange(code)
-                                        },
-                                        modifier = Modifier.testTag("three_dots_lang_" + code)
-                                    )
-                                }
-                            }
                         }
                     }
                 )
@@ -1039,7 +945,10 @@ private fun DhiTekhneMainShell(
             onDismissRequest = { showProfileDialog = false },
             title = { Text(tr("Account & Display")) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Text(
                         // User ka naam asal roop me — dictionary-translate mat karo.
                         text = profile?.displayName ?: userDisplayName,
@@ -1069,6 +978,60 @@ private fun DhiTekhneMainShell(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    // Settings sab yahin: bhasha, zoom, theme aur baaki section
+                    Text(tr("Settings"), style = MaterialTheme.typography.titleSmall)
+                    Text(tr("🌐 Language / भाषा"), style = MaterialTheme.typography.labelLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
+                            OutlinedButton(
+                                onClick = { onLangChange(code) },
+                                modifier = Modifier.testTag("profile_lang_" + code)
+                            ) {
+                                Text((if (L10n.lang == code) "✓ " else "") + label)
+                            }
+                        }
+                    }
+                    Text(trf("Zoom %1\$s%%", zoomPercent), style = MaterialTheme.typography.labelLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = onZoomOut,
+                            enabled = zoomScale > MIN_ZOOM + 0.01f,
+                            modifier = Modifier.weight(1f).testTag("profile_zoom_out")
+                        ) { Text("−") }
+                        OutlinedButton(
+                            onClick = onResetZoom,
+                            modifier = Modifier.weight(1f).testTag("profile_zoom_reset")
+                        ) { Text(tr("Reset zoom to 100%")) }
+                        OutlinedButton(
+                            onClick = onZoomIn,
+                            enabled = zoomScale < MAX_ZOOM - 0.01f,
+                            modifier = Modifier.weight(1f).testTag("profile_zoom_in")
+                        ) { Text("+") }
+                    }
+                    Text(tr("Theme Setting"), style = MaterialTheme.typography.labelLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("dark" to "Dark", "light" to "Light", "eye" to "Eye Comfort", "system" to "System").forEach { (mode, label) ->
+                            OutlinedButton(
+                                onClick = { onThemeChange(mode) },
+                                modifier = Modifier.testTag("profile_theme_" + mode)
+                            ) {
+                                Text((if (themeMode == mode) "✓ " else "") + tr(label))
+                            }
+                        }
+                    }
+                    listOf(
+                        "Settings", "General", "App History", "Specification",
+                        "Modification", "Logo", "Theme Setting"
+                    ).forEach { item ->
+                        OutlinedButton(
+                            onClick = {
+                                showProfileDialog = false
+                                settingsSection = item
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                                .testTag("profile_settings_" + item.lowercase().replace(" ", "_"))
+                        ) { Text(tr(item)) }
+                    }
                     // Professional profile card (Naukri/LinkedIn jaisa) — user bhare, wahi share ho
                     val profContext = androidx.compose.ui.platform.LocalContext.current
                     val profPrefs = androidx.compose.runtime.remember {

@@ -123,9 +123,7 @@
       padding-top: 8px;
       padding-bottom: 8px;
     }
-    .header-in .brand { grid-column: 1; }
-    .header-lang { grid-column: 2; justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; }
-    .header-lang select { padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--chip-bg); color: var(--ink); font-weight: 600; }
+    .header-in .brand { grid-column: 1 / -1; }
 
     .brand {
       display: inline-flex;
@@ -2041,13 +2039,6 @@
         <span>DhiTekhne</span>
         <span class="live-badge" aria-label="Live">LIVE</span>
       </a>
-      <label class="header-lang" for="header-lang-select"><span aria-hidden="true">🌐</span>
-        <select id="header-lang-select" class="df-lang-select" aria-label="Language / भाषा">
-          <option value="english">English</option>
-          <option value="hinglish">Hinglish</option>
-          <option value="hindi">भाषा</option>
-        </select>
-      </label>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#field-lab" data-nav-group="learn">Learn</a>
         <a href="#dsa-practice" data-nav-group="practice">Practice</a>
@@ -2060,13 +2051,8 @@
         <a href="#help-feedback" data-nav-group="help">Help &amp; Feedback</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Light</button>
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest" rel="noopener">⬇ Download app</a>
-        <span class="zoom-controls" role="group" aria-label="Page zoom">
-          <button type="button" class="signin-btn zoom-btn" id="zoom-out" aria-label="Zoom out, page chhota karo">−</button>
-          <button type="button" class="signin-btn zoom-btn" id="zoom-in" aria-label="Zoom in, page bada karo">+</button>
-        </span>
         <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
       </div>
     </div>
@@ -3002,6 +2988,15 @@
         <option value="hinglish">Hinglish</option>
         <option value="hindi">भाषा</option>
       </select>
+      <h3>Settings</h3>
+      <p class="subnote">Theme aur zoom yahin se badlo — pasand yaad rehti hai.</p>
+      <div class="modal-actions" style="justify-content:flex-start;">
+        <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Light</button>
+        <span class="zoom-controls" role="group" aria-label="Page zoom">
+          <button type="button" class="signin-btn zoom-btn" id="zoom-out" aria-label="Zoom out, page chhota karo">−</button>
+          <button type="button" class="signin-btn zoom-btn" id="zoom-in" aria-label="Zoom in, page bada karo">+</button>
+        </span>
+      </div>
       <p class="subnote">Naukri/LinkedIn jaisa professional card. Jo bharoge wahi share hoga — email, password ya AI sawal kabhi share me nahi jata. Bina tumhare dabaye kuch share nahi hota.</p>
       <p class="subnote"><strong>Certificate ke liye profile share karein:</strong> Plans me Premium/Pro lene ke baad certificate par yahi naam aur tumhari progress aayegi. Certificate self-progress ka saboot hai, degree nahi.</p>
       <label for="prof-name">Naam</label><input class="field-input" id="prof-name" type="text" placeholder="Tumhara naam" />

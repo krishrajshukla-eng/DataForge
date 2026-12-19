@@ -7,7 +7,7 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 ## [1.9.2] - 2026-12-19
 
 - **Header ek line me**: beech wala Fit button hataya (zoom ke − aur + button rahe, pasand yaad rehti hai). Help & Feedback ab dusri pankti me nahi jaata — Learn se Help & Feedback tak 9 section ek hi line me hain, phir Light, Sign in, Download, −, + aur last me three-dot. Header poori chaudaai leta hai taaki left-right khaali jagah kaam aaye; chhoti screen par line slide hoti hai, wrap nahi hoti.
-- **Language option andar bhi dikhe**: shuru (Welcome) ke alawa ab web header aur app ke top bar me translator (🌐) button hamesha dikhta hai — English / Hinglish / भाषा ek tap me badlo, pasand yaad rehti hai aur Wanda samet poori site/app par laagu hoti hai. Login ke baad three-dot menu me bhi Language option hai (web profile menu aur app three-dot menu dono me).
+- **Bas ek Profile option, settings usi ke andar**: upar bheed khatam — web header me Sign in, Download aur Profile (⋮), app top bar me sirf Profile (owner ke liye owner toggle alag). Profile par click karte hi andar saari settings: 🌐 Language (English / Hinglish / भाषा), zoom − / + (Fit button nahi), theme (Dark / Light / Eye Comfort / System) aur Settings, General, App History, Specification, Modification, Logo, Theme Setting section. Shuru (Welcome) par language select pehle jaisa hai; chuni bhasha Wanda samet poori site/app par laagu hoti hai aur yaad rehti hai.
 
 ## [1.9.0] - 2026-12-19
 
