@@ -159,17 +159,22 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
                 val compileTask = this as org.gradle.api.tasks.compile.AbstractCompile
                 val cp = compileTask.classpath.files.joinToString(":") { it.absolutePath }
                 val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
-                val loader = java.net.URLClassLoader(arrayOf(compilerJar.toURI().toURL()), javaClass.classLoader)
+                val urlArray = java.lang.reflect.Array.newInstance(Class.forName("java.net.URL"), 1)
+                java.lang.reflect.Array.set(urlArray, 0, compilerJar.toURI().toURL())
+                val loader = Class.forName("java.net.URLClassLoader")
+                    .getConstructor(urlArray.javaClass, ClassLoader::class.java)
+                    .newInstance(urlArray, javaClass.classLoader) as ClassLoader
                 val compilerClass = Class.forName("org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", true, loader)
                 val compiler = compilerClass.getDeclaredConstructor().newInstance()
-                val out = java.io.ByteArrayOutputStream()
-                val printStream = java.io.PrintStream(out, true, "UTF-8")
+                val out = Class.forName("java.io.ByteArrayOutputStream").getDeclaredConstructor().newInstance()
+                val printStream = Class.forName("java.io.PrintStream")
+                    .getConstructor(Class.forName("java.io.OutputStream"), Boolean::class.javaPrimitiveType, String::class.java)
+                    .newInstance(out, true, "UTF-8")
                 val args = (listOf("-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11") + srcs).toTypedArray()
                 val execMethod = compilerClass.methods.first { it.name == "exec" && it.parameterCount == 2 }
                 val result = execMethod.invoke(compiler, printStream, args)
-                printStream.flush()
                 var shown = 0
-                out.toString("UTF-8").lines().forEach { line ->
+                out.toString().lines().forEach { line ->
                     if ((line.startsWith("e:") || line.contains("error:")) && shown < 8) {
                         println("::error::DIAG " + line.replace("%", "%25").take(420))
                         shown++
