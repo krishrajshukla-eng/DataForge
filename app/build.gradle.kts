@@ -150,15 +150,15 @@ dependencies {
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
 tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
     doFirst {
-        val task = this as org.jetbrains.kotlin.gradle.tasks.KotlinCompile
         val compilerJar = fileTree(gradle.gradleUserHomeDir).matching {
             include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
         }.files.firstOrNull()
         println("::error::DIAG compilerJar=" + (compilerJar?.name ?: "none"))
         if (compilerJar != null) {
+            val compileTask = this as org.gradle.api.tasks.compile.AbstractCompile
             val javaBin = System.getProperty("java.home") + "/bin/java"
-            val cp = task.classpath.files.joinToString(":") { it.absolutePath }
-            val srcs = task.sources.files.filter { it.extension == "kt" }.map { it.absolutePath }
+            val cp = compileTask.classpath.files.joinToString(":") { it.absolutePath }
+            val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
             val cmd = listOf(javaBin, "-Xmx2g", "-cp", compilerJar.absolutePath,
                 "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
                 "-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect",
