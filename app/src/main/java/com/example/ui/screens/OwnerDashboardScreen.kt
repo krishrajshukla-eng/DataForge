@@ -825,7 +825,7 @@ private fun OwnerKpiCard(
 
 private data class PremiumRequestUi(
     val id: String, val userId: String, val email: String, val plan: String,
-    val amount: Long, val status: String, val createdAtMs: Long
+    val amount: Long, val status: String, val createdAtMs: Long, val couponCode: String = ""
 )
 
 @Composable
@@ -847,7 +847,8 @@ private fun OwnerPremiumQueue() {
                             plan = d.getString("plan").orEmpty(),
                             amount = d.getLong("amount") ?: 0L,
                             status = d.getString("status").orEmpty(),
-                            createdAtMs = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                            createdAtMs = d.getTimestamp("createdAt")?.toDate()?.time ?: 0L,
+                            couponCode = d.getString("couponCode").orEmpty()
                         )
                     }.sortedWith(compareBy({ if (it.status == "pending") 0 else 1 }, { -it.createdAtMs }))
             }.getOrElse {
@@ -882,7 +883,7 @@ private fun OwnerPremiumQueue() {
                             else -> "⏳ Jaanch me hai — provisional access chal raha hai"
                         }
                         Text(tr(badge), style = MaterialTheme.typography.labelMedium, color = TrackDeAccent)
-                        Text(item.plan + tr(" · ₹") + item.amount, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text(item.plan + tr(" · ₹") + item.amount + if (item.couponCode.isNotBlank()) tr(" · coupon ") + item.couponCode else "", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                         Text(item.email, style = MaterialTheme.typography.bodySmall)
                         Text(tr("Transaction / UTR ID: ") + item.id, style = MaterialTheme.typography.bodySmall)
                         if (item.createdAtMs > 0L) {

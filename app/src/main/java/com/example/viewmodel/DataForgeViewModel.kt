@@ -124,9 +124,9 @@ class DhiTekhneViewModel(
         repository.observePremiumEntitlement(currentUserId)
             .toUiStateFlow("Failed to load premium status")
 
-    fun submitPremiumRequest(plan: String, transactionId: String) {
+    fun submitPremiumRequest(plan: String, transactionId: String, coupon: String = "") {
         viewModelScope.launch {
-            repository.submitPremiumRequest(plan, transactionId)
+            repository.submitPremiumRequest(plan, transactionId, coupon)
                 .onSuccess { result ->
                     _snackbarMessage.value = when (result) {
                         "provisional" ->

@@ -858,7 +858,7 @@ private fun DhiTekhneMainShell(
                                 onOpenHelp = { currentTab = MainTab.HELP },
                                 userEmail = userEmail,
                                 entitlement = (premiumEntitlementState as? com.example.data.model.UiState.Success)?.data,
-                                onSubmitPremium = { plan, txn -> viewModel.submitPremiumRequest(plan, txn) },
+                                onSubmitPremium = { plan, txn, coupon -> viewModel.submitPremiumRequest(plan, txn, coupon) },
                                 modifier = contentModifier
                             )
                             MainTab.AI_HELPER, MainTab.NEWS, MainTab.HACKATHON -> {
@@ -1561,13 +1561,20 @@ private fun PlansSection(
     onOpenHelp: () -> Unit,
     userEmail: String = "",
     entitlement: com.example.data.firebase.PremiumEntitlement? = null,
-    onSubmitPremium: (String, String) -> Unit = { _, _ -> },
+    onSubmitPremium: (String, String, String) -> Unit = { _, _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     var payPlan by rememberSaveable { mutableStateOf("Premium ₹199") }
     var payEmail by rememberSaveable(userEmail) { mutableStateOf(userEmail) }
     var payTxn by rememberSaveable { mutableStateOf("") }
+    // Demo-video coupon: bhugtan se pehle apply karo, keemat sach me kam
+    // hoti hai (Premium ₹149, Pro ₹399). Galat code par keemat nahi badalti.
+    var couponInput by rememberSaveable { mutableStateOf("") }
+    var couponApplied by rememberSaveable { mutableStateOf(false) }
+    var couponMessage by rememberSaveable { mutableStateOf("") }
+    val premiumAmount = if (couponApplied) 149 else 199
+    val proAmount = if (couponApplied) 399 else 499
     fun openUpi(amount: Int, planName: String) {
         payPlan = planName
         val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DhiTekhne%20" + planName.substringBefore(" "))
@@ -1618,10 +1625,52 @@ private fun PlansSection(
                 }
             }
         }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Coupon code hai? Bhugtan se pehle yahan lagao"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    tr("Demo video wala coupon lagane par Premium ₹199 ki jagah ₹149 aur Pro ₹499 ki jagah ₹399 lagega — UPI button me kam rakam bhari milegi. Galat code par keemat nahi badlegi."),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedTextField(
+                    value = couponInput,
+                    onValueChange = { couponInput = it.uppercase() },
+                    label = { Text(tr("Coupon code")) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    enabled = !couponApplied
+                )
+                if (!couponApplied) {
+                    Button(onClick = {
+                        if (com.example.data.firebase.PremiumPolicy.isValidCoupon(couponInput)) {
+                            couponApplied = true
+                            couponMessage = "Coupon lag gaya — Premium ab ₹149, Pro ab ₹399. UPI button se kam rakam hi bhejo."
+                        } else {
+                            couponMessage = "Ye coupon code sahi nahi laga — keemat wahi hai. Code jaanch kar phir koshish karo."
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) { Text(tr("Coupon lagao")) }
+                } else {
+                    OutlinedButton(onClick = {
+                        couponApplied = false
+                        couponInput = ""
+                        couponMessage = "Coupon hat gaya — keemat Premium ₹199, Pro ₹499 hai."
+                    }, modifier = Modifier.fillMaxWidth()) { Text(tr("Coupon hatao")) }
+                }
+                if (couponMessage.isNotBlank()) {
+                    Text(tr(couponMessage), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
         listOf(
             Triple("Free ₹0", "Learn, Practice, Career, Refreshment, AI Helper, News, Hackathon aur Help — core learning free.", "Hamesha free"),
-            Triple("Premium ₹199/month", "Weekly planner, DSA analytics, offline pack and Progress Certificate.", "Share your profile for the certificate"),
-            Triple("Pro ₹499", "Premium sab kuch + Field Lab deep playbooks aur evaluation checklist.", "Gehri engineering soch ke liye")
+            Triple(if (couponApplied) "Premium ₹149/month" else "Premium ₹199/month", "Weekly planner, DSA analytics, offline pack and Progress Certificate.", "Share your profile for the certificate"),
+            Triple(if (couponApplied) "Pro ₹399" else "Pro ₹499", "Premium sab kuch + Field Lab deep playbooks aur evaluation checklist.", "Gehri engineering soch ke liye")
         ).forEach { (title, body, note) ->
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -1634,10 +1683,10 @@ private fun PlansSection(
                     Text(tr(body), style = MaterialTheme.typography.bodyMedium)
                     Text(tr(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                     if (title.startsWith("Premium")) {
-                        Button(onClick = { openUpi(199, "Premium ₹199") }, modifier = Modifier.fillMaxWidth()) { Text(tr("UPI se Premium ₹199 bhejo")) }
+                        Button(onClick = { openUpi(premiumAmount, "Premium ₹" + premiumAmount) }, modifier = Modifier.fillMaxWidth()) { Text(tr(if (couponApplied) "UPI se Premium ₹149 bhejo" else "UPI se Premium ₹199 bhejo")) }
                     }
                     if (title.startsWith("Pro")) {
-                        Button(onClick = { openUpi(499, "Pro ₹499") }, modifier = Modifier.fillMaxWidth()) { Text(tr("UPI se Pro ₹499 bhejo")) }
+                        Button(onClick = { openUpi(proAmount, "Pro ₹" + proAmount) }, modifier = Modifier.fillMaxWidth()) { Text(tr(if (couponApplied) "UPI se Pro ₹399 bhejo" else "UPI se Pro ₹499 bhejo")) }
                     }
                 }
             }
@@ -1656,7 +1705,7 @@ private fun PlansSection(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(tr("UPI ID: shuklakrishraj@nyes"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(tr("Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(if (couponApplied) "Ye ID apne UPI app me daal kar bhi Premium ₹149 / Pro ₹399 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena." else "Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedButton(onClick = {
                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", "shuklakrishraj@nyes"))
@@ -1669,7 +1718,7 @@ private fun PlansSection(
                     if (!com.example.data.firebase.PremiumPolicy.isValidTransactionId(payTxn)) {
                         Toast.makeText(context, tr("Please enter a valid UPI transaction / UTR ID."), Toast.LENGTH_LONG).show()
                     } else {
-                        onSubmitPremium(if (payPlan.startsWith("Pro")) "PRO" else "PREMIUM", payTxn)
+                        onSubmitPremium(if (payPlan.startsWith("Pro")) "PRO" else "PREMIUM", payTxn, if (couponApplied) com.example.data.firebase.PremiumPolicy.COUPON_CODE else "")
                     }
                 }, modifier = Modifier.fillMaxWidth()) { Text(tr("Submit transaction ID — activate on my account")) }
                 OutlinedButton(onClick = {

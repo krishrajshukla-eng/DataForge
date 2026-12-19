@@ -4,6 +4,10 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.7] - 2026-12-19
+
+- **Demo-video coupon (web + app)**: Plans me bhugtan se pehle coupon lagane ka box joda. Video wala code **DEMOVIDEO** lagane par Premium ₹199 ki jagah **₹149** (₹50 chhoot) aur Pro ₹499 ki jagah **₹399** (₹100 chhoot) lagta hai — nakli discount nahi, UPI button me asal kam rakam bhari milti hai aur plan card/select/QR caption par bhi kam keemat dikhti hai. Galat code par keemat nahi badalti aur saaf sandesh milta hai; coupon hatane par purani keemat wapas. Transaction ID jama karte samay request me coupon, chhoot aur asal keemat likhi jati hai taaki owner bhugtan jaanchte samay kam rakam dekh kar galat na samjhe (owner kataar me coupon dikhta hai). Firestore rules me sirf yahi do kam rakam manzoor hain, iske alawa koi kam rakam nahi chalegi; bina coupon wali request pehle jaisi hi hai. **Owner ko nayi firestore.rules ek baar publish karni hongi, tabhi coupon wali request jama hogi.** Teeno bhasha (English/Hinglish/भाषा) me coupon sandesh.
+
 ## [1.9.6] - 2026-12-19
 
 - **Phone website hilna band**: desktop mode hata kar kisi section par click karne se website hilti thi. Wajahen sahi ki — section slide ka side-me-khisakna (translateX) hata kar halki fade rakhi, page scroll-snap band (ek samay par ek hi section dikhta hai, snap sirf jhatka deta tha), nav pill ko dikhane ke liye poori website ghumane wala scrollIntoView hata kar sirf nav patti ke andar turant scroll rakha (pill dikh raha ho to kuch nahi hota), active pill ka font-weight sthir rakha taaki chaudai badal kar baaki pill na khisakein, scrollbar aane-jaane se chaudai na badle iske liye scrollbar-gutter stable, aur section badalne par upar jaana ab turant hota hai (smooth animation se page hilta hua upar jaata tha). Header sthir rehta hai.

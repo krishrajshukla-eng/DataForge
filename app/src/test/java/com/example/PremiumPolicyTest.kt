@@ -27,6 +27,21 @@ class PremiumPolicyTest {
     }
 
     @Test
+    fun `demo video coupon se asal keemat kam hoti hai`() {
+        assertTrue(PremiumPolicy.isValidCoupon("DEMOVIDEO"))
+        assertTrue(PremiumPolicy.isValidCoupon(" demo-video "))
+        assertFalse(PremiumPolicy.isValidCoupon("GALATCODE"))
+        assertFalse(PremiumPolicy.isValidCoupon(""))
+        assertEquals(149L, PremiumPolicy.amountFor("PREMIUM", "DEMOVIDEO"))
+        assertEquals(399L, PremiumPolicy.amountFor("PRO", "DEMOVIDEO"))
+        assertEquals(50L, PremiumPolicy.discountFor("PREMIUM", "DEMOVIDEO"))
+        assertEquals(100L, PremiumPolicy.discountFor("PRO", "DEMOVIDEO"))
+        // Galat code par keemat nahi badalti
+        assertEquals(199L, PremiumPolicy.amountFor("PREMIUM", "GALATCODE"))
+        assertEquals(499L, PremiumPolicy.amountFor("PRO", ""))
+    }
+
+    @Test
     fun `pehli baar provisional milta hai`() {
         assertTrue(
             PremiumPolicy.provisionalEligible(
