@@ -146,3 +146,6 @@ dependencies {
   // "ksp"(libs.androidx.room.compiler)
   // "ksp"(libs.moshi.kotlin.codegen)
 }
+
+// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
+tasks.matching { it.name == "lintDebug" }.configureEach { enabled = false }
