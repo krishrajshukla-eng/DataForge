@@ -61,46 +61,10 @@ fun attemptAutoSignIn(
         onAuthSuccess()
         return
     }
-    val activity = context.findActivity() ?: run {
-        onUnauthenticated()
-        return
-    }
-    val clientId = BuildConfig.DEFAULT_WEB_CLIENT_ID
-    if (clientId.isBlank()) {
-        // No web client ID configured (fresh clone without Firebase setup):
-        // quietly stay unauthenticated instead of crashing.
-        onUnauthenticated()
-        return
-    }
-    val googleIdOption = GetGoogleIdOption.Builder()
-        .setFilterByAuthorizedAccounts(true)
-        .setServerClientId(clientId)
-        .setAutoSelectEnabled(true)
-        .build()
-    val request = GetCredentialRequest.Builder()
-        .addCredentialOption(googleIdOption)
-        .build()
-    scope.launch {
-        try {
-            val response = kotlinx.coroutines.withTimeoutOrNull(4_000L) {
-                credentialManager.getCredential(activity, request)
-            }
-            val cred = response?.credential
-            if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                Firebase.auth.signInWithCredential(
-                    GoogleAuthProvider.getCredential(token, null)
-                ).await()
-                onAuthSuccess()
-            } else {
-                onUnauthenticated()
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            onUnauthenticated()
-        }
-    }
+    // Khud se Google sheet mat kholo: wo manual Google click se takrati thi,
+    // pehla click band ho jata tha aur dusra click lagta tha. Sirf maujooda
+    // Firebase session jaancho; Google login user ke click par hi hoga.
+    onUnauthenticated()
 }
 
 fun onGoogleSignInClicked(
@@ -112,7 +76,7 @@ fun onGoogleSignInClicked(
     onAuthCancelled: () -> Unit = {}
 ) {
     val activity = context.findActivity() ?: run {
-        onAuthError("Unable to launch Google Sign-In without an Activity context")
+        onAuthError("Google sign-in could not be opened. Please restart the app and try again.")
         return
     }
     val clientId = BuildConfig.DEFAULT_WEB_CLIENT_ID
@@ -124,8 +88,14 @@ fun onGoogleSignInClicked(
         return
     }
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+    val googleIdOption = GetGoogleIdOption.Builder()
+        .setFilterByAuthorizedAccounts(false)
+        .setServerClientId(clientId)
+        .setAutoSelectEnabled(false)
+        .build()
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)
+        .addCredentialOption(googleIdOption)
         .build()
     scope.launch {
         try {
@@ -137,7 +107,7 @@ fun onGoogleSignInClicked(
                 ).await()
                 onAuthSuccess()
             } else {
-                onAuthError("Unexpected credential type returned by Google Sign-In")
+                onAuthError("Google sign-in was not completed. Please tap the Google button again.")
             }
         } catch (e: GetCredentialCancellationException) {
             Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
@@ -146,7 +116,15 @@ fun onGoogleSignInClicked(
             throw e
         } catch (e: Exception) {
             Log.e(AUTH_TAG, "Google Sign-In failed", e)
-            onAuthError(e.localizedMessage ?: "Sign in failed. Please try again.")
+            val m = e.message.orEmpty().lowercase()
+            onAuthError(
+                when {
+                    "token" in m || "credential" in m ->
+                        "Google sign-in could not be verified. Please check your connection and try again. Your account is safe."
+                    "network" in m -> "Network issue. Please check your connection and try again."
+                    else -> "Google sign-in was not completed. Please try again."
+                }
+            )
         }
     }
 }

@@ -133,14 +133,15 @@ fun WandaScreen(
     onClearChat: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    themeMode: String = "light"
+    themeMode: String = "light",
+    initialLang: String = "hinglish"
 ) {
     val wandaColor = wandaColorFor(themeMode)
     val wandaSoft = if (themeMode == "dark" || themeMode == "eye") Color(0xFFDCF2E3) else Color(0xFFE3ECFD)
     val context = LocalContext.current
     var draft by rememberSaveable { mutableStateOf("") }
     var voiceOn by rememberSaveable { mutableStateOf(true) }
-    var wandaLang by rememberSaveable { mutableStateOf("hinglish") }
+    var wandaLang by rememberSaveable { mutableStateOf(initialLang) }
     var isListening by remember { mutableStateOf(false) }
     var micNote by remember { mutableStateOf<String?>(null) }
     var greeted by rememberSaveable { mutableStateOf(false) }
@@ -389,20 +390,13 @@ fun WandaScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Bhasha:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-                listOf("hinglish" to "Hinglish", "hindi" to "Hindi", "english" to "English").forEach { (code, label) ->
+                Text("Language / भाषा:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                listOf("english" to "English", "hinglish" to "Hinglish", "hindi" to "भाषा").forEach { (code, label) ->
                     AssistChip(
                         onClick = {
+                            // Bhasha badalna hi kaafi hai — extra boli/reply nahi.
                             wandaLang = code
                             greeted = true
-                            speak(
-                                when (code) {
-                                    "english" -> "Done, now I'll reply in English. How are you?"
-                                    "hindi" -> "हो गया, अब मैं हिंदी में जवाब दूँगी। आप कैसे हैं?"
-                                    else -> "Ho gaya, ab main Hinglish me jawab dungi. Tum kaise ho?"
-                                },
-                                lang = code
-                            )
                         },
                         label = { Text(if (wandaLang == code) "✓ $label" else label) }
                     )

@@ -1936,11 +1936,11 @@
         <p class="welcome-energy" style="font-weight:800;margin:0 0 8px;">The Web Platform Designed for Engineers</p>
         <p>Engineer ne engineer ke liye banaya hai</p>
         <p id="avatar-greeting" style="font-size:1.15rem;">DataForge me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.</p>
-        <label for="lang-select">Bhasha / Language</label>
+        <label for="lang-select" id="lang-select-label">Language / भाषा</label>
         <select class="field-input" id="lang-select" style="max-width:220px;margin:8px auto;">
-          <option value="hinglish">Hinglish</option>
-          <option value="hindi">Hindi</option>
           <option value="english">English</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">भाषा</option>
         </select>
         <div class="welcome-legend" id="welcome-legend">
           <img class="welcome-legend-photo" id="welcome-legend-photo" alt="Dr. A.P.J. Abdul Kalam" width="112" height="112" />
@@ -3019,7 +3019,7 @@
       <div class="wanda-foot">
         <label for="wanda-online"><input type="checkbox" id="wanda-online" checked /> Online AI se normal chat</label>
         <label for="wanda-voice"><input type="checkbox" id="wanda-voice" /> Wanda ki awaaz</label>
-        <label for="wanda-lang">Bhasha <select id="wanda-lang"><option value="hinglish">Hinglish</option><option value="hindi">Hindi</option><option value="english">English</option></select></label>
+        <label for="wanda-lang"><span id="wanda-lang-label">Language / भाषा</span> <select id="wanda-lang"><option value="english">English</option><option value="hinglish">Hinglish</option><option value="hindi">भाषा</option></select></label>
         <span class="wanda-foot-actions">
           <button type="button" id="wanda-settings-toggle" aria-expanded="false" aria-controls="wanda-settings">AI settings</button>
           <button type="button" id="wanda-clear">Clear chat</button>
@@ -3051,7 +3051,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.7.0</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.7.1</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5363,7 +5363,7 @@
         var t = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
         var l = wandaLang();
         var pick = function (en, hi, hg) { return l === "english" ? en : (l === "hindi" ? hi : hg); };
-        var sug = wandaDefaultSuggestions();
+        var sug = [];
         if (/^(how are (you|u)|how r u|how'?s it going|how is it going|kya haal( hai)?|kaise ho|kaisi ho|क्या हाल( है)?|कैसे हो|कैसी हो)[\s?!.]*$/.test(t) || /\b(how are you|kya haal hai|kaise ho|क्या हाल है|कैसे हो)\b/.test(t) && t.length < 40)
           return { html: "<p>" + pick("I'm doing well, thank you! How are you doing today?", "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं आज?", "Main theek hu, shukriya! Tum kaise ho aaj?") + "</p>", suggestions: sug };
         if (/^(hi|hello|hey|namaste|नमस्ते|hola|yo|good (morning|afternoon|evening|night)|suprabhat|shubh (subah|dopahar|sandhya))\b/.test(t) && t.length < 40)
@@ -5640,7 +5640,7 @@
       }
 
       var WANDA_AI_KEY = "dataforge.wanda.ai.v1";
-      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 140 words, warm and practical. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section. Answer exactly what was asked, first and directly, like a friendly companion: for greetings or small talk reply briefly and warmly with no lecture and no study advice unless asked; only give study guidance when the question is about studies. A short message gets a short reply. Remember earlier messages. Never say online AI is unavailable.";
+      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 70 words, warm and practical. Give only the answer that was asked; no extra follow-up, offer or lecture unless the user asks. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section. Answer exactly what was asked, first and directly, like a friendly companion: for greetings or small talk reply briefly and warmly with no lecture and no study advice unless asked; only give study guidance when the question is about studies. A short message gets a short reply. Remember earlier messages. Never say online AI is unavailable.";
 
       function wandaLoadAiConfig() {
         try {
@@ -5718,7 +5718,7 @@
 
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
-        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Answer exactly what was asked, first and directly: greetings and small talk get a brief warm reply with no lecture; study advice only when asked. Remember the conversation. At most 110 words. Never say online AI is unavailable."; hordeSystem = wandaLangInstruction() + hordeSystem;
+        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Answer exactly what was asked, first and directly: greetings and small talk get a brief warm reply with no lecture; study advice only when asked. Remember the conversation. At most 70 words. Only the asked answer, nothing extra. Never say online AI is unavailable."; hordeSystem = wandaLangInstruction() + hordeSystem;
         var hist = wandaHistory.slice(-4).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
         var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
@@ -6131,10 +6131,7 @@
         text = String(text || "").trim().slice(0, 1000);
         if (!text || wandaBusy) return;
         var nowMs = Date.now();
-        if (nowMs - wandaLastSendAt < 1500) {
-          wandaAddMessage("bot", "<p>Ek pal rukho boss, main pichhla jawab taiyaar kar rahi hu. Phir bhej dena.</p>");
-          return;
-        }
+        if (nowMs - wandaLastSendAt < 1500) return; /* dohra tap: extra reply nahi */
         wandaLastSendAt = nowMs;
         var input = $("#wanda-input");
         input.value = "";
@@ -6166,7 +6163,7 @@
             if (!wandaReplyAcceptable(reply)) {
               var goodLocal = wandaLocalAnswer(text);
               if (goodLocal) {
-                wandaAddMessage("bot", goodLocal.html + '<span class="wanda-small">' + wandaAiFallbackNotice(new Error("online reply quality")) + '</span>');
+                wandaAddMessage("bot", goodLocal.html);
                 wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());
                 wandaHistory.push({ role: "user", content: text });
                 wandaSetBusy(false);
@@ -6182,7 +6179,7 @@
           }).catch(function (err) {
             wandaTypingOff();
             var fb = wandaLocalAnswer(text) || wandaSiteSearchAnswer(text);
-            wandaAddMessage("bot", fb.html + '<span class="wanda-small">' + wandaAiFallbackNotice(err) + '</span>');
+            wandaAddMessage("bot", fb.html);
             wandaSetSuggestions(fb.suggestions);
             wandaHistory.push({ role: "user", content: text });
             wandaSetBusy(false);
@@ -6194,7 +6191,7 @@
           wandaTypingOff();
           var offLocal = wandaLocalAnswer(text);
           var fb = offLocal || wandaSiteSearchAnswer(text);
-          wandaAddMessage("bot", fb.html + (wandaFallbackNoticeShown ? '' : (wandaFallbackNoticeShown = true, wandaFallbackSpan())));
+          wandaAddMessage("bot", fb.html);
           wandaSetSuggestions(fb.suggestions);
           wandaHistory.push({ role: "user", content: text });
           wandaSetBusy(false);
@@ -6284,10 +6281,8 @@
         if (langSel) {
           try { langSel.value = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || "hinglish"; } catch (e) {} langSel.dataset.synced = "1";
           langSel.addEventListener("change", function () {
-            try { localStorage.setItem("df-wanda-lang", langSel.value); } catch (e) {}
             wandaHistory = [];
-            var l = langSel.value;
-            wandaAddMessage("bot", "<p>" + (l === "english" ? "Done — now I'll reply in English. How are you?" : l === "hindi" ? "हो गया — अब मैं हिंदी में जवाब दूँगी। आप कैसे हैं?" : "Ho gaya — ab main Hinglish me jawab dungi. Tum kaise ho?") + "</p>");
+            if (window.__dfSetLang) window.__dfSetLang(langSel.value);
             wandaSetSuggestions(wandaDefaultSuggestions());
           });
         }
@@ -6674,24 +6669,32 @@
           } else { say(why + " Naya sum diya hai. (" + fails + "/3)"); newSum(); }
           return false;
         }
+        var passed = false;
         function check() {
+          if (passed) return true;
           if (lockSeconds() > 0) { say("Ruko, " + lockSeconds() + " second baki hain."); return false; }
           if (!tick || !tick.checked) { say("Pehle \u201cI am not a robot\u201d par tick karo."); if (tick) tick.focus(); return false; }
-          if (Date.now() - issuedAt < 350) { say("Ek pal ruk kar phir dabao — jawab wahi rahega."); return false; }
           var want = minus ? a - b : a + b;
-          if (!sum || Number(sum.value) !== want) return fail("Sum ka jawab galat hai.");
-          fails = 0; say("Jaanch poori — swagat hai! ✅");
+          if (!sum || sum.value === "" || Number(sum.value) !== want) return fail("Sum ka jawab galat hai.");
+          fails = 0; passed = true; say("Jaanch poori — swagat hai! ✅");
           return true;
         }
         if (ids.verify) { var v = $(ids.verify); if (v) v.addEventListener("click", function () { if (check() && onPass) onPass(); }); }
-        if (sum && onPass) sum.addEventListener("input", function () {
+        function tryAuto() {
           var want = minus ? a - b : a + b;
-          if (tick && tick.checked && Number(sum.value) === want && Date.now() - issuedAt >= 350) {
-            if (check()) onPass();
+          if (tick && tick.checked && sum && sum.value !== "" && Number(sum.value) === want) {
+            if (check() && onPass) onPass();
+            return true;
           }
-        });
-        newSum();
-        return { check: check, arm: function () { newSum(); say(""); } };
+          return false;
+        }
+        if (sum) sum.addEventListener("input", tryAuto);
+        if (tick) tick.addEventListener("change", tryAuto);
+        /* Pehla sum wahi jo page par dikh raha hai (3 + 4) — pehli koshish me hi kaam kare.
+           arm() par bhi chal raha sahi jawab dobara nahi maanga jayega. */
+        if (label) label.textContent = "Sum: 3 + 4 = ?";
+        issuedAt = Date.now();
+        return { check: check, arm: function () { if (!passed) { say(""); } } };
       }
       window.__dfMakeBotChecker = makeBotChecker;
 
@@ -6776,6 +6779,79 @@
         });
       }
 
+      /* Ek hi bhasha har jagah: Welcome chunav, Wanda aur site ke mukhya shabd
+         teeno ek saath badalte hain. English chuna to English, भाषा chuna to
+         Devanagari, Hinglish chuna to Hinglish — aadha-adhura nahi. */
+      var DF_I18N = {
+        english: {
+          nav: { learn: "Learn", practice: "Practice", career: "Career", refreshment: "Refreshment", plans: "Plans", "ai-helper": "AI Helper", news: "News", hackathon: "Hackathon", help: "Help & Feedback" },
+          signin: "Sign in", download: "⬇ Download app", explore: "Explore Now",
+          welcomeNote: "Tick the box and solve the small sum, then press Explore Now — straight inside, no second screen.",
+          botNote: "This check stops casual bots. Real security comes from Firebase App Check and rules — honestly.",
+          heroPill: "Flagship: Field Lab + Career Pathway",
+          heroLead: "A practical engineering and career platform for college students, fresh graduates and early-career engineers. Start with a real Field Lab problem, follow a Career Pathway, and build work you can show.",
+          startField: "Start with Field Lab", seePath: "See Career Pathway",
+          wandaOnline: "Chat normally with online AI", wandaVoice: "Wanda's voice",
+          langLabel: "Language / भाषा", madeBy: "Made by an engineer, for engineers"
+        },
+        hindi: {
+          nav: { learn: "सीखें", practice: "अभ्यास", career: "करियर", refreshment: "मन-शांति", plans: "योजनाएँ", "ai-helper": "AI सहायक", news: "ख़बरें", hackathon: "हैकाथॉन", help: "मदद और सुझाव" },
+          signin: "साइन इन", download: "⬇ ऐप डाउनलोड करें", explore: "अभी शुरू करें",
+          welcomeNote: "टिक कीजिए और छोटा-सा जोड़ हल करके शुरू कीजिए — सीधे अंदर, कोई दूसरा पर्दा नहीं।",
+          botNote: "यह जाँच साधारण बॉट रोकती है। असली सुरक्षा Firebase App Check और नियमों से आती है — ईमानदारी से।",
+          heroPill: "मुख्य: Field Lab + Career Pathway",
+          heroLead: "कॉलेज के छात्रों, नए स्नातकों और शुरुआती इंजीनियरों के लिए व्यावहारिक इंजीनियरिंग और करियर मंच। असली Field Lab समस्या से शुरू कीजिए, Career Pathway अपनाइए, और दिखाने लायक काम बनाइए।",
+          startField: "Field Lab से शुरू करें", seePath: "Career Pathway देखें",
+          wandaOnline: "ऑनलाइन AI से सामान्य बातचीत", wandaVoice: "Wanda की आवाज़",
+          langLabel: "Language / भाषा", madeBy: "इंजीनियर ने इंजीनियर के लिए बनाया है"
+        },
+        hinglish: {
+          nav: { learn: "Learn", practice: "Practice", career: "Career", refreshment: "Refreshment", plans: "Plans", "ai-helper": "AI Helper", news: "News", hackathon: "Hackathon", help: "Help & Feedback" },
+          signin: "Sign in", download: "⬇ Download app", explore: "Explore Now",
+          welcomeNote: "Tick aur chhota sa sum karke Explore Now dabao — seedha andar, koi dusra parda nahi.",
+          botNote: "Ye jaanch casual bots ko rokti hai. Asal suraksha Firebase App Check aur rules se aati hai — imaandari se.",
+          heroPill: "Flagship: Field Lab + Career Pathway",
+          heroLead: "A practical engineering and career platform for college students, fresh graduates and early-career engineers. Start with a real Field Lab problem, follow a Career Pathway, and build work you can show.",
+          startField: "Start with Field Lab", seePath: "See Career Pathway",
+          wandaOnline: "Online AI se normal chat", wandaVoice: "Wanda ki awaaz",
+          langLabel: "Language / भाषा", madeBy: "Engineer ne engineer ke liye banaya hai"
+        }
+      };
+      function dfApplySiteLang(lang) {
+        var t = DF_I18N[lang] || DF_I18N.hinglish;
+        document.documentElement.lang = lang === "hindi" ? "hi" : "en";
+        document.querySelectorAll("[data-nav-group]").forEach(function (a) {
+          var k = a.getAttribute("data-nav-group");
+          if (t.nav[k]) a.textContent = t.nav[k];
+        });
+        var set = function (sel, txt) { var el = document.querySelector(sel); if (el && txt) el.textContent = txt; };
+        set("#signin-open", t.signin);
+        set(".download-btn", t.download);
+        set("#welcome-bot-verify", t.explore);
+        set(".hero-pill", t.heroPill);
+        set(".hero-lead", t.heroLead);
+        set("#lang-select-label", t.langLabel);
+        set("#wanda-lang-label", t.langLabel);
+        var note = document.querySelector("#welcome-single .subnote");
+        if (note) note.textContent = t.welcomeNote;
+        var botNote = document.querySelector("#welcome-bot .subnote");
+        if (botNote) botNote.textContent = t.botNote;
+        var acts = document.querySelectorAll(".hero-actions > a");
+        if (acts[0]) acts[0].textContent = t.startField;
+        if (acts[1]) acts[1].textContent = t.seePath;
+        var foot = document.querySelectorAll(".wanda-foot label");
+        if (foot[0] && foot[0].lastChild) foot[0].lastChild.textContent = " " + t.wandaOnline;
+        if (foot[1] && foot[1].lastChild) foot[1].lastChild.textContent = " " + t.wandaVoice;
+      }
+      window.__dfSetLang = function (lang) {
+        if (lang !== "english" && lang !== "hindi" && lang !== "hinglish") lang = "hinglish";
+        try { localStorage.setItem("df-lang", lang); localStorage.setItem("df-wanda-lang", lang); } catch (e) {}
+        var a = document.getElementById("lang-select"); if (a) a.value = lang;
+        var b = document.getElementById("wanda-lang"); if (b) { b.value = lang; b.dataset.synced = "1"; }
+        dfApplySiteLang(lang);
+        if (window.__dfAvatarRender) window.__dfAvatarRender();
+      };
+
       function initAvatarGreeting() {
         var greetings = {
           hinglish: "DataForge me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.",
@@ -6784,13 +6860,11 @@
         };
         var sel = $("#lang-select");
         if (!sel) return;
-        try { sel.value = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
-        function apply() {
-          $("#avatar-greeting").textContent = greetings[sel.value] || greetings.hinglish;
-          try { localStorage.setItem("df-lang", sel.value); } catch (e) {}
-        }
-        sel.addEventListener("change", function () { apply(); if (window.__dfAvatarRender) window.__dfAvatarRender(); });
-        apply();
+        var saved = "hinglish";
+        try { saved = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
+        sel.addEventListener("change", function () { window.__dfSetLang(sel.value); });
+        window.__dfSetLang(saved);
+        $("#avatar-greeting").textContent = greetings[saved] || greetings.hinglish;
       }
 
       function timeGreeting(lang, who) {
@@ -7046,9 +7120,10 @@
       e.hidden = !msg; e.textContent = msg || "";
     }
     let botPassed = false;
+    try { botPassed = sessionStorage.getItem("df-bot-passed") === "1"; } catch (e) {}
     function botOk() {
       if (botPassed) return true;
-      if (botChecker.check()) { botPassed = true; return true; }
+      if (botChecker.check()) { botPassed = true; try { sessionStorage.setItem("df-bot-passed", "1"); } catch (e) {} return true; }
       showError("Pehle upar \u201cI am not a robot\u201d tick karo aur sum ka jawab likho — phir sign in hoga.");
       const t = $id("auth-bot-tick"); if (t) t.focus();
       return false;
@@ -7213,6 +7288,10 @@
       };
       googleAction = async () => {
         if (googleBtn.disabled) return;
+        /* Phone par popup aksar ruk jata hai — wahan seedha Google page wala
+           raasta (redirect) pehli baar me hi chalega, dusra click nahi lagega. */
+        const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        if (isTouch) { await redirectAction(); return; }
         googleBtn.disabled = true; googleLabel.textContent = "Google khul raha hai...";
         $id("auth-google-redirect").hidden = true;
         try {
@@ -7222,8 +7301,13 @@
           await finishLogin(cred.user);
         } catch (err) {
           const c = (err && err.code) || "";
+          if (c.includes("popup-blocked")) {
+            googleBtn.disabled = false;
+            await redirectAction();
+            return;
+          }
           showError(hindiError(err));
-          if (c.includes("popup-blocked") || c.includes("popup-closed") || c.includes("cancelled-popup")) {
+          if (c.includes("popup-closed") || c.includes("cancelled-popup")) {
             $id("auth-google-redirect").hidden = false;
           }
         } finally {

@@ -49,9 +49,11 @@ profile, activity, owner jaanch sab isme hai.
 ## 5. App Check — abhi enforce mat karo
 
 Cloud Firestore App Check abhi **Unenforce** hi rakho. Pehle 100% request
-unverified thi, enforce karne se data ruk gaya tha. Jab console ke App
-Check metrics me verified request dikhne lagein, tabhi Enforce karna.
-Tab tak Firestore rules hi asal suraksha hain.
+unverified thi, enforce karne se data ruk gaya tha. Release app me ab koi
+App Check provider nahi lagta, kyunki apanjikrit reCAPTCHA provider
+"Firebase token invalid" de raha tha. Play Store par jaane ke baad Play
+Integrity register karke, console me verified request dikhne par hi
+Enforce karna. Tab tak Firestore rules hi asal suraksha hain.
 
 ## 6. Test checklist (config bharne ke baad)
 
