@@ -1,6 +1,6 @@
-# Contributing to DataForge
+# Contributing to DhiTekhne
 
-Thank you for your interest in contributing to **DataForge**! Whether you are adding new Data Science lessons, GATE CS/DA practice questions, LeetCode/HackerRank drills, or improving Jetpack Compose layouts, your contributions are welcome.
+Thank you for your interest in contributing to **DhiTekhne**! Whether you are adding new Data Science lessons, GATE CS/DA practice questions, LeetCode/HackerRank drills, or improving Jetpack Compose layouts, your contributions are welcome.
 
 ## How to Contribute
 

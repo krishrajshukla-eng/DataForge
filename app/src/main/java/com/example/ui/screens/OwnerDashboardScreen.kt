@@ -359,7 +359,7 @@ fun OwnerDashboardScreen(
                                 )
                             }
                             Text(
-                                text = "DataForge Root ($uniqueVisitors users • ${activities.size} events • $activeThreads research threads)",
+                                text = "DhiTekhne Root ($uniqueVisitors users • ${activities.size} events • $activeThreads research threads)",
                                 style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
                                 color = TrackDsAccent
                             )

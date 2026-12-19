@@ -38,7 +38,7 @@ async function fetchNews() {
   const items = [];
   await Promise.all(FEEDS.map(async ([cat, source, url]) => {
     try {
-      const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 DataForge" }, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 DhiTekhne" }, signal: AbortSignal.timeout(15000) });
       if (!res.ok) { console.warn("feed failed", source, res.status); return; }
       const xml = await res.text();
       const blocks = xml.split(/<item[\s>]/).slice(1, 16);

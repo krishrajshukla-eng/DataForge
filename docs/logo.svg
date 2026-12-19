@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DhiTekhne logo">
+  <title>DhiTekhne — Dhi (buddhi) + Techne (kala aur kaushal)</title>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#22c55e"/><stop offset=".45" stop-color="#0ea5e9"/>
@@ -6,8 +7,16 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#0b1220"/>
-  <path d="M14 12h14c11 0 18 8 18 20S39 52 28 52H14z" fill="url(#g)"/>
-  <path d="M22 20v24h5c7 0 11-5 11-12S34 20 27 20z" fill="#0b1220"/>
-  <path d="M34 20h16v7H41v5h8v7h-8v13h-7z" fill="#f97316"/>
-  <circle cx="50" cy="14" r="3" fill="#22c55e"/>
+  <!-- D = Dhi (Sanskrit: buddhi) -->
+  <path d="M12 12h13c10 0 17 8 17 20S35 52 25 52H12z" fill="url(#g)"/>
+  <path d="M20 20v24h4c6 0 10-5 10-12S30 20 24 20z" fill="#0b1220"/>
+  <!-- T = Techne (Greek: kala aur kaushal) -->
+  <path d="M36 18h20v7h-6.5v27h-7V25H36z" fill="#f97316"/>
+  <!-- Lumiere ka bindu: roshni ki taraf -->
+  <circle cx="53" cy="11" r="3" fill="#facc15"/>
+  <!-- Marg: raaste ki bindiyaan -->
+  <circle cx="18" cy="57" r="1.8" fill="#22c55e"/>
+  <circle cx="27" cy="57" r="1.8" fill="#0ea5e9"/>
+  <circle cx="36" cy="57" r="1.8" fill="#c0c7d1"/>
+  <circle cx="45" cy="57" r="1.8" fill="#f97316"/>
 </svg>

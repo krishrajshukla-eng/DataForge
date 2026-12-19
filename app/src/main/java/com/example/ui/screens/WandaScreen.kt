@@ -334,7 +334,7 @@ fun WandaScreen(
                                 )
                             )
                             Text(
-                                text = "Aapki DataForge sathi",
+                                text = "Aapki DhiTekhne sathi",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

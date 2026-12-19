@@ -1,4 +1,4 @@
-# DataForge Startup Documents
+# DhiTekhne Startup Documents
 
 Saral bhasha me, koi nakli aankda nahi. Ye documents 18 December 2026 ko bane.
 Deadline lakshya: 1 January 2027 se pehle code wala kaam taiyaar.
@@ -15,5 +15,5 @@ Deadline lakshya: 1 January 2027 se pehle code wala kaam taiyaar.
 - Retention saabit hone se pehle ads par paisa nahi.
 - Job placement ya guaranteed career ka vaada kabhi nahi.
 - Premium value saabit kiye bina subscription ka dabav nahi; core learning free.
-- DataForge ko "AI platform" keh kar nahi bechenge; asal taakat structured learning hai, Wanda sahayak hai.
+- DhiTekhne ko "AI platform" keh kar nahi bechenge; asal taakat structured learning hai, Wanda sahayak hai.
 - Website traffic ko product-market fit nahi samjhenge; asal saboot dohraane wale user aur unki progress hai.

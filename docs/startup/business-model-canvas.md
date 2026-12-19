@@ -1,6 +1,6 @@
-# Business Model Canvas — DataForge
+# Business Model Canvas — DhiTekhne
 
-**Positioning:** DataForge — From Learning to Engineering. Practical engineering aur career development platform jahan student concepts seekhte hain, asal problems solve karte hain, projects banate hain aur apni skill dikhate hain.
+**Positioning:** DhiTekhne — From Learning to Engineering. Practical engineering aur career development platform jahan student concepts seekhte hain, asal problems solve karte hain, projects banate hain aur apni skill dikhate hain.
 **Audience pehle:** college students, fresh graduates, early-career professionals.
 
 | Hissa | Baat |

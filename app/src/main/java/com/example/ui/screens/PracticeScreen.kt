@@ -101,7 +101,7 @@ private fun platformAccentColor(platform: ProblemPlatform): Color = when (platfo
     ProblemPlatform.CODECHEF -> Color(0xFFB85C38)
     ProblemPlatform.INTERVIEWBIT -> Color(0xFF2E7D6B)
     ProblemPlatform.KAGGLE -> Color(0xFF7A5C7E)
-    ProblemPlatform.DATAFORGE -> TrackDsAccent
+    ProblemPlatform.DHITEKHNE -> TrackDsAccent
 }
 
 @Composable
