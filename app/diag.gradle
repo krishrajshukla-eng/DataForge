@@ -1,0 +1,42 @@
+// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
+def diagHome = gradle.gradleUserHomeDir
+def diagSrcDir = file("src/main/java")
+tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
+    doFirst {
+        try {
+            def compilerJar = null
+            new File(diagHome, "caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable").eachFileRecurse { f ->
+                if (compilerJar == null && f.name.endsWith(".jar")) compilerJar = f
+            }
+            if (compilerJar != null) {
+                def cp = (libraries.files + inputs.files.files).collect { it.absolutePath }.join(":")
+                def srcs = []
+                diagSrcDir.eachFileRecurse { f -> if (f.name.endsWith(".kt")) srcs << f.absolutePath }
+                def loaderJars = [compilerJar.toURI().toURL()]
+                ["org.jetbrains.kotlin", "org.jetbrains.kotlinx"].each { grp ->
+                    new File(diagHome, "caches/modules-2/files-2.1/" + grp).eachFileRecurse { f ->
+                        if (f.name.endsWith(".jar")) loaderJars << f.toURI().toURL()
+                    }
+                }
+                def loader = new URLClassLoader(loaderJars as URL[], getClass().classLoader)
+                def compilerClass = Class.forName("org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", true, loader)
+                def compiler = compilerClass.getDeclaredConstructor().newInstance()
+                def out = new ByteArrayOutputStream()
+                def printStream = new PrintStream(out, true, "UTF-8")
+                def args = (["-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11"] + srcs) as String[]
+                def result = compiler.exec(printStream, args)
+                printStream.flush()
+                def shown = 0
+                out.toString("UTF-8").readLines().each { line ->
+                    if ((line.contains("error:") || line.contains("exception:")) && shown < 8) {
+                        println("::error::DIAG " + line.replace("%", "%25").take(420))
+                        shown++
+                    }
+                }
+                println("::error::DIAG result=" + result + " shown=" + shown)
+            }
+        } catch (Exception e) {
+            println("::error::DIAG exception " + e.class.simpleName + " " + String.valueOf(e.message).take(300))
+        }
+    }
+}
