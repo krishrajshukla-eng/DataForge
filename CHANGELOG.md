@@ -4,6 +4,10 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.9] - 2026-12-19
+
+- **Apna payment interface + Razorpay DEMO (web + app)**: coupon ke baad plan aur bhugtan ka tareeka chuno — keemat, chhoot aur kul rakam saaf dikhti hai. UPI asal hai. Card/Netbanking abhi saaf likha Razorpay DEMO hai: asal paisa nahi lagega, card jaankari yahan kabhi nahi li jati, demo se Premium sakriya nahi hota aur nakli purchase asal nahi dikhai jati. Purchase ki poori jaankari (plan, keemat, coupon, chhoot, kul rakam, tareeka, transaction ID) owner ko email karne ka button hai; asal purchase owner kataar me bhi dikhti hai. Asal card/netbanking aur apne aap email notification Razorpay account + webhook judne ke baad hoga.
+
 ## [1.9.8] - 2026-12-19
 
 - **App interface video jaisa**: neela-narangi rang, safed background, gol card, har section ki rang-birangi tile aur neeli gradient patti. Asal kaam, login, premium aur bhasha waisa hi.

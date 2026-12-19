@@ -1589,6 +1589,14 @@ private fun PlansSection(
     var couponMessage by rememberSaveable { mutableStateOf("") }
     val premiumAmount = if (couponApplied) 149 else 199
     val proAmount = if (couponApplied) 399 else 499
+    // Apna payment interface: coupon ke baad plan + tareeka chuno.
+    // UPI asal hai; Card/Netbanking Razorpay DEMO hai — asal paisa nahi
+    // lagega, card jaankari yahan kabhi nahi li jati, demo se Premium
+    // sakriya nahi hota.
+    var checkoutPlan by rememberSaveable { mutableStateOf("Premium") }
+    var checkoutMethod by rememberSaveable { mutableStateOf("UPI") }
+    var showRazorpayDemo by rememberSaveable { mutableStateOf(false) }
+    var demoMessage by rememberSaveable { mutableStateOf("") }
     fun openUpi(amount: Int, planName: String) {
         payPlan = planName
         val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DhiTekhne%20" + planName.substringBefore(" "))
@@ -1678,6 +1686,97 @@ private fun PlansSection(
                 }
                 if (couponMessage.isNotBlank()) {
                     Text(tr(couponMessage), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(tr("Apna payment interface — coupon ke baad yahan se bhugtan chuno"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    tr("UPI asal hai. Card aur Netbanking abhi Razorpay DEMO hai — asal paisa nahi lagega, card ki jaankari yahan kabhi mat likho, aur demo se Premium sakriya nahi hoga."),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(tr("Plan chuno"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("Premium", "Pro").forEach { plan ->
+                        if (checkoutPlan == plan) {
+                            Button(onClick = { checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
+                        } else {
+                            OutlinedButton(onClick = { checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
+                        }
+                    }
+                }
+                Text(tr("Bhugtan ka tareeka"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                listOf("UPI (asal)" to "UPI", "Card — Razorpay DEMO" to "CARD", "Netbanking — Razorpay DEMO" to "NETBANKING").forEach { (label, value) ->
+                    if (checkoutMethod == value) {
+                        Button(onClick = { checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
+                    } else {
+                        OutlinedButton(onClick = { checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
+                    }
+                }
+                val listPrice = if (checkoutPlan == "Pro") 499 else 199
+                val discount = if (couponApplied) (if (checkoutPlan == "Pro") 100 else 50) else 0
+                val total = listPrice - discount
+                Text(
+                    tr(checkoutPlan + ": keemat ₹" + listPrice + " − chhoot ₹" + discount + " = kul ₹" + total),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Button(onClick = {
+                    if (checkoutMethod == "UPI") {
+                        openUpi(total, checkoutPlan + " ₹" + total)
+                    } else {
+                        showRazorpayDemo = true
+                        demoMessage = ""
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Bhugtan karo")) }
+                OutlinedButton(onClick = {
+                    val subject = Uri.encode("DhiTekhne purchase jaankari — " + checkoutPlan + " ₹" + total + if (checkoutMethod == "UPI") "" else " (DEMO)")
+                    val bodyText = Uri.encode(
+                        "Namaste,\n\nDhiTekhne purchase ki poori jaankari:\nPlan: " + checkoutPlan +
+                        "\nKeemat: ₹" + listPrice +
+                        "\nCoupon: " + (if (couponApplied) "DEMOVIDEO" else "koi nahi") +
+                        "\nChhoot: ₹" + discount +
+                        "\nKul rakam: ₹" + total +
+                        "\nBhugtan ka tareeka: " + checkoutMethod + (if (checkoutMethod == "UPI") " (asal)" else " (Razorpay DEMO — asal paisa nahi laga, ye asal purchase nahi hai)") +
+                        "\nTransaction ID: " + payTxn.trim() +
+                        "\nMera email: " + payEmail.trim() +
+                        "\n\nDhanyavaad."
+                    )
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:krishrajshukla@gmail.com?subject=" + subject + "&body=" + bodyText)))
+                    } catch (e: Exception) {
+                        Toast.makeText(context, tr("No email app found. Please contact us via Help & Feedback."), Toast.LENGTH_LONG).show()
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Purchase ki jaankari owner ko email karo")) }
+                if (showRazorpayDemo) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(tr("RAZORPAY DEMO — asal bhugtan nahi hai"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(
+                                tr("DEMO: " + checkoutPlan + " ₹" + listPrice + " − chhoot ₹" + discount + " = ₹" + total + " · " + checkoutMethod),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Button(onClick = {
+                                demoMessage = "DEMO safal dikhaya gaya — ye asal purchase nahi hai, paisa nahi kata aur Premium sakriya nahi hua."
+                            }, modifier = Modifier.fillMaxWidth()) { Text(tr("DEMO bhugtan safal dikhao")) }
+                            OutlinedButton(onClick = { showRazorpayDemo = false }, modifier = Modifier.fillMaxWidth()) { Text(tr("Band karo")) }
+                            if (demoMessage.isNotBlank()) {
+                                Text(tr(demoMessage), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
                 }
             }
         }

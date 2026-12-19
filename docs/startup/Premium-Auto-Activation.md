@@ -44,3 +44,7 @@ Worker signature jaanch karke entitlement ko `active` karega — tab owner
 ke bina, jaanch ke saath, poora mahina turant sakriya hoga. Worker ka
 khaka `worker/` me hai; gateway account aur secret owner khud dalega,
 kabhi chat/repo me nahi.
+
+## Payment interface aur Razorpay demo (2026-12-19)
+
+Web + app me apna payment interface hai: coupon pehle, phir plan aur tareeka (UPI asal; Card/Netbanking Razorpay DEMO, saaf likha). Demo me asal paisa nahi lagta, card jaankari kabhi nahi li jati, Premium sakriya nahi hota. Purchase ki poori jaankari owner (krishrajshukla@gmail.com) ko email karne ka button hai aur asal purchase owner kataar me dikhti hai. Apne aap email notification ke liye Razorpay webhook + email service (Worker deploy) chahiye — bina uske auto-email ka jhootha daava nahi.
