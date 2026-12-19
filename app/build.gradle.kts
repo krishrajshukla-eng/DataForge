@@ -146,9 +146,3 @@ dependencies {
   // "ksp"(libs.androidx.room.compiler)
   // "ksp"(libs.moshi.kotlin.codegen)
 }
-
-// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-android.sourceSets.getByName("main").kotlin.exclude(
-    "**/EnDict0.kt", "**/EnDict1.kt", "**/HiDict0.kt", "**/HiDict1.kt",
-    "**/HiDict2.kt", "**/HiDict3.kt", "**/HiDict4.kt", "**/HiDict5.kt"
-)
