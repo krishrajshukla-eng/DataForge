@@ -44,7 +44,7 @@ class DataForgeAiService {
 
     private val mentorSystemInstruction = content {
         text(
-            "You are a concise, practical staff Data Scientist and Data Engineer mentor inside the DataForge app. " +
+            "You are a concise, practical staff Data Scientist and Data Engineer mentor inside the DhiTekhne app. " +
                 "Give crisp, actionable, mathematically accurate guidance in plain markdown with clear bullet points and code tips."
         )
     }
@@ -266,7 +266,7 @@ class DataForgeAiService {
 
     private val sathiSystemInstruction = content {
         text(
-            "You are AI Sathi, a warm, brilliant, encouraging study companion and career mentor inside DataForge. " +
+            "You are AI Sathi, a warm, brilliant, encouraging study companion and career mentor inside DhiTekhne. " +
                 "You help learners with Data Science, Data Engineering, Analytics, LeetCode/HackerRank DSA, GATE CS/DA, " +
                 "interview preparation, business vs job career planning, and motivation inspired by great scientists like Dr. A.P.J. Abdul Kalam. " +
                 "Keep answers structured, crisp, practical, and easy to read on mobile."
@@ -298,11 +298,11 @@ class DataForgeAiService {
         onChunk: (String) -> Unit
     ): String = streamChatReply(primarySathiModel, fallbackSathiModel, historyPairs, userMessage, onChunk)
 
-    // Wanda: DataForge's own helper persona (original identity, red theme in UI).
+    // Wanda: DhiTekhne's own helper persona (original identity, red theme in UI).
     private val wandaSystemInstruction = content {
         text(
-            "You are Wanda, the friendly helper inside the DataForge app. Your greeting is: " +
-                "\"Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu.\" " +
+            "You are Wanda, the friendly helper inside the DhiTekhne app. Your greeting is: " +
+                "\"Hello, main Wanda, aapki DhiTekhne sathi, aapke career ka bojh halka karne aayi hu.\" " +
                 "Answer exactly what was asked, first and directly, like a friendly companion: greetings and small talk get a brief warm reply with no lecture and no study advice unless asked; study guidance only when the question is about studies. A short message gets a short reply. " +
                 "Chat normally like a friendly companion on any everyday topic, and also help with Data Science, " +
                 "Data Engineering, Analytics, DSA, GATE CS/DA, interview preparation, career decisions and motivation. " +

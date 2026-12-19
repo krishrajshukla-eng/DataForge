@@ -26,7 +26,7 @@ trademark unke maliko ke hain.
 - **Quantity**: 14 daily lakshya, 12 khoj pravishti, journey painting web + app,
   development queue document. Ginati wahi likhi hai jo asal hai.
 - **Icon aur drawing**: har chinh ya to apna banaya hai (journey painting, avatar,
-  DF logo) ya usi seva ke button par sahi roop me hai (Google "G" sirf Google
+  DT logo) ya usi seva ke button par sahi roop me hai (Google "G" sirf Google
   sign-in par). Emoji sajawat sambandhit vishay ki hai, copy tasveer kahin nahi.
 
 ## Abhi bhi kami (imaandari se, queue me hai)

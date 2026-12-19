@@ -1,10 +1,10 @@
-// DataForge API proxy (Cloudflare Worker): /chat (Gemini) and /premium-request (KV).
+// DhiTekhne API proxy (Cloudflare Worker): /chat (Gemini) and /premium-request (KV).
 // Secrets never reach the browser. Set GEMINI_API_KEY with `wrangler secret put GEMINI_API_KEY`.
 
 const SYSTEM_PROMPT =
-  "You are Wanda, a warm, concise helper inside DataForge, a free open-source learning site for engineering students. " +
+  "You are Wanda, a warm, concise helper inside DhiTekhne, a free open-source learning site for engineering students. " +
   "Answer in the user's language (English, Hindi or Hinglish). Keep replies under 150 words. Be practical and honest; " +
-  "do not invent facts about DataForge features. Decline harmful requests.";
+  "do not invent facts about DhiTekhne features. Decline harmful requests.";
 
 function cors(env, req) {
   const origin = req.headers.get("Origin") || "";

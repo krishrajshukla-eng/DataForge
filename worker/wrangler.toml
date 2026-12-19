@@ -1,4 +1,4 @@
-name = "dataforge-api"
+name = "dhitekhne-api"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
@@ -6,7 +6,7 @@ compatibility_date = "2025-01-01"
 ALLOWED_ORIGINS = "https://krishrajshukla-eng.github.io"
 GEMINI_MODEL = "gemini-2.5-flash"
 
-# Create with: npx wrangler kv namespace create DATAFORGE_KV   -> paste the id below
+# Create with: npx wrangler kv namespace create DHITEKHNE_KV   -> paste the id below
 [[kv_namespaces]]
 binding = "KV"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"

@@ -10,11 +10,11 @@ package com.example.data.ai
 object WandaLocalKnowledge {
 
     const val GREETING =
-        "Hello, main Wanda, aapki DataForge sathi, aapke career ka bojh halka karne aayi hu."
+        "Hello, main Wanda, aapki DhiTekhne sathi, aapke career ka bojh halka karne aayi hu."
 
     fun greeting(lang: String): String = when (lang) {
-        "english" -> "Hello, I'm Wanda, your DataForge helper. How are you doing today?"
-        "hindi" -> "नमस्ते, मैं Wanda हूँ, आपकी DataForge साथी। आप कैसे हैं आज?"
+        "english" -> "Hello, I'm Wanda, your DhiTekhne helper. How are you doing today?"
+        "hindi" -> "नमस्ते, मैं Wanda हूँ, आपकी DhiTekhne साथी। आप कैसे हैं आज?"
         else -> GREETING
     }
 
@@ -39,9 +39,9 @@ object WandaLocalKnowledge {
             q.length < 40 && containsAny(q, "bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
                 pick("See you soon. Take care!", "फिर मिलेंगे। अपना ख्याल रखिए!", "Phir milenge. Apna khayal rakhna!")
             containsAny(q, "who are you", "your name", "tum kaun ho", "tumhara naam", "तुम कौन हो", "तुम्हारा नाम") ->
-                pick("I'm Wanda, your DataForge helper. Ask me anything — studies, career, or just a chat.",
-                    "मैं Wanda हूँ, आपकी DataForge साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।",
-                    "Main Wanda hu, aapki DataForge sahayak. Kuch bhi poochhiye — padhai, career, ya samanya baatcheet.")
+                pick("I'm Wanda, your DhiTekhne helper. Ask me anything — studies, career, or just a chat.",
+                    "मैं Wanda हूँ, आपकी DhiTekhne साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।",
+                    "Main Wanda hu, aapki DhiTekhne sahayak. Kuch bhi poochhiye — padhai, career, ya samanya baatcheet.")
             q.length < 50 && containsAny(q, "joke", "hasao", "चुटकुला", "हंसाओ") ->
                 pick("Why did the developer go broke? He used up all his cache!",
                     "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!",
@@ -58,6 +58,12 @@ object WandaLocalKnowledge {
         if (lang == "english") return englishAnswer(q)
         if (lang == "hindi") return hindiAnswer(q)
         return when {
+            containsAny(q, "dhitekhne", "naam ka matlab", "naam kyu", "name meaning", "kaizen", "lumiere", "lumière") ->
+                "DhiTekhne naam paanch bhasha ki kahani hai: Sanskrit Dhi matlab buddhi, Greek Techne matlab " +
+                    "kala aur kaushal, Hindi Marg matlab raasta, Japanese Kaizen matlab roz thoda sudhaar — " +
+                    "isiliye app me Aaj ka lakshya hai — aur French Lumière matlab roshni, jo logo ke roshni " +
+                    "bindu aur meri madad me dikhti hai. Buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho."
+
             containsAny(q, "roadmap", "shuru", "start", "kaise seekhu", "plan") ->
                 "Chhota plan rakho: pehle ek track chuno (Data Science, Data Engineering ya Analyst), " +
                     "phir roz ek topic aur ek coding problem. Home screen ke Roadmap section me " +
@@ -65,7 +71,7 @@ object WandaLocalKnowledge {
 
             containsAny(q, "gate") ->
                 "GATE ke liye teen cheezein: concepts saaf, purane sawaal (PYQ) roz, aur har hafte ek mock test. " +
-                    "DataForge ke Practice section me GATE drills milenge. Galtiyon ki copy banao, wahi sabse tez teacher hai."
+                    "DhiTekhne ke Practice section me GATE drills milenge. Galtiyon ki copy banao, wahi sabse tez teacher hai."
 
             containsAny(q, "dsa", "leetcode", "coding", "problem") ->
                 "DSA ka sahi tareeka: pehle array aur string, phir two-pointer aur sliding window, " +
@@ -81,7 +87,7 @@ object WandaLocalKnowledge {
                     "Main yahin hu, bojh baant lo."
 
             containsAny(q, "download", "app", "install") ->
-                "DataForge app ka naya version hamesha GitHub Releases se milta hai. " +
+                "DhiTekhne app ka naya version hamesha GitHub Releases se milta hai. " +
                     "Purani debug app ho to ek baar uninstall karke nayi lagana, phir update aaram se lagega."
 
             containsAny(q, "sign in", "login", "account") ->
@@ -128,6 +134,7 @@ object WandaLocalKnowledge {
     }
 
     private fun englishAnswer(q: String): String = when {
+        containsAny(q, "dhitekhne", "name meaning", "kaizen", "lumiere", "lumière") -> "DhiTekhne carries five languages: Sanskrit Dhi (wisdom), Greek Techne (craft and skill), Hindi Marg (the path), Japanese Kaizen (small daily improvement — that is why the app has a daily goal), and French Lumière (light, seen in the logo's light dot and in my help). Build your path with wisdom and craft, improve daily, move toward the light."
         containsAny(q, "gate") -> "For GATE: clear concepts, previous-year questions daily, and one mock test every week. GATE drills are in the Practice section."
         containsAny(q, "dsa", "leetcode", "coding", "problem") -> "For DSA: start with arrays and strings, then two pointers and sliding window, then trees and graphs. Two problems a day, understood properly."
         containsAny(q, "job", "interview", "career") -> "For a job: one strong skill, a project you can show, and interview practice. The Career Hub helps with mock interviews and portfolio."
@@ -140,6 +147,7 @@ object WandaLocalKnowledge {
     }
 
     private fun hindiAnswer(q: String): String = when {
+        containsAny(q, "dhitekhne", "नाम का मतलब", "kaizen", "lumière") -> "DhiTekhne नाम पाँच भाषा की कहानी है: संस्कृत Dhi मतलब बुद्धि, Greek Techne मतलब कला और कौशल, Hindi Marg मतलब रास्ता, Japanese Kaizen मतलब रोज़ थोड़ा सुधार — इसीलिए app में आज का लक्ष्य है — और French Lumière मतलब रोशनी, जो logo के रोशनी बिंदु और मेरी मदद में दिखती है।"
         containsAny(q, "gate", "गेट") -> "GATE के लिए: concepts साफ़ रखो, रोज़ पिछले साल के सवाल लगाओ, हर हफ़्ते एक mock test दो। Practice हिस्से में GATE drills मिलेंगे।"
         containsAny(q, "dsa", "coding", "कोडिंग") -> "DSA के लिए: पहले array और string, फिर two-pointer और sliding window, फिर tree और graph। रोज़ 2 सवाल, समझकर।"
         containsAny(q, "job", "interview", "career", "नौकरी") -> "नौकरी के लिए: एक मज़बूत skill, दिखाने लायक project, और interview अभ्यास। Career Hub में mock interview की मदद मिलेगी।"

@@ -65,7 +65,7 @@ enum class ProblemPlatform(val label: String) {
     CODECHEF("CodeChef"),
     INTERVIEWBIT("InterviewBit"),
     KAGGLE("Kaggle ML"),
-    DATAFORGE("DataForge")
+    DHITEKHNE("DhiTekhne")
 }
 
 // --- FIRESTORE DATA CLASSES (1:1 parity with firestore.rules) ---
@@ -283,7 +283,7 @@ data class CodingChallenge(
     val hint: String,
     val referenceSolution: String,
     val testRules: List<ChallengeTestRule>,
-    val platform: ProblemPlatform = ProblemPlatform.DATAFORGE,
+    val platform: ProblemPlatform = ProblemPlatform.DHITEKHNE,
     val problemCode: String = "",
     val sourceUrl: String = "",
     val shortTermGrowthTip: String = "Master the core time/space invariant in 15 minutes and re-code without peeking tomorrow.",

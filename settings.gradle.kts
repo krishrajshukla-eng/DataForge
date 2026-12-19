@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "DataForge"
+rootProject.name = "DhiTekhne"
 
 include(":app")
