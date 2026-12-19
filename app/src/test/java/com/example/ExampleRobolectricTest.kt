@@ -6,7 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.core.app.ApplicationProvider
 import com.example.ui.screens.AuthScreen
-import com.example.ui.theme.DataForgeTheme
+import com.example.ui.theme.DhiTekhneTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -31,7 +31,7 @@ class ExampleRobolectricTest {
   @Test
   fun `auth screen renders bot protection and sign in button`() {
     composeTestRule.setContent {
-      DataForgeTheme(darkTheme = true) {
+      DhiTekhneTheme(darkTheme = true) {
         AuthScreen(onAuthSuccess = {})
       }
     }

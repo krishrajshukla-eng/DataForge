@@ -59,7 +59,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.AiHelperCatalog
-import com.example.data.firebase.dataForgeFirestore
+import com.example.data.firebase.dhiTekhneFirestore
 import com.example.data.catalog.CareerAndWellnessCatalog
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
@@ -1156,7 +1156,7 @@ private fun NewsSubmitSection() {
                         status = "Bhej rahe hain…"
                         scope.launch {
                             val result = runCatching {
-                                val db = dataForgeFirestore(context)
+                                val db = dhiTekhneFirestore(context)
                                 // Spam seema: ek user ki pending khabar 5 se zyada nahi
                                 val pending = db.collection("news_submissions")
                                     .whereEqualTo("userId", uid)

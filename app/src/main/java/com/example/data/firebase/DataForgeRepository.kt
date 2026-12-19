@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
 /** Named Firestore database har jagah — default database galti se istemal na ho. */
-fun dataForgeFirestore(context: Context): FirebaseFirestore =
+fun dhiTekhneFirestore(context: Context): FirebaseFirestore =
     FirebaseFirestore.getInstance(
         context.applicationContext.getString(R.string.firestore_database_id)
     )
@@ -97,11 +97,11 @@ data class PremiumEntitlement(
         PremiumPolicy.isEntitlementLive(status, expiresAtMs, nowMs)
 }
 
-class DataForgeRepository(
+class DhiTekhneRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
 ) {
-    constructor(context: Context) : this(dataForgeFirestore(context))
+    constructor(context: Context) : this(dhiTekhneFirestore(context))
 
     private fun requireUserId(): String {
         return auth.currentUser?.uid

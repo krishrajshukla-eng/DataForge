@@ -67,7 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.data.firebase.dataForgeFirestore
+import com.example.data.firebase.dhiTekhneFirestore
 import com.example.data.model.AppVisit
 import com.example.data.model.EcosystemHealthReport
 import com.example.data.model.LearningTrack
@@ -837,7 +837,7 @@ private fun OwnerPremiumQueue() {
     fun load() {
         scope.launch {
             items = runCatching {
-                dataForgeFirestore(context)
+                dhiTekhneFirestore(context)
                     .collection("premium_requests").limit(50).get().await()
                     .documents.map { d ->
                         PremiumRequestUi(
@@ -897,7 +897,7 @@ private fun OwnerPremiumQueue() {
                                 Button(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            val db = dataForgeFirestore(context)
+                                            val db = dhiTekhneFirestore(context)
                                             val entitlementRef = db.collection("premium_entitlements").document(item.userId)
                                             val existing = entitlementRef.get().await()
                                             val nowMs = System.currentTimeMillis()
@@ -937,7 +937,7 @@ private fun OwnerPremiumQueue() {
                                 OutlinedButton(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            val db = dataForgeFirestore(context)
+                                            val db = dhiTekhneFirestore(context)
                                             val entitlementRef = db.collection("premium_entitlements").document(item.userId)
                                             val existing = entitlementRef.get().await()
                                             val batch = db.batch()
@@ -990,7 +990,7 @@ private fun OwnerNewsQueue() {
     fun load() {
         scope.launch {
             items = runCatching {
-                dataForgeFirestore(context)
+                dhiTekhneFirestore(context)
                     .collection("news_submissions").limit(50).get().await()
                     .documents.map { d ->
                         NewsSubmissionUi(
@@ -1041,7 +1041,7 @@ private fun OwnerNewsQueue() {
                                 Button(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            dataForgeFirestore(context)
+                                            dhiTekhneFirestore(context)
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "approved", "reviewNote" to "Source jaanch ke baad approve")).await()
                                         }.onSuccess { message = "Approve ho gayi — ab Verified hai."; load() }
@@ -1051,7 +1051,7 @@ private fun OwnerNewsQueue() {
                                 OutlinedButton(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            dataForgeFirestore(context)
+                                            dhiTekhneFirestore(context)
                                                 .collection("news_submissions").document(item.id)
                                                 .update(mapOf("status" to "rejected", "reviewNote" to "Source pakka nahi laga")).await()
                                         }.onSuccess { message = "Asweekar kar di."; load() }
@@ -1084,7 +1084,7 @@ private fun OwnerUserList(
     var profileNote by remember { mutableStateOf("") }
     LaunchedEffect(Unit) {
         profileByUid = runCatching {
-            dataForgeFirestore(context).collection("users").limit(100).get().await()
+            dhiTekhneFirestore(context).collection("users").limit(100).get().await()
                 .documents.associate { d ->
                     d.id to ((d.getString("displayName") ?: "") to (d.getString("email") ?: ""))
                 }
@@ -1144,7 +1144,7 @@ private fun OwnerUserList(
                     )
                     if (selectedUser == uid) {
                         LaunchedEffect(uid) {
-                            val db = dataForgeFirestore(context)
+                            val db = dhiTekhneFirestore(context)
                             progressText = runCatching {
                                 val d = db.collection("users").document(uid).get().await()
                                 if (d.exists()) {

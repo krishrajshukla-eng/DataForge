@@ -3,9 +3,9 @@ package com.example.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.data.ai.DataForgeAiService
+import com.example.data.ai.DhiTekhneAiService
 import com.example.data.ai.WandaLocalKnowledge
-import com.example.data.firebase.DataForgeRepository
+import com.example.data.firebase.DhiTekhneRepository
 import com.example.data.firebase.PremiumEntitlement
 import com.example.data.model.AiChatMessage
 import com.example.data.model.AppVisit
@@ -41,7 +41,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-private const val TAG = "DataForgeVM"
+private const val TAG = "DhiTekhneVM"
 private const val STOP_TIMEOUT_MS = 5000L
 
 /** Raw Firebase/token error user ko kabhi mat dikhao — saaf Hindi me batao. */
@@ -78,9 +78,9 @@ sealed interface InterviewEvalUiState {
     data class Error(val message: String) : InterviewEvalUiState
 }
 
-class DataForgeViewModel(
-    private val repository: DataForgeRepository,
-    private val aiService: DataForgeAiService,
+class DhiTekhneViewModel(
+    private val repository: DhiTekhneRepository,
+    private val aiService: DhiTekhneAiService,
     val currentUserId: String,
     val isOwnerAccount: Boolean = false
 ) : ViewModel() {
