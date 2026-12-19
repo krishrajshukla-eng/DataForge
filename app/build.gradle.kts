@@ -159,7 +159,7 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
             val javaBin = System.getProperty("java.home") + "/bin/java"
             val cp = compileTask.classpath.files.joinToString(":") { it.absolutePath }
             val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
-            val argFile = java.io.File("/tmp/diag.args")
+            val argFile = file("/tmp/diag.args")
             argFile.writeText((listOf("-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11") + srcs).joinToString("\n"))
             val proc = ProcessBuilder(listOf(javaBin, "-Xmx2g", "-cp", compilerJar.absolutePath,
                 "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "@/tmp/diag.args"))
