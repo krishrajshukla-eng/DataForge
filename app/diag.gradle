@@ -1,15 +1,18 @@
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
+def diagHome = gradle.gradleUserHomeDir
+def diagSrcDir = file("src/main/java")
 tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
     doFirst {
         try {
-            def jars = fileTree(gradle.gradleUserHomeDir).matching {
-                include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
-            }.files
-            def compilerJar = jars ? jars.first() : null
+            def compilerJar = null
+            new File(diagHome, "caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable").eachFileRecurse { f ->
+                if (compilerJar == null && f.name.endsWith(".jar")) compilerJar = f
+            }
             println("::error::DIAG jar=" + (compilerJar ? compilerJar.name : "none"))
             if (compilerJar != null) {
                 def cp = classpath.files.collect { it.absolutePath }.join(":")
-                def srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.collect { it.absolutePath }
+                def srcs = []
+                diagSrcDir.eachFileRecurse { f -> if (f.name.endsWith(".kt")) srcs << f.absolutePath }
                 def loader = new URLClassLoader([compilerJar.toURI().toURL()] as URL[], getClass().classLoader)
                 def compilerClass = Class.forName("org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", true, loader)
                 def compiler = compilerClass.getDeclaredConstructor().newInstance()
