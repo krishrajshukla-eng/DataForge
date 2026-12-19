@@ -202,7 +202,7 @@ class MainActivity : ComponentActivity() {
 
         // Bhasha ki pasand pehli screen se pehle laagu karo, taaki Welcome
         // bhi wahi bhasha dikhaye jo pichhli baar chuni gayi thi.
-        L10n.setLang(
+        L10n.changeLang(
             getSharedPreferences("df_settings", Context.MODE_PRIVATE)
                 .getString("app_lang", "hinglish") ?: "hinglish"
         )
@@ -210,7 +210,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themePrefs = remember { getSharedPreferences("df_settings", Context.MODE_PRIVATE) }
             val setLang: (String) -> Unit = { code ->
-                L10n.setLang(code)
+                L10n.changeLang(code)
                 themePrefs.edit().putString("app_lang", code).apply()
             }
             var themeMode by rememberSaveable {

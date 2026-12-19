@@ -29,7 +29,7 @@ object L10n {
     var lang: String by mutableStateOf("hinglish")
         private set
 
-    fun setLang(code: String) {
+    fun changeLang(code: String) {
         if (code in supported) lang = code
     }
 
