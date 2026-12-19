@@ -76,7 +76,7 @@ fun onGoogleSignInClicked(
     onAuthCancelled: () -> Unit = {}
 ) {
     val activity = context.findActivity() ?: run {
-        onAuthError("Google login khul nahi paya. App dobara khol kar koshish karo.")
+        onAuthError("Google sign-in could not be opened. Please restart the app and try again.")
         return
     }
     val clientId = BuildConfig.DEFAULT_WEB_CLIENT_ID
@@ -107,7 +107,7 @@ fun onGoogleSignInClicked(
                 ).await()
                 onAuthSuccess()
             } else {
-                onAuthError("Google login poora nahi hua. Ek baar phir Google button dabao.")
+                onAuthError("Google sign-in was not completed. Please tap the Google button again.")
             }
         } catch (e: GetCredentialCancellationException) {
             Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
@@ -120,9 +120,9 @@ fun onGoogleSignInClicked(
             onAuthError(
                 when {
                     "token" in m || "credential" in m ->
-                        "Google login ka token jaanch me atka. Internet jaanch karke ek baar phir Google button dabao — account surakshit hai."
-                    "network" in m -> "Internet ki dikkat hai. Connection jaanch karke phir koshish karo."
-                    else -> "Google login poora nahi hua. Ek baar phir koshish karo."
+                        "Google sign-in could not be verified. Please check your connection and try again. Your account is safe."
+                    "network" in m -> "Network issue. Please check your connection and try again."
+                    else -> "Google sign-in was not completed. Please try again."
                 }
             )
         }

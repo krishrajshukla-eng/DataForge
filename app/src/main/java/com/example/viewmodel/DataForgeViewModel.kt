@@ -47,9 +47,9 @@ private fun friendlyError(e: Throwable?, fallback: String): String {
     val m = e?.message.orEmpty().lowercase()
     return when {
         "token" in m || "app check" in m || "unauthenticated" in m ->
-            "Suraksha jaanch atki hai. App band karke dobara kholo, phir login karo — data surakshit hai."
-        "permission" in m -> "Data save nahi hua — suraksha niyam ne roka. Thodi der baad phir koshish karo."
-        "network" in m || "unavailable" in m -> "Internet ki dikkat hai. Connection jaanch karke phir koshish karo."
+            "Security verification could not be completed. Please restart the app and sign in again. Your data is safe."
+        "permission" in m -> "Your data could not be saved due to a security rule. Please try again shortly."
+        "network" in m || "unavailable" in m -> "Network issue. Please check your connection and try again."
         else -> fallback
     }
 }

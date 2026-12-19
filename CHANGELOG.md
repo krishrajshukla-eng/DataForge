@@ -10,6 +10,7 @@ All notable changes to **DataForge** are documented in this file.
 - **Google login pehli baar me**: website par phone par seedha Google page (redirect) khulta hai, popup ruke to khud redirect; app me khud khulne wali Google sheet manual click se takrati thi, wo band ki.
 - **Bot protector ek baar me**: pehla sum wahi jo dikh raha hai, tick baad me lagao ya sum baad me likho — jaanch turant poori, dusra click nahi. Web + app.
 - **Bhasha har jagah ek**: English chuna to site ke mukhya shabd aur Wanda English me, Hinglish chuna to Hinglish, aur Hindi wala chunav ab "भाषा" Devanagari me dikhta hai. Welcome aur Wanda ka chunav aapas me jude hain.
+- **Professional business-ready bhasha**: app ke mukhya sandesh, payment, help, profile aur error ab formal professional English/aadar-poorvak bhasha me hain; casual shabd hata diye.
 - **Firebase token invalid band**: release app me apanjikrit App Check provider invalid token de raha tha, wo hata diya (Play Integrity Play Store ke baad). Raw token/Firebase error ab user ko kabhi nahi dikhta, saaf Hindi sandesh aata hai.
 
 ## [1.7.0] - 2026-12-19

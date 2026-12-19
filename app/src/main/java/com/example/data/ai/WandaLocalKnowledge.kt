@@ -27,21 +27,21 @@ object WandaLocalKnowledge {
             q.length < 60 && containsAny(q, "how are you", "how r u", "how's it going", "kya haal", "kaise ho", "kaisi ho", "क्या हाल", "कैसे हो", "कैसी हो") ->
                 pick("I'm doing well, thank you! How are you doing today?",
                     "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं आज?",
-                    "Main theek hu, shukriya! Tum kaise ho aaj?")
+                    "Main theek hu, dhanyavaad! Aap kaise hain aaj?")
             q.length < 40 && (q.startsWith("hi") || q.startsWith("hello") || q.startsWith("hey") ||
                 q.startsWith("namaste") || q.startsWith("नमस्ते") || q.startsWith("good morning") ||
                 q.startsWith("good afternoon") || q.startsWith("good evening")) ->
                 pick("Hello! I'm Wanda. How are you doing today?",
                     "नमस्ते! मैं Wanda हूँ। आप कैसे हैं आज?",
-                    "Hello! Main Wanda hu. Tum kaise ho aaj?")
+                    "Hello! Main Wanda hu. Aap kaise hain aaj?")
             q.length < 40 && containsAny(q, "thank", "shukriya", "dhanyavaad", "धन्यवाद", "शुक्रिया") ->
-                pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Shukriya tumhara! Madad karke khushi hui.")
+                pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Dhanyavaad! Madad karke khushi hui.")
             q.length < 40 && containsAny(q, "bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
                 pick("See you soon. Take care!", "फिर मिलेंगे। अपना ख्याल रखिए!", "Phir milenge. Apna khayal rakhna!")
             containsAny(q, "who are you", "your name", "tum kaun ho", "tumhara naam", "तुम कौन हो", "तुम्हारा नाम") ->
                 pick("I'm Wanda, your DataForge helper. Ask me anything — studies, career, or just a chat.",
                     "मैं Wanda हूँ, आपकी DataForge साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।",
-                    "Main Wanda hu, tumhari DataForge sathi. Kuch bhi poochho — padhai, career, ya bas baatcheet.")
+                    "Main Wanda hu, aapki DataForge sahayak. Kuch bhi poochhiye — padhai, career, ya samanya baatcheet.")
             q.length < 50 && containsAny(q, "joke", "hasao", "चुटकुला", "हंसाओ") ->
                 pick("Why did the developer go broke? He used up all his cache!",
                     "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!",
@@ -121,7 +121,7 @@ object WandaLocalKnowledge {
                     "America, France, China sab. Card tap karo, seekh aur aaj ka action milega."
 
             else ->
-                "Samajh gayi dost. Is par seedha jawab ye hai: pehle sawaal ko chhote hisso me baanto, " +
+                "Samajh gayi. Seedha jawab ye hai: pehle sawaal ko chhote hisso me baantiye, " +
                     "phir jo hissa sabse zaroori hai wahi aaj karo. Thoda aur batao — ye padhai, coding, " +
                     "career ya roz ki zindagi se juda hai? Main usi hisaab se sahi raasta dungi."
         }

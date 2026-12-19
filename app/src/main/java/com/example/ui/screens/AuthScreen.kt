@@ -289,7 +289,7 @@ fun AuthScreen(
                                         color = if (humanVerified) TrackDaAccent else SlateTextPrimary
                                     )
                                     Text(
-                                        text = "Tick karo aur sum solve karo. Asal suraksha: Firebase App Check",
+                                        text = "Please tick the box and solve the sum to continue.",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = SlateTextSecondary
                                     )
@@ -347,7 +347,7 @@ fun AuthScreen(
                                             }
                                             else -> {
                                                 botFails++
-                                                botError = "Sum ka jawab galat hai. Naya sum diya hai. ($botFails/3)"
+                                                botError = "Incorrect answer. A new sum has been generated. ($botFails/3)"
                                                 if (botFails >= 3) lockedUntilMs = System.currentTimeMillis() + minOf(120, 30 * (1 shl (botFails - 3))) * 1000L
                                                 regenerateChallenge()
                                             }
@@ -383,7 +383,7 @@ fun AuthScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Bot jaanch poori — swagat hai! Sign-in khul gaya.",
+                                    text = "Verification complete. Sign-in is now available.",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TrackDaAccent
                                 )
@@ -392,7 +392,7 @@ fun AuthScreen(
 
                         if (lockLeftSec > 0) {
                             Text(
-                                text = "⏳ Bahut galat koshish ho gayi. $lockLeftSec second ruko, phir naya sum milega.",
+                                text = "Too many incorrect attempts. Please wait $lockLeftSec seconds for a new sum.",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = TrackResearchAccent
                             )
@@ -432,7 +432,7 @@ fun AuthScreen(
                     onClick = {
                         if (!humanVerified) {
                             robotCheckboxChecked = true
-                            errorMessage = "Upar \u201cI am not a robot\u201d tick karo, sum $sumLabel solve karke Verify dabao."
+                            errorMessage = "Please complete the human verification above (tick the box and solve $sumLabel)."
                             return@Button
                         }
                         errorMessage = null
@@ -483,27 +483,27 @@ fun AuthScreen(
                         GoogleGMark()
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = if (humanVerified) "Sign in with Google" else "Bot jaanch karke Google sign-in",
+                            text = if (humanVerified) "Sign in with Google" else "Verify to continue with Google",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
                         )
                     }
                 }
 
-                Text("Naya account banao (Registration)", style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
+                Text("Create a new account", style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text("Naam") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text("Full name") }, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(value = regEmail, onValueChange = { regEmail = it }, label = { Text("Email") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text("Password (kam se kam 6 akshar)") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = regPassword, onValueChange = { regPassword = it }, label = { Text("Password (minimum 6 characters)") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = {
                         when {
-                            !humanVerified -> errorMessage = "Pehle upar bot jaanch poora karo — tick aur sum."
-                            regName.trim().length < 2 -> errorMessage = "Apna naam likho."
-                            !regEmail.contains("@") -> errorMessage = "Sahi email likho."
-                            regPassword.length < 6 -> errorMessage = "Password kam se kam 6 akshar ka rakho."
+                            !humanVerified -> errorMessage = "Please complete the human verification above first."
+                            regName.trim().length < 2 -> errorMessage = "Please enter your full name."
+                            !regEmail.contains("@") -> errorMessage = "Please enter a valid email address."
+                            regPassword.length < 6 -> errorMessage = "Password must be at least 6 characters."
                             else -> {
                                 isLoading = true
                                 com.google.firebase.auth.FirebaseAuth.getInstance()
