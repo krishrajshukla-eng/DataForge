@@ -13,7 +13,13 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
                 def cp = inputs.files.files.collect { it.absolutePath }.join(":")
                 def srcs = []
                 diagSrcDir.eachFileRecurse { f -> if (f.name.endsWith(".kt")) srcs << f.absolutePath }
-                def loader = new URLClassLoader([compilerJar.toURI().toURL()] as URL[], getClass().classLoader)
+                def loaderJars = [compilerJar.toURI().toURL()]
+                ["org.jetbrains.kotlin", "org.jetbrains.kotlinx"].each { grp ->
+                    new File(diagHome, "caches/modules-2/files-2.1/" + grp).eachFileRecurse { f ->
+                        if (f.name.endsWith(".jar")) loaderJars << f.toURI().toURL()
+                    }
+                }
+                def loader = new URLClassLoader(loaderJars as URL[], getClass().classLoader)
                 def compilerClass = Class.forName("org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", true, loader)
                 def compiler = compilerClass.getDeclaredConstructor().newInstance()
                 def out = new ByteArrayOutputStream()
@@ -23,7 +29,7 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
                 printStream.flush()
                 def shown = 0
                 out.toString("UTF-8").readLines().each { line ->
-                    if (shown < 8) {
+                    if ((line.startsWith("e:") || line.contains("error:") || line.contains("exception:")) && shown < 8) {
                         println("::error::DIAG " + line.replace("%", "%25").take(420))
                         shown++
                     }
