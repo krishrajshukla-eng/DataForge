@@ -271,11 +271,20 @@ service cloud.firestore {
       allow list: if isOwnerAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow create: if isSignedIn() &&
                        txnId.matches('^[A-Z0-9-]{6,40}$') &&
-                       incoming().keys().hasOnly(['userId', 'email', 'plan', 'amount', 'transactionId', 'status', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'email', 'plan', 'amount', 'transactionId', 'status', 'createdAt', 'couponCode', 'discountAmount', 'listPrice']) &&
                        incoming().userId == request.auth.uid &&
                        incoming().email == request.auth.token.email &&
-                       ((incoming().plan == 'PREMIUM' && incoming().amount == 199) ||
-                        (incoming().plan == 'PRO' && incoming().amount == 499)) &&
+                       // Bina coupon: poori keemat (purane app/web se bhi chalega).
+                       // Demo-video coupon DEMOVIDEO: Premium 199-50=149,
+                       // Pro 499-100=399 — iske alawa koi kam rakam nahi chalegi.
+                       ((!('couponCode' in incoming()) &&
+                         ((incoming().plan == 'PREMIUM' && incoming().amount == 199) ||
+                          (incoming().plan == 'PRO' && incoming().amount == 499))) ||
+                        (incoming().couponCode == 'DEMOVIDEO' &&
+                         ((incoming().plan == 'PREMIUM' && incoming().amount == 149 &&
+                           incoming().discountAmount == 50 && incoming().listPrice == 199) ||
+                          (incoming().plan == 'PRO' && incoming().amount == 399 &&
+                           incoming().discountAmount == 100 && incoming().listPrice == 499)))) &&
                        incoming().transactionId == txnId &&
                        incoming().status == 'pending' &&
                        incoming().createdAt is timestamp && incoming().createdAt <= request.time;

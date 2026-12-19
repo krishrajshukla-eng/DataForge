@@ -68,6 +68,27 @@ object PremiumPolicy {
 
     fun amountFor(plan: String): Long = if (plan == "PRO") 499L else 199L
 
+    /**
+     * Demo-video coupon: video dekhne walon ke liye asal chhoot —
+     * Premium ₹199 se ₹50 kam = ₹149, Pro ₹499 se ₹100 kam = ₹399.
+     * Nakli discount nahi: UPI rakam sach me kam hoti hai, aur request
+     * me coupon + chhoot likhi jati hai taaki owner bhugtan jaanchte
+     * samay kam rakam dekh kar galat na samjhe. Code badalna/band karna
+     * ho to yahi ek jagah badlo (web par bhi wahi code hai).
+     */
+    const val COUPON_CODE = "DEMOVIDEO"
+
+    fun normalizeCoupon(raw: String): String =
+        raw.trim().uppercase().replace(" ", "").replace("-", "")
+
+    fun isValidCoupon(raw: String): Boolean = normalizeCoupon(raw) == COUPON_CODE
+
+    fun discountFor(plan: String, coupon: String): Long =
+        if (!isValidCoupon(coupon)) 0L else if (plan == "PRO") 100L else 50L
+
+    fun amountFor(plan: String, coupon: String): Long =
+        amountFor(plan) - discountFor(plan, coupon)
+
     fun isEntitlementLive(status: String, expiresAtMs: Long, nowMs: Long): Boolean =
         (status == "active" || status == "provisional") && expiresAtMs > nowMs
 
@@ -1073,7 +1094,7 @@ class DhiTekhneRepository(
      * hai. Poora mahina bhugtan jaanch ke baad owner approve karega.
      * Return: "provisional" / "pending" / "duplicate".
      */
-    suspend fun submitPremiumRequest(plan: String, rawTransactionId: String): Result<String> {
+    suspend fun submitPremiumRequest(plan: String, rawTransactionId: String, coupon: String = ""): Result<String> {
         var docPath = "premium_requests/unauthenticated"
         return try {
             val uid = requireUserId()
@@ -1098,18 +1119,23 @@ class DhiTekhneRepository(
                 nowMs = nowMs
             )
             val batch = db.batch()
-            batch.set(
-                requestRef,
-                mapOf(
-                    "userId" to uid,
-                    "email" to email,
-                    "plan" to safePlan,
-                    "amount" to PremiumPolicy.amountFor(safePlan),
-                    "transactionId" to txn,
-                    "status" to "pending",
-                    "createdAt" to FieldValue.serverTimestamp()
-                )
+            val requestData = mutableMapOf<String, Any>(
+                "userId" to uid,
+                "email" to email,
+                "plan" to safePlan,
+                "amount" to PremiumPolicy.amountFor(safePlan, coupon),
+                "transactionId" to txn,
+                "status" to "pending",
+                "createdAt" to FieldValue.serverTimestamp()
             )
+            // Coupon sirf tab likho jab asal me laga ho — bina coupon wali
+            // request pehle jaisi hi rehti hai (purani rules par bhi chalegi).
+            if (PremiumPolicy.isValidCoupon(coupon)) {
+                requestData["couponCode"] = PremiumPolicy.COUPON_CODE
+                requestData["discountAmount"] = PremiumPolicy.discountFor(safePlan, coupon)
+                requestData["listPrice"] = PremiumPolicy.amountFor(safePlan)
+            }
+            batch.set(requestRef, requestData)
             if (eligible) {
                 val expires = com.google.firebase.Timestamp(
                     java.util.Date(nowMs + PremiumPolicy.PROVISIONAL_HOURS * 60L * 60L * 1000L)
