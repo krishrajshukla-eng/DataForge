@@ -763,7 +763,7 @@ class DhiTekhneRepository(
         return try {
             val uid = requireUserId()
             val userRef = db.collection("users").document(uid)
-            for (sub in listOf("quiz_attempts", "roadmap_items", "interview_reports")) {
+            for (sub in listOf("quiz_attempts", "roadmap_items", "interview_reports", "devices")) {
                 val docs = userRef.collection(sub).get().await().documents
                 for (chunk in docs.chunked(400)) {
                     val batch = db.batch()
@@ -778,6 +778,12 @@ class DhiTekhneRepository(
                     chunk.forEach { batch.delete(it.reference) }
                     batch.commit().await()
                 }
+            }
+            // Apna review aur pending news submission bhi hatao (rules ijazat dete hain).
+            runCatching { db.collection("reviews").document(uid).delete().await() }
+            runCatching {
+                val mine = db.collection("news_submissions").whereEqualTo("userId", uid).get().await().documents
+                mine.filter { it.getString("status") == "pending" }.forEach { it.reference.delete().await() }
             }
             userRef.delete().await()
             Result.success(Unit)
@@ -958,7 +964,7 @@ class DhiTekhneRepository(
                 status = status,
                 firestoreLatencyMs = latency,
                 authVerified = user?.isEmailVerified == true,
-                appCheckActive = true,
+                appCheckActive = false, // App Check abhi enforced nahi hai — sach dikhao
                 botProtectionActive = botProtectionActive,
                 checkedAtMillis = System.currentTimeMillis(),
                 diagnosticNote = "Cloud Firestore round-trip verified in ${latency}ms • Bounded listeners active"
@@ -971,7 +977,7 @@ class DhiTekhneRepository(
                 status = "OFFLINE_CACHE",
                 firestoreLatencyMs = latency,
                 authVerified = user?.isEmailVerified == true,
-                appCheckActive = true,
+                appCheckActive = false,
                 botProtectionActive = botProtectionActive,
                 checkedAtMillis = System.currentTimeMillis(),
                 diagnosticNote = "Cloud jaanch abhi nahi hui: Local offline quizzes & cache active"

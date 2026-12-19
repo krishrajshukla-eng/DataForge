@@ -1,6 +1,6 @@
 # DhiTekhne Privacy Policy
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 DhiTekhne is a free, open-source learning app and web workspace. This page
 explains, in plain language, what data the Android app stores, why, and how
@@ -18,9 +18,12 @@ When you sign in with Google, the app creates a profile in Cloud Firestore
 - Quiz attempts, roadmap items and interview-evaluation reports you generate
 
 This data exists so your progress follows you across sessions. It is readable
-only by your own signed-in account under the Firestore security rules in
-[`firestore.rules`](firestore.rules). The project owner cannot read your
-profile or progress documents through the app.
+by your own signed-in account under the Firestore security rules in
+[`firestore.rules`](firestore.rules). The verified project owner can see, in
+Owner mode only: your name, email, username, progress counts, section
+activity, login-device last-seen records, premium transaction-ID requests,
+and reviews/news you submit for approval. The owner never sees your password
+or the text of questions you ask Wanda/AI.
 
 ## Analytics (owner counts)
 
@@ -32,7 +35,7 @@ popular, the app logs two minimal events:
   `AI_SATHI`), and server time, at most once per section per minute
 
 These events deliberately do **not** contain your name, email, device type,
-or anything you typed. In particular, questions you ask AI Sathi are never
+or anything you typed. In particular, questions you ask Wanda are never
 written to analytics. Analytics events are visible only to the project owner
 account and to you.
 
@@ -44,7 +47,7 @@ do not want others to see.
 
 ## AI features
 
-Questions you send to AI features (AI Sathi, code review, interview
+Questions you send to AI features (Wanda, code review, interview
 evaluation) are sent to the configured AI provider (Firebase AI Logic /
 Google Gemini) to generate a reply. They are not stored in DhiTekhne
 analytics. The provider's own terms apply to that processing.
@@ -80,10 +83,8 @@ permission mat do — typing hamesha chalti hai.
 ## Bot protection, honestly
 
 The sign-in screen shows a quick math check. That only slows down casual
-automation; it is not server-verified security. Real bot protection is
-Firebase App Check (reCAPTCHA on release builds), which only blocks
-unauthorized clients once enforcement is enabled by the project owner in the
-Firebase console. Firestore rules additionally require a signed-in account,
+automation; it is not server-verified security. Firebase App Check is **not enforced yet** (Play Integrity is planned after
+Play Store release), so it does not currently block unauthorized clients. Firestore rules additionally require a signed-in account,
 server timestamps, fixed field sets and size limits on every write.
 
 ## Contact

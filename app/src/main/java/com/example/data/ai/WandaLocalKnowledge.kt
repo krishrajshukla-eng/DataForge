@@ -115,15 +115,13 @@ object WandaLocalKnowledge {
                 pick("I'm doing well, thank you! How are you doing today?",
                     "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं आज?",
                     "Main theek hu, dhanyavaad! Aap kaise hain aaj?")
-            q.length < 40 && (q.startsWith("hi") || q.startsWith("hello") || q.startsWith("hey") ||
-                q.startsWith("namaste") || q.startsWith("नमस्ते") || q.startsWith("good morning") ||
-                q.startsWith("good afternoon") || q.startsWith("good evening")) ->
+            q.trimEnd('.', '!', ' ') in listOf("hi", "hello", "hey", "namaste", "नमस्ते", "good morning", "good afternoon", "good evening", "hi wanda", "hello wanda") ->
                 pick("Hello! I'm Wanda. How are you doing today?",
                     "नमस्ते! मैं Wanda हूँ। आप कैसे हैं आज?",
                     "Hello! Main Wanda hu. Aap kaise hain aaj?")
-            q.length < 40 && containsAny(q, "thank", "shukriya", "dhanyavaad", "धन्यवाद", "शुक्रिया") ->
+            q.length < 30 && (q.startsWith("thank") || q.startsWith("shukriya") || q.startsWith("dhanyavaad") || q.startsWith("धन्यवाद") || q.startsWith("शुक्रिया")) && !containsAny(q, "samjhao", "batao", "explain", "seekhna") ->
                 pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Dhanyavaad! Madad karke khushi hui.")
-            q.length < 40 && containsAny(q, "bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
+            q.trimEnd('.', '!', ' ') in listOf("bye", "goodbye", "see you", "alvida", "अलविदा", "good night", "शुभ रात्रि") ->
                 pick("See you soon. Take care!", "फिर मिलेंगे। अपना ख्याल रखिए!", "Phir milenge. Apna khayal rakhna!")
             containsAny(q, "who are you", "your name", "tum kaun ho", "tumhara naam", "तुम कौन हो", "तुम्हारा नाम") ->
                 pick("I'm Wanda, your DhiTekhne helper. Ask me anything — studies, career, or just a chat.",
@@ -151,7 +149,12 @@ object WandaLocalKnowledge {
                     "isiliye app me Aaj ka lakshya hai — aur French Lumière matlab roshni, jo logo ke roshni " +
                     "bindu aur meri madad me dikhti hai. Buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho."
 
-            containsAny(q, "roadmap", "shuru", "start", "kaise seekhu", "plan") ->
+            containsAny(q, "premium", "pro plan", "payment", "upi", "certificate") ->
+                "Core learning hamesha free hai. Premium ₹199/month aur Pro ₹499/month Plans section se UPI se hota hai. " +
+                    "Sign in karke payment ke baad transaction / UTR ID bhejo: 72 ghante ka provisional access " +
+                    "turant account par shuru hoga, jaanch approve hone par poora 30 din sakriya hoga. " +
+                    "Premium tools website par account se khulte hain; app me account status dikhta hai."
+            containsAny(q, "roadmap", "shuru", "start", "kaise seekhu", "study plan", "padhai plan") ->
                 "Chhota plan rakho: pehle ek track chuno (Data Science, Data Engineering ya Analyst), " +
                     "phir roz ek topic aur ek coding problem. Home screen ke Roadmap section me " +
                     "tumhara hafta-wise plan ban jayega. Ek din me sab nahi, roz thoda pakka."

@@ -972,7 +972,7 @@ private fun DhiTekhneMainShell(
                         }
                         "Specification" -> {
                             Text(tr("App: DhiTekhne"))
-                            Text(tr("Version: 1.9.0 (22)"))
+                            Text(tr("Version: ") + com.example.BuildConfig.VERSION_NAME + tr(" (") + com.example.BuildConfig.VERSION_CODE + tr(")"))
                             Text(tr("Device: ") + android.os.Build.MANUFACTURER + tr(" ") + android.os.Build.MODEL)
                             Text(tr("Android: ") + android.os.Build.VERSION.RELEASE + tr(" (API ") + android.os.Build.VERSION.SDK_INT + tr(")"))
                             Text(tr("DhiTekhne Android App"))
@@ -996,11 +996,12 @@ private fun DhiTekhneMainShell(
                             ) { Text(tr("Progress Report kholo")) }
                         }
                         "Modification" -> {
-                            Text(tr("Version 1.9.0 me kya badla:"))
+                            Text(tr("Version 1.9.5 me kya badla:"))
                             Text(tr("• App ka naya naam DhiTekhne — Sanskrit Dhi (buddhi) + Greek Techne (kala aur kaushal)"))
                             Text(tr("• Hindi Marg (raasta), Japanese Kaizen (roz sudhaar), French Lumière (roshni) — naam ki poori kahani"))
                             Text(tr("• Naya DT logo, wahi garam human-made rang; LIVE nishan"))
-                            Text(tr("• Download link naye DhiTekhne repo ke latest release par jata hai, repo ka naam bhi DhiTekhne hai; download file ka naam DhiTekhne-Android.apk agle release/workflow rename ke baad hoga"))
+                            Text(tr("• Email se login, password reset aur email verification joda gaya"))
+                            Text(tr("• Suraksha aur sachche daave: premium sirf account entitlement se, App Check abhi enforced nahi"))
                             Text(tr("• Poora anuvaad: English chuno to poora English, भाषा chuno to poori Hindi, Hinglish professional"))
                             Text(tr("• Wanda Hinglish / Hindi / English, asal jawab, baar-baar bahaana nahi"))
                             Text(tr("• Three-dots Settings menu profile se alag"))
@@ -1485,8 +1486,8 @@ private fun DhiTekhneMainShell(
                 Button(
                     onClick = {
                         showDeleteDataDialog = false
-                        viewModel.deleteMyData {
-                            signOutUser(credentialManager = credentialManager, scope = scope)
+                        viewModel.deleteMyData { success ->
+                            if (success) signOutUser(credentialManager = credentialManager, scope = scope)
                         }
                     },
                     modifier = Modifier.testTag("confirm_delete_my_data_button")
