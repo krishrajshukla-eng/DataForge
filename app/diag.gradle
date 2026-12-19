@@ -1,0 +1,34 @@
+// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
+tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
+    doFirst {
+        try {
+            def jars = fileTree(gradle.gradleUserHomeDir).matching {
+                include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
+            }.files
+            def compilerJar = jars ? jars.first() : null
+            println("::error::DIAG jar=" + (compilerJar ? compilerJar.name : "none"))
+            if (compilerJar != null) {
+                def cp = classpath.files.collect { it.absolutePath }.join(":")
+                def srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.collect { it.absolutePath }
+                def loader = new URLClassLoader([compilerJar.toURI().toURL()] as URL[], getClass().classLoader)
+                def compilerClass = Class.forName("org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", true, loader)
+                def compiler = compilerClass.getDeclaredConstructor().newInstance()
+                def out = new ByteArrayOutputStream()
+                def printStream = new PrintStream(out, true, "UTF-8")
+                def args = (["-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11"] + srcs) as String[]
+                def result = compiler.exec(printStream, args)
+                printStream.flush()
+                def shown = 0
+                out.toString("UTF-8").readLines().each { line ->
+                    if ((line.startsWith("e:") || line.contains("error:")) && shown < 8) {
+                        println("::error::DIAG " + line.replace("%", "%25").take(420))
+                        shown++
+                    }
+                }
+                println("::error::DIAG result=" + result + " shown=" + shown)
+            }
+        } catch (Exception e) {
+            println("::error::DIAG exception " + e.class.simpleName + " " + String.valueOf(e.message).take(300))
+        }
+    }
+}
