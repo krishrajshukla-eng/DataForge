@@ -19,6 +19,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.rememberBreathingScale
@@ -30,6 +31,7 @@ import com.example.ui.components.DtLogoMark
 import com.example.ui.components.LiveBadge
 import com.example.ui.components.rememberLogoBlinkAlpha
 import com.example.ui.screens.HackathonDemoScreen
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -150,6 +152,10 @@ import com.example.data.firebase.configureAppCheck
 import com.example.data.firebase.signOutUser
 import com.example.data.model.UiState
 import com.example.ui.screens.AuthScreen
+import com.example.ui.screens.ProfileSetupScreen
+import com.example.ui.screens.pendingPersonalProfile
+import com.example.ui.screens.personalProfileDoneLocally
+import com.example.ui.screens.savePersonalProfile
 import com.example.ui.screens.CareerHubScreen
 import com.example.ui.screens.LearnScreen
 import com.example.ui.screens.LibraryScreen
@@ -294,6 +300,41 @@ private fun AppNavigation(
     if (user == null) {
         AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
     } else {
+        // Personal account poora hue bina app nahi khulta (Insta jaisa):
+        // naam + umar pehle, phir andar. Password kabhi manga/dikhaya nahi jata.
+        val gateContext = androidx.compose.ui.platform.LocalContext.current
+        var profileState by remember(user.uid) { mutableStateOf("checking") }
+        LaunchedEffect(user.uid) {
+            val pending = pendingPersonalProfile(gateContext, user.uid)
+            if (pending != null) {
+                savePersonalProfile(gateContext, pending.first, pending.second) { profileState = "done" }
+            } else if (personalProfileDoneLocally(gateContext, user.uid)) {
+                profileState = "done"
+            } else {
+                try {
+                    val snap = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                        .collection("users").document(user.uid).get().await()
+                    val age = snap.getLong("age") ?: 0L
+                    val name = snap.getString("displayName").orEmpty()
+                    profileState = if (snap.exists() && age in 5..120 && name.isNotBlank()) "done" else "needed"
+                } catch (e: Exception) {
+                    profileState = "needed"
+                }
+            }
+        }
+        if (profileState == "checking") {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(tr("Tumhara account khul raha hai..."), style = MaterialTheme.typography.titleMedium)
+            }
+            return
+        }
+        if (profileState == "needed") {
+            ProfileSetupScreen(
+                initialName = user.displayName.orEmpty(),
+                onDone = { profileState = "done" }
+            )
+            return
+        }
         val uid = user.uid
         val userEmail = user.email.orEmpty()
         // STRICT OWNER GATE: User/Owner mode switcher ONLY exists for verified krishrajshukla@gmail.com
@@ -1597,13 +1638,37 @@ private fun PlansSection(
     var checkoutMethod by rememberSaveable { mutableStateOf("UPI") }
     var showRazorpayDemo by rememberSaveable { mutableStateOf(false) }
     var demoMessage by rememberSaveable { mutableStateOf("") }
+    // Apna gateway: QR baar-baar nahi dikhta. "Bhugtan karo" dabane par hi
+    // chuni rakam ka QR 10 minute ke liye sakriya hota hai, phir khud band.
+    var paySessionStartedAt by rememberSaveable { mutableLongStateOf(0L) }
+    var paySessionPlan by rememberSaveable { mutableStateOf("") }
+    var paySessionAmount by rememberSaveable { mutableIntStateOf(0) }
+    var paySessionMessage by rememberSaveable { mutableStateOf("") }
+    var payNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val paySessionActive = com.example.data.firebase.PaymentGatewayPolicy
+        .isSessionActive(paySessionStartedAt, payNowMs)
+    LaunchedEffect(paySessionStartedAt) {
+        while (paySessionStartedAt > 0L) {
+            payNowMs = System.currentTimeMillis()
+            if (!com.example.data.firebase.PaymentGatewayPolicy.isSessionActive(paySessionStartedAt, payNowMs)) {
+                paySessionStartedAt = 0L
+                paySessionMessage = "QR ka 10 minute poora ho gaya — QR band kar diya gaya hai. Naya QR chahiye to Bhugtan karo phir se dabao."
+                break
+            }
+            kotlinx.coroutines.delay(500)
+        }
+    }
+    fun stopPaySession(message: String = "") {
+        if (paySessionStartedAt > 0L) paySessionMessage = message
+        paySessionStartedAt = 0L
+    }
     fun openUpi(amount: Int, planName: String) {
         payPlan = planName
-        val uri = Uri.parse("upi://pay?pa=shuklakrishraj@nyes&pn=KRISHRAJ%20SHUKLA&am=" + amount + "&cu=INR&tn=DhiTekhne%20" + planName.substringBefore(" "))
+        val uri = Uri.parse(com.example.data.firebase.PaymentGatewayPolicy.upiUri(amount, planName.substringBefore(" ")))
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: Exception) {
-            Toast.makeText(context, tr("No UPI app found. Please scan the QR code on the website or copy the UPI ID."), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, tr("No UPI app found. QR scan karo ya UPI ID copy karo."), Toast.LENGTH_LONG).show()
         }
     }
     Column(
@@ -1672,6 +1737,7 @@ private fun PlansSection(
                     Button(onClick = {
                         if (com.example.data.firebase.PremiumPolicy.isValidCoupon(couponInput)) {
                             couponApplied = true
+                            stopPaySession("Coupon badal gaya — purana QR band kar diya gaya hai. Bhugtan karo dabane par nayi rakam ka QR aayega.")
                             couponMessage = "Coupon lag gaya — Premium ab ₹149, Pro ab ₹399. UPI button se kam rakam hi bhejo."
                         } else {
                             couponMessage = "Ye coupon code sahi nahi laga — keemat wahi hai. Code jaanch kar phir koshish karo."
@@ -1680,6 +1746,7 @@ private fun PlansSection(
                 } else {
                     OutlinedButton(onClick = {
                         couponApplied = false
+                        stopPaySession("Coupon badal gaya — purana QR band kar diya gaya hai. Bhugtan karo dabane par nayi rakam ka QR aayega.")
                         couponInput = ""
                         couponMessage = "Coupon hat gaya — keemat Premium ₹199, Pro ₹499 hai."
                     }, modifier = Modifier.fillMaxWidth()) { Text(tr("Coupon hatao")) }
@@ -1706,18 +1773,18 @@ private fun PlansSection(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("Premium", "Pro").forEach { plan ->
                         if (checkoutPlan == plan) {
-                            Button(onClick = { checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
+                            Button(onClick = { if (checkoutPlan != plan) stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
                         } else {
-                            OutlinedButton(onClick = { checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
+                            OutlinedButton(onClick = { if (checkoutPlan != plan) stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = plan }, modifier = Modifier.weight(1f)) { Text(tr(plan)) }
                         }
                     }
                 }
                 Text(tr("Bhugtan ka tareeka"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 listOf("UPI (asal)" to "UPI", "Card — Razorpay DEMO" to "CARD", "Netbanking — Razorpay DEMO" to "NETBANKING").forEach { (label, value) ->
                     if (checkoutMethod == value) {
-                        Button(onClick = { checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
+                        Button(onClick = { if (checkoutMethod != value) stopPaySession("Bhugtan ka tareeka badal gaya — purana QR band kar diya gaya hai."); checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
                     } else {
-                        OutlinedButton(onClick = { checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
+                        OutlinedButton(onClick = { if (checkoutMethod != value) stopPaySession("Bhugtan ka tareeka badal gaya — purana QR band kar diya gaya hai."); checkoutMethod = value }, modifier = Modifier.fillMaxWidth()) { Text(tr(label)) }
                     }
                 }
                 val listPrice = if (checkoutPlan == "Pro") 499 else 199
@@ -1728,14 +1795,81 @@ private fun PlansSection(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
+                Text(
+                    tr("QR yahan hamesha nahi dikhta. Bhugtan karo dabane par hi chuni rakam ka QR 10 minute ke liye sakriya hoga."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 Button(onClick = {
                     if (checkoutMethod == "UPI") {
-                        openUpi(total, checkoutPlan + " ₹" + total)
+                        paySessionPlan = checkoutPlan
+                        paySessionAmount = total
+                        payPlan = checkoutPlan + " ₹" + total
+                        paySessionMessage = ""
+                        payNowMs = System.currentTimeMillis()
+                        paySessionStartedAt = payNowMs
                     } else {
+                        stopPaySession()
                         showRazorpayDemo = true
                         demoMessage = ""
                     }
-                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Bhugtan karo")) }
+                }, modifier = Modifier.fillMaxWidth().testTag("pay_now_button")) { Text(tr("Bhugtan karo")) }
+                if (paySessionMessage.isNotBlank() && !paySessionActive) {
+                    Text(tr(paySessionMessage), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                }
+                if (paySessionActive) {
+                    val qrBitmap = remember(paySessionStartedAt, paySessionAmount, paySessionPlan) {
+                        try {
+                            val matrix = com.google.zxing.qrcode.QRCodeWriter().encode(
+                                com.example.data.firebase.PaymentGatewayPolicy.upiUri(paySessionAmount, paySessionPlan),
+                                com.google.zxing.BarcodeFormat.QR_CODE, 720, 720
+                            )
+                            val bmp = android.graphics.Bitmap.createBitmap(720, 720, android.graphics.Bitmap.Config.ARGB_8888)
+                            for (x in 0 until 720) for (y in 0 until 720) {
+                                bmp.setPixel(x, y, if (matrix[x, y]) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
+                            }
+                            bmp
+                        } catch (e: Exception) { null }
+                    }
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().testTag("pay_qr_session"),
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                tr(paySessionPlan + " — ₹" + paySessionAmount + " ka QR sakriya hai"),
+                                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                tr("Bacha samay: " + com.example.data.firebase.PaymentGatewayPolicy.countdownText(paySessionStartedAt, payNowMs)),
+                                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black,
+                                modifier = Modifier.testTag("pay_qr_countdown")
+                            )
+                            Text(
+                                tr("Chuni rakam QR me band hai — khud rakam mat likho. Bhugtan se pehle naam jaancho: KRISHRAJ SHUKLA."),
+                                style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center
+                            )
+                            if (qrBitmap != null) {
+                                Image(bitmap = qrBitmap.asImageBitmap(), contentDescription = tr("UPI QR code"), modifier = Modifier.size(260.dp))
+                            }
+                            Button(onClick = { openUpi(paySessionAmount, paySessionPlan + " ₹" + paySessionAmount) }, modifier = Modifier.fillMaxWidth()) {
+                                Text(tr("UPI app me ₹" + paySessionAmount + " bhugtan karo"))
+                            }
+                            OutlinedButton(onClick = {
+                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", com.example.data.firebase.PaymentGatewayPolicy.UPI_ID))
+                                Toast.makeText(context, tr("UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA."), Toast.LENGTH_LONG).show()
+                            }, modifier = Modifier.fillMaxWidth()) { Text(tr("Copy UPI ID")) }
+                            OutlinedButton(onClick = { stopPaySession("QR band kar diya gaya hai.") }, modifier = Modifier.fillMaxWidth()) { Text(tr("QR band karo")) }
+                        }
+                    }
+                }
                 OutlinedButton(onClick = {
                     val subject = Uri.encode("DhiTekhne purchase jaankari — " + checkoutPlan + " ₹" + total + if (checkoutMethod == "UPI") "" else " (DEMO)")
                     val bodyText = Uri.encode(
@@ -1796,10 +1930,10 @@ private fun PlansSection(
                     Text(tr(body), style = MaterialTheme.typography.bodyMedium)
                     Text(tr(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                     if (title.startsWith("Premium")) {
-                        Button(onClick = { openUpi(premiumAmount, "Premium ₹" + premiumAmount) }, modifier = Modifier.fillMaxWidth()) { Text(tr(if (couponApplied) "UPI se Premium ₹149 bhejo" else "UPI se Premium ₹199 bhejo")) }
+                        Button(onClick = { stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = "Premium"; checkoutMethod = "UPI" }, modifier = Modifier.fillMaxWidth()) { Text(tr("Premium chuno — upar Bhugtan karo dabao")) }
                     }
                     if (title.startsWith("Pro")) {
-                        Button(onClick = { openUpi(proAmount, "Pro ₹" + proAmount) }, modifier = Modifier.fillMaxWidth()) { Text(tr(if (couponApplied) "UPI se Pro ₹399 bhejo" else "UPI se Pro ₹499 bhejo")) }
+                        Button(onClick = { stopPaySession("Plan badal gaya — purana QR band kar diya gaya hai."); checkoutPlan = "Pro"; checkoutMethod = "UPI" }, modifier = Modifier.fillMaxWidth()) { Text(tr("Pro chuno — upar Bhugtan karo dabao")) }
                     }
                 }
             }
@@ -1813,17 +1947,11 @@ private fun PlansSection(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Submit your transaction ID after payment"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    tr("The UPI button opens your payment app with the amount pre-filled. Please verify the payee name before paying: KRISHRAJ SHUKLA. On a laptop, scan the QR code in Plans on the website. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
+                    tr("Upar Bhugtan karo dabane par chuni rakam ka QR sirf 10 minute ke liye sakriya hota hai; UPI app me bhi wahi rakam bhari milti hai. Please verify the payee name before paying: KRISHRAJ SHUKLA. After payment, submit the transaction / UTR ID here while signed in: provisional access starts on your account immediately for 72 hours, and the full month is activated on the same account after payment verification — no activation code is needed. This is a manual UPI process, not an automated checkout."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Text(tr("UPI ID: shuklakrishraj@nyes"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(tr(if (couponApplied) "Ye ID apne UPI app me daal kar bhi Premium ₹149 / Pro ₹399 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena." else "Ye ID apne UPI app me daal kar bhi Premium ₹199 / Pro ₹499 bhej sakte ho. Naam KRISHRAJ SHUKLA jaanch lena."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedButton(onClick = {
-                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(ClipData.newPlainText("DhiTekhne UPI", "shuklakrishraj@nyes"))
-                    Toast.makeText(context, tr("UPI ID copied. Please verify the payee name: KRISHRAJ SHUKLA."), Toast.LENGTH_LONG).show()
-                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Copy UPI ID")) }
+                Text(tr("UPI ID aur QR sirf Bhugtan karo dabane ke baad 10 minute ke liye dikhte hain — baar-baar nahi."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedTextField(value = payPlan, onValueChange = { payPlan = it }, label = { Text(tr("Plan")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = payEmail, onValueChange = { payEmail = it }, label = { Text(tr("Your account email")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = payTxn, onValueChange = { payTxn = it }, label = { Text(tr("UPI transaction / UTR ID")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -2294,9 +2422,10 @@ private fun WelcomeScreen(lang: String, onLangChange: (String) -> Unit, onStart:
                                 OutlinedTextField(
                                     value = botInput,
                                     onValueChange = {
-                                        botInput = it.filter { ch -> ch.isDigit() }.take(3); botMsg = null
-                                        // Sahi jawab + tick = turant aage, alag click ka intezaar nahi.
-                                        if (botTick && botInput.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
+                                        val newValue = it.filter { ch -> ch.isDigit() }.take(3)
+                                        botInput = newValue; botMsg = null
+                                        // Tick aur sum kisi bhi kram me — sahi jawab + tick = turant aage.
+                                        if (botTick && newValue.trim().toIntOrNull() == botAnswer && botLockLeft == 0) onStart()
                                     },
                                     label = { Text(trf("Sum: %1\$s = ?", botLabel)) },
                                     singleLine = true,
