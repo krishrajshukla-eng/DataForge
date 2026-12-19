@@ -148,5 +148,3 @@ dependencies {
 }
 
 
-// TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-apply(from = "diag.gradle")

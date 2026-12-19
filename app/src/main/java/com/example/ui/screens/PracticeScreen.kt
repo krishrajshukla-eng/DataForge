@@ -423,7 +423,7 @@ fun PracticeScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = trf("%1\$s • %2\$s • +%3\$s XP", ch.language, tr(ch.difficulty.label), ch.xpReward),
+                                        text = trf("%1\$s • %2\$s • +%3\$s XP", ch.language, tr(ch.difficulty), ch.xpReward),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
