@@ -48,6 +48,26 @@ internal object PaymentDict {
         "Tumhara account khul raha hai..." to "Opening your account...",
         "Is phone par Google account nahi mila. Phone Settings me Google account jodo, ya email se account banao." to "No Google account was found on this phone. Add a Google account in phone Settings, or create an account with email.",
         "Google sign-in abhi jaanch me atka hai. Thodi der baad ek baar phir koshish karo, ya email se login karo. Tumhara account surakshit hai." to "Google sign-in could not be verified right now. Try once more after a short while, or log in with email. Your account is safe."
+,
+        "Apni photo lagao" to "Add your photo",
+        "Photo badlo" to "Change photo",
+        "Photo hatao" to "Remove photo",
+        "Meri profile photo" to "My profile photo",
+        "Photo lag gayi — avatar ab tumhari photo dikhayega." to "Photo added — your avatar now shows your photo.",
+        "Photo nahi lagi. Doosri photo chun kar koshish karo." to "The photo could not be added. Please choose another photo and try again.",
+        "Photo sirf tumhare account me rehti hai aur web-app dono par dikhti hai. Share karne par photo nahi jati." to "Your photo stays only in your account and shows on both web and app. It is not included when you share your profile.",
+        "Har field ke Telegram channel — asal public link" to "Telegram channels for every field — real public links",
+        "Jo field chahiye, usi ka channel yahin se kholo — Data Science, AI, Python, GATE, Coding, Hackathon aur Jobs. Ye channel DhiTekhne ke nahi hain; link jaanch kar diye gaye asal public link hain. Job/internship ke liye paisa kabhi mat do aur apply se pehle company ki official website par jaancho." to "Open the channel for the field you need, right from here — Data Science, AI, Python, GATE, Coding, Hackathon and Jobs. These channels are not run by DhiTekhne; the links are checked, real public links. Never pay money for a job or internship, and verify on the company's official website before applying.",
+        "Telegram channel kholo" to "Open Telegram channel",
+        "AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh." to "AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh.",
+        "AI, ML aur Data Science ke naye trend aur seekhne wale article." to "AI, ML aur Data Science ke naye trend aur seekhne wale article.",
+        "Python aur Django ke upyogi post aur sansadhan." to "Python aur Django ke upyogi post aur sansadhan.",
+        "GATE CS/DA ki taiyaari, lecture aur update." to "GATE CS/DA ki taiyaari, lecture aur update.",
+        "GATE update, notes, strategy aur live session." to "GATE update, notes, strategy aur live session.",
+        "GATE CS/DA test, DPP aur taiyaari update." to "GATE CS/DA test, DPP aur taiyaari update.",
+        "CodeChef ke course, practice path aur contest update — official group." to "CodeChef ke course, practice path aur contest update — official group.",
+        "Hackathon aur developer event ki khabar, khaaskar Bharat me." to "Hackathon aur developer event ki khabar, khaaskar Bharat me.",
+        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."
     )
     val hindi: Map<String, String> = mapOf(
         "Apna payment interface — coupon ke baad yahan se bhugtan chuno" to "अपना payment interface — coupon के बाद यहाँ से भुगतान चुनिए",
@@ -93,6 +113,25 @@ internal object PaymentDict {
         "Save karo aur app kholo" to "Save कीजिए और app खोलिए",
         "Tumhara account khul raha hai..." to "आपका account खुल रहा है...",
         "Is phone par Google account nahi mila. Phone Settings me Google account jodo, ya email se account banao." to "इस phone पर Google account नहीं मिला। Phone Settings में Google account जोड़िए, या email से account बनाइए।",
-        "Google sign-in abhi jaanch me atka hai. Thodi der baad ek baar phir koshish karo, ya email se login karo. Tumhara account surakshit hai." to "Google sign-in अभी जाँच में अटका है। थोड़ी देर बाद एक बार फिर कोशिश कीजिए, या email से login कीजिए। आपका account सुरक्षित है।"
+        "Google sign-in abhi jaanch me atka hai. Thodi der baad ek baar phir koshish karo, ya email se login karo. Tumhara account surakshit hai." to "Google sign-in अभी जाँच में अटका है। थोड़ी देर बाद एक बार फिर कोशिश कीजिए, या email से login कीजिए। आपका account सुरक्षित है।",
+        "Apni photo lagao" to "अपनी photo लगाइए",
+        "Photo badlo" to "Photo बदलिए",
+        "Photo hatao" to "Photo हटाइए",
+        "Meri profile photo" to "मेरी profile photo",
+        "Photo lag gayi — avatar ab tumhari photo dikhayega." to "Photo लग गई — avatar अब आपकी photo दिखाएगा।",
+        "Photo nahi lagi. Doosri photo chun kar koshish karo." to "Photo नहीं लगी। दूसरी photo चुनकर कोशिश कीजिए।",
+        "Photo sirf tumhare account me rehti hai aur web-app dono par dikhti hai. Share karne par photo nahi jati." to "Photo सिर्फ आपके account में रहती है और web-app दोनों पर दिखती है। Share करने पर photo नहीं जाती।",
+        "Har field ke Telegram channel — asal public link" to "हर field के Telegram channel — असल public link",
+        "Jo field chahiye, usi ka channel yahin se kholo — Data Science, AI, Python, GATE, Coding, Hackathon aur Jobs. Ye channel DhiTekhne ke nahi hain; link jaanch kar diye gaye asal public link hain. Job/internship ke liye paisa kabhi mat do aur apply se pehle company ki official website par jaancho." to "जो field चाहिए, उसी का channel यहीं से खोलिए — Data Science, AI, Python, GATE, Coding, Hackathon और Jobs। ये channel DhiTekhne के नहीं हैं; link जाँच कर दिए गए असल public link हैं। Job/internship के लिए पैसा कभी मत दीजिए और apply से पहले company की official website पर जाँचिए।",
+        "Telegram channel kholo" to "Telegram channel खोलिए",
+        "AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh." to "AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh.",
+        "AI, ML aur Data Science ke naye trend aur seekhne wale article." to "AI, ML aur Data Science ke naye trend aur seekhne wale article.",
+        "Python aur Django ke upyogi post aur sansadhan." to "Python aur Django ke upyogi post aur sansadhan.",
+        "GATE CS/DA ki taiyaari, lecture aur update." to "GATE CS/DA ki taiyaari, lecture aur update.",
+        "GATE update, notes, strategy aur live session." to "GATE update, notes, strategy aur live session.",
+        "GATE CS/DA test, DPP aur taiyaari update." to "GATE CS/DA test, DPP aur taiyaari update.",
+        "CodeChef ke course, practice path aur contest update — official group." to "CodeChef ke course, practice path aur contest update — official group.",
+        "Hackathon aur developer event ki khabar, khaaskar Bharat me." to "Hackathon aur developer event ki khabar, khaaskar Bharat me.",
+        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."
     )
 }

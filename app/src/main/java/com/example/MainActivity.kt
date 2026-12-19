@@ -13,6 +13,8 @@ import android.content.ClipboardManager
 import android.content.ClipData
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Animatable
@@ -1125,6 +1127,105 @@ private fun DhiTekhneMainShell(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    // Telegram jaisa gol avatar: apni photo lagao, badlo ya hatao.
+                    // Photo chhoti (256px) karke khud ke account profile me rehti
+                    // hai, isliye web par lagayi photo app me bhi dikhti hai.
+                    val photoPrefs = androidx.compose.runtime.remember {
+                        context.getSharedPreferences("df_profile", android.content.Context.MODE_PRIVATE)
+                    }
+                    var photoData by rememberSaveable {
+                        mutableStateOf(profile?.photoData?.takeIf { it.isNotBlank() }
+                            ?: photoPrefs.getString("photoData", "") ?: "")
+                    }
+                    LaunchedEffect(profile?.photoData) {
+                        val remote = profile?.photoData.orEmpty()
+                        if (remote.isNotBlank() && remote != photoData) {
+                            photoData = remote
+                            photoPrefs.edit().putString("photoData", remote).apply()
+                        }
+                    }
+                    fun savePhoto(dataUrl: String) {
+                        photoData = dataUrl
+                        photoPrefs.edit().putString("photoData", dataUrl).apply()
+                        dhiTekhneFirestore(context).collection("users").document(currentUserId)
+                            .update(mapOf("photoData" to dataUrl,
+                                "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()))
+                    }
+                    val photoPicker = rememberLauncherForActivityResult(
+                        ActivityResultContracts.GetContent()
+                    ) { uri ->
+                        if (uri != null) {
+                            try {
+                                val input = context.contentResolver.openInputStream(uri)
+                                val original = android.graphics.BitmapFactory.decodeStream(input)
+                                input?.close()
+                                if (original != null) {
+                                    val side = minOf(original.width, original.height)
+                                    val cropped = android.graphics.Bitmap.createBitmap(
+                                        original, (original.width - side) / 2, (original.height - side) / 2, side, side
+                                    )
+                                    val small = android.graphics.Bitmap.createScaledBitmap(cropped, 256, 256, true)
+                                    val out = java.io.ByteArrayOutputStream()
+                                    small.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, out)
+                                    val encoded = android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)
+                                    savePhoto("data:image/jpeg;base64," + encoded)
+                                    Toast.makeText(context, tr("Photo lag gayi — avatar ab tumhari photo dikhayega."), Toast.LENGTH_LONG).show()
+                                }
+                            } catch (e: Exception) {
+                                Toast.makeText(context, tr("Photo nahi lagi. Doosri photo chun kar koshish karo."), Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        val photoBitmap = androidx.compose.runtime.remember(photoData) {
+                            try {
+                                if (photoData.startsWith("data:image")) {
+                                    val bytes = android.util.Base64.decode(photoData.substringAfter(","), android.util.Base64.DEFAULT)
+                                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                                } else null
+                            } catch (e: Exception) { null }
+                        }
+                        if (photoBitmap != null) {
+                            Image(
+                                bitmap = photoBitmap.asImageBitmap(),
+                                contentDescription = tr("Meri profile photo"),
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .testTag("profile_photo_avatar")
+                            )
+                        } else {
+                            Box(
+                                modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .testTag("profile_photo_avatar"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = (profile?.displayName ?: userDisplayName).trim()
+                                        .split(" ").mapNotNull { it.firstOrNull() }.take(2)
+                                        .joinToString("").uppercase().ifBlank { "DT" },
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Button(onClick = { photoPicker.launch("image/*") }, modifier = Modifier.testTag("profile_photo_change")) {
+                                Text(tr(if (photoData.isBlank()) "Apni photo lagao" else "Photo badlo"))
+                            }
+                            if (photoData.isNotBlank()) {
+                                OutlinedButton(onClick = { savePhoto("") }, modifier = Modifier.testTag("profile_photo_remove")) {
+                                    Text(tr("Photo hatao"))
+                                }
+                            }
+                        }
+                    }
+                    Text(
+                        tr("Photo sirf tumhare account me rehti hai aur web-app dono par dikhti hai. Share karne par photo nahi jati."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Text(
                         // User ka naam asal roop me — dictionary-translate mat karo.
                         text = profile?.displayName ?: userDisplayName,
@@ -2011,6 +2112,157 @@ private fun HelpSection(onOpenPlans: () -> Unit, modifier: Modifier = Modifier) 
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(tr("Contact Us: live79584@gmail.com"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+        Text(tr("Har field ke Telegram channel — asal public link"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(
+            tr("Jo field chahiye, usi ka channel yahin se kholo — Data Science, AI, Python, GATE, Coding, Hackathon aur Jobs. Ye channel DhiTekhne ke nahi hain; link jaanch kar diye gaye asal public link hain. Job/internship ke liye paisa kabhi mat do aur apply se pehle company ki official website par jaancho."),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Data Science"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Data Science by ODS.ai"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/opendatascience"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/opendatascience"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("AI / Machine Learning"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("KDnuggets"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("AI, ML aur Data Science ke naye trend aur seekhne wale article."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/KDnuggets"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/KDnuggets"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Python"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Python / Django"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("Python aur Django ke upyogi post aur sansadhan."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/pythonl"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/pythonl"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("GATE CS/DA"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Gate Smashers"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("GATE CS/DA ki taiyaari, lecture aur update."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/gatesmashersofficial"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/gatesmashersofficial"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("GATE"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("GATE Wallah official"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("GATE update, notes, strategy aur live session."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/gatewallah_official"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/gatewallah_official"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("GATE CS/DA"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("GO Classes"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("GATE CS/DA test, DPP aur taiyaari update."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/goclasses_cse"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/goclasses_cse"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Coding / DSA"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Learn programming with CodeChef"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("CodeChef ke course, practice path aur contest update — official group."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/learncpwithcodechef"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/learncpwithcodechef"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Hackathon"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("WeMakeDevs"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("Hackathon aur developer event ki khabar, khaaskar Bharat me."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/WeMakeDevs"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/WeMakeDevs"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(tr("Jobs / Internships"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(tr("Jobs and Internships India"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(tr("India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = {
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/jobsandinternshipsindia"))) }
+                    catch (e: Exception) { Toast.makeText(context, tr("Telegram nahi khula. Link browser me kholo: https://t.me/jobsandinternshipsindia"), Toast.LENGTH_LONG).show() }
+                }, modifier = Modifier.fillMaxWidth()) { Text(tr("Telegram channel kholo")) }
+            }
+        }
+
         Text(
             tr("Jawab kab milega? Aam taur par 2–3 kaam wale din me jawab dene ki koshish karte hain. Ye pakka vaada nahi hai — chhoti team hai, par har sandesh padha jata hai."),
             style = MaterialTheme.typography.bodyLarge

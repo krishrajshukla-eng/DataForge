@@ -2087,7 +2087,13 @@
     .main-nav a.nav-active { font-weight: 600; }
     .site-header { contain: layout style; }
     main > section { overflow-x: clip; }
-  </style>
+        .prof-avatar-row{display:flex;align-items:center;gap:16px;margin:14px 0}
+      .prof-avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;flex:0 0 auto;overflow:hidden}
+      .prof-avatar img{width:100%;height:100%;object-fit:cover}
+      .tg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+      .tg-card{border:1px solid var(--border,#334155);border-radius:16px;padding:16px}
+      .tg-field{font-weight:800;color:#0284c7;text-transform:uppercase;font-size:.78rem;letter-spacing:.04em}
+    </style>
 </head>
 <body>
   
@@ -3119,6 +3125,21 @@
         <span class="pill-label">Help &amp; Feedback</span>
         <h2 class="section-title" id="help-title">Madad chahiye? Hum yahin hain.</h2>
         <p class="section-lead">Koi galti mile, kuch samajh na aaye, ya sujhaav ho — neeche likho, seedha hamare email par jayega. GitHub kholne ki koi zaroorat nahi.</p>
+        <div class="tool-card" style="margin:18px 0;" id="telegram-channels">
+          <h3>Har field ke Telegram channel — asal public link</h3>
+          <p class="subnote">Jo field chahiye, usi ka channel yahin se kholo — Data Science, AI, Python, GATE, Coding, Hackathon aur Jobs. Ye channel DhiTekhne ke nahi hain; link jaanch kar diye gaye asal public link hain. Job/internship ke liye paisa kabhi mat do aur apply se pehle company ki official website par jaancho.</p>
+          <div class="tg-grid">
+          <div class="tg-card"><div class="tg-field">Data Science</div><h3>Data Science by ODS.ai</h3><p class="subnote">AI, Big Data, ML, Statistics — Data Science ki har badi khabar aur seekh.</p><a class="btn-primary" href="https://t.me/opendatascience" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">AI / Machine Learning</div><h3>KDnuggets</h3><p class="subnote">AI, ML aur Data Science ke naye trend aur seekhne wale article.</p><a class="btn-primary" href="https://t.me/KDnuggets" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">Python</div><h3>Python / Django</h3><p class="subnote">Python aur Django ke upyogi post aur sansadhan.</p><a class="btn-primary" href="https://t.me/pythonl" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">GATE CS/DA</div><h3>Gate Smashers</h3><p class="subnote">GATE CS/DA ki taiyaari, lecture aur update.</p><a class="btn-primary" href="https://t.me/gatesmashersofficial" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">GATE</div><h3>GATE Wallah official</h3><p class="subnote">GATE update, notes, strategy aur live session.</p><a class="btn-primary" href="https://t.me/gatewallah_official" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">GATE CS/DA</div><h3>GO Classes</h3><p class="subnote">GATE CS/DA test, DPP aur taiyaari update.</p><a class="btn-primary" href="https://t.me/goclasses_cse" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">Coding / DSA</div><h3>Learn programming with CodeChef</h3><p class="subnote">CodeChef ke course, practice path aur contest update — official group.</p><a class="btn-primary" href="https://t.me/learncpwithcodechef" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">Hackathon</div><h3>WeMakeDevs</h3><p class="subnote">Hackathon aur developer event ki khabar, khaaskar Bharat me.</p><a class="btn-primary" href="https://t.me/WeMakeDevs" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          <div class="tg-card"><div class="tg-field">Jobs / Internships</div><h3>Jobs and Internships India</h3><p class="subnote">India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do.</p><a class="btn-primary" href="https://t.me/jobsandinternshipsindia" target="_blank" rel="noopener noreferrer">Telegram channel kholo</a></div>
+          </div>
+        </div>
         <div class="tool-card" style="margin:18px 0;" id="reviews-card">
           <h3>User reviews — asal, jaanch ke baad</h3>
           <p class="subnote">Yahan sirf asal user ke review dikhte hain. Review pehle jaanch ki kataar me jata hai; owner approve kare tabhi yahan dikhta hai. Koi nakli review nahi hai.</p>
@@ -3252,6 +3273,18 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="account-title">
       <button type="button" class="modal-close" id="account-close" aria-label="Close profile">✕</button>
       <h2 id="account-title">Mera Profile</h2>
+      <div class="prof-avatar-row">
+        <div class="prof-avatar" id="prof-avatar" aria-label="Meri profile photo"><span id="prof-avatar-initials">DT</span></div>
+        <div>
+          <div class="modal-actions" style="justify-content:flex-start;">
+            <button type="button" class="btn-primary" id="prof-photo-change">Apni photo lagao</button>
+            <button type="button" class="btn-ghost" id="prof-photo-remove" hidden>Photo hatao</button>
+          </div>
+          <p class="subnote">Telegram jaisa gol avatar. Photo chhoti karke sirf tumhare account me rehti hai — web par lagao to app me bhi dikhegi. Share karne par photo nahi jati.</p>
+          <input type="file" id="prof-photo-input" accept="image/*" hidden />
+          <p class="status-msg" id="prof-photo-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
       <label for="account-lang-select">🌐 Language / भाषा</label>
       <select class="field-input df-lang-select" id="account-lang-select" aria-label="Language / भाषा">
         <option value="english">English</option>
@@ -7611,7 +7644,28 @@
         lines.push("DhiTekhne par seekh raha hu — From Learning to Engineering");
         return lines.join("\n");
       }
+      function renderAvatar() {
+        var box = $("#prof-avatar"); if (!box) return;
+        var photo = "";
+        try { photo = localStorage.getItem("df-user-photo") || ""; } catch (e) {}
+        var name = ($("#prof-name") && $("#prof-name").value) || "";
+        try { if (!name) name = localStorage.getItem("df-user-name") || ""; } catch (e) {}
+        var initials = name.trim().split(/\s+/).map(function (w) { return w[0] || ""; }).slice(0, 2).join("").toUpperCase() || "DT";
+        box.innerHTML = photo ? '<img alt="Meri profile photo" src="' + photo + '" />' : '<span>' + esc(initials) + "</span>";
+        var rm = $("#prof-photo-remove"); if (rm) rm.hidden = !photo;
+        var ch = $("#prof-photo-change"); if (ch) ch.textContent = photo ? "Photo badlo" : "Apni photo lagao";
+      }
+      window.__dfRenderAvatar = renderAvatar;
+      function savePhotoEverywhere(dataUrl) {
+        try {
+          if (dataUrl) localStorage.setItem("df-user-photo", dataUrl);
+          else localStorage.removeItem("df-user-photo");
+        } catch (e) {}
+        renderAvatar();
+        if (window.__dfSavePhoto) window.__dfSavePhoto(dataUrl);
+      }
       function renderProfile() {
+        renderAvatar();
         var d = profileData();
         $("#prof-card").innerHTML = "<h3>" + esc(d.name) + "</h3><p><strong>" + esc(d.headline) + "</strong></p><p>" +
           "⭐".repeat(d.stars) + " · DSA " + d.solved + "/100 · Plan: " + esc(d.plan) + "</p>" +
@@ -8309,6 +8363,33 @@
             if (target) { target.scrollIntoView({ block: "center" }); target.focus(); }
           });
         });
+        var photoInput = $("#prof-photo-input");
+        if (photoInput) {
+          $("#prof-photo-change").addEventListener("click", function () { photoInput.click(); });
+          $("#prof-photo-remove").addEventListener("click", function () {
+            savePhotoEverywhere("");
+            $("#prof-photo-status").textContent = "Photo hata di gayi — ab naam ke akshar wala avatar dikhega.";
+          });
+          photoInput.addEventListener("change", function () {
+            var file = photoInput.files && photoInput.files[0];
+            photoInput.value = "";
+            if (!file) return;
+            if (!/^image\//.test(file.type)) { $("#prof-photo-status").textContent = "Sirf photo (image) chuno."; return; }
+            var img = new Image();
+            img.onload = function () {
+              var side = Math.min(img.width, img.height);
+              var canvas = document.createElement("canvas");
+              canvas.width = 256; canvas.height = 256;
+              canvas.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+              URL.revokeObjectURL(img.src);
+              savePhotoEverywhere(canvas.toDataURL("image/jpeg", 0.82));
+              $("#prof-photo-status").textContent = "Photo lag gayi — avatar ab tumhari photo dikhayega, app me bhi.";
+            };
+            img.onerror = function () { $("#prof-photo-status").textContent = "Photo nahi lagi. Doosri photo chun kar koshish karo."; };
+            img.src = URL.createObjectURL(file);
+          });
+        }
+        renderAvatar();
         var certProfileBtn = $("#cert-open-profile");
         if (certProfileBtn) certProfileBtn.addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
         $("#account-close").addEventListener("click", function () { $("#account-modal").hidden = true; });
@@ -8678,10 +8759,24 @@
           userId: user.uid, section: "LEARN", createdAt: fsMod.serverTimestamp()
         }).catch(() => {});
       }
+      window.__dfSavePhoto = async function (dataUrl) {
+        try {
+          var u = auth.currentUser; if (!u) return;
+          await fsMod.updateDoc(fsMod.doc(db, "users", u.uid), {
+            photoData: dataUrl || "", updatedAt: fsMod.serverTimestamp()
+          });
+        } catch (e) { /* profile doc na ho to photo is browser me rehti hai; login ke baad account me jayegi */ }
+      };
       async function finishLogin(user) {
         try { await ensureProfile(user, "", ""); }
         catch (e) { /* profile save fail ho to bhi login asal hai */ }
         try { if (user.displayName) localStorage.setItem("df-user-name", user.displayName); } catch (e) {}
+        try {
+          var snap2 = await fsMod.getDoc(fsMod.doc(db, "users", user.uid));
+          var remotePhoto = snap2.exists() ? (snap2.data().photoData || "") : "";
+          if (remotePhoto) localStorage.setItem("df-user-photo", remotePhoto);
+          if (window.__dfRenderAvatar) window.__dfRenderAvatar();
+        } catch (e) {}
         $id("auth-state").innerHTML = "<strong>Login ho gaya:</strong> " + (user.email || "") + " — progress ab account se juda hai.";
         const st = $id("auth-status"); if (st) st.textContent = "Login ho gaya ✅";
         $id("signin-modal").hidden = true;
