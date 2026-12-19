@@ -282,5 +282,9 @@ internal object HiDict5 {
         "Apne AI agent banana aur chalana, kaam dekar PR ya report lena" to "अपने AI agent बनाना और चलाना, काम देकर PR या report लेना",
         "Jab coding kaam agent ko dekar review ke liye PR chahiye" to "जब coding काम agent को देकर review के लिए PR चाहिए",
         "Free credit + Paid" to "Free credit + Paid"
+        ,
+        "Ruko, %1\$s second baki hain." to "रुकिए, %1\$s second बाकी हैं।",
+        "Incorrect answer. A new sum has been generated. (%1\$s/3)" to "गलत जवाब। नया जोड़ दिया गया है। (%1\$s/3)",
+        "⏳ Bahut galat koshish ho gayi. %1\$s second ruko, phir naya sum milega." to "⏳ बहुत गलत कोशिश हो गई। %1\$s second रुकिए, फिर नया जोड़ मिलेगा।"
     )
 }

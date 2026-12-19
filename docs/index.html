@@ -229,6 +229,10 @@
     }
     .download-btn { min-height: 40px; align-items: center; }
     .zoom-controls { display: inline-flex; gap: 4px; }
+    .dots-wrap { position: relative; }
+    .dots-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.22); padding: 6px; z-index: 80; }
+    .dots-menu button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-size: 0.92rem; text-align: left; cursor: pointer; }
+    .dots-menu button:hover { background: var(--warm); }
     .zoom-btn { padding: 8px 10px; min-width: 36px; justify-content: center; }
     img { max-width: 100%; height: auto; }
     .legend-card img { aspect-ratio: 1; }
@@ -1736,11 +1740,19 @@
     /* ===== Contrast + 9-section nav + avatar pair (2026-12-18) ===== */
     .site-header { background: var(--header-bg); color: var(--ink); border-bottom: 1px solid var(--line-strong); }
     .brand, .brand span { color: var(--ink); }
-    /* 9 section saare dikhne chahiye: badi screen par do pankti me lapet lo,
-       kata hua naam ya scroll ke peeche chhupa section nahi. Sirf chhote
-       phone par ek pankti slide hoti hai aur active section khud dikh jata hai. */
-    .main-nav { flex-wrap: wrap; overflow: visible; justify-content: center; padding: 2px; row-gap: 2px; }
-    .main-nav a { color: var(--chip-text); white-space: nowrap; border: 1px solid transparent; padding: 7px 9px; font-size: 0.79rem; }
+    /* 9 section ek hi line me (Help & Feedback bhi usi line me, dusri
+       pankti nahi): header poori chaudaai leta hai taaki left-right khaali
+       jagah kaam aaye; jagah kam pade to line slide hoti hai, wrap nahi. */
+    .site-header .wrap { max-width: 1440px; }
+    .main-nav { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; justify-content: space-between; padding: 2px; scrollbar-width: none; }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a { color: var(--chip-text); white-space: nowrap; border: 1px solid transparent; padding: 7px 8px; font-size: 0.78rem; }
+    .header-actions { gap: 6px; }
+    @media (max-width: 1180px) {
+      .main-nav a { padding: 6px 6px; font-size: 0.74rem; }
+      .header-actions .signin-btn, .header-actions .download-btn { padding: 7px 9px; font-size: 0.76rem; }
+      .zoom-btn { padding: 7px 8px; min-width: 32px; }
+    }
     @media (max-width: 640px) {
       .main-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; scroll-snap-type: x proximity; }
       .main-nav a { scroll-snap-align: start; }
@@ -2043,15 +2055,19 @@
         <a href="#help-feedback" data-nav-group="help">Help &amp; Feedback</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Light</button>
         <button type="button" class="signin-btn" id="signin-open" aria-haspopup="dialog" aria-controls="signin-modal">Sign in</button>
         <a class="download-btn" href="https://github.com/krishrajshukla-eng/DhiTekhne/releases/latest" rel="noopener">⬇ Download app</a>
-        <span class="zoom-controls" role="group" aria-label="Page zoom">
-          <button type="button" class="signin-btn zoom-btn" id="zoom-out" aria-label="Zoom out, page chhota karo">−</button>
-          <button type="button" class="signin-btn zoom-btn" id="zoom-fit" aria-label="Page ek baar me fit karo">Fit</button>
-          <button type="button" class="signin-btn zoom-btn" id="zoom-in" aria-label="Zoom in, page bada karo">+</button>
+        <span class="dots-wrap">
+          <button type="button" class="signin-btn" id="account-dots" aria-haspopup="menu" aria-expanded="false" aria-controls="dots-menu" aria-label="Menu">⋮</button>
+          <span class="dots-menu" id="dots-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-dots="profile">👤 Profile</button>
+            <button type="button" role="menuitem" data-dots="settings">⚙️ Settings</button>
+            <button type="button" role="menuitem" data-dots="language">🌐 Language / भाषा</button>
+            <button type="button" role="menuitem" data-dots="zoom">🔍 Zoom</button>
+            <button type="button" role="menuitem" data-dots="theme">🎨 Theme</button>
+            <button type="button" role="menuitem" data-dots="help">🆘 Help &amp; Feedback</button>
+          </span>
         </span>
-        <button type="button" class="signin-btn" id="account-dots" aria-haspopup="dialog" aria-controls="account-modal" aria-label="Mera profile menu">⋮</button>
       </div>
     </div>
   </header>
@@ -2980,6 +2996,24 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="account-title">
       <button type="button" class="modal-close" id="account-close" aria-label="Close profile">✕</button>
       <h2 id="account-title">Mera Profile</h2>
+      <label for="account-lang-select">🌐 Language / भाषा</label>
+      <select class="field-input df-lang-select" id="account-lang-select" aria-label="Language / भाषा">
+        <option value="english">English</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="hindi">भाषा</option>
+      </select>
+      <h3>Settings</h3>
+      <p class="subnote">Theme aur zoom yahin se badlo — pasand yaad rehti hai.</p>
+      <div class="modal-actions" style="justify-content:flex-start;">
+        <button type="button" class="signin-btn" id="theme-toggle" aria-label="Theme badlo: Dark, Light, Eye Comfort">Light</button>
+        <span class="zoom-controls" role="group" aria-label="Page zoom">
+          <button type="button" class="signin-btn zoom-btn" id="zoom-out" aria-label="Zoom out, page chhota karo">−</button>
+          <button type="button" class="signin-btn zoom-btn" id="zoom-in" aria-label="Zoom in, page bada karo">+</button>
+        </span>
+      </div>
+      <h3>Active login devices</h3>
+      <p class="subnote">Jis device par ye account login hai, wo yahan device naam ke saath dikhta hai. Sirf tumhe dikhta hai. Ye list un devices ki hai jahan is feature ke baad account khula hai.</p>
+      <div class="tool-card" id="devices-list"><p class="subnote">Login ke baad yahan device list dikhegi.</p></div>
       <p class="subnote">Naukri/LinkedIn jaisa professional card. Jo bharoge wahi share hoga — email, password ya AI sawal kabhi share me nahi jata. Bina tumhare dabaye kuch share nahi hota.</p>
       <p class="subnote"><strong>Certificate ke liye profile share karein:</strong> Plans me Premium/Pro lene ke baad certificate par yahi naam aur tumhari progress aayegi. Certificate self-progress ka saboot hai, degree nahi.</p>
       <label for="prof-name">Naam</label><input class="field-input" id="prof-name" type="text" placeholder="Tumhara naam" />
@@ -7035,7 +7069,7 @@
           this.textContent = next === "eye" ? "Eye Comfort" : next === "dark" ? "Dark" : "Light";
         });
         $("#theme-toggle").textContent = saved === "eye" ? "Eye Comfort" : saved === "dark" ? "Dark" : "Light";
-        // Bada-chhota / Fit: page apne hisaab se zoom, pasand yaad rahe
+        // Bada-chhota zoom (− +): page apne hisaab se zoom, pasand yaad rahe
         var zoomLevel = 1;
         try { zoomLevel = parseFloat(localStorage.getItem("dhitekhne-zoom")) || 1; } catch (e) {}
         function applyZoom() {
@@ -7045,10 +7079,16 @@
         }
         $("#zoom-in").addEventListener("click", function () { zoomLevel += 0.1; applyZoom(); });
         $("#zoom-out").addEventListener("click", function () { zoomLevel -= 0.1; applyZoom(); });
-        $("#zoom-fit").addEventListener("click", function () { zoomLevel = 1; applyZoom(); window.scrollTo({ top: 0, behavior: "smooth" }); });
         applyZoom();
         var welcomeIds = ["kalam", "aryabhata", "ada_lovelace", "turing", "marie_curie", "ramanujan"];
-        var welcomeLines = { kalam: "Sapne, mehnat aur rocket vigyaan", aryabhata: "Ganit aur khagol ki neev", ada_lovelace: "Pehli programmer ki soch", turing: "Computer ki neev", marie_curie: "Shodh me lagan", ramanujan: "Ganit ki pratibha" };
+        var welcomeLines = {
+          hinglish: { kalam: "Sapne, mehnat aur rocket vigyaan", aryabhata: "Ganit aur khagol ki neev", ada_lovelace: "Pehli programmer ki soch", turing: "Computer ki neev", marie_curie: "Shodh me lagan", ramanujan: "Ganit ki pratibha" },
+          english: { kalam: "Dreams, hard work and rocket science", aryabhata: "The foundation of mathematics and astronomy", ada_lovelace: "The first programmer's thinking", turing: "The foundation of the computer", marie_curie: "Dedication in research", ramanujan: "A gift for mathematics" },
+          hindi: { kalam: "सपने, मेहनत और रॉकेट विज्ञान", aryabhata: "गणित और खगोल की नींव", ada_lovelace: "पहली programmer की सोच", turing: "Computer की नींव", marie_curie: "शोध में लगन", ramanujan: "गणित की प्रतिभा" }
+        };
+        function welcomeLang() {
+          try { return localStorage.getItem("df-lang") || "hinglish"; } catch (e) { return "hinglish"; }
+        }
         var legends = welcomeIds.map(function (id) { return LEGENDS.find(function (l) { return l.id === id; }); }).filter(Boolean);
         var i = 0;
         function showWelcomeLegend() {
@@ -7056,7 +7096,7 @@
           var img = $("#welcome-legend-photo"), mono = $("#welcome-mono");
           $("#welcome-mono").textContent = l.initials;
           $("#welcome-legend-name").textContent = l.name;
-          $("#welcome-legend-line").textContent = welcomeLines[l.id] || l.field;
+          $("#welcome-legend-line").textContent = (welcomeLines[welcomeLang()] || welcomeLines.hinglish)[l.id] || l.field;
           if (l.photo) {
             img.hidden = false; mono.hidden = true;
             img.onerror = function () { img.hidden = true; mono.hidden = false; };
@@ -7070,6 +7110,7 @@
           }
         }
         showWelcomeLegend();
+        window.__dfWelcomeRefresh = showWelcomeLegend;
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduced) {
           setInterval(function () {
@@ -7273,7 +7314,7 @@
       var dfObserver = null;
       var dfOrigTitle = null;
       var DF_EXCLUDE = "#wanda-messages, #avatar-greeting, #time-greeting, " +
-        "#hero-avatar-message, #avatar-pair-message, #lang-select, #wanda-lang, " +
+        "#hero-avatar-message, #avatar-pair-message, #lang-select, #wanda-lang, .df-lang-select, " +
         "#news-grid h3, #news-grid p, code, pre, script, style, [data-df-notr]";
       function dfLookup(s, lang) {
         var e = DF_TR[s];
@@ -7371,7 +7412,14 @@
         nodes.forEach(dfProcessText);
       }
       function dfObserve() {
-        if (dfObserver || !window.MutationObserver || !document.body) return;
+        if (!window.MutationObserver || !document.body) return;
+        if (dfObserver) {
+          dfObserver.observe(document.body, {
+            childList: true, subtree: true, characterData: true,
+            attributes: true, attributeFilter: DF_ATTRS
+          });
+          return;
+        }
         dfObserver = new MutationObserver(function (muts) {
           dfObserver.disconnect();
           try {
@@ -7404,11 +7452,20 @@
         if (lang !== "english" && lang !== "hindi" && lang !== "hinglish") lang = "hinglish";
         try { localStorage.setItem("df-lang", lang); localStorage.setItem("df-wanda-lang", lang); } catch (e) {}
         var a = document.getElementById("lang-select"); if (a) a.value = lang;
+        document.querySelectorAll(".df-lang-select").forEach(function (el) { el.value = lang; });
         var b = document.getElementById("wanda-lang"); if (b) { b.value = lang; b.dataset.synced = "1"; }
         /* Bhasha badli: purani bhasha ki Wanda history naye jawab ko
            usi bhasha me na kheenche; sujhav bhi nayi bhasha ke. */
         wandaHistory = wandaHistory.filter(function (m) { return m && m.lang === lang; });
         dfApplySiteLang(lang);
+        var greetingsNow = {
+          hinglish: "DhiTekhne me aapka swagat hai. Aaiye, aapke career growth ki shuruaat karte hain.",
+          hindi: "DhiTekhne में आपका स्वागत है। आइए, आपके career की growth की शुरुआत करते हैं।",
+          english: "Welcome to DhiTekhne. Let us begin your career growth, one honest step at a time."
+        };
+        var ag = document.getElementById("avatar-greeting");
+        if (ag) ag.textContent = greetingsNow[lang] || greetingsNow.hinglish;
+        if (window.__dfWelcomeRefresh) window.__dfWelcomeRefresh();
         if (document.getElementById("wanda-suggestions")) wandaSetSuggestions(wandaDefaultSuggestions());
         if (window.__dfAvatarRender) window.__dfAvatarRender();
       };
@@ -7424,6 +7481,9 @@
         var saved = "hinglish";
         try { saved = localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
         sel.addEventListener("change", function () { window.__dfSetLang(sel.value); });
+        document.querySelectorAll(".df-lang-select").forEach(function (el) {
+          el.addEventListener("change", function () { window.__dfSetLang(el.value); });
+        });
         window.__dfSetLang(saved);
         $("#avatar-greeting").textContent = greetings[saved] || greetings.hinglish;
       }
@@ -7508,7 +7568,27 @@
         ["prof-name", "prof-headline", "prof-skills", "prof-goal", "prof-project"].forEach(function (id) {
           document.getElementById(id).addEventListener("input", renderProfile);
         });
-        $("#account-dots").addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
+        var dotsMenu = $("#dots-menu"), dotsBtn = $("#account-dots");
+        function closeDots() { dotsMenu.hidden = true; dotsBtn.setAttribute("aria-expanded", "false"); }
+        dotsBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          dotsMenu.hidden = !dotsMenu.hidden;
+          dotsBtn.setAttribute("aria-expanded", String(!dotsMenu.hidden));
+        });
+        document.addEventListener("click", function (e) { if (!dotsMenu.hidden && !dotsMenu.contains(e.target)) closeDots(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDots(); });
+        dotsMenu.querySelectorAll("[data-dots]").forEach(function (item) {
+          item.addEventListener("click", function () {
+            closeDots();
+            var what = item.getAttribute("data-dots");
+            if (what === "help") { location.hash = "#help-feedback"; return; }
+            $("#account-modal").hidden = false; renderProfile();
+            var target = what === "language" ? $("#account-lang-select")
+              : what === "theme" ? $("#theme-toggle")
+              : what === "zoom" ? $("#zoom-in") : null;
+            if (target) { target.scrollIntoView({ block: "center" }); target.focus(); }
+          });
+        });
         var certProfileBtn = $("#cert-open-profile");
         if (certProfileBtn) certProfileBtn.addEventListener("click", function () { $("#account-modal").hidden = false; renderProfile(); });
         $("#account-close").addEventListener("click", function () { $("#account-modal").hidden = true; });
@@ -8083,7 +8163,51 @@
         await batch.commit();
         return eligible ? "provisional" : "pending";
       };
+      function webDeviceId() {
+        var id = "";
+        try { id = localStorage.getItem("df-device-id") || ""; } catch (e) {}
+        if (!id) {
+          id = "web-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          try { localStorage.setItem("df-device-id", id); } catch (e) {}
+        }
+        return id;
+      }
+      function webDeviceName() {
+        var ua = navigator.userAgent || "";
+        var os = /Android/i.test(ua) ? "Android" : /iPhone|iPad/i.test(ua) ? "iPhone/iPad" : /Windows/i.test(ua) ? "Windows" : /Mac/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "Device";
+        var br = /Edg/i.test(ua) ? "Edge" : /Chrome/i.test(ua) ? "Chrome" : /Firefox/i.test(ua) ? "Firefox" : /Safari/i.test(ua) ? "Safari" : "Browser";
+        return (os + " · " + br).slice(0, 80);
+      }
+      async function registerAndListDevices(user) {
+        var box = $id("devices-list");
+        if (!user) { if (box) box.innerHTML = "<p class=\"subnote\">Login ke baad yahan device list dikhegi.</p>"; return; }
+        try {
+          var myId = webDeviceId();
+          var ref = fsMod.doc(db, "users", user.uid, "devices", myId);
+          var snap = await fsMod.getDoc(ref);
+          if (!snap.exists()) {
+            await fsMod.setDoc(ref, { userId: user.uid, deviceName: webDeviceName(), platform: "Web", createdAt: fsMod.serverTimestamp(), lastSeenAt: fsMod.serverTimestamp() });
+          } else {
+            await fsMod.updateDoc(ref, { deviceName: webDeviceName(), platform: "Web", lastSeenAt: fsMod.serverTimestamp() });
+          }
+          var q = fsMod.query(fsMod.collection(db, "users", user.uid, "devices"), fsMod.orderBy("lastSeenAt", "desc"), fsMod.limit(20));
+          var list = await fsMod.getDocs(q);
+          if (!box) return;
+          box.innerHTML = "";
+          if (list.empty) { box.innerHTML = "<p class=\"subnote\">Abhi koi device record nahi hai.</p>"; return; }
+          list.forEach(function (d) {
+            var v = d.data() || {};
+            var when = v.lastSeenAt && v.lastSeenAt.toDate ? v.lastSeenAt.toDate().toLocaleString() : "";
+            var row = document.createElement("p");
+            row.textContent = "📱 " + (v.deviceName || "Device") + " · " + (v.platform || "") + (d.id === myId ? " · Ye device" : "") + (when ? " · Last seen: " + when : "");
+            box.appendChild(row);
+          });
+        } catch (e) {
+          if (box) box.innerHTML = "<p class=\"subnote\">Device list abhi nahi khuli — nayi Firestore rules publish hone ke baad dikhegi.</p>";
+        }
+      }
       authMod.onAuthStateChanged(auth, (user) => {
+        registerAndListDevices(user);
         watchEntitlement(user);
         refreshOwnReview(user);
         const btn = $id("signin-open");
