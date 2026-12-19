@@ -18,6 +18,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import com.example.ui.components.AnimatedProgressBar
 import com.example.ui.components.rememberBreathingScale
@@ -1517,15 +1518,28 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
     ) {
         MainTab.entries.filter { it != MainTab.HELP }.forEach { tab ->
             val selected = currentTab == tab
+            // Video jaisi rang-birangi tile: har section ka apna rang,
+            // chuna hua bhara hua, baaki halke rang par.
+            val tileColor = when (tab) {
+                MainTab.LEARN -> androidx.compose.ui.graphics.Color(0xFF0B4FD6)
+                MainTab.PRACTICE -> androidx.compose.ui.graphics.Color(0xFF0284C7)
+                MainTab.CAREER -> androidx.compose.ui.graphics.Color(0xFF0E3A8A)
+                MainTab.WELLNESS -> androidx.compose.ui.graphics.Color(0xFFF97316)
+                MainTab.PLANS -> androidx.compose.ui.graphics.Color(0xFF0891B2)
+                MainTab.AI_HELPER -> androidx.compose.ui.graphics.Color(0xFF6D4BD8)
+                MainTab.NEWS -> androidx.compose.ui.graphics.Color(0xFF2563EB)
+                MainTab.HACKATHON -> androidx.compose.ui.graphics.Color(0xFFEA580C)
+                MainTab.HELP -> androidx.compose.ui.graphics.Color(0xFF0B4FD6)
+            }
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(
-                        if (selected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.surfaceContainerLow
+                        if (selected) tileColor
+                        else tileColor.copy(alpha = 0.13f)
                     )
                     .selectable(selected = selected, role = Role.Tab) { onSelect(tab) }
-                    .padding(horizontal = 14.dp, vertical = 9.dp)
+                    .padding(horizontal = 14.dp, vertical = 11.dp)
                     .testTag("nav_tab_${tab.route}"),
                 contentAlignment = Alignment.Center
             ) {
@@ -1537,16 +1551,16 @@ private fun SectionNavRow(currentTab: MainTab, onSelect: (MainTab) -> Unit) {
                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
                         contentDescription = tr(tab.label),
                         modifier = Modifier.size(17.dp),
-                        tint = if (selected) MaterialTheme.colorScheme.onPrimary
-                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = if (selected) androidx.compose.ui.graphics.Color.White
+                            else tileColor
                     )
                     Text(
                         text = tr(tab.label),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                         ),
-                        color = if (selected) MaterialTheme.colorScheme.onPrimary
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (selected) androidx.compose.ui.graphics.Color.White
+                            else MaterialTheme.colorScheme.onSurface,
                         maxLines = 1
                     )
                 }
@@ -1962,7 +1976,19 @@ private fun TopicDecorStrip(currentTab: MainTab) {
         }
     }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        androidx.compose.ui.graphics.Color(0xFF0B4FD6),
+                        androidx.compose.ui.graphics.Color(0xFF38BDF8)
+                    )
+                )
+            )
+            .padding(horizontal = 20.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
