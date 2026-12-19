@@ -71,6 +71,7 @@ service cloud.firestore {
     function isValidUserProfile(data) {
       return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
              data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
              isValidTrack(data.track) &&
              isValidSkillLevel(data.skillLevel) &&
              data.dailyMinutes is int && data.dailyMinutes >= 10 && data.dailyMinutes <= 360 &&
@@ -298,13 +299,14 @@ service cloud.firestore {
       allow create: if isOwner(userId) &&
                        isValidId(userId) &&
                        incoming().userId == request.auth.uid &&
+                       (!('email' in incoming()) || incoming().email == request.auth.token.email) &&
                        incoming().keys().hasAll([
                          'userId', 'displayName', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'userId', 'displayName', 'track', 'skillLevel', 'dailyMinutes',
+                         'userId', 'displayName', 'email', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'createdAt', 'updatedAt'
                        ]) &&
@@ -312,11 +314,12 @@ service cloud.firestore {
 
       allow update: if isOwner(userId) &&
                        isValidId(userId) &&
+                       (!('email' in incoming()) || incoming().email == request.auth.token.email) &&
                        isValidUserProfile(incoming()) &&
                        incoming().userId == existing().userId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'displayName', 'track', 'skillLevel', 'dailyMinutes',
+                         'displayName', 'email', 'track', 'skillLevel', 'dailyMinutes',
                          'xp', 'streakDays', 'completedTopicIds', 'solvedChallengeIds',
                          'bookmarkedResourceIds', 'upvotedPostIds', 'updatedAt'
                        ]);

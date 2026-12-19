@@ -55,7 +55,7 @@ object SpeechText {
         Regex("(?i)\\bKotlin\\b") to "कोटलिन"
     )
 
-    fun clean(raw: String): String {
+    fun clean(raw: String, lang: String = "hinglish"): String {
         var text = raw
         // Code block aur link bolne ke kaam ke nahi.
         text = text.replace(Regex("```[\\s\\S]*?```"), " ")
@@ -73,15 +73,18 @@ object SpeechText {
             text = pattern.replace(text, replacement)
         }
         // Aam Roman Hindi shabd Devanagari me, taaki Hindi awaaz sahi bole.
-        text = Regex("[A-Za-z]+").replace(text) { match ->
-            romanHindi[match.value.lowercase()] ?: match.value
+        // English chuna ho to bilkul nahi badlo.
+        if (lang != "english") {
+            text = Regex("[A-Za-z]+").replace(text) { match ->
+                romanHindi[match.value.lowercase()] ?: match.value
+            }
         }
         return text.replace(Regex("\\s+"), " ").trim()
     }
 
     /** Lambe jawab ko vaakya-dar-vaakya chhote tukdo me baanto. */
-    fun chunks(raw: String, maxChars: Int = 180): List<String> {
-        val cleaned = clean(raw)
+    fun chunks(raw: String, maxChars: Int = 180, lang: String = "hinglish"): List<String> {
+        val cleaned = clean(raw, lang)
         if (cleaned.isEmpty()) return emptyList()
         val sentences = cleaned.split(Regex("(?<=[.!?।])\\s+")).filter { it.isNotBlank() }
         val result = mutableListOf<String>()

@@ -3051,7 +3051,7 @@
         <p><strong>No job guarantee:</strong> DataForge seekhne ka platform hai; hum naukri, placement ya internship ki koi guarantee nahi dete. Certificate self-progress ka saboot hai, degree nahi. Premium payment manual UPI se hota hai aur owner jaanch ke baad activate karta hai. Poori shartein: <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/TERMS.md" target="_blank" rel="noopener noreferrer">TERMS.md ↗</a> · <a href="https://github.com/krishrajshukla-eng/DataForge/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md ↗</a></p>
         <p>Feedback ya galti mile to <a href="#help-feedback">Help &amp; Feedback</a> se likho ya <a href="mailto:live79584@gmail.com">live79584@gmail.com</a> par email karo — hum wahi dekh kar sudhaar karte hain.</p>
       </div>
-      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.6.9</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
+      <p class="footer-legal">© 2026 Krish Raj Shukla · Open source under the MIT License · <span id="site-build">Web build 1.7.0</span>. This web edition is self-contained and keeps your DSA progress in this browser only.</p>
     </div>
   </footer>
 
@@ -5354,13 +5354,31 @@
       }
 
       function wandaDefaultSuggestions() {
-        return [
-          "Which field should I start with?",
-          "Explain the traffic spike problem",
-          "Build a 6-hour AI/ML study plan",
-          "Show DSA problems on trees",
-          "Who are your competitors?"
-        ];
+        var l = (typeof wandaLang === "function") ? wandaLang() : "hinglish";
+        if (l === "hindi") return ["मुझे कौन-सी field शुरू करनी चाहिए?", "GATE की तैयारी कैसे करूँ?", "Python कैसे सीखूँ?", "तुम क्या कर सकती हो?"];
+        if (l === "english") return ["Which field should I start with?", "How do I prepare for GATE?", "How do I learn Python?", "What can you do?"];
+        return ["Mujhe kaunsi field shuru karni chahiye?", "GATE ki taiyaari kaise karu?", "Python kaise seekhu?", "Tum kya kar sakti ho?"];
+      }
+      function wandaCasualAnswer(raw) {
+        var t = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
+        var l = wandaLang();
+        var pick = function (en, hi, hg) { return l === "english" ? en : (l === "hindi" ? hi : hg); };
+        var sug = wandaDefaultSuggestions();
+        if (/^(how are (you|u)|how r u|how'?s it going|how is it going|kya haal( hai)?|kaise ho|kaisi ho|क्या हाल( है)?|कैसे हो|कैसी हो)[\s?!.]*$/.test(t) || /\b(how are you|kya haal hai|kaise ho|क्या हाल है|कैसे हो)\b/.test(t) && t.length < 40)
+          return { html: "<p>" + pick("I'm doing well, thank you! How are you doing today?", "मैं ठीक हूँ, धन्यवाद! आप कैसे हैं आज?", "Main theek hu, shukriya! Tum kaise ho aaj?") + "</p>", suggestions: sug };
+        if (/^(hi|hello|hey|namaste|नमस्ते|hola|yo|good (morning|afternoon|evening|night)|suprabhat|shubh (subah|dopahar|sandhya))\b/.test(t) && t.length < 40)
+          return { html: "<p>" + pick("Hello! I'm Wanda. How are you doing today?", "नमस्ते! मैं Wanda हूँ। आप कैसे हैं आज?", "Hello! Main Wanda hu. Tum kaise ho aaj?") + "</p>", suggestions: sug };
+        if (/^(thanks|thank you|thx|shukriya|dhanyavaad|धन्यवाद|शुक्रिया|great|awesome|cool|bahut badhiya|बढ़िया)\b/.test(t) && t.length < 40)
+          return { html: "<p>" + pick("You're welcome! Happy to help.", "आपका स्वागत है! मदद करके खुशी हुई।", "Shukriya tumhara! Madad karke khushi hui.") + "</p>", suggestions: sug };
+        if (/^(bye|goodbye|see you|alvida|अलविदा|good night|shubh ratri|शुभ रात्रि)\b/.test(t) && t.length < 40)
+          return { html: "<p>" + pick("See you soon. Take care!", "फिर मिलेंगे। अपना ख्याल रखिए!", "Phir milenge. Apna khayal rakhna!") + "</p>", suggestions: [] };
+        if (/^(who|what) are (you|u)\b|your name|tumhara naam|tum kaun ho|तुम्हारा नाम|तुम कौन हो|about wanda|what is wanda/.test(t))
+          return { html: "<p>" + pick("I'm Wanda, your DataForge helper. Ask me anything — studies, career, or just a chat.", "मैं Wanda हूँ, आपकी DataForge साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।", "Main Wanda hu, tumhari DataForge sathi. Kuch bhi poochho — padhai, career, ya bas baatcheet.") + "</p>", suggestions: sug };
+        if (/(joke|hasao|हंसाओ|चुटकुला)/.test(t) && t.length < 50)
+          return { html: "<p>" + pick("Why did the developer go broke? He used up all his cache!", "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!", "Programmer bank kyun gaya? Uska cache khatam ho gaya tha!") + "</p>", suggestions: sug };
+        if (/^(ok|okay|theek hai|thik hai|ठीक है|accha|achha|अच्छा|hmm|hm)[\s!.]*$/.test(t))
+          return { html: "<p>" + pick("Okay! What would you like to do next?", "ठीक है! आगे क्या करना चाहेंगे?", "Theek hai! Aage kya karna hai?") + "</p>", suggestions: sug };
+        return null;
       }
 
       function wandaFieldMention(t) {
@@ -5454,7 +5472,7 @@
       function wandaLocalAnswer(raw) {
         var q = raw.trim();
         var t = q.toLowerCase().replace(/\s+/g, " ");
-        var dl = wandaDetectLang(q);
+        var dl = wandaLang(); /* chuni hui bhasha hi chalegi */
 
         if (/\bgate\b|गेट/.test(t)) {
           if (dl === "hindi") return { html: "<p><strong>GATE की तैयारी</strong> ऐसे शुरू करो, boss:</p><ul><li>पहले अपना पेपर और सिलेबस तय करो — आधिकारिक जानकारी <a href='https://gate2026.iitg.ac.in/' target='_blank' rel='noopener'>GATE की आधिकारिक वेबसाइट</a> से ही लो।</li><li>रोज़ 2 विषय पढ़ो: एक मज़बूत, एक कमज़ोर; साथ में पिछले साल के सवाल (PYQ) लगाओ।</li><li>हर हफ़्ते एक मॉक टेस्ट दो और गलती की वजह लिखो — यही सबसे तेज़ सुधार है।</li><li>DataForge ऐप में GATE CS/DA के अभ्यास सवाल मिलते हैं; वेबसाइट के Practice हिस्से से भी अभ्यास शुरू कर सकते हो।</li></ul>", suggestions: ["GATE ke liye study plan banao", "Show DSA problems on arrays", "What can you do?"] };
@@ -5622,7 +5640,7 @@
       }
 
       var WANDA_AI_KEY = "dataforge.wanda.ai.v1";
-      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 140 words, warm and practical. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section. Reply in the user language: Roman Hindi for Roman Hindi, Devanagari Hindi for Hindi, simple English otherwise. Remember earlier messages. Answer directly like a genuine helpful agent; never say online AI is unavailable.";
+      var WANDA_SYSTEM_PROMPT = "You are Wanda, the warm and concise AI helper inside DataForge, a free open-source learning site for engineering students and early-career builders. DataForge has: Field Explorer with 5 real engineering problems (computer science, AI/ML, electrical, mechanical, civil), a Coding Learning Library (Vibe Coding, Python, JavaScript, TypeScript, Java, Kotlin, C++, Rust, Go, SQL Advanced, HTML & CSS), DSA Practice with 100 LeetCode-linked problems and browser-saved progress, a Pathway Builder estimating study weeks from field, experience and weekly hours, Startup Opportunity Research with a validation checklist, People & Perspective reflections, and plan previews (paid tiers are not active). Answer in at most 140 words, warm and practical. Use short paragraphs or dashes. Use markdown links like [text](https://example.com) when helpful. Never claim to see the user's saved progress or account. If asked about DataForge-specific facts you are unsure of, say what you know and suggest exploring the matching section. Answer exactly what was asked, first and directly, like a friendly companion: for greetings or small talk reply briefly and warmly with no lecture and no study advice unless asked; only give study guidance when the question is about studies. A short message gets a short reply. Remember earlier messages. Never say online AI is unavailable.";
 
       function wandaLoadAiConfig() {
         try {
@@ -5679,22 +5697,20 @@
 
       function wandaLang() {
         var sel = document.getElementById("wanda-lang");
-        var v = sel ? sel.value : "";
-        if (v !== "hindi" && v !== "english" && v !== "hinglish") {
-          try { v = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || "hinglish"; } catch (e) { v = "hinglish"; }
-        }
+        var stored = "";
+        try { stored = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || ""; } catch (e) {}
+        var v = (sel && sel.dataset.synced === "1") ? sel.value : (stored || (sel ? sel.value : ""));
+        if (v !== "hindi" && v !== "english" && v !== "hinglish") v = "hinglish";
         return v;
       }
-      function wandaLangInstruction(text) {
-        /* Sawal Devanagari/Roman Hindi me ho to wahi bhasha selector se upar. */
-        var detected = text ? wandaDetectLang(text) : null;
-        var l = (detected === "hindi" || detected === "hinglish") ? detected : wandaLang();
-        if (l === "hindi") return " Jawab Devanagari Hindi me do.";
-        if (l === "english") return " Reply in simple English.";
-        return " Jawab Roman Hindi (Hinglish) me do, aasan English shabd mila sakte ho.";
+      function wandaLangInstruction() {
+        var l = wandaLang();
+        if (l === "hindi") return "LANGUAGE RULE (highest priority, overrides history and the question language): reply ONLY in Devanagari Hindi script. ";
+        if (l === "english") return "LANGUAGE RULE (highest priority, overrides history and the question language): reply ONLY in simple English. ";
+        return "LANGUAGE RULE (highest priority, overrides history and the question language): reply ONLY in Roman Hindi (Hinglish), easy English words may mix in. ";
       }
       function wandaChatMessages(text) {
-        var messages = [{ role: "system", content: WANDA_SYSTEM_PROMPT + wandaLangInstruction(text) }];
+        var messages = [{ role: "system", content: wandaLangInstruction() + WANDA_SYSTEM_PROMPT }];
         wandaHistory.slice(-4).forEach(function (m) { messages.push({ role: m.role, content: m.content }); });
         messages.push({ role: "user", content: text });
         return messages;
@@ -5702,7 +5718,7 @@
 
       function wandaAskHorde(text) {
         /* AI Horde (aihorde.net): open-source crowdsourced network, anonymous key works without signup. */
-        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Reply in the user language: Roman Hindi if they write Roman Hindi, Hindi if Devanagari, else simple English. Remember the conversation. Answer directly and practically in at most 110 words. Never say online AI is unavailable." + wandaLangInstruction(text);
+        var hordeSystem = "You are Wanda, a warm, genuine AI helper inside DataForge for engineering students. Answer exactly what was asked, first and directly: greetings and small talk get a brief warm reply with no lecture; study advice only when asked. Remember the conversation. At most 110 words. Never say online AI is unavailable."; hordeSystem = wandaLangInstruction() + hordeSystem;
         var hist = wandaHistory.slice(-4).map(function (m) { return "<|im_start|>" + (m.role === "assistant" ? "assistant" : "user") + "\n" + m.content + "<|im_end|>"; }).join("\n");
         var prompt = "<|im_start|>system\n" + hordeSystem + "<|im_end|>\n" + (hist ? hist + "\n" : "") + "<|im_start|>user\n" + text + "<|im_end|>\n<|im_start|>assistant\n";
         return wandaFetchJSON("https://aihorde.net/api/v2/generate/text/async", {
@@ -5710,7 +5726,7 @@
           headers: { "Content-Type": "application/json", "apikey": "0000000000", "Client-Agent": "DataForge:1.2:github" },
           body: JSON.stringify({
             prompt: prompt,
-            params: { max_length: 130, max_context_length: 2048, temperature: 0.7, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
+            params: { max_length: 240, max_context_length: 2048, temperature: 0.45, top_p: 0.9, rep_pen: 1.08, stop: ["<|im_end|>", "<|im_start|>"] },
             models: ["koboldcpp/Llama-3.2-3B-Instruct", "koboldcpp/Qwen2.5-1.5B-Instruct"]
           })
         }, 15000).then(function (data) {
@@ -5930,6 +5946,7 @@
           .replace(/\bAI\b/g, "A I")
           .replace(/\bDSA\b/g, "D S A")
           .replace(/\s+/g, " ").trim();
+        if (wandaLang() === "english") return text.replace(/\s+/g, " ").trim();
         var hindi = { main: "मैं", hu: "हूँ", hai: "है", aapki: "आपकी", aapka: "आपका", sathi: "साथी", aur: "और", bhi: "भी", nahi: "नहीं", karo: "करो", batao: "बताओ", aaj: "आज", abhi: "अभी", lekin: "लेकिन", seekho: "सीखो", accha: "अच्छा", theek: "ठीक", dost: "दोस्त", namaste: "नमस्ते", shukriya: "शुक्रिया" };
         return text.replace(/[A-Za-z]+/g, function (w) { return hindi[w.toLowerCase()] || w; });
       }
@@ -6074,7 +6091,11 @@
       }
 
       function wandaWelcome() {
-        wandaAddMessage("bot", "<p>Hi, I'm <strong>Wanda</strong> — your DataForge AI helper. Ask me about engineering fields, real-world problems, coding resources, DSA practice, study pathways, plans or startup validation. Internet ho to main online AI se normal baatcheet karti hu; internet na ho to apne DataForge gyaan se jawab dungi.</p>");
+        var l = wandaLang();
+        var msg = l === "english" ? "<p>Hello, I'm <strong>Wanda</strong>, your DataForge helper. Ask me anything — studies, career, or just a chat.</p>"
+          : l === "hindi" ? "<p>नमस्ते, मैं <strong>Wanda</strong> हूँ, आपकी DataForge साथी। कुछ भी पूछिए — पढ़ाई, career, या बस बातचीत।</p>"
+          : "<p>Hello, main <strong>Wanda</strong> hu, tumhari DataForge sathi. Kuch bhi poochho — padhai, career, ya bas baatcheet.</p>";
+        wandaAddMessage("bot", msg);
         wandaSetSuggestions(wandaDefaultSuggestions());
       }
 
@@ -6083,6 +6104,26 @@
         $("#wanda-messages").innerHTML = "";
         wandaHistory = [];
         wandaWelcome();
+      }
+
+
+      /* Quality gate: online chhota model kabhi garbled, bhasha-mismatch,
+         kata hua ya nakli baat-cheet wala jawab deta hai. Pehle saaf karo,
+         phir chuni hui bhasha se milao; kharab ho aur apna pakka jawab
+         maujood ho to wahi dikhao — user ko garbled jawab nahi. */
+      function wandaCleanReply(reply) {
+        var r = String(reply || "");
+        r = r.split(/<\|im_end\|>|<\|im_start\|>|<\/?assistant>|<\/?user>|\n\s*(user|assistant|system)\s*:/i)[0];
+        return r.replace(/<\|[^|]+\|>/g, "").trim();
+      }
+      function wandaReplyAcceptable(reply) {
+        var r = wandaCleanReply(reply);
+        if (r.length < 25) return false;
+        var want = wandaLang();
+        var deva = (r.match(/[\u0900-\u097F]/g) || []).length;
+        if (want === "hindi") return deva >= 10;
+        if (want === "english") return deva < 10 && wandaDetectLang(r) !== "hinglish";
+        return deva < 10 && wandaDetectLang(r) === "hinglish";
       }
 
       var wandaLastSendAt = 0;
@@ -6105,7 +6146,7 @@
         /* Site-action sawal (competitor tab kholna) hamesha local; baaki
            normal chat internet ho to online AI se, warna offline gyaan se. */
         var isSiteAction = /(competitor|comparison).{0,24}(table|tab)|show.{0,24}(competitor|comparison)s?|open.{0,24}(competitor|comparison)/i.test(text);
-        var local = isSiteAction ? wandaLocalAnswer(text) : null;
+        var local = wandaCasualAnswer(text) || (isSiteAction ? wandaLocalAnswer(text) : null);
         if (local) {
           wandaDelay(260).then(function () {
             wandaTypingOff();
@@ -6121,7 +6162,17 @@
         if (wandaOnlineEnabled() && navigator.onLine !== false) {
           wandaAskAI(text).then(function (res) {
             wandaTypingOff();
-            var reply = (res && res.reply) || "";
+            var reply = wandaCleanReply((res && res.reply) || "");
+            if (!wandaReplyAcceptable(reply)) {
+              var goodLocal = wandaLocalAnswer(text);
+              if (goodLocal) {
+                wandaAddMessage("bot", goodLocal.html + '<span class="wanda-small">' + wandaAiFallbackNotice(new Error("online reply quality")) + '</span>');
+                wandaSetSuggestions(goodLocal.suggestions && goodLocal.suggestions.length ? goodLocal.suggestions : wandaDefaultSuggestions());
+                wandaHistory.push({ role: "user", content: text });
+                wandaSetBusy(false);
+                return;
+              }
+            }
             var note = res && res.note ? '<span class="wanda-small">' + esc(res.note) + '</span>' : "";
             wandaAddMessage("bot", wandaFmt(reply) + note);
             wandaSetSuggestions(wandaDefaultSuggestions());
@@ -6143,7 +6194,7 @@
           wandaTypingOff();
           var offLocal = wandaLocalAnswer(text);
           var fb = offLocal || wandaSiteSearchAnswer(text);
-          wandaAddMessage("bot", fb.html + (wandaFallbackNoticeShown ? '' : (wandaFallbackNoticeShown = true, '<span class="wanda-small">Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu.</span>')));
+          wandaAddMessage("bot", fb.html + (wandaFallbackNoticeShown ? '' : (wandaFallbackNoticeShown = true, wandaFallbackSpan())));
           wandaSetSuggestions(fb.suggestions);
           wandaHistory.push({ role: "user", content: text });
           wandaSetBusy(false);
@@ -6158,6 +6209,11 @@
       }
 
       var wandaFallbackNoticeShown = false;
+      function wandaFallbackSpan() {
+        var l = wandaLang();
+        var m = l === "english" ? "Honestly: right now I am answering from my own DataForge knowledge." : l === "hindi" ? "सच कहूँ तो: अभी मैं अपने DataForge ज्ञान से जवाब दे रही हूँ।" : "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu.";
+        return '<span class="wanda-small">' + m + '</span>';
+      }
       function wandaAiFallbackNotice(err) {
         if (wandaFallbackNoticeShown) return "";
         wandaFallbackNoticeShown = true;
@@ -6168,7 +6224,7 @@
             (msg ? " (" + esc(msg.slice(0, 120)) + ")" : "") +
             ", and the free keyless endpoint is busy — so this answer came from Wanda's on-device DataForge knowledge. Check the key in AI settings.";
         }
-        return "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu.";
+        return wandaLang() === "english" ? "Honestly: right now I am answering from my own DataForge knowledge." : wandaLang() === "hindi" ? "सच कहूँ तो: अभी मैं अपने DataForge ज्ञान से जवाब दे रही हूँ।" : "Ek baat imaandari se: abhi main apne DataForge gyaan se jawab de rahi hu.";
       }
 
       function wandaUpdateStatus() {
@@ -6226,8 +6282,14 @@
         $("#wanda-clear").addEventListener("click", wandaReset);
         var langSel = document.getElementById("wanda-lang");
         if (langSel) {
-          try { langSel.value = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || "hinglish"; } catch (e) {}
-          langSel.addEventListener("change", function () { try { localStorage.setItem("df-wanda-lang", langSel.value); } catch (e) {} });
+          try { langSel.value = localStorage.getItem("df-wanda-lang") || localStorage.getItem("df-lang") || "hinglish"; } catch (e) {} langSel.dataset.synced = "1";
+          langSel.addEventListener("change", function () {
+            try { localStorage.setItem("df-wanda-lang", langSel.value); } catch (e) {}
+            wandaHistory = [];
+            var l = langSel.value;
+            wandaAddMessage("bot", "<p>" + (l === "english" ? "Done — now I'll reply in English. How are you?" : l === "hindi" ? "हो गया — अब मैं हिंदी में जवाब दूँगी। आप कैसे हैं?" : "Ho gaya — ab main Hinglish me jawab dungi. Tum kaise ho?") + "</p>");
+            wandaSetSuggestions(wandaDefaultSuggestions());
+          });
         }
         var voiceBox = $("#wanda-voice");
         if (voiceBox) {
@@ -7071,7 +7133,7 @@
         const displayName = (name || user.displayName || (user.email || "Learner").split("@")[0]).slice(0, 80);
         if (!snap.exists()) {
           await fsMod.setDoc(ref, {
-            userId: user.uid, displayName: displayName, track: "DATA_SCIENTIST",
+            userId: user.uid, displayName: displayName, email: (user.email || "").slice(0, 120), track: "DATA_SCIENTIST",
             skillLevel: "BEGINNER", dailyMinutes: 45, xp: 0, streakDays: 0,
             completedTopicIds: [], solvedChallengeIds: solved.slice(0, 200),
             bookmarkedResourceIds: [], upvotedPostIds: [],
@@ -7079,7 +7141,7 @@
           });
         } else {
           const merged = Array.from(new Set([].concat(snap.data().solvedChallengeIds || [], solved))).slice(0, 200);
-          await fsMod.updateDoc(ref, { displayName: displayName, solvedChallengeIds: merged, updatedAt: fsMod.serverTimestamp() });
+          await fsMod.updateDoc(ref, { displayName: displayName, email: (user.email || "").slice(0, 120), solvedChallengeIds: merged, updatedAt: fsMod.serverTimestamp() });
         }
         try {
           const prof = JSON.parse(localStorage.getItem("df-profile") || "{}");

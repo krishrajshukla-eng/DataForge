@@ -43,6 +43,13 @@ class SpeechTextTest {
     }
 
     @Test
+    fun englishChoice_noDevanagariConversion() {
+        val cleaned = SpeechText.clean("Hello, main Wanda hu, aapki sathi.", lang = "english")
+        assertTrue(cleaned.contains("main"))
+        assertFalse(cleaned.contains("मैं"))
+    }
+
+    @Test
     fun emptyTextNoChunks() {
         assertEquals(emptyList<String>(), SpeechText.chunks("  ⭐  "))
     }

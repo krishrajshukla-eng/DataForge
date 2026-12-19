@@ -4,6 +4,13 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-19
+
+- **Wanda seedha jawab**: "how are you / kya haal hai / क्या हाल है" par ab Wanda dost jaisa chhota seedha jawab deti hai, padhai ka lecture nahi. Jo poochha wahi pehle; padhai ka sawal ho tabhi padhai. Web + app.
+- **Bhasha chunav asal me badalta hai**: English / Hindi / Hinglish chunne par jawab ki bhasha pakki badalti hai — likha aur bola dono. Bhasha badalte hi Wanda usi bhasha me bolkar batati hai; sujhav, swagat, mic aur awaaz bhi chunav ke hisaab se. English me Devanagari badlav band.
+- **Wanda quality gate**: online jawab garbled, bhasha-mismatch ya nakli baat-cheet wala ho to saaf karke jaancha jata hai; kharab ho aur apna pakka jawab maujood ho to wahi dikhta hai.
+- **Owner mode me email + activity**: har user ki email, kab aaya, kis section me gaya aur progress — sirf verified owner login par, Firestore rules se surakshit (email sirf apne auth email se milti-julti ho tabhi save hoti hai). Password aur AI sawal kabhi nahi. Purane user ki email unke agle login par aa jayegi. Nayi `firestore.rules` console me publish karni hai.
+
 ## [1.6.9] - 2026-12-18
 
 - **XP ek hi baar**: topic ya challenge dobara complete karne par XP har tap par badh jata tha — progress nakli ho sakta tha. Ab Firestore transaction asal sthiti padh kar sirf pehli baar XP deta hai; roadmap milestone on/off ghumane se bhi XP nahi badhega. Niyam `XpAwardPolicy` me hai aur unit test se bandha hai.
