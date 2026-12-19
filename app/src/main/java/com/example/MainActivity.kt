@@ -914,6 +914,7 @@ private fun DataForgeMainShell(
                                         LiveBadge()
                                     }
                                     Text("Buddhi aur kaushal se apna raasta — roz sudhaar, roshni ki taraf")
+                                    Text("Kaizen: Aaj ka lakshya, roz thoda sudhaar. Lumière: logo ka roshni bindu aur Wanda ki madad.")
                                     Text("Legend Organizational Unit")
                                     Text("Developed and Designed by Krishraj Shukla")
                                 }

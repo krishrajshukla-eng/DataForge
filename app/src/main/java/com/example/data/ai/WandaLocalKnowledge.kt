@@ -58,6 +58,12 @@ object WandaLocalKnowledge {
         if (lang == "english") return englishAnswer(q)
         if (lang == "hindi") return hindiAnswer(q)
         return when {
+            containsAny(q, "dhitekhne", "naam ka matlab", "naam kyu", "name meaning", "kaizen", "lumiere", "lumière") ->
+                "DhiTekhne naam paanch bhasha ki kahani hai: Sanskrit Dhi matlab buddhi, Greek Techne matlab " +
+                    "kala aur kaushal, Hindi Marg matlab raasta, Japanese Kaizen matlab roz thoda sudhaar — " +
+                    "isiliye app me Aaj ka lakshya hai — aur French Lumière matlab roshni, jo logo ke roshni " +
+                    "bindu aur meri madad me dikhti hai. Buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho."
+
             containsAny(q, "roadmap", "shuru", "start", "kaise seekhu", "plan") ->
                 "Chhota plan rakho: pehle ek track chuno (Data Science, Data Engineering ya Analyst), " +
                     "phir roz ek topic aur ek coding problem. Home screen ke Roadmap section me " +
@@ -128,6 +134,7 @@ object WandaLocalKnowledge {
     }
 
     private fun englishAnswer(q: String): String = when {
+        containsAny(q, "dhitekhne", "name meaning", "kaizen", "lumiere", "lumière") -> "DhiTekhne carries five languages: Sanskrit Dhi (wisdom), Greek Techne (craft and skill), Hindi Marg (the path), Japanese Kaizen (small daily improvement — that is why the app has a daily goal), and French Lumière (light, seen in the logo's light dot and in my help). Build your path with wisdom and craft, improve daily, move toward the light."
         containsAny(q, "gate") -> "For GATE: clear concepts, previous-year questions daily, and one mock test every week. GATE drills are in the Practice section."
         containsAny(q, "dsa", "leetcode", "coding", "problem") -> "For DSA: start with arrays and strings, then two pointers and sliding window, then trees and graphs. Two problems a day, understood properly."
         containsAny(q, "job", "interview", "career") -> "For a job: one strong skill, a project you can show, and interview practice. The Career Hub helps with mock interviews and portfolio."
@@ -140,6 +147,7 @@ object WandaLocalKnowledge {
     }
 
     private fun hindiAnswer(q: String): String = when {
+        containsAny(q, "dhitekhne", "नाम का मतलब", "kaizen", "lumière") -> "DhiTekhne नाम पाँच भाषा की कहानी है: संस्कृत Dhi मतलब बुद्धि, Greek Techne मतलब कला और कौशल, Hindi Marg मतलब रास्ता, Japanese Kaizen मतलब रोज़ थोड़ा सुधार — इसीलिए app में आज का लक्ष्य है — और French Lumière मतलब रोशनी, जो logo के रोशनी बिंदु और मेरी मदद में दिखती है।"
         containsAny(q, "gate", "गेट") -> "GATE के लिए: concepts साफ़ रखो, रोज़ पिछले साल के सवाल लगाओ, हर हफ़्ते एक mock test दो। Practice हिस्से में GATE drills मिलेंगे।"
         containsAny(q, "dsa", "coding", "कोडिंग") -> "DSA के लिए: पहले array और string, फिर two-pointer और sliding window, फिर tree और graph। रोज़ 2 सवाल, समझकर।"
         containsAny(q, "job", "interview", "career", "नौकरी") -> "नौकरी के लिए: एक मज़बूत skill, दिखाने लायक project, और interview अभ्यास। Career Hub में mock interview की मदद मिलेगी।"
