@@ -267,9 +267,8 @@
     .download-btn:hover { background: var(--brand); transform: translateY(-1px); }
     .btn-download-hero { padding: 16px 30px; font-size: 1rem; }
 
-    /* Page-by-page feel: gentle snap so each section lands like a new page */
-    html { scroll-snap-type: y proximity; }
-    main > section { scroll-snap-align: start; }
+    /* Scroll-snap band: ek samay par ek hi section dikhta hai (pager),
+       snap section click par page ko kheench kar jhatka deta tha. */
 
     /* ---------- Shared section bits ---------- */
     section[id] { scroll-margin-top: 118px; }
@@ -1625,10 +1624,10 @@
 
     /* ---------- Sliding section pages (listing hatao) ---------- */
     body.pager-on main > section { display: none; }
-    body.pager-on main > section.slide-active { display: block; animation: slide-in .38s ease both; }
+    body.pager-on main > section.slide-active { display: block; animation: slide-in .22s ease both; }
     body.pager-on main > section.slide-active.from-left { animation-name: slide-in-left; }
-    @keyframes slide-in { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
-    @keyframes slide-in-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+    @keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slide-in-left { from { opacity: 0; } to { opacity: 1; } }
     .slide-nav { display: none; }
     body.pager-on .slide-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1120px; margin: 0 auto; padding: 14px 20px 30px; }
     .slide-btn { border: 1px solid var(--border, #ddd); background: var(--card); color: inherit; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; min-height: 44px; }
@@ -1641,7 +1640,7 @@
     .field-slide-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; flex-wrap: wrap; }
     .field-slide-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 140px; }
     .field-slide-label { font-size: .9rem; font-weight: 700; color: var(--ink); text-align: center; }
-    #field-grid.field-slide-in { animation: slide-in .38s ease both; }
+    #field-grid.field-slide-in { animation: slide-in .22s ease both; }
     @media (prefers-reduced-motion: reduce) { #field-grid.field-slide-in { animation: none; } }
     @media (prefers-reduced-motion: reduce) { body.pager-on main > section.slide-active { animation: none; } }
     /* ---------- Sign-in modal, Refreshment, Premium tools (2026-12) ---------- */
@@ -1785,8 +1784,7 @@
       .zoom-btn { padding: 7px 8px; min-width: 32px; }
     }
     @media (max-width: 640px) {
-      .main-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; scroll-snap-type: x proximity; }
-      .main-nav a { scroll-snap-align: start; }
+      .main-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
     }
     .main-nav a:hover { background: var(--warm); color: var(--ink); border-color: var(--line-strong); }
     .main-nav a.nav-active { background: var(--nav-active-bg); color: var(--nav-active-text); border-color: var(--nav-active-bg); font-weight: 800; }
@@ -2063,6 +2061,18 @@
       .hero-benefits, .hero-steps { grid-template-columns: 1fr; }
       .hero-pricing a { display: flex; justify-content: center; text-align: center; width: 100%; box-sizing: border-box; }
     }
+    /* ===== Layout stability (2026-12-19): section click par website
+       hilti thi. Wajahen: slide translateX, page scroll-snap, nav ka
+       do baar scrollIntoView (page bhi ghumta tha), active pill ka
+       font-weight badhne se chaudai badalna, aur scrollbar aane-jaane
+       se chaudai badalna. Neeche sab band/stable. ===== */
+    html { scrollbar-gutter: stable; }
+    html, body { overflow-x: clip; }
+    .main-nav { position: relative; }
+    .main-nav a { font-weight: 600; }
+    .main-nav a.nav-active { font-weight: 600; }
+    .site-header { contain: layout style; }
+    main > section { overflow-x: clip; }
   </style>
 </head>
 <body>
@@ -6825,8 +6835,20 @@
           document.querySelectorAll(".main-nav a").forEach(function (a) {
             var active = a.getAttribute("data-nav-group") === navGroups[sections[current].id];
             a.classList.toggle("nav-active", active);
-            if (active && window.innerWidth <= 640 && a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "center" });
-            if (active) { a.setAttribute("aria-current", "page"); if (a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
+            if (active) {
+              a.setAttribute("aria-current", "page");
+              // Sirf nav patti ko ghumao, page ko nahi: scrollIntoView poori
+              // website ko bhi ghuma deta tha, wahi hilna tha. Pill dikh
+              // raha ho to kuch mat karo; bahar ho to turant (bina smooth
+              // jhatke ke) patti ke beech me lao.
+              var nav = a.closest(".main-nav");
+              if (nav && nav.scrollWidth > nav.clientWidth) {
+                var left = a.offsetLeft, right = left + a.offsetWidth;
+                if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) {
+                  nav.scrollLeft = Math.max(0, left - (nav.clientWidth - a.offsetWidth) / 2);
+                }
+              }
+            } else a.removeAttribute("aria-current");
           });
           dotsBox.querySelectorAll(".slide-dot").forEach(function (d, i) {
             d.setAttribute("aria-current", i === current ? "true" : "false");
@@ -6835,7 +6857,7 @@
           $("#slide-prev").disabled = current === 0;
           $("#slide-next").disabled = current === sections.length - 1;
           if (window.history && history.replaceState) history.replaceState(null, "", "#" + sections[current].id);
-          window.scrollTo({ top: 0, behavior: "auto" });
+          window.scrollTo({ top: 0, behavior: "instant" });
           if (focus) { var h = sections[current].querySelector("h1, h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
         }
         function goToId(id, focus) {

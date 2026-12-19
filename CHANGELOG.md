@@ -4,6 +4,10 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.6] - 2026-12-19
+
+- **Phone website hilna band**: desktop mode hata kar kisi section par click karne se website hilti thi. Wajahen sahi ki — section slide ka side-me-khisakna (translateX) hata kar halki fade rakhi, page scroll-snap band (ek samay par ek hi section dikhta hai, snap sirf jhatka deta tha), nav pill ko dikhane ke liye poori website ghumane wala scrollIntoView hata kar sirf nav patti ke andar turant scroll rakha (pill dikh raha ho to kuch nahi hota), active pill ka font-weight sthir rakha taaki chaudai badal kar baaki pill na khisakein, scrollbar aane-jaane se chaudai na badle iske liye scrollbar-gutter stable, aur section badalne par upar jaana ab turant hota hai (smooth animation se page hilta hua upar jaata tha). Header sthir rehta hai.
+
 ## [1.9.5] - 2026-12-19
 
 - **Production audit fix**: three-dot Help & Feedback ab asal me khulta hai (hashchange), #demo aur About-the-name slide label sahi.
