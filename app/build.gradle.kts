@@ -148,42 +148,4 @@ dependencies {
 }
 
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
-tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
-    doFirst {
-        try {
-            val compilerJar = fileTree(gradle.gradleUserHomeDir).matching {
-                include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
-            }.files.firstOrNull()
-            println("::error::DIAG jar=" + (compilerJar?.name ?: "none"))
-            if (compilerJar != null) {
-                val compileTask = this as org.gradle.api.tasks.compile.AbstractCompile
-                val cp = compileTask.classpath.files.joinToString(":") { it.absolutePath }
-                val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
-                val urlArray = java.lang.reflect.Array.newInstance(Class.forName("java.net.URL"), 1)
-                java.lang.reflect.Array.set(urlArray, 0, compilerJar.toURI().toURL())
-                val loader = Class.forName("java.net.URLClassLoader")
-                    .getConstructor(urlArray.javaClass, ClassLoader::class.java)
-                    .newInstance(urlArray, javaClass.classLoader) as ClassLoader
-                val compilerClass = Class.forName("org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", true, loader)
-                val compiler = compilerClass.getDeclaredConstructor().newInstance()
-                val out = Class.forName("java.io.ByteArrayOutputStream").getDeclaredConstructor().newInstance()
-                val printStream = Class.forName("java.io.PrintStream")
-                    .getConstructor(Class.forName("java.io.OutputStream"), Boolean::class.javaPrimitiveType, String::class.java)
-                    .newInstance(out, true, "UTF-8")
-                val args = (listOf("-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11") + srcs).toTypedArray()
-                val execMethod = compilerClass.methods.first { it.name == "exec" && it.parameterCount == 2 }
-                val result = execMethod.invoke(compiler, printStream, args)
-                var shown = 0
-                out.toString().lines().forEach { line ->
-                    if ((line.startsWith("e:") || line.contains("error:")) && shown < 8) {
-                        println("::error::DIAG " + line.replace("%", "%25").take(420))
-                        shown++
-                    }
-                }
-                println("::error::DIAG result=" + result + " shown=" + shown)
-            }
-        } catch (e: Exception) {
-            println("::error::DIAG exception " + e.javaClass.simpleName + " " + (e.message ?: "").take(300))
-        }
-    }
-}
+apply(from = "diag.gradle")
