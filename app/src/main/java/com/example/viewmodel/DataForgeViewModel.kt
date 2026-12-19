@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.ai.DataForgeAiService
 import com.example.data.ai.WandaLocalKnowledge
 import com.example.data.firebase.DataForgeRepository
+import com.example.data.firebase.PremiumEntitlement
 import com.example.data.model.AiChatMessage
 import com.example.data.model.AppVisit
 import com.example.data.model.EcosystemHealthReport
@@ -117,6 +118,32 @@ class DataForgeViewModel(
                 started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
                 initialValue = SystemScaleConfig()
             )
+
+    val premiumEntitlementState: StateFlow<UiState<PremiumEntitlement?>> =
+        repository.observePremiumEntitlement(currentUserId)
+            .toUiStateFlow("Failed to load premium status")
+
+    fun submitPremiumRequest(plan: String, transactionId: String) {
+        viewModelScope.launch {
+            repository.submitPremiumRequest(plan, transactionId)
+                .onSuccess { result ->
+                    _snackbarMessage.value = when (result) {
+                        "provisional" ->
+                            "Transaction ID received. Provisional access is active on your account for 72 hours while payment verification is completed. The full month will be activated after verification."
+                        "duplicate" ->
+                            "This transaction ID has already been submitted. If this is your payment, please contact Help & Feedback."
+                        else ->
+                            "Transaction ID received and saved to your account. Access will be activated after payment verification."
+                    }
+                }
+                .onFailure { err ->
+                    _snackbarMessage.value = friendlyError(
+                        err,
+                        "The transaction ID could not be submitted. Please check it and try again."
+                    )
+                }
+        }
+    }
 
     val ownerVisitsState: StateFlow<UiState<List<AppVisit>>> =
         if (isOwnerAccount) {

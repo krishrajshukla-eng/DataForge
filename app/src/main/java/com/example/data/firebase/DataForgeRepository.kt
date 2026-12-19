@@ -47,6 +47,56 @@ object XpAwardPolicy {
         if (!wasCompleted && nowCompleted) xpGain.coerceAtLeast(0L) else 0L
 }
 
+/**
+ * Premium account-activation ka niyam (shudh tark, test yogya).
+ * Sachhai: manual UPI ka transaction ID akela bhugtan ka saboot nahi hai.
+ * Isliye ID jama karte hi 72 ghante ka provisional access account par milta
+ * hai (owner na ho tab bhi features chalein), aur poora mahina bhugtan ki
+ * jaanch ke baad (owner approve, aage Razorpay webhook) sakriya hota hai.
+ * Provisional 25 din me ek hi baar, ek transaction ID ek hi baar.
+ */
+object PremiumPolicy {
+    const val PROVISIONAL_HOURS = 72L
+    const val PROVISIONAL_GAP_DAYS = 25L
+    const val PLAN_DAYS = 30L
+
+    fun normalizeTransactionId(raw: String): String =
+        raw.trim().uppercase().replace(" ", "")
+
+    fun isValidTransactionId(raw: String): Boolean =
+        normalizeTransactionId(raw).matches(Regex("^[A-Z0-9-]{6,40}$"))
+
+    fun amountFor(plan: String): Long = if (plan == "PRO") 499L else 199L
+
+    fun isEntitlementLive(status: String, expiresAtMs: Long, nowMs: Long): Boolean =
+        (status == "active" || status == "provisional") && expiresAtMs > nowMs
+
+    /** Provisional kab mile: active plan chal raha ho to nahi (wahi kaafi hai),
+     *  aur pichhla provisional 25 din ke andar mila ho to dobara nahi. */
+    fun provisionalEligible(
+        existingStatus: String?,
+        existingExpiresAtMs: Long,
+        lastProvisionalAtMs: Long,
+        nowMs: Long
+    ): Boolean {
+        if (existingStatus == "active" && existingExpiresAtMs > nowMs) return false
+        if (lastProvisionalAtMs > 0L &&
+            nowMs - lastProvisionalAtMs < PROVISIONAL_GAP_DAYS * 24L * 60L * 60L * 1000L
+        ) return false
+        return true
+    }
+}
+
+data class PremiumEntitlement(
+    val plan: String = "",
+    val status: String = "",
+    val transactionId: String = "",
+    val expiresAtMs: Long = 0L
+) {
+    fun isLive(nowMs: Long = System.currentTimeMillis()): Boolean =
+        PremiumPolicy.isEntitlementLive(status, expiresAtMs, nowMs)
+}
+
 class DataForgeRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
@@ -983,6 +1033,113 @@ class DataForgeRepository(
                 )
             ).await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, docPath)
+            Result.failure(e)
+        }
+    }
+
+    // --- PREMIUM: account par activation ---
+    fun observePremiumEntitlement(userId: String): Flow<PremiumEntitlement?> = flow {
+        emitAll(
+            db.collection("premium_entitlements").document(userId)
+                .snapshots()
+                .map { snap ->
+                    if (!snap.exists()) null else PremiumEntitlement(
+                        plan = snap.getString("plan").orEmpty(),
+                        status = snap.getString("status").orEmpty(),
+                        transactionId = snap.getString("transactionId").orEmpty(),
+                        expiresAtMs = snap.getTimestamp("expiresAt")?.toDate()?.time ?: 0L
+                    )
+                }
+                .catch { error ->
+                    logStreamErrorIfAuthenticated(error, OperationType.GET, "premium_entitlements/$userId", userId)
+                    throw error
+                }
+        )
+    }
+
+    /**
+     * Transaction ID jama karo: request account se jud jati hai aur yogya ho
+     * to 72 ghante ka provisional access turant account par sakriya ho jata
+     * hai. Poora mahina bhugtan jaanch ke baad owner approve karega.
+     * Return: "provisional" / "pending" / "duplicate".
+     */
+    suspend fun submitPremiumRequest(plan: String, rawTransactionId: String): Result<String> {
+        var docPath = "premium_requests/unauthenticated"
+        return try {
+            val uid = requireUserId()
+            val email = (auth.currentUser?.email ?: "").take(120)
+            val safePlan = if (plan == "PRO") "PRO" else "PREMIUM"
+            val txn = PremiumPolicy.normalizeTransactionId(rawTransactionId)
+            require(PremiumPolicy.isValidTransactionId(txn)) { "invalid-transaction-id" }
+            val requestRef = db.collection("premium_requests").document(txn)
+            docPath = requestRef.path
+            val existingRequest = runCatching { requestRef.get().await() }.getOrNull()
+            if (existingRequest == null || existingRequest.exists()) {
+                // Ya to ye ID pehle jama ho chuki hai, ya kisi aur ke naam par hai.
+                return Result.success("duplicate")
+            }
+            val entitlementRef = db.collection("premium_entitlements").document(uid)
+            val entitlementSnap = entitlementRef.get().await()
+            val nowMs = System.currentTimeMillis()
+            val eligible = PremiumPolicy.provisionalEligible(
+                existingStatus = entitlementSnap.getString("status"),
+                existingExpiresAtMs = entitlementSnap.getTimestamp("expiresAt")?.toDate()?.time ?: 0L,
+                lastProvisionalAtMs = entitlementSnap.getTimestamp("provisionalGrantedAt")?.toDate()?.time ?: 0L,
+                nowMs = nowMs
+            )
+            val batch = db.batch()
+            batch.set(
+                requestRef,
+                mapOf(
+                    "userId" to uid,
+                    "email" to email,
+                    "plan" to safePlan,
+                    "amount" to PremiumPolicy.amountFor(safePlan),
+                    "transactionId" to txn,
+                    "status" to "pending",
+                    "createdAt" to FieldValue.serverTimestamp()
+                )
+            )
+            if (eligible) {
+                val expires = com.google.firebase.Timestamp(
+                    java.util.Date(nowMs + PremiumPolicy.PROVISIONAL_HOURS * 60L * 60L * 1000L)
+                )
+                if (entitlementSnap.exists()) {
+                    batch.update(
+                        entitlementRef,
+                        mapOf(
+                            "email" to email,
+                            "plan" to safePlan,
+                            "status" to "provisional",
+                            "transactionId" to txn,
+                            "updatedAt" to FieldValue.serverTimestamp(),
+                            "expiresAt" to expires,
+                            "provisionalGrantedAt" to FieldValue.serverTimestamp()
+                        )
+                    )
+                } else {
+                    batch.set(
+                        entitlementRef,
+                        mapOf(
+                            "userId" to uid,
+                            "email" to email,
+                            "plan" to safePlan,
+                            "status" to "provisional",
+                            "transactionId" to txn,
+                            "createdAt" to FieldValue.serverTimestamp(),
+                            "updatedAt" to FieldValue.serverTimestamp(),
+                            "expiresAt" to expires,
+                            "provisionalGrantedAt" to FieldValue.serverTimestamp()
+                        )
+                    )
+                }
+            }
+            batch.commit().await()
+            Result.success(if (eligible) "provisional" else "pending")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

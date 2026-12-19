@@ -4,6 +4,11 @@ All notable changes to **DataForge** are documented in this file.
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-19
+
+- **Premium account par apne aap**: sign in karke UPI transaction ID jama karte hi 72 ghante ka provisional access grahak ke account par turant sakriya ho jata hai — owner maujood na ho tab bhi features chalte hain, web aur app dono par. Bhugtan ki jaanch ke baad owner Owner mode ki kataar se ek tap Approve karega aur poora mahina usi account par sakriya ho jayega; activation code email karne ki zaroorat khatam (purana code website par ab bhi chalta hai). Imaandari: manual UPI ka transaction ID akela bhugtan ka saboot nahi, isliye poora mahina jaanch ke baad hi milta hai; ek ID ek hi baar aur provisional 25 din me ek hi baar, taaki nakli ID se baar-baar muft na mile. Design: `docs/startup/Premium-Auto-Activation.md`. Nayi `firestore.rules` console me publish karni hongi.
+- **LinkedIn link**: website footer aur Help & Feedback, app ke Help & Feedback me Krishraj Shukla ki LinkedIn profile ka link joda.
+
 ## [1.7.1] - 2026-12-19
 
 - **Wanda extra reply band**: bhasha badalne par alag confirmation, fallback wali extra line aur dohre tap par "ek pal rukho" wala jawab hata diya. Jawab chhota, sirf jo poochha wahi. Web + app.

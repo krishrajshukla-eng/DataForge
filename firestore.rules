@@ -251,6 +251,86 @@ service cloud.firestore {
     }
 
 
+    // --- PREMIUM: account par activation (owner na ho tab bhi) ---
+    // Sachhai: manual UPI ka transaction ID akela bhugtan ka saboot nahi hai,
+    // isliye poora mahina sirf jaanch (owner approve / aage Razorpay webhook)
+    // ke baad milta hai. Tab tak grahak ko turant 72 ghante ka saaf-labelled
+    // provisional access milta hai, taaki owner na ho tab bhi features chalein.
+    // Ek transaction ID ek hi baar (doc id hi transaction ID hai), aur
+    // provisional 25 din me ek hi baar — nakli ID se baar-baar muft nahi milega.
+    match /premium_requests/{txnId} {
+      allow get: if isOwnerAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow list: if isOwnerAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() &&
+                       txnId.matches('^[A-Z0-9-]{6,40}$') &&
+                       incoming().keys().hasOnly(['userId', 'email', 'plan', 'amount', 'transactionId', 'status', 'createdAt']) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().email == request.auth.token.email &&
+                       ((incoming().plan == 'PREMIUM' && incoming().amount == 199) ||
+                        (incoming().plan == 'PRO' && incoming().amount == 499)) &&
+                       incoming().transactionId == txnId &&
+                       incoming().status == 'pending' &&
+                       incoming().createdAt == request.time;
+      allow update: if isOwnerAdmin() &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedAt']) &&
+                       incoming().status in ['approved', 'rejected'] &&
+                       incoming().reviewedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /premium_entitlements/{uid} {
+      allow get: if isOwner(uid) || isOwnerAdmin();
+      allow list: if isOwnerAdmin();
+      allow create: if isValidId(uid) &&
+                       incoming().keys().hasOnly(['userId', 'email', 'plan', 'status', 'transactionId', 'createdAt', 'updatedAt', 'expiresAt', 'provisionalGrantedAt']) &&
+                       incoming().userId == uid &&
+                       incoming().plan in ['PREMIUM', 'PRO'] &&
+                       incoming().transactionId is string &&
+                       incoming().transactionId.matches('^[A-Z0-9-]{6,40}$') &&
+                       incoming().expiresAt is timestamp &&
+                       (
+                         (isOwner(uid) &&
+                          incoming().email == request.auth.token.email &&
+                          incoming().status == 'provisional' &&
+                          incoming().createdAt == request.time &&
+                          incoming().updatedAt == request.time &&
+                          incoming().provisionalGrantedAt == request.time &&
+                          incoming().expiresAt > request.time &&
+                          incoming().expiresAt <= request.time + duration.value(72, 'h') &&
+                          getAfter(/databases/$(database)/documents/premium_requests/$(incoming().transactionId)).data.userId == request.auth.uid &&
+                          getAfter(/databases/$(database)/documents/premium_requests/$(incoming().transactionId)).data.plan == incoming().plan &&
+                          getAfter(/databases/$(database)/documents/premium_requests/$(incoming().transactionId)).data.status == 'pending')
+                         ||
+                         (isOwnerAdmin() && incoming().status in ['active', 'provisional', 'rejected'])
+                       );
+      allow update: if isValidId(uid) &&
+                       incoming().keys().hasOnly(['userId', 'email', 'plan', 'status', 'transactionId', 'createdAt', 'updatedAt', 'expiresAt', 'provisionalGrantedAt']) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().plan in ['PREMIUM', 'PRO'] &&
+                       incoming().expiresAt is timestamp &&
+                       (
+                         isOwnerAdmin()
+                         ||
+                         (isOwner(uid) &&
+                          incoming().email == request.auth.token.email &&
+                          incoming().status == 'provisional' &&
+                          incoming().updatedAt == request.time &&
+                          incoming().provisionalGrantedAt == request.time &&
+                          incoming().expiresAt > request.time &&
+                          incoming().expiresAt <= request.time + duration.value(72, 'h') &&
+                          !(existing().status == 'active' && existing().expiresAt > request.time) &&
+                          (!('provisionalGrantedAt' in existing()) ||
+                           existing().provisionalGrantedAt < request.time - duration.value(25, 'd')) &&
+                          incoming().transactionId is string &&
+                          incoming().transactionId.matches('^[A-Z0-9-]{6,40}$') &&
+                          getAfter(/databases/$(database)/documents/premium_requests/$(incoming().transactionId)).data.userId == request.auth.uid &&
+                          getAfter(/databases/$(database)/documents/premium_requests/$(incoming().transactionId)).data.plan == incoming().plan &&
+                          getAfter(/databases/$(database)/documents/premium_requests/$(incoming().transactionId)).data.status == 'pending')
+                       );
+      allow delete: if false;
+    }
+
     // --- USER NEWS SUBMISSIONS (verify karke hi site par) ---
     // User sirf apni khabar jod sakta hai (status pending, https source lazmi).
     // Padhna: apni khabar, approved khabar sabko, baaki sirf owner.
