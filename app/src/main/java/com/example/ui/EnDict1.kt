@@ -412,7 +412,6 @@ internal object EnDict1 {
         "Lambe document aur code samajhna, likhna, analysis aur coding madad" to "Understanding long documents and code, writing, analysis and coding help",
         "Jab lambi file dhyaan se padhkar saaf jawab ya review chahiye" to "When a long file needs careful reading for a clear answer or review",
         "Free (app ke andar)" to "Free (inside the app)",
-,
         "Personal AI saathi — padhai, kaam, planning, yaad aur DhiTekhne banane me madad" to "A personal AI companion — help with studies, work, planning, memory and building DhiTekhne",
         "Jab roz ke kaam aur seekhne me Hindi, Hinglish ya English me saathi chahiye" to "When you want a companion for daily work and learning in Hindi, Hinglish or English",
         "Site par jaancho" to "Check on the site",

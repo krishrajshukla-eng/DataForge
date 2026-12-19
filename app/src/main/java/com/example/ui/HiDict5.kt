@@ -269,7 +269,6 @@ internal object HiDict5 {
         "Lambe document aur code samajhna, likhna, analysis aur coding madad" to "लंबे document और code समझना, लिखना, analysis और coding मदद",
         "Jab lambi file dhyaan se padhkar saaf jawab ya review chahiye" to "जब लंबी file ध्यान से पढ़कर साफ़ जवाब या review चाहिए",
         "Free (app ke andar)" to "मुफ़्त (app के अंदर)",
-,
         "Personal AI saathi — padhai, kaam, planning, yaad aur DhiTekhne banane me madad" to "व्यक्तिगत AI साथी — पढ़ाई, काम, योजना, याद और DhiTekhne बनाने में मदद",
         "Jab roz ke kaam aur seekhne me Hindi, Hinglish ya English me saathi chahiye" to "जब रोज़ के काम और सीखने में Hindi, Hinglish या English में साथी चाहिए",
         "Site par jaancho" to "Site पर जाँचिए",
