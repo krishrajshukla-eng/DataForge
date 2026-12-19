@@ -67,7 +67,7 @@ internal object PaymentDict {
         "GATE CS/DA test, DPP aur taiyaari update." to "GATE CS/DA test, DPP aur taiyaari update.",
         "CodeChef ke course, practice path aur contest update — official group." to "CodeChef ke course, practice path aur contest update — official group.",
         "Hackathon aur developer event ki khabar, khaaskar Bharat me." to "Hackathon aur developer event ki khabar, khaaskar Bharat me.",
-        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."
+        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do.",
         "Payment page alag hai" to "The payment page is separate",
         "Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta." to "Choose a plan and click — a separate payment page will open. The coupon, payment method and QR appear only on that payment page; no QR is shown on the Plans page.",
         "Premium payment page kholo" to "Open the Premium payment page",
@@ -139,7 +139,7 @@ internal object PaymentDict {
         "GATE CS/DA test, DPP aur taiyaari update." to "GATE CS/DA test, DPP aur taiyaari update.",
         "CodeChef ke course, practice path aur contest update — official group." to "CodeChef ke course, practice path aur contest update — official group.",
         "Hackathon aur developer event ki khabar, khaaskar Bharat me." to "Hackathon aur developer event ki khabar, khaaskar Bharat me.",
-        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do."
+        "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do." to "India me job aur internship ke mauke. Apply karne se pehle company ki official website par jaancho; job ke liye paisa kabhi mat do.",
         "Payment page alag hai" to "Payment page अलग है",
         "Plan chuno aur click karo — alag payment page khulega. Coupon, bhugtan ka tareeka aur QR sirf usi payment page par dikhenge; Plans page par QR nahi dikhta." to "Plan चुनिए और click कीजिए — अलग payment page खुलेगा। Coupon, भुगतान का तरीका और QR सिर्फ़ उसी payment page पर दिखेंगे; Plans page पर QR नहीं दिखता।",
         "Premium payment page kholo" to "Premium payment page खोलिए",
