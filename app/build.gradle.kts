@@ -151,10 +151,10 @@ dependencies {
 tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
     doFirst {
         val task = this as org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-        val compilerJar = fileTree(gradle.gradleUserHomeDir) {
+        val compilerJar = fileTree(gradle.gradleUserHomeDir).matching {
             include("caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/**/*.jar")
         }.files.firstOrNull()
-        println("::error::DIAG compilerJar=${compilerJar?.name}")
+        println("::error::DIAG compilerJar=" + (compilerJar?.name ?: "none"))
         if (compilerJar != null) {
             val javaBin = System.getProperty("java.home") + "/bin/java"
             val cp = task.classpath.files.joinToString(":") { it.absolutePath }
@@ -171,7 +171,7 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
                     shown++
                 }
             }
-            println("::error::DIAG kotlinc exit=${proc.waitFor()} errorsShown=$shown")
+            println("::error::DIAG kotlinc exit=" + proc.waitFor() + " errorsShown=" + shown)
         }
     }
 }
