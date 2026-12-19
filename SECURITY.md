@@ -9,7 +9,7 @@
 
 ## Built-In Security Architecture
 
-DhiTechne enforces defense-in-depth across client and cloud layers:
+DhiTekhne enforces defense-in-depth across client and cloud layers:
 1. **Bot Protection**: Interactive "I'm not a robot" human verification + timing check on sign-in combined with **Firebase App Check (reCAPTCHA)**.
 2. **Authentication**: Google Sign-In via Jetpack Credential Manager (`GetSignInWithGoogleOption`). Anonymous or unverified sign-ins are prohibited.
 3. **Zero-Trust Cloud Rules**: Every Firestore collection enforces strict schema validation, field allowlists, and ownership isolation in `firestore.rules`.

@@ -427,7 +427,7 @@ private fun LearnHeroCard(
         Box(modifier = Modifier.fillMaxWidth()) {
             Image(
                 painter = painterResource(id = R.drawable.img_hero_dataforge_1797012789558),
-                contentDescription = "DhiTechne learning banner",
+                contentDescription = "DhiTekhne learning banner",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize()
             )

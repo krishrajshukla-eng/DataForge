@@ -1,14 +1,14 @@
 # Changelog
 
-All notable changes to **DhiTechne** (pehle DataForge) are documented in this file. Purani entries me purana naam itihaas ke roop me rakha hai.
+All notable changes to **DhiTekhne** (pehle DataForge) are documented in this file. Purani entries me purana naam itihaas ke roop me rakha hai.
 
 ## [Unreleased]
 
 ## [1.8.0] - 2026-12-19
 
-- **Naya naam DhiTechne**: app aur website ka naam DataForge se badal kar **DhiTechne** rakha — Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (kala aur kaushal), saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni). Tagline: *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Naya DT logo (web, app icon, README) aur naam ki kahani website ke hero, README aur app ke Logo/Welcome hisse me.
+- **Naya naam DhiTekhne**: app aur website ka naam DataForge se badal kar **DhiTekhne** rakha — Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (kala aur kaushal), saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni). Tagline: *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Naya DT logo (web, app icon, README) aur naam ki kahani website ke hero, README aur app ke Logo/Welcome hisse me.
 - **Purane link surakshit**: GitHub repository ka naam aur download file `DataForge-Android.apk` abhi wahi hain taaki purane link na tootein; package ID aur saved-data keys bhi wahi hain, isliye login, progress aur premium data surakshit rahega. Andar ke code ke kuch purane naam (class/file) user ko dikhai nahi dete, ve jaan-boojh kar nahi badle.
-- **Trademark sachhai**: naam ki web jaanch me DhiTechne naam ka koi app ya company nahi mila, par ye trademark registration ka pakka daava nahi hai — asal jaanch IP India par alag se hogi.
+- **Trademark sachhai**: naam ki web jaanch me DhiTekhne naam ka koi app ya company nahi mila, par ye trademark registration ka pakka daava nahi hai — asal jaanch IP India par alag se hogi.
 
 ## [1.7.2] - 2026-12-19
 

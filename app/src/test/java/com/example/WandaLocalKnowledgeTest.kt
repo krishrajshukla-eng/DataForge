@@ -9,7 +9,7 @@ class WandaLocalKnowledgeTest {
     @Test
     fun greeting_isTheOwnersLine() {
         assertTrue(
-            WandaLocalKnowledge.GREETING.contains("main Wanda, aapki DhiTechne sathi")
+            WandaLocalKnowledge.GREETING.contains("main Wanda, aapki DhiTekhne sathi")
         )
     }
 

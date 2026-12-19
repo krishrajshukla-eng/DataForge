@@ -11,7 +11,7 @@ karo. Password ya koi secret chat me kabhi mat bhejo — web config
    project **Default Gemini Project** chuno.
 2. Left upar gear ⚙️ **Project settings** par click karo.
 3. Neeche **Your apps** me **Web** wala nishan `</>` dabao.
-4. App nickname likho: `DhiTechne Web`. **Firebase Hosting wala tick mat
+4. App nickname likho: `DhiTekhne Web`. **Firebase Hosting wala tick mat
    lagao** (website GitHub Pages par hai).
 5. **Register app** dabao. Jo config dikhe, usme se sirf do value chahiye:
    `apiKey` aur `appId`.
@@ -29,7 +29,7 @@ karo. Password ya koi secret chat me kabhi mat bhejo — web config
 
 1. **Authentication > Settings > Authorized domains** kholo.
 2. **Add domain** me likho: `krishrajshukla-eng.github.io`
-   (bina `https://` ke, bina `/DhiTechne/` ke).
+   (bina `https://` ke, bina `/DhiTekhne/` ke).
 3. Ye na ho to Google login par "unauthorized-domain" galti aayegi —
    website ab ye galti Hindi me saaf batati hai.
 

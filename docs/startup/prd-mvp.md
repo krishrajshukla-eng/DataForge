@@ -1,7 +1,7 @@
-# PRD — DhiTechne MVP
+# PRD — DhiTekhne MVP
 
 ## MVP kya kare (1 January 2027 tak code lakshya)
-1. Pehle 10 second me saaf: DhiTechne kiske liye hai, kaunsi samasya hal karta hai. Flagship: Field Lab + Career Pathway.
+1. Pehle 10 second me saaf: DhiTekhne kiske liye hai, kaunsi samasya hal karta hai. Flagship: Field Lab + Career Pathway.
 2. Field Lab: har problem ke saath difficulty, prerequisites, datasets, tools, expected output, evaluation criteria.
 3. DSA practice: guest progress browser me local save, export/import se sync; app me Google sign-in se account sync.
 4. Career Pathway: current knowledge ke hisab se next skill; har milestone ke saath project, assessment, portfolio output.

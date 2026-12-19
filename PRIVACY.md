@@ -1,8 +1,8 @@
-# DhiTechne Privacy Policy
+# DhiTekhne Privacy Policy
 
 Last updated: 2026-12-18
 
-DhiTechne is a free, open-source learning app and web workspace. This page
+DhiTekhne is a free, open-source learning app and web workspace. This page
 explains, in plain language, what data the Android app stores, why, and how
 you can delete it. It describes the app as it actually behaves today; if
 behaviour changes, this page changes with it.
@@ -24,7 +24,7 @@ profile or progress documents through the app.
 
 ## Analytics (owner counts)
 
-To understand roughly how many people use DhiTechne and which sections are
+To understand roughly how many people use DhiTekhne and which sections are
 popular, the app logs two minimal events:
 
 - A visit event: account ID, chosen track, and server time
@@ -46,7 +46,7 @@ do not want others to see.
 
 Questions you send to AI features (AI Sathi, code review, interview
 evaluation) are sent to the configured AI provider (Firebase AI Logic /
-Google Gemini) to generate a reply. They are not stored in DhiTechne
+Google Gemini) to generate a reply. They are not stored in DhiTekhne
 analytics. The provider's own terms apply to that processing.
 
 ## Web workspace
@@ -73,7 +73,7 @@ browser storage deletes them.
 
 Wanda ka mic button dabane par hi app microphone permission maangta hai
 (RECORD_AUDIO). Awaaz Android ke speech recognition se text banti hai; wo
-text AI provider ko ja sakta hai jaise likha hua sawal jata hai. DhiTechne
+text AI provider ko ja sakta hai jaise likha hua sawal jata hai. DhiTekhne
 audio record karke apne server par nahi rakhta. Mic band rakhna hai to
 permission mat do — typing hamesha chalti hai.
 

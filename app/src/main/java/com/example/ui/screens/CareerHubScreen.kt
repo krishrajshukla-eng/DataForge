@@ -955,7 +955,7 @@ private suspend fun fetchNews(): List<NewsItem> = withContext(Dispatchers.IO) {
                     val conn = URL(feedUrl).openConnection() as HttpURLConnection
                     conn.connectTimeout = 7000
                     conn.readTimeout = 7000
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DhiTechne")
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 DhiTekhne")
                     val xml = conn.inputStream.bufferedReader().use { it.readText() }
                     xml.split(Regex("<item[\\s>]")).drop(1).take(15).mapNotNull { block ->
                         val title = decodeXml(Regex("<title>([\\s\\S]*?)</title>").find(block)?.groupValues?.get(1).orEmpty())

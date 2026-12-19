@@ -158,7 +158,7 @@ fun AuthScreen(
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_hero_dataforge_1797012789558),
-            contentDescription = "DhiTechne abstract data visualization artwork",
+            contentDescription = "DhiTekhne abstract data visualization artwork",
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
@@ -196,7 +196,7 @@ fun AuthScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_dataforge_mark_1797012787510),
-                        contentDescription = "DhiTechne logo",
+                        contentDescription = "DhiTekhne logo",
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(16.dp))
@@ -204,7 +204,7 @@ fun AuthScreen(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "DhiTechne",
+                            text = "DhiTekhne",
                             style = MaterialTheme.typography.headlineLarge,
                             color = SlateTextPrimary
                         )

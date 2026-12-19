@@ -181,7 +181,7 @@ class DataForgeViewModel(
             AiChatMessage(
                 id = "welcome_sathi",
                 isUser = false,
-                text = "Namaste! I am AI Sathi, your DhiTechne learning & career companion. Ask me about Data Science, Data Engineering, LeetCode/HackerRank DSA, GATE CS/DA, interview prep, job vs startup career paths, or motivation!"
+                text = "Namaste! I am AI Sathi, your DhiTekhne learning & career companion. Ask me about Data Science, Data Engineering, LeetCode/HackerRank DSA, GATE CS/DA, interview prep, job vs startup career paths, or motivation!"
             )
         )
     )
@@ -457,9 +457,9 @@ class DataForgeViewModel(
                     text = (if (wandaOfflineNoticeShown) "" else {
                         wandaOfflineNoticeShown = true
                         when (wandaLang) {
-                            "english" -> "Honestly: right now I am answering from my own DhiTechne knowledge. "
-                            "hindi" -> "सच कहूँ तो: अभी मैं अपने DhiTechne ज्ञान से जवाब दे रही हूँ। "
-                            else -> "Ek baat imaandari se: abhi main apne DhiTechne gyaan se jawab de rahi hu. "
+                            "english" -> "Honestly: right now I am answering from my own DhiTekhne knowledge. "
+                            "hindi" -> "सच कहूँ तो: अभी मैं अपने DhiTekhne ज्ञान से जवाब दे रही हूँ। "
+                            else -> "Ek baat imaandari se: abhi main apne DhiTekhne gyaan se jawab de rahi hu. "
                         }
                     }) + WandaLocalKnowledge.answer(trimmed, wandaLang)
                 )

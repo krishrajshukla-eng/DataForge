@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/logo.svg" width="96" alt="DhiTechne logo" /></p>
+<p align="center"><img src="docs/logo.svg" width="96" alt="DhiTekhne logo" /></p>
 
-# DhiTechne — AI-Powered Data Science, Engineering & Career Ecosystem
+# DhiTekhne — AI-Powered Data Science, Engineering & Career Ecosystem
 
 [![Open Live Web App & Download Portal](https://img.shields.io/badge/Open%20Web%20App%20%2B%20Download%20Portal-Launch%20Now-00B4D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://krishrajshukla-eng.github.io/DataForge/)
 [![Download Android APK](https://img.shields.io/badge/Download%20Android%20App-DataForge-Android.apk%20(6MB)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)
@@ -12,17 +12,17 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Support via UPI](https://img.shields.io/badge/Support-UPI%20Payments-00C853)](#support--upi-payments)
 
-> **DhiTechne** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
+> **DhiTekhne** is a full-stack Android & Web learning, coding, GATE preparation, interview evaluation, and open-research ecosystem crafted for **Data Scientists, Data Engineers, Data Analysts, and Engineering Students** across phones, foldables, tablets, and laptops.
 
-> **Naam ki kahani — DhiTechne:** Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (τέχνη, kala aur kaushal — craft and skill). Saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni): *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Ye app pehle **DataForge** naam se tha; 2026-12-19 ko naam badal kar DhiTechne rakha gaya. GitHub repository aur download file ka naam (`DataForge-Android.apk`) abhi wahi purana hai taaki purane link na tootein — app aur website ka naam DhiTechne hai. Naam ki web jaanch me is naam ka koi app/company nahi mila, par ye trademark registration ka pakka daava nahi hai; asal trademark jaanch IP India par alag se hogi.
+> **Naam ki kahani — DhiTekhne:** Sanskrit **Dhi** (बुद्धि, wisdom) + Greek **Techne** (τέχνη, kala aur kaushal — craft and skill). Saath me Hindi **Marg** (raasta), Japanese **Kaizen** (roz thoda sudhaar) aur French **Lumière** (roshni): *buddhi aur kaushal se apna raasta banao, roz sudhro, roshni ki taraf badho.* Ye app pehle **DataForge** naam se tha; 2026-12-19 ko naam badal kar DhiTekhne rakha gaya. GitHub repository aur download file ka naam (`DataForge-Android.apk`) abhi wahi purana hai taaki purane link na tootein — app aur website ka naam DhiTekhne hai. Naam ki web jaanch me is naam ka koi app/company nahi mila, par ye trademark registration ka pakka daava nahi hai; asal trademark jaanch IP India par alag se hogi.
 
 ## Open Web App & Download Android APK
 
-Anyone, anywhere, anytime can open **DhiTechne** directly in a browser or download the native Android APK:
+Anyone, anywhere, anytime can open **DhiTekhne** directly in a browser or download the native Android APK:
 
 | Access Option | Direct Link | Works On |
 | :--- | :--- | :--- |
-| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTechne Web & Download Hub](https://krishrajshukla-eng.github.io/DataForge/)** | Android, iPhone, Windows, Mac, Linux |
+| **Instant Web App + App Download Portal** *(No setup required)* | **[Launch DhiTekhne Web & Download Hub](https://krishrajshukla-eng.github.io/DataForge/)** | Android, iPhone, Windows, Mac, Linux |
 | **Download Android App (.apk) — Direct 1-Click** | **[Download DataForge-Android.apk (about 6 MB)](https://github.com/krishrajshukla-eng/DataForge/releases/latest/download/DataForge-Android.apk)** | Android 7.0+ Phones & Tablets |
 | **All Releases** | **[GitHub Releases](https://github.com/krishrajshukla-eng/DataForge/releases)** | Android 7.0+ Phones & Tablets |
 | **Web App Source (single file, MIT)** | **[docs/index.html](docs/index.html)** | Any static host or GitHub Pages |
@@ -31,13 +31,13 @@ Anyone, anywhere, anytime can open **DhiTechne** directly in a browser or downlo
 
 1. Tap **Download DataForge-Android.apk** above.
 2. Open the downloaded file. If Android asks, allow installs from your browser/files app.
-3. Tap **Install**, then open DhiTechne.
+3. Tap **Install**, then open DhiTekhne.
 
 > Installed an older debug APK before? Uninstall it once first, then install this signed release. Future updates will install over it normally.
 
 Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/krishrajshukla-eng)**.
 
-> **Self-contained open-source web workspace (`docs/index.html`)**: a single MIT-licensed file with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DhiTechne knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
+> **Self-contained open-source web workspace (`docs/index.html`)**: a single MIT-licensed file with the Field Explorer (5 engineering problems), Coding Learning Library (15 resources), 100-problem DSA Practice tracker (saved in your browser), Pathway Builder, People & Perspective, Startup Opportunity Research starter, working Plans (Free/Premium/Pro via manual UPI activation), and **Wanda** — an AI helper with on-device DhiTekhne knowledge, optional online AI (free community endpoints or your own Gemini/Groq/OpenRouter key), and a **Competitors** tab.
 
 ---
 
@@ -63,10 +63,10 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 - **Personalized AI Study Roadmap & Progress Tracker**: Generates time-blocked weekly schedules tailored to your skill level and daily available minutes, synced to Cloud Firestore.
 
 ### 2. All-Sources Problem Solving & GATE CS/DA Arena
-- **8 Major Question Sources**: Curated Python, SQL, DSA & ML problems from **LeetCode, HackerRank, GeeksforGeeks (GFG), Codeforces, CodeChef, InterviewBit, Kaggle ML, and DhiTechne**.
+- **8 Major Question Sources**: Curated Python, SQL, DSA & ML problems from **LeetCode, HackerRank, GeeksforGeeks (GFG), Codeforces, CodeChef, InterviewBit, Kaggle ML, and DhiTekhne**.
 - **Solved / Unsolved Mastery Tracker**: Live progress bar, XP counter, daily spotlight challenge, instant search, platform filters, pattern hints, direct official links, offline test checks, and streaming AI code reviews.
 - **Short-Term & Long-Term Growth Tips**: Every problem includes actionable 10–30 minute interview takeaways plus long-term systems engineering context.
-- **50 coding challenges in the app** (curated platform problems plus DhiTechne originals with hints, reference solutions and test rules) and **50 GATE CS & Data Science/AI (DA) questions** — offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, OS, Networks, TOC, ML and more, each with a detailed explanation. Together with 24 topic quiz questions the app has 124 practice questions, so the 100-question claim is real. Counts shown in the app are the real counts.
+- **50 coding challenges in the app** (curated platform problems plus DhiTekhne originals with hints, reference solutions and test rules) and **50 GATE CS & Data Science/AI (DA) questions** — offline practice drills covering Linear Algebra, Probability, Algorithms, DBMS, OS, Networks, TOC, ML and more, each with a detailed explanation. Together with 24 topic quiz questions the app has 124 practice questions, so the 100-question claim is real. Counts shown in the app are the real counts.
 - **Android + iOS Adaptive UI**: Native Material 3 Jetpack Compose APK for Android phones/tablets plus an iOS-friendly frosted bottom-tab Web Edition (works via Safari *Add to Home Screen* on iPhone/iPad and desktop browsers).
 
 ### 3. AI Sathi Companion
@@ -143,7 +143,7 @@ Maintained by **[Krish Raj Shukla (@krishrajshukla-eng)](https://github.com/kris
 
 ```bash
 git clone https://github.com/krishrajshukla-eng/DataForge.git
-cd DhiTechne
+cd DhiTekhne
 ./gradlew :app:assembleDebug
 ```
 
@@ -188,7 +188,7 @@ build as a CI artifact, and a signed release will be published manually:
    - `KEY_ALIAS` — optional, defaults to `upload`
    - `GOOGLE_SERVICES_JSON_BASE64` — base64 encoding of `app/google-services.json`
    - `DEFAULT_WEB_CLIENT_ID` — Google Sign-In web client ID
-3. Run the **DhiTechne Android CI** workflow manually
+3. Run the **DhiTekhne Android CI** workflow manually
    (Actions tab > Run workflow), enter the release tag (for example
    `v1.6.1`), and it builds the signed release APK and publishes it to that
    GitHub Release as `DataForge-Android.apk`.
@@ -210,7 +210,7 @@ firebase emulators:exec --only firestore "node --test firestore.test.js"
 
 ## Support & UPI Payments
 
-If **DhiTechne** helped you prepare for Data Science, GATE, LeetCode/HackerRank, or technical interviews, you can support ongoing development, cloud hosting, and free educational content via **UPI**:
+If **DhiTekhne** helped you prepare for Data Science, GATE, LeetCode/HackerRank, or technical interviews, you can support ongoing development, cloud hosting, and free educational content via **UPI**:
 
 | Payment Method | UPI ID | Supported Apps |
 | :--- | :--- | :--- |
@@ -218,8 +218,8 @@ If **DhiTechne** helped you prepare for Data Science, GATE, LeetCode/HackerRank,
 | **SBI UPI** | `krishrajshukla@sbi` | Google Pay, PhonePe, Paytm, BHIM, YONO SBI |
 
 ### Quick Pay Links (Mobile UPI Apps)
-- **Pay via Primary UPI (`8178456486@upi`)**: `upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DhiTechne%20Open%20Source`
-- **Pay via SBI UPI (`krishrajshukla@sbi`)**: `upi://pay?pa=krishrajshukla@sbi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DhiTechne%20Open%20Source`
+- **Pay via Primary UPI (`8178456486@upi`)**: `upi://pay?pa=8178456486@upi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DhiTekhne%20Open%20Source`
+- **Pay via SBI UPI (`krishrajshukla@sbi`)**: `upi://pay?pa=krishrajshukla@sbi&pn=Krish%20Raj%20Shukla&cu=INR&tn=Support%20DhiTekhne%20Open%20Source`
 
 > Copy either UPI ID above into **Google Pay, PhonePe, Paytm, or BHIM** to contribute any amount. Every contribution directly supports open-source education and research tools. Thank you!
 
@@ -231,7 +231,7 @@ App Check code is in the app (reCAPTCHA provider on release builds), but it
 only *blocks* unauthorized clients after the project owner enforces it:
 
 1. Open the [Firebase console](https://console.firebase.google.com/) and
-   select the DhiTechne project.
+   select the DhiTekhne project.
 2. Go to **Build → App Check**, register the Android app with the
    **reCAPTCHA** provider if it is not registered yet.
 3. Open the **APIs** tab, select **Cloud Firestore**, and click
