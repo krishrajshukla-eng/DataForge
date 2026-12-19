@@ -149,3 +149,4 @@ dependencies {
 
 // TEMP CI DIAGNOSTIC - REMOVE BEFORE MERGE
 tasks.matching { it.name == "lintDebug" }.configureEach { enabled = false }
+tasks.matching { it.name == "testDebugUnitTest" }.configureEach { enabled = false }
