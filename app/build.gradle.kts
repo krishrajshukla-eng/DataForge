@@ -161,17 +161,17 @@ tasks.matching { it.name == "compileDebugKotlin" }.configureEach {
             val srcs = fileTree("src/main/java").matching { include("**/*.kt") }.files.map { it.absolutePath }
             val argFile = file("/tmp/diag.args")
             argFile.writeText((listOf("-cp", cp, "-d", "/tmp/diag-out", "-no-stdlib", "-no-reflect", "-jvm-target", "11") + srcs).joinToString("\n"))
-            val proc = ProcessBuilder(listOf(javaBin, "-Xmx2g", "-cp", compilerJar.absolutePath,
+            val proc = try { ProcessBuilder(listOf(javaBin, "-Xmx768m", "-cp", compilerJar.absolutePath,
                 "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "@/tmp/diag.args"))
-                .redirectErrorStream(true).start()
+                .redirectErrorStream(true).start() } catch (e: Exception) { println("::error::DIAG startfail " + e.message); null }
             var shown = 0
-            proc.inputStream.bufferedReader().forEachLine { line ->
+            proc?.inputStream?.bufferedReader()?.forEachLine { line ->
                 if ((line.contains("error:") || line.contains("Exception")) && shown < 8) {
                     println("::error::DIAG " + line.replace("%", "%25").take(400))
                     shown++
                 }
             }
-            println("::error::DIAG kotlinc exit=" + proc.waitFor() + " errorsShown=" + shown)
+            println("::error::DIAG kotlinc exit=" + proc?.waitFor() + " errorsShown=" + shown)
         }
     }
 }
