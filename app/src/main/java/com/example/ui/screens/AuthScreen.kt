@@ -47,6 +47,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -492,7 +493,7 @@ fun AuthScreen(
                     }
                 }
 
-                Text(tr("Create a new account"), style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
+                Text(tr("Email se login ya naya account"), style = MaterialTheme.typography.titleMedium, color = SlateTextPrimary)
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(value = regName, onValueChange = { regName = it }, label = { Text(tr("Full name")) }, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
@@ -515,6 +516,7 @@ fun AuthScreen(
                                         val profile = com.google.firebase.auth.UserProfileChangeRequest.Builder()
                                             .setDisplayName(regName.trim()).build()
                                         result.user?.updateProfile(profile)
+                                        result.user?.sendEmailVerification()
                                         regPassword = ""
                                         isLoading = false
                                         onAuthSuccess()
@@ -522,14 +524,43 @@ fun AuthScreen(
                                     .addOnFailureListener { e ->
                                         regPassword = ""
                                         isLoading = false
-                                        errorMessage = e.message ?: "Registration nahi hua, dobara koshish karo."
+                                        errorMessage = "Registration nahi hua. Agar ye email pehle se hai to Email se login karo, warna dobara koshish karo."
                                     }
                             }
                         }
                     },
                     enabled = !isLoading,
                     modifier = Modifier.fillMaxWidth().height(50.dp)
-                ) { Text(tr("Register karo")) }
+                ) { Text(tr("Naya account banao")) }
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(
+                    onClick = {
+                        when {
+                            !humanVerified -> errorMessage = "Please complete the human verification above first."
+                            !regEmail.contains("@") -> errorMessage = "Please enter a valid email address."
+                            regPassword.length < 6 -> errorMessage = "Password must be at least 6 characters."
+                            else -> {
+                                isLoading = true
+                                com.google.firebase.auth.FirebaseAuth.getInstance()
+                                    .signInWithEmailAndPassword(regEmail.trim(), regPassword)
+                                    .addOnSuccessListener { regPassword = ""; isLoading = false; onAuthSuccess() }
+                                    .addOnFailureListener { regPassword = ""; isLoading = false; errorMessage = "Login nahi hua. Email aur password jaanch kar dobara koshish karo, ya password reset karo." }
+                            }
+                        }
+                    },
+                    enabled = !isLoading,
+                    modifier = Modifier.fillMaxWidth().height(50.dp)
+                ) { Text(tr("Email se login karo")) }
+                TextButton(
+                    onClick = {
+                        if (!regEmail.contains("@")) errorMessage = "Password reset ke liye pehle sahi email likho."
+                        else com.google.firebase.auth.FirebaseAuth.getInstance()
+                            .sendPasswordResetEmail(regEmail.trim())
+                            .addOnSuccessListener { errorMessage = "Password reset email bhej diya gaya hai. Inbox jaanch karo." }
+                            .addOnFailureListener { errorMessage = "Password reset email nahi gaya. Email jaanch kar dobara koshish karo." }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text(tr("Password bhool gaye? Reset email bhejo")) }
                 Text(tr("Register karke tum Terms aur Privacy se sahmat hote ho. Password Firebase Auth me surakshit rehta hai, hum kabhi log nahi karte."), style = MaterialTheme.typography.labelSmall, color = SlateTextSecondary)
                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -545,7 +576,7 @@ fun AuthScreen(
                 AuthFeatureHighlight(
                     icon = Icons.Rounded.School,
                     tint = TrackDsAccent,
-                    title = "3 Full Tracks + Offline Quizzes & GATE",
+                    title = "3 Learning Tracks + Quizzes & GATE",
                     subtitle = "Data Scientist, Data Engineer & Data Analyst lessons with instant explanations."
                 )
                 Spacer(modifier = Modifier.height(10.dp))
@@ -560,14 +591,14 @@ fun AuthScreen(
                     icon = Icons.Rounded.AutoAwesome,
                     tint = TrackDaAccent,
                     title = "Wanda + Candidate & Recruiter Interviews",
-                    subtitle = "24/7 mentor chat plus capability evaluation across industrial sectors."
+                    subtitle = "Wanda mentor chat (online AI kabhi busy ho sakta hai) aur interview practice."
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 AuthFeatureHighlight(
                     icon = Icons.Rounded.Public,
                     tint = TrackResearchAccent,
-                    title = "All-Engineering Unsolved Frontiers",
-                    subtitle = "Upvote and discuss trending open problems across every engineering branch."
+                    title = "Engineering Research Discussions",
+                    subtitle = "Upvote and discuss open problems posted by the community."
                 )
             }
         }

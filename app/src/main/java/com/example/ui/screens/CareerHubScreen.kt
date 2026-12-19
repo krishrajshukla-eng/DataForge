@@ -1078,7 +1078,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
             val perPage = 10
             val pages = maxOf(1, (filtered.size + perPage - 1) / perPage)
             val safePage = page.coerceIn(0, pages - 1)
-            Text(trf("🔥 Trending taaza khabar · %1\$s khabar · har card par srot ka naam hai", filtered.size), style = MaterialTheme.typography.bodySmall)
+            Text(trf("Taaza khabar (tareekh ke kram me) · %1\$s khabar · har card par srot ka naam hai", filtered.size), style = MaterialTheme.typography.bodySmall)
             filtered.drop(safePage * perPage).take(perPage).forEach { item ->
                 Surface(
                     modifier = Modifier.fillMaxWidth().clickable { openUrl(item.url) },
@@ -1087,7 +1087,7 @@ private fun LiveNewsSection(openUrl: (String) -> Unit) {
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        AccentPill(text = if (category == "Sab" && safePage == 0) trf("🔥 Trending · %1\$s", tr(item.category)) else tr(item.category), accentColor = TrackDeAccent)
+                        AccentPill(text = tr(item.category), accentColor = TrackDeAccent)
                         Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) // Headline srot ki bhasha me hi rahe
                         Text(
                             item.source + if (item.date.isNotBlank()) " · ${item.date}" else "",

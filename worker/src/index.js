@@ -26,7 +26,7 @@ const json = (obj, status, headers) =>
 
 // Simple per-IP limiter (KV is eventually consistent, so this is a soft limit).
 async function limited(env, req, bucket, max) {
-  if (!env.KV) return false;
+  if (!env.KV) return true; // fail-closed: KV bina rate-limit nahi, to rok do
   const ip = req.headers.get("CF-Connecting-IP") || "unknown";
   const key = `rl:${bucket}:${ip}:${Math.floor(Date.now() / 60000)}`;
   const n = parseInt((await env.KV.get(key)) || "0", 10);
@@ -62,7 +62,9 @@ export default {
       if (!/^[A-Za-z0-9-]{6,40}$/.test(txn)) return json({ error: "Invalid transaction id" }, 400, c.headers);
       if (!["premium", "pro"].includes(plan)) return json({ error: "Invalid plan" }, 400, c.headers);
       if (await limited(env, req, "pr", 5)) return json({ error: "Slow down" }, 429, c.headers);
-      await env.KV.put(`premium:${email}`, JSON.stringify({ txn, plan, at: new Date().toISOString(), status: "pending-owner-review" }));
+      const existing = await env.KV.get(`premium-txn:${txn}`);
+      if (existing) return json({ error: "Transaction already submitted" }, 409, c.headers);
+      await env.KV.put(`premium-txn:${txn}`, JSON.stringify({ email, txn, plan, at: new Date().toISOString(), status: "pending-owner-review" }));
       return json({ ok: true, status: "pending-owner-review" }, 200, c.headers);
     }
 

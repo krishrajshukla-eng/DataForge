@@ -4,6 +4,16 @@ All notable changes to **DhiTekhne** (pehle DhiTekhne) are documented in this fi
 
 ## [Unreleased]
 
+## [1.9.5] - 2026-12-19
+
+- **Production audit fix**: three-dot Help & Feedback ab asal me khulta hai (hashchange), #demo aur About-the-name slide label sahi.
+- **Premium suraksha**: purana format-code aur browser-storage se tools nahi khulte; sirf account entitlement (provisional/approved) se khulte hain. Offline Pack Pro-only daave se milaya.
+- **Android email login**: email se login, password reset aur registration par email verification joda; raw Firebase error user ko nahi dikhta.
+- **Sachche daave**: App Check abhi enforced nahi — site, privacy aur owner health report yahi kehte hain; owner kya dekh sakta hai privacy me saaf; "Trending" khabar daava hataya (tareekh kram hai); version screen asal BuildConfig dikhati hai.
+- **Wanda**: "history/high" jaise sawal par greeting nahi, premium sawal par premium jawab pehle.
+- **Delete My Data**: devices, apna review aur pending news bhi delete; fail hone par sign-out nahi hota. Log me email/UID nahi jata.
+- Website link ab https://dhitekhne.pages.dev/ hai (Firebase authorized domain me ye domain jodna owner ka ek kadam baki hai, warna wahan Google login rukega).
+
 ## [1.9.4] - 2026-12-19
 
 - **Hero saaf (Opensky screenshot review)**: naam-kahani box hero se hata kar neeche "About the name" me rakha, hero me ek line me saaf fayda aur "Start your first Field Lab" button, 3 benefit card, 3 step workflow, pricing saaf (Free ₹0 / Premium ₹199 / Pro ₹499), "Why trust us" (official srot, asal review jaanch ke baad, nakli testimonial/learner count/partner logo nahi, password log nahi), Refreshment ka matlab saaf samjhaya (padhai ke beech mann halka), LIVE NEWS ka maksad saaf, Wanda/AI Helper dhyaan na kheenche.

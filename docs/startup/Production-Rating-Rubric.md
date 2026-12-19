@@ -35,7 +35,7 @@ kul 10. Aadha number tab katega jab shart aadhi poori ho. Saboot na ho to number
 
 ### 2. Content sachha aur apna — 2
 - Poora number: ginati asal ho (app me coding 50 + GATE 50 + quiz 24 = 124 sawal; 51 Legend desh
-  ke saath; 56 AI agent), sab apne shabdo me, photo par credit/license, koi nakli quote nahi.
+  ke saath; 91 AI agent), sab apne shabdo me, photo par credit/license, koi nakli quote nahi.
 - 2026-12-18 ki sthiti: **2** — ginati jaanchi gayi, credit/license har photo par hai, seekh apne
   shabdo me hai.
 
@@ -78,6 +78,6 @@ ho (+0.5). Tab 9.5 ke paas. 10 tabhi jab asal user roz khush hokar laut-te hon.
 - [ ] Sign in khule (download na ho), Google G chinh, popup band par redirect raasta
 - [ ] Plans QR/UPI, nakli checkout nahi
 - [ ] App: tab barabar, three-dots alag, Owner sirf owner login par
-- [ ] Ginati asal: 124 sawal, 51 Legend, 56 agent — daava utna hi
+- [ ] Ginati asal: 124 sawal, 51 Legend, 91 agent — daava utna hi
 - [ ] Photo credit/license, apne shabdo ki seekh, koi copy nahi
 - [ ] Jo test nahi hua, report me saaf likha — andaze par number nahi
